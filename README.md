@@ -141,7 +141,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `IT6208` | System Integration and Architecture 1 | **159** | Active |
 | `IT6209` | Introduction to Multimedia | **517** | Active |
 | `IT6224B` | Data Communications and Networking 3 | **527** | Active |
-| `IT6310` | Network Security | **222** | Active |
+| `IT6310` | Network Security | **223** | Active |
 | `IT6314` | IT6314 | **239** | Active |
 | `IT6322A` | Mobile Application Development | **100** | Active |
 | `ITE6200` | Application Development and Emerging Technology | **656** | Active |

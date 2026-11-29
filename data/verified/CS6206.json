@@ -1,7 +1,7 @@
 {
   "subjectCode": "CS6206",
   "subjectName": "Principles of Operating Systems",
-  "updatedAt": "2026-11-28T04:17:52Z",
+  "updatedAt": "2026-11-29T04:18:30Z",
   "totalQuestions": 189,
   "tier": "verified",
   "questions": [
@@ -19,19 +19,26 @@
         "a. Public IP Address",
         "b. Host ID",
         "c. Broadcast Address",
-        "d. Private IP Address"
+        "d. Private IP Address",
+        "a. Broadcast Address",
+        "b. Private IP Address",
+        "d. Public IP Address",
+        "a. Host ID"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Public IP Address"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 13,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "lastEvidenceAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "172.16.0.0 /12 is what type of IPv4 Address.",
@@ -40,9 +47,9 @@
         "APrivate IP Address"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "conflictHistory": [
         {
@@ -72,9 +79,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -92,9 +99,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -112,9 +119,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -132,9 +139,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -152,9 +159,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -172,9 +179,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -194,9 +201,9 @@
         "Disk Partition"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Disk Clean up",
@@ -218,9 +225,9 @@
         "Service Role"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Role Server",
@@ -242,9 +249,9 @@
         "Bus Topology"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Mesh Topology",
@@ -266,9 +273,9 @@
         "Guest User Account"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Built-in User Accounts",
@@ -288,9 +295,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -308,9 +315,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -330,9 +337,9 @@
         "80211 n"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "80211 m",
@@ -354,9 +361,9 @@
         "Action Directory Domain Services"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Active Directive Domain Services",
@@ -376,9 +383,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -398,9 +405,9 @@
         "More Memory"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Improved Performance",
@@ -424,13 +431,17 @@
         "a. Mirrored volumes",
         "b. Disk striping",
         "c. Extended volumes",
-        "d. Spanned volumes"
+        "d. Spanned volumes",
+        "a. Extended volumes",
+        "b. Spanned volumes",
+        "a. Disk striping",
+        "b. Mirrored volumes"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -447,9 +458,9 @@
         "Usability"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Security",
@@ -469,9 +480,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -491,9 +502,9 @@
         "Guest Account"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Administrator Account",
@@ -516,13 +527,16 @@
         "d. Automatic Protocol for Internet Public Address",
         "a. Automatic Protocol for Internet Public Address",
         "c. Asia Pacific Intellectual Property Association",
-        "d. Automatic Private IP Addressing"
+        "d. Automatic Private IP Addressing",
+        "a. Association of Pacific Island Public Auditors",
+        "b. Asia Pacific Intellectual Property Association",
+        "b. Automatic Protocol for Internet Public Address"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -537,9 +551,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -557,13 +571,17 @@
         "a. Performance Monitor",
         "b. Windows Network Diagnostics Tool",
         "c. Windows Memory Diagnostics Tool",
-        "d. Reliability Monitor"
+        "d. Reliability Monitor",
+        "b. Reliability Monitor",
+        "d. Windows Network Diagnostics Tool",
+        "a. Windows Network Diagnostics Tool",
+        "d. Performance Monitor"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -580,9 +598,9 @@
         "Partition Table"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Boot Sector",
@@ -604,9 +622,9 @@
         "Authentication"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "File Permission",
@@ -626,9 +644,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -646,9 +664,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -666,9 +684,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -686,9 +704,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -706,9 +724,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -726,9 +744,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -748,9 +766,9 @@
         "Dynamic Naming System"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Dynamic Name System",
@@ -770,9 +788,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -792,9 +810,9 @@
         "Local User Account"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Built-in User Account",
@@ -816,9 +834,9 @@
         "Local User Account"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Domain User Account",
@@ -840,9 +858,9 @@
         "Computer Usage Policy"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Network Policy",
@@ -862,9 +880,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -882,9 +900,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -902,9 +920,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -924,9 +942,9 @@
         "Shared Folder"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Network Folder",
@@ -946,9 +964,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -966,9 +984,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -986,12 +1004,20 @@
         "a. 64 bits",
         "b. 24 bits",
         "c. 32 bits",
-        "d. 128 bits"
+        "d. 128 bits",
+        "a. 24 bits",
+        "b. 32 bits",
+        "c. 128 bits",
+        "d. 64 bits",
+        "a. 32 bits",
+        "c. 64 bits",
+        "a. 128 bits",
+        "d. 24 bits"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1013,13 +1039,17 @@
         "c. 24 bits",
         "a. 64 bits",
         "b. 32 bits",
-        "d. 128 bits"
+        "d. 128 bits",
+        "a. 24 bits",
+        "c. 64 bits",
+        "d. 32 bits",
+        "c. 128 bits"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1034,9 +1064,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -1056,9 +1086,9 @@
         "Wide Area Network"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Radio NetworkL",
@@ -1078,9 +1108,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -1105,13 +1135,18 @@
         "a. None of the Choices",
         "c. DNS Server",
         "b. DNS Server",
-        "d. Remote Access Server"
+        "d. Remote Access Server",
+        "b. None of the Choices",
+        "a. Remote Access Server",
+        "d. DHCP Server",
+        "b. DHCP Server",
+        "c. Remote Access Server"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 30,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1126,13 +1161,21 @@
         "a. Software Restriction Policies",
         "b. Advanced Security Settings",
         "c. User Account Control",
-        "d. Group Policy"
+        "d. Group Policy",
+        "a. Group Policy",
+        "b. Software Restriction Policies",
+        "c. Advanced Security Settings",
+        "d. User Account Control",
+        "d. Advanced Security Settings",
+        "b. Group Policy",
+        "a. User Account Control",
+        "c. Software Restriction Policies"
       ],
       "verified": true,
-      "confirmations": 16,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1154,13 +1197,16 @@
         "d. Role Services",
         "a. Server Features",
         "c. Server Features",
-        "c. Role Services"
+        "c. Role Services",
+        "a. None of the choices",
+        "b. Role Services",
+        "d. Role"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1175,12 +1221,14 @@
         "a. BranchCache",
         "b. DirectAccess",
         "c. Remote Desktop",
-        "d. Remote Assistance"
+        "d. Remote Assistance",
+        "c. Remote Assistance",
+        "d. Remote Desktop"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1199,6 +1247,14 @@
         {
           "rejectedAnswer": "BranchCache",
           "timestamp": "2026-11-28T04:17:52Z"
+        },
+        {
+          "rejectedAnswer": "BranchCache",
+          "timestamp": "2026-11-29T04:18:30Z"
+        },
+        {
+          "rejectedAnswer": "BranchCache",
+          "timestamp": "2026-11-29T04:18:30Z"
         }
       ]
     },
@@ -1219,12 +1275,17 @@
         "c. None of the choices",
         "d. Dynamic Disk",
         "b. None of the choices",
-        "d. Master Boot Record Disk"
+        "d. Master Boot Record Disk",
+        "a. Dynamic Disk",
+        "c. GUID Partition (GPT)",
+        "b. Dynamic Disk",
+        "c. Master Boot Record Disk",
+        "d. GUID Partition (GPT)"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Master Boot Record Disk",
@@ -1250,12 +1311,19 @@
         "c. None of the choices",
         "d. Master Boot Record Disk",
         "a. GUID Partition (GPT)",
-        "b. Dynamic Disk"
+        "b. Dynamic Disk",
+        "b. None of the choices",
+        "c. Dynamic Disk",
+        "a. Master Boot Record Disk",
+        "d. None of the choices",
+        "d. GUID Partition (GPT)",
+        "c. Master Boot Record Disk",
+        "d. Dynamic Disk"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "None of the choices",
@@ -1290,10 +1358,10 @@
         "b. NTFS Permission"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 35,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1314,12 +1382,17 @@
         "c. None of the Choices",
         "d. Nesting Groups",
         "d. None of the Choices",
-        "c. Group Policy"
+        "c. Group Policy",
+        "d. Organizational Units",
+        "a. Nesting Groups",
+        "b. Nesting Groups",
+        "a. Group Policy",
+        "c. Organizational Units"
       ],
       "verified": true,
-      "confirmations": 16,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1341,13 +1414,15 @@
         "c. Group Policy",
         "a. Applocker",
         "c. Control Panel",
-        "d. Group Policy"
+        "d. Group Policy",
+        "b. Group Policy",
+        "d. Control Panel"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1372,13 +1447,15 @@
         "a. None of the Choices",
         "b. Local User Accounts",
         "c. Domain User Accounts",
-        "d. Built-in User Accounts"
+        "d. Built-in User Accounts",
+        "b. None of the Choices",
+        "c. Built-in User Accounts"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1401,12 +1478,15 @@
         "a. Built-in User Accounts",
         "b. Domain User Accounts",
         "c. None of the Choices",
-        "d. Local User Accounts"
+        "d. Local User Accounts",
+        "b. Local User Accounts",
+        "a. None of the Choices",
+        "d. Domain User Accounts"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 33,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1431,13 +1511,16 @@
         "d. Metropolitan Area Network",
         "c. Metropolitan Area Network",
         "d. Virtual Local Area Network",
-        "a. Visual Local Area Network"
+        "a. Visual Local Area Network",
+        "a. Virtual Local Area Network",
+        "b. Metropolitan Area Network",
+        "c. Wireless Local Area Network"
       ],
       "verified": true,
-      "confirmations": 28,
+      "confirmations": 38,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1460,13 +1543,16 @@
         "a. Application Server",
         "a. Web Server",
         "b. Application Server",
-        "c. Domain Controller"
+        "c. Domain Controller",
+        "b. File Server",
+        "d. Web Server",
+        "b. Domain Controller"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1485,13 +1571,20 @@
         "a. Group Policy",
         "b. Applocker",
         "c. Control Panel",
-        "d. Action Center"
+        "d. Action Center",
+        "b. Control Panel",
+        "c. Action Center",
+        "d. Applocker",
+        "a. Action Center",
+        "d. Group Policy",
+        "a. Control Panel",
+        "b. Group Policy"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1517,12 +1610,13 @@
         "d. Forest",
         "b. Global",
         "c. Forest",
-        "d. Universal"
+        "d. Universal",
+        "a. Global"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 34,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1545,12 +1639,16 @@
         "d. Domain Controller",
         "a. Domain Controller",
         "b. Groups",
-        "a. Domain User"
+        "a. Domain User",
+        "d. Groups",
+        "b. User Account",
+        "c. Domain User",
+        "c. Domain Controller"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 30,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1575,13 +1673,16 @@
         "b. Domain Controller",
         "c. Domain Controller",
         "a. Web Server",
-        "c. Application Server"
+        "c. Application Server",
+        "a. File Server",
+        "d. Application Server",
+        "b. File Server"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1598,9 +1699,9 @@
         "IPv4"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Subnet Mask",
@@ -1630,13 +1731,14 @@
         "d. Switch",
         "c. Router",
         "a. Firewall",
-        "d. Network Adapter"
+        "d. Network Adapter",
+        "b. Firewall"
       ],
       "verified": true,
-      "confirmations": 30,
+      "confirmations": 40,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1661,13 +1763,15 @@
         "a. Firewall",
         "d. Hub",
         "b. Firewall",
-        "c. Router"
+        "c. Router",
+        "d. Router",
+        "b. Switch"
       ],
       "verified": true,
-      "confirmations": 28,
+      "confirmations": 37,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1682,12 +1786,23 @@
         "a. Host ID",
         "b. Network Address",
         "c. Default Gateway",
-        "d. Subnet Mask"
+        "d. Subnet Mask",
+        "a. Network Address",
+        "b. Subnet Mask",
+        "c. Host ID",
+        "d. Default Gateway",
+        "a. Subnet Mask",
+        "b. Default Gateway",
+        "c. Network Address",
+        "d. Host ID",
+        "b. Host ID",
+        "c. Subnet Mask",
+        "d. Network Address"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1713,12 +1828,13 @@
         "d. Windows Easy Transfer",
         "b. User State Migration Tool",
         "c. Windows Easy Transfer",
-        "d. User State Migration Tool"
+        "d. User State Migration Tool",
+        "c. None of the choices"
       ],
       "verified": true,
-      "confirmations": 29,
+      "confirmations": 39,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1737,13 +1853,15 @@
         "d. None of the choices",
         "a. Simple Volume",
         "b. None of the choices",
-        "d. Spanned Volume"
+        "d. Spanned Volume",
+        "c. None of the choices",
+        "d. Striped Volume"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1766,13 +1884,15 @@
         "b. Simple Volume",
         "c. Striped Volume",
         "d. Spanned Volume",
-        "d. Simple Volume"
+        "d. Simple Volume",
+        "a. Spanned Volume",
+        "b. None of the choices"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1793,13 +1913,18 @@
         "d. None of the choices",
         "a. Windows XP mode",
         "d. Windows XP compatibility",
-        "a. Virtual XP"
+        "a. Virtual XP",
+        "a. None of the choices",
+        "c. Windows XP compatibility",
+        "b. None of the choices",
+        "c. Windows XP mode",
+        "d. Virtual XP"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 31,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1821,13 +1946,16 @@
         "a. Local Disk",
         "b. Disk Management",
         "d. None of the choices",
-        "c. Local Disk"
+        "c. Local Disk",
+        "a. Diskpart",
+        "c. Disk Management",
+        "a. None of the choices"
       ],
       "verified": true,
-      "confirmations": 16,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -1852,13 +1980,15 @@
         "c. Extranet",
         "d. Intranet",
         "d. Cloud",
-        "c. Cloud"
+        "c. Cloud",
+        "b. Extranet",
+        "a. Intranet"
       ],
       "verified": true,
-      "confirmations": 29,
+      "confirmations": 39,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1881,12 +2011,15 @@
         "b. None of the choices",
         "c. Public Sharing",
         "d. Basic Sharing",
-        "d. None of the choices"
+        "d. None of the choices",
+        "b. Public Sharing",
+        "a. None of the choices",
+        "c. Advance Sharing"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 32,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1908,12 +2041,17 @@
         "c. Basic Sharing",
         "a. Basic Sharing",
         "b. None of the choices",
-        "d. Advance Sharing"
+        "d. Advance Sharing",
+        "d. Basic Sharing",
+        "b. Public Sharing",
+        "c. None of the choices",
+        "d. Public Sharing",
+        "a. None of the choices"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 32,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1932,9 +2070,9 @@
         "d. Shut Down"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1957,12 +2095,15 @@
         "c. None of the choices",
         "d. Online Identity Integration",
         "c. Smartcards",
-        "c. Online Identity Integration"
+        "c. Online Identity Integration",
+        "b. Smartcards",
+        "d. Biometrics",
+        "a. Online Identity Integration"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 30,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1980,13 +2121,21 @@
         "c. Bitlocker",
         "d. Applocker",
         "b. Applocker",
-        "d. User Account Control"
+        "d. User Account Control",
+        "a. Applocker",
+        "b. Encrypting File Systems",
+        "c. User Account Control",
+        "d. Bitlocker",
+        "d. Encrypting File Systems",
+        "a. User Account Control",
+        "b. Bitlocker",
+        "c. Applocker"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2006,13 +2155,15 @@
         "b. Diskpart",
         "c. None of the choices",
         "a. Local Disk",
-        "d. Disk Management"
+        "d. Disk Management",
+        "c. Local Disk",
+        "a. Diskpart"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2034,13 +2185,17 @@
         "d. Bitlocker",
         "b. Bitlocker",
         "d. Encrypting File Systems",
-        "c. User Account Control"
+        "c. User Account Control",
+        "d. User Account Control",
+        "a. Bitlocker",
+        "c. Encrypting File Systems",
+        "b. Applocker"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2062,13 +2217,17 @@
         "a. Device Stage",
         "c. None of the choices",
         "c. Drivers",
-        "b. None of the choices"
+        "b. None of the choices",
+        "b. Dynamic Update",
+        "a. Dynamic Update",
+        "d. Device Stage",
+        "a. Drivers"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2089,13 +2248,17 @@
         "c. Bitlocker",
         "d. Applocker",
         "a. Bitlocker",
-        "c. Malicious Software"
+        "c. Malicious Software",
+        "c. None of the Choices",
+        "d. None of the Choices",
+        "b. Applocker",
+        "d. Malicious Software"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2119,12 +2282,14 @@
         "b. WPA-Personal",
         "c. WPA2-Personal",
         "d. IEEE 802.1X",
-        "b. WPA2-Personal"
+        "b. WPA2-Personal",
+        "c. WPA-Personal",
+        "d. WPA-Enterprise"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2150,12 +2315,14 @@
         "a. Loadstate",
         "b. Sysprep",
         "c. Scanstate",
-        "d. Imagex"
+        "d. Imagex",
+        "d. Sysprep",
+        "c. Loadstate"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 38,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2175,13 +2342,17 @@
         "a. Private IP Address",
         "b. Broadcast Address",
         "c. Public IP Address",
-        "d. Network Address"
+        "d. Network Address",
+        "c. Network Address",
+        "a. Network Address",
+        "b. Private IP Address",
+        "c. Broadcast Address"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2202,12 +2373,16 @@
         "d. Virtual Local Area Network",
         "a. Virtual Local Area Network",
         "c. Campus Area Network",
-        "d. Wireless Network"
+        "d. Wireless Network",
+        "a. Wired Network",
+        "b. Campus Area Network",
+        "b. Wireless Network",
+        "c. Wired Network"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 30,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2229,13 +2404,18 @@
         "d. XPS based printing",
         "b. PDF based printing",
         "c. XPS based printing",
-        "d. GDI based printing"
+        "d. GDI based printing",
+        "a. XPS based printing",
+        "c. None of the choices",
+        "d. PDF based printing",
+        "a. PDF based printing",
+        "c. GDI based printing"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2254,13 +2434,16 @@
         "a. None of the choices",
         "b. Disk Fragmentation",
         "c. Disk Quotas",
-        "d. Disk Shrinking"
+        "d. Disk Shrinking",
+        "b. Disk Quotas",
+        "c. Disk Shrinking",
+        "d. Disk Fragmentation"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2275,13 +2458,17 @@
         "a. Remote Desktop",
         "b. None of the Choices",
         "c. Virtual Private Network",
-        "d. Remote Assistance"
+        "d. Remote Assistance",
+        "a. Virtual Private Network",
+        "b. Remote Assistance",
+        "c. None of the Choices",
+        "d. Remote Desktop"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 17,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2299,9 +2486,9 @@
         "d. Remote Desktop"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2325,13 +2512,15 @@
         "b. Certificate Mapping",
         "c. Kerberos v5",
         "b. None of the choices",
-        "d. Kerberos v5"
+        "d. Kerberos v5",
+        "d. NTLM",
+        "a. Certificate Mapping"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 31,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2351,12 +2540,14 @@
         "b. Bluetooth mode",
         "c. Wired mode",
         "d. Ad hoc mode",
-        "c. Bluetooth mode"
+        "c. Bluetooth mode",
+        "b. Infrastructure mode",
+        "a. Ad hoc mode"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2378,13 +2569,15 @@
         "c. System Restore Points",
         "a. None of the choices",
         "c. Window Update Group Policy",
-        "d. Windows Backup"
+        "d. Windows Backup",
+        "a. System Restore Points",
+        "b. None of the choices"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2409,10 +2602,10 @@
         "d. Bitlocker"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2430,12 +2623,19 @@
         "d. User Account",
         "a. User Account",
         "b. Domain User",
-        "d. Domain Controller"
+        "d. Domain Controller",
+        "b. User Account",
+        "c. Domain Controller",
+        "d. Groups",
+        "b. Groups",
+        "d. Domain User",
+        "a. Domain Controller",
+        "c. Domain User"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2461,12 +2661,14 @@
         "d. None of the choices",
         "b. None of the choices",
         "c. Typically, requires more storage space",
-        "a. None of the choices"
+        "a. None of the choices",
+        "c. Typically, requires replacing existing computer hardware",
+        "a. Does not require the reinstallation of applications"
       ],
       "verified": true,
-      "confirmations": 27,
+      "confirmations": 36,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2491,13 +2693,15 @@
         "a. User Account Control",
         "b. Applocker",
         "c. Encrypting File Systems",
-        "d. Bitlocker"
+        "d. Bitlocker",
+        "d. Encrypting File Systems",
+        "b. Bitlocker"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2508,13 +2712,17 @@
       "question": "It is one of the features of Mobile Computers wherein it synchronizes various content including music, video, contacts, calendar events, web browser favorites and other files between Windows Mobile devices and Windows 7",
       "answer": "Windows Mobile Device Center",
       "choices": [
-        "Windows Mobile Device Center"
+        "Windows Mobile Device Center",
+        "a. Windows Mobility Center",
+        "b. Windows Mobile Device Center",
+        "c. Power Options",
+        "d. Sync Center"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2538,13 +2746,16 @@
         "c. Deployment",
         "d. Security",
         "c. Usability",
-        "d. Deployment"
+        "d. Deployment",
+        "a. Usability",
+        "d. Reliability and Performance",
+        "b. Security"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 35,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2573,12 +2784,13 @@
         "d. Deployment",
         "b. Usability",
         "d. Reliability and Performance",
-        "a. Usability"
+        "a. Usability",
+        "d. Security"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 33,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [
         "Usability",
@@ -2627,13 +2839,15 @@
         "c. Migration",
         "d. None of the Choices",
         "b. Migration",
-        "d. Clean Installation"
+        "d. Clean Installation",
+        "a. Clean Installation",
+        "b. Upgrade Installation"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 35,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2657,13 +2871,16 @@
         "d. Migration",
         "b. Migration",
         "a. None of the Choices",
-        "a. Clean Installation"
+        "a. Clean Installation",
+        "c. Clean Installation",
+        "d. Upgrade Installation",
+        "b. Upgrade Installation"
       ],
       "verified": true,
-      "confirmations": 28,
+      "confirmations": 37,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2684,13 +2901,18 @@
         "c. User Account Control",
         "d. Applocker",
         "c. Applocker",
-        "d. Encrypting File Systems"
+        "d. Encrypting File Systems",
+        "b. Applocker",
+        "c. Bitlocker",
+        "d. User Account Control",
+        "a. User Account Control",
+        "b. Bitlocker"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2714,13 +2936,16 @@
         "c. Remote Access Server",
         "b. DHCP Server",
         "d. Remote Access Server",
-        "a. DHCP Server"
+        "a. DHCP Server",
+        "b. None of the Choices",
+        "d. DNS Server",
+        "c. DNS Server"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2735,13 +2960,19 @@
         "a. Reliability",
         "b. Performance",
         "c. Usability",
-        "d. Security"
+        "d. Security",
+        "a. Security",
+        "d. Reliability",
+        "b. Usability",
+        "c. Security",
+        "d. Performance",
+        "c. Performance"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2762,13 +2993,15 @@
         "c. Security",
         "d. Performance",
         "b. Security",
-        "c. Reliability"
+        "c. Reliability",
+        "a. Security",
+        "c. Usability"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2792,13 +3025,15 @@
         "d. Wide Area Network",
         "a. Metropolitan Area Network",
         "c. Wide Area Network",
-        "d. Metropolitan Area Network"
+        "d. Metropolitan Area Network",
+        "b. Wide Area Network",
+        "c. Local Area Network"
       ],
       "verified": true,
-      "confirmations": 29,
+      "confirmations": 38,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2818,13 +3053,17 @@
         "b. Disk Fragmentation",
         "c. Disk Quotas",
         "a. None of the choices",
-        "d. Disk Quotas"
+        "d. Disk Quotas",
+        "b. Disk Quotas",
+        "d. Disk Shrinking",
+        "c. None of the choices",
+        "d. Disk Fragmentation"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2848,13 +3087,16 @@
         "c. Authorization",
         "d. None of the choices",
         "a. Authorization",
-        "b. Authentication"
+        "b. Authentication",
+        "b. None of the choices",
+        "d. Authorization",
+        "c. Access"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 33,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2876,12 +3118,15 @@
         "b. Authentication",
         "d. Authorization",
         "b. Authorization",
-        "c. Authentication"
+        "c. Authentication",
+        "a. Access",
+        "c. None of the choices",
+        "d. None of the choices"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 32,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2899,9 +3144,9 @@
         "getmac"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "ping",
@@ -2928,13 +3173,14 @@
         "d. Windows Network Diagnostics Tool",
         "b. Windows Network Diagnostics Tool",
         "c. Reliability Monitor",
-        "d. Windows Memory Diagnostic Tool"
+        "d. Windows Memory Diagnostic Tool",
+        "d. Performance Monitor"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -2954,13 +3200,16 @@
         "b. User Accounts",
         "c. Domain User",
         "d. Domain Controller",
-        "a. Domain Controller"
+        "a. Domain Controller",
+        "b. Groups",
+        "c. Domain Controller",
+        "d. User Accounts"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2982,13 +3231,18 @@
         "d. Application Server",
         "a. Web Server",
         "b. Domain Controller",
-        "c. File Server"
+        "c. File Server",
+        "b. Web Server",
+        "d. Domain Controller",
+        "b. Application Server",
+        "d. File Server",
+        "a. File Server"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3005,13 +3259,17 @@
         "c. DirectAccess",
         "d. BranchCache",
         "a. Remote Assistance",
-        "b. Remote Desktop"
+        "b. Remote Desktop",
+        "a. DirectAccess",
+        "b. BranchCache",
+        "c. Remote Assistance",
+        "d. Remote Desktop"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3035,13 +3293,15 @@
         "a. DHCP Server",
         "b. Remote Access Server",
         "b. None of the Choices",
-        "d. DHCP Server"
+        "d. DHCP Server",
+        "c. DNS Server",
+        "a. DNS Server"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3058,13 +3318,19 @@
         "c. Default Gateway",
         "d. Subnet Mask",
         "b. Subnet Mask",
-        "d. Network Address"
+        "d. Network Address",
+        "a. Network Address",
+        "b. Default Gateway",
+        "c. Host ID",
+        "c. Subnet Mask",
+        "d. Default Gateway",
+        "a. Default Gateway"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -3081,9 +3347,9 @@
         "IPv4"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "DNS",
@@ -3099,13 +3365,17 @@
       "question": "Kayla is dissatisfied with the configuration of her keyboard and mouse. She wants to reset the keyboard speed and the mouse pointer rate. Which utility should she use to configure the keyboard and mouse properties?",
       "answer": "Control Panel",
       "choices": [
-        "Control Panel"
+        "Control Panel",
+        "a. Control Panel",
+        "b. Microsoft Management Console",
+        "c. Computer Management",
+        "d. Registry Editor"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3120,9 +3390,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -3140,9 +3410,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3162,10 +3432,15 @@
         "None of the above"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-09-22T03:28:50Z",
-      "source": "community_contribution"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "community_contribution",
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "isAiSuggestion": false
     },
     {
       "question": "Migrating is a recommended solution for home or small office scenario.",
@@ -3175,9 +3450,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -3195,9 +3470,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3217,9 +3492,9 @@
         "Troubleshooting"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Microsoft Management Console",
@@ -3245,13 +3520,15 @@
         "c. Performance Monitor",
         "d. Windows Memory Diagnosstics Tool",
         "a. Windows Memory Diagnosstics Tool",
-        "d. Windows Network Diagnostics Tool"
+        "d. Windows Network Diagnostics Tool",
+        "b. Performance Monitor",
+        "c. Windows Network Diagnostics Tool"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3266,9 +3543,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -3286,9 +3563,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3308,9 +3585,9 @@
         "Role Server"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Server Role",
@@ -3337,12 +3614,13 @@
         "d. WPA-Personal",
         "b. WPA-Enterprise",
         "c. WPA-Personal",
-        "d. WPA2-Personal"
+        "d. WPA2-Personal",
+        "c. WPA2-Personal"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 31,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3358,9 +3636,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -3378,9 +3656,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "True"
@@ -3400,9 +3678,9 @@
         "CAN"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "PAN",
@@ -3431,13 +3709,15 @@
         "b. Group Policy",
         "c. Firewall",
         "d. Bitlocker",
-        "c. Bitlocker"
+        "c. Bitlocker",
+        "a. Group Policy",
+        "b. Internet"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3452,13 +3732,17 @@
         "a. Remote Desktop",
         "b. None of the Choices",
         "c. Remote Assitance",
-        "d. Virtual Private Network"
+        "d. Virtual Private Network",
+        "a. Remote Assitance",
+        "c. Virtual Private Network",
+        "d. Remote Desktop",
+        "a. Virtual Private Network"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3476,9 +3760,9 @@
         "d. None of the Choices"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "Review",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -3494,9 +3778,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3516,9 +3800,9 @@
         "Compress Folder"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Shared Folder",
@@ -3538,9 +3822,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3560,10 +3844,15 @@
         "Wide Area Network"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-09-22T03:28:50Z",
-      "source": "community_contribution"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "community_contribution",
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "isAiSuggestion": false
     },
     {
       "question": "Web Servers are computer that deliver Web Pages.",
@@ -3573,9 +3862,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3593,9 +3882,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "False"
@@ -3615,9 +3904,9 @@
         "Domain Host Configuration Protocol"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Dynamically Hosting Configuration Protocol",
@@ -3639,9 +3928,9 @@
         "Group Policy Option"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Group Policy Operations",
@@ -3663,9 +3952,9 @@
         "Windows Electronic Transfer"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Windows Enterprise Technology",
@@ -3692,12 +3981,14 @@
         "b. 11111111.11111111.11111110.00000000",
         "a. 11111111.00000000.00000000.00000000",
         "b. 11111111.11111111.11111000.00000000",
-        "d. 11111111.00000000.00000000.00000000"
+        "d. 11111111.00000000.00000000.00000000",
+        "d. 11111111.11111111.11111110.00000000",
+        "a. 11111111.11111111.11111000.00000000"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3724,12 +4015,13 @@
         "b. IEEE 802.11",
         "c. IEEE 802.16",
         "d. IEEE 802.5",
-        "b. IEEE 802.3"
+        "b. IEEE 802.3",
+        "c. IEEE 802.5"
       ],
       "verified": true,
-      "confirmations": 30,
+      "confirmations": 41,
       "firstSeenAt": "2026-09-17T16:00:06Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3756,9 +4048,9 @@
         "d. 54mbps"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:35:18Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3782,12 +4074,15 @@
         "b. Decimal",
         "c. Hexadecimal",
         "d. Octal",
-        "a. Decimal"
+        "a. Decimal",
+        "a. Octal",
+        "d. Binary",
+        "b. Hexadecimal"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-17T16:33:49Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3818,9 +4113,9 @@
         "d. Accessories"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-17T16:35:18Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3844,14 +4139,14 @@
         "80211b"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "Which of the following is a main type of group?",
@@ -3871,12 +4166,14 @@
         "b. Global",
         "d. Distribution",
         "b. Domain Local",
-        "c. Global"
+        "c. Global",
+        "a. Distribution",
+        "d. Domain Local"
       ],
       "verified": true,
-      "confirmations": 24,
+      "confirmations": 31,
       "firstSeenAt": "2026-09-17T16:30:27Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -3901,13 +4198,15 @@
         "d. Last known good configuration",
         "a. Last known good configuration",
         "c. None of the choices",
-        "b. None of the choices"
+        "b. None of the choices",
+        "a. Boot logging",
+        "c. Safe Mode"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-17T16:42:13Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -3937,9 +4236,9 @@
         "b. Crown"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-17T16:07:30Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Mesh"
@@ -3999,13 +4298,16 @@
         "a. Reports",
         "c. Monitoring Tools",
         "d. Data Collector Sets",
-        "c. Reports"
+        "c. Reports",
+        "a. Data Collector Sets",
+        "b. Reports",
+        "d. Windows Memory Diagnostics Tool"
       ],
       "verified": true,
-      "confirmations": 20,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:42:13Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
-      "source": "community_contribution",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "originType": "quiz",
@@ -4035,9 +4337,9 @@
         "b. Backbone"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-17T16:07:30Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Bridge"
@@ -4047,7 +4349,7 @@
       "questionType": "multichoice",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastEvidenceAt": "2026-11-28T04:17:52Z",
+      "lastEvidenceAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Network Adaptor",
@@ -4096,19 +4398,21 @@
         "b. Active Directory Domain Services",
         "c. Remote Desktop Services",
         "d. DHCP Server",
-        "a. DHCP Server"
+        "a. DHCP Server",
+        "a. Remote Desktop Services",
+        "d. Windows Power Shell"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 22,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Windows Power Shell Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4140,12 +4444,13 @@
         "c. Windows 7 Professional",
         "b. Windows 7 Enterprise",
         "c. Windows 7 Ultimate",
-        "d. Windows 7 Professional"
+        "d. Windows 7 Professional",
+        "a. Windows 7 Enterprise"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-17T16:28:46Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Windows 7 Home Basic"
@@ -4155,7 +4460,7 @@
       "questionType": "multichoice",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastEvidenceAt": "2026-11-28T04:17:52Z",
+      "lastEvidenceAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Windows 7 Professional",
@@ -4204,12 +4509,14 @@
         "d. None of the Choices",
         "c. Ensure close proximity to the Wireless APs",
         "d. Check all Physical obstructions",
-        "a. Ensure close proximity to the Wireless APs"
+        "a. Ensure close proximity to the Wireless APs",
+        "d. Check for devices that may cause interference",
+        "c. None of the Choices"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-17T16:35:18Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4236,12 +4543,13 @@
         "c. 802.11 h",
         "b. 802.11 h",
         "c. 802.11 n",
-        "d. 802.11 b"
+        "d. 802.11 b",
+        "b. 802.11 a"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-17T16:07:30Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "802.11 a"
@@ -4251,7 +4559,7 @@
       "questionType": "multichoice",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastEvidenceAt": "2026-11-28T04:17:52Z",
+      "lastEvidenceAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "802.11 h",
@@ -4303,12 +4611,14 @@
         "a. Improved Performance",
         "a. More Memory",
         "b. It supports 16-bit Windows on Windows (WOW) environment",
-        "c. Improved Security"
+        "c. Improved Security",
+        "b. More Memory",
+        "c. It supports 16-bit Windows on Windows (WOW) environment"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 35,
       "firstSeenAt": "2026-09-17T16:28:46Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4334,12 +4644,14 @@
         "d. Anycast",
         "a. Multicast",
         "c. Anycast",
-        "d. Unicast"
+        "d. Unicast",
+        "a. Broadcast",
+        "b. Unicast"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-17T16:33:49Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4365,12 +4677,13 @@
         "a. WiMax",
         "c. FDDI (Fiber Distributed Data Interface)",
         "d. FDDI (Fiber Distributed Data Interface)",
-        "b. Token Ring"
+        "b. Token Ring",
+        "c. Token Ring"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 36,
       "firstSeenAt": "2026-09-17T16:07:30Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4391,12 +4704,15 @@
         "b. You can configure the client computer by going to the accessories in the start menu and clicking the network options.",
         "b. You can configure the client computer by using the command line: netsh wlan",
         "c. You can configure the client computer by going to the accessories in the start menu and clicking the network options.",
-        "d. You can configure the client computer by using the group policy"
+        "d. You can configure the client computer by using the group policy",
+        "a. You can configure the client computer by using the command line: netsh wlan",
+        "b. You can configure the client computer by using the group policy",
+        "d. You can configure the client computer by using the Network Dialog Box and following the Wizard"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-17T16:35:18Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4421,12 +4737,15 @@
         "c. Windows Vista SP1",
         "b. None of the choices",
         "d. Windows Vista SP1",
-        "c. Windows XP"
+        "c. Windows XP",
+        "a. Windows 95",
+        "a. Windows XP",
+        "d. None of the choices"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 33,
       "firstSeenAt": "2026-09-17T16:28:46Z",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4443,14 +4762,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "Windows Upgrade Advisor is a downloadable application that helps Windows user to determine what edition of Windows meets their needs.",
@@ -4464,14 +4783,14 @@
         "False"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "Wireless network provides access to internet in public spaces",
@@ -4485,14 +4804,14 @@
         "False"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You administer an Active Directory domain that includes portable computers that have Windows 7 SP1 installed. You log on to one of the portable computers by using a domain user account and install a new device for a bar-code scanner. You restart the portable computer after installing the new device driver. You successfully log on to the computer by using a domain user account. After logging on, you discover that the bar-code scanner is not working due to a driver error. You try to remove the installed driver, but the Roll Back Driver option is unavailable. You need to be able to roll back the driver to its previous version. What should you do?",
@@ -4503,19 +4822,23 @@
         "b. Start the computer and select Last Known Good Configuration from the advanced startup options",
         "c. Start the portable computer from the Windows 7 installation media and select Startup Repair",
         "d. Run the Device Manager by using elevated permissions",
-        "d. Run the Device Manager by using elevated permissions Web Study Guide (AMAUOED, Unconfirmed)"
+        "d. Run the Device Manager by using elevated permissions Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. Start the computer and select Last Known Good Configuration from the advanced startup options",
+        "b. From the Local Group Policy, modify Device Installation Restrictions",
+        "c. Run the Device Manager by using elevated permissions",
+        "d. Start the portable computer from the Windows 7 installation media and select Startup Repair"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Run the Device Manager by using elevated permissions Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4539,12 +4862,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Restore Windows by using the most recent System Restore point Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4561,19 +4884,22 @@
         "b. video card",
         "c. processor",
         "d. ram",
-        "a. storage device Web Study Guide (AMAUOED, Unconfirmed)"
+        "a. storage device Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. video card",
+        "b. processor",
+        "c. storage device"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "storage device Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4585,19 +4911,23 @@
       "question": "You are the administrator for a large organization with multiple Windows Server 2008 domain controllers and multiple domains. You have a Windows 7 machine that is set up for all users to access. You have an application called StellApp.exe that everyone on this Windows 7 computer can use except for the sales group. How do you stop the sales group from accessing this one application?",
       "answer": "Create an executable rule from the Application Control Policy",
       "choices": [
-        "Create an executable rule from the Application Control Policy"
+        "Create an executable rule from the Application Control Policy",
+        "a. Deny the Everyone group the rights to the application",
+        "b. Give the Everyone group full control of the application",
+        "c. Create a security role from the Application Control Policy",
+        "d. Create an executable rule from the Application Control Policy"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You are the network administrator for a large organization that uses both Windows Server 2008 R2 and Windows 7. One of the Windows 7 machines needs to be backed up daily. You perform an image backup on the Windows 7 machine. The Windows 7 machine then gets struck by a virus and will not start up properly. What can you do to get the Windows 7 machine up and running the fastest possible way",
@@ -4608,14 +4938,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You are the network administrator for a large organization. You are in charge of implementing company policies. One company policy states that you have to prevent Internet Explorer from saving any data during a user`s browsing session. How do you accomplish this?",
@@ -4626,19 +4956,23 @@
         "b. Run the browsers in the InPrivate session",
         "c. InPrivate sessions should be disabled",
         "d. Set the Internet Security setting to disabled",
-        "b. Run the browsers in the InPrivate session Web Study Guide (AMAUOED, Unconfirmed)"
+        "b. Run the browsers in the InPrivate session Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. Run the browsers in the InPrivate session",
+        "b. InPrivate sessions should be disabled",
+        "c. Set the Internet Security setting to disabled",
+        "d. Private sessions should be enabled"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Run the browsers in the InPrivate session Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4662,12 +4996,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Windows Sidebar Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4691,12 +5025,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Memory Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4708,19 +5042,23 @@
       "question": "You are the network administrator for your organization. You have been asked by the owner of the company to verify that all drivers installed on the Windows 7 machines are signed drivers. How do you accomplish this task?",
       "answer": "Run Sigverif.exe at the command prompt",
       "choices": [
-        "Run Sigverif.exe at the command prompt"
+        "Run Sigverif.exe at the command prompt",
+        "a. Run Drivers.exe at the command prompt",
+        "b. Run a scan in Device manager",
+        "c. Run Sigverif.exe at the command prompt",
+        "d. Run Verify.exe at the command prompt"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You are the network manager for a small company. You have a junior IT administrator who did some installations last week on a Windows 7 machine. How can you see what applications were installed last week on the Windows 7 machine?",
@@ -4731,14 +5069,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You are the system administrator for a large organization that uses Windows Server R2 and Windows 7. You have a Windows 7 machine and have enabled System Protection. You want the machine to retain only the last System Protection snapshot that was taken. What should you do?",
@@ -4749,19 +5087,24 @@
         "b. Run Disk Cleanup for System Restore and then run Shadow Copies",
         "c. Set the Keep Only Last Shadow Copy option in System Protection",
         "d. Enable Shadow Copies and then set the Keep Only Last Shadow Copy option",
-        "b. Run Disk Cleanup for System Restore and then run Shadow Copies Web Study Guide (AMAUOED, Unconfirmed)"
+        "b. Run Disk Cleanup for System Restore and then run Shadow Copies Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. Set the Keep Only Last Shadow Copy option in System Protection",
+        "c. Enable Shadow Copies and then set the Keep Only Last Shadow Copy option",
+        "d. Disable Shadow Copies and run System Protection",
+        "a. Run Disk Cleanup for System Restore and then run Shadow Copies",
+        "b. Set the Keep Only Last Shadow Copy option in System Protection"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 13,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Run Disk Cleanup for System Restore and then run Shadow Copies Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4778,19 +5121,25 @@
         "b. General",
         "c. Recovery",
         "d. Log On",
-        "c. Recovery Web Study Guide (AMAUOED, Unconfirmed)"
+        "c. Recovery Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. Log On",
+        "b. Recovery",
+        "c. General",
+        "d. Dependencies",
+        "c. Dependencies",
+        "d. Recovery"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 13,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Recovery Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4814,12 +5163,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "From User Accounts, Select Manage your file encryption certificates. Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4836,50 +5185,58 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You manage a network device by using a web interface. You perform all critical Windows updates so that the computer now runs Internet Explorer 10. After performing these updates, the layout of the network device web page displays incorrectly. Other web pages display correctly. You need to resolve this issue. What should you do?",
       "answer": "Add the network device web page to the trusted sites zone",
       "choices": [
-        "Add the network device web page to the trusted sites zone"
+        "Add the network device web page to the trusted sites zone",
+        "a. Clear Internet Explorer’s browsing history",
+        "b. Add the network device web page to the trusted sites zone",
+        "c. Set the local Intranet security zone to Low",
+        "d. Enable Compatibly Mode for the network device web page"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "You use a portable computer that has Windows 7 Enterprise SP1 installed. A conference room at your company has a network projector installed on a server within the company network. You need to connect to the projector from your computer. What should you do?",
       "answer": "From Accessories, click Connect to a Network Projector",
       "choices": [
-        "From Accessories, click Connect to a Network Projector"
+        "From Accessories, click Connect to a Network Projector",
+        "a. From Display, click Connect to a projector",
+        "b. From PowerShell, run the Net Config command",
+        "c. Run the Displayswitch.exe command and select Projector only",
+        "d. From Accessories, click Connect to a Network Projector"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 10,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-29T04:18:30Z"
     },
     {
       "question": "Your company has asked you to implement Network Access Protection(NAP) on the network. You already have Windows Server 2008 installed on your servers but your organization wants to know which client operating systems will support NAP. What operating system does not support NAP?",
@@ -4890,19 +5247,22 @@
         "b. Windows XP with SP3",
         "c. Windows 7",
         "d. Windows XP with SP2",
-        "d. Windows XP with SP2 Web Study Guide (AMAUOED, Unconfirmed)"
+        "d. Windows XP with SP2 Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. Windows XP with SP3",
+        "b. Windows 7",
+        "c. Windows Vista"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Windows XP with SP2 Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4919,19 +5279,23 @@
         "b. From the Action Center, open the Windows Update window.",
         "c. From the Task Scheduler, view the WindowsBackup node.",
         "d. From the Event Viewer, open the System log.",
-        "b. From the Action Center, open the Windows Update window. Web Study Guide (AMAUOED, Unconfirmed)"
+        "b. From the Action Center, open the Windows Update window. Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. From the Task Scheduler, view the WindowsBackup node.",
+        "b. From the Services console, open the Windows Update service.",
+        "c. From the Event Viewer, open the System log.",
+        "d. From the Action Center, open the Windows Update window."
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-29T04:18:30Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "From the Action Center, open the Windows Update window. Web Study Guide (AMAUOED, Unconfirmed)",
