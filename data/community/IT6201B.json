@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6201B",
   "subjectName": "Data Structures and Algorithm Analysis",
-  "updatedAt": "2026-11-28T04:17:52Z",
+  "updatedAt": "2026-11-30T04:38:50Z",
   "totalQuestions": 332,
   "questions": [
     {
@@ -20,14 +20,14 @@
         "Sequential"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 5,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "\"This form of access is used to add/remove nodes from a stack. \"",
@@ -48,16 +48,22 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "LIFO",
           "timestamp": "2026-11-27T04:26:33Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "LIFO",
+          "timestamp": "2026-11-30T04:38:50Z"
         }
       ]
     },
@@ -79,12 +85,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "_____________ order is the best possible for array sorting algorithm which sorts n item.",
@@ -103,12 +109,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "____________________ is not the component of data structure.",
@@ -121,12 +127,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "____________________ level is where the model becomes compatible executable code.",
@@ -139,12 +145,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A [____: loopback] address is defined as a reserved address that routes packets back to the host",
@@ -155,10 +161,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -171,10 +177,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -187,12 +193,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "review_screen",
+      "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A _______________ is a data structure that organizes data similar to a line in the supermarket, where the first one in line is the first one out.",
@@ -205,12 +211,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A bank simulation of its teller operation to see how waiting times would be affected by adding another teller.",
@@ -223,12 +229,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A binary search cannot be applied to a tree.",
@@ -241,12 +247,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A binary search tree is another name for a binary tree.",
@@ -259,12 +265,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A binary search tree whose left subtree and right subtree differ in height by at most 1 unit is called ____________________.",
@@ -277,12 +283,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A binary tree is a tree in which each node can have zero, one, or two children.",
@@ -295,12 +301,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A Binary Tree that stores a collection of elementswith their associated keys at its nodes.",
@@ -320,12 +326,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A collision fragment, also known as a [____: runt] frame, is a frame of fewer than 64 bytes in length.",
@@ -336,10 +342,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -361,12 +367,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A connected graph T without any cycles is called a ____________.",
@@ -386,12 +392,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A data center has recently updated a physical server to host multiple operating systems on a single CPU. The data center can now provide each customer with a separate web server without having to allocate an actual discrete server for each customer. What is the network trend that is being implemented by the data center in this situation?",
@@ -413,10 +419,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -438,12 +444,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A dictionary of words used by a spelling checker to be built and maintained.",
@@ -456,12 +462,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A hierarchical data structure",
@@ -481,12 +487,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A leaf in a tree is a node with no children.",
@@ -499,12 +505,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A linear list in which the last node points to the first node.",
@@ -524,12 +530,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A linear list in which the pointer points only to the successive node.",
@@ -542,12 +548,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A list may be linear or nonlinear, depending on its implementation.",
@@ -560,12 +566,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A network administer has forgotten the argument of an IOS command. How would the administrator get help from the IOS CLI to complete the command correctly?",
@@ -588,10 +594,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -614,10 +620,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -635,12 +641,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A pointer variable which contains the location at the top element of the stack.",
@@ -653,12 +659,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A program keeping track of where canned goods are located on a shelf.",
@@ -671,12 +677,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A program to keep track of patients as they check into a medical clinic, assigning patients to doctors on a first-come, first-served basis.",
@@ -689,12 +695,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A program to keep track of the soccer teams in a city tournament",
@@ -707,12 +713,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A program to maintain the routes in an airline.",
@@ -725,12 +731,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A program to receive data that is to be saved and processed in the reverse order.",
@@ -743,12 +749,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A queue abstract data structure is a list of collection with the restriction that insertion and deletion can perform at the same end",
@@ -764,12 +770,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A queue applies FIFO ordering",
@@ -785,12 +791,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A queue displays LIFO behavior.",
@@ -803,12 +809,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A simple sorting algorithm that works the way we sort playing cards in our hands.",
@@ -828,12 +834,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A stack and a queue are different names for the same ADT.",
@@ -846,12 +852,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A stack displays FIFO behavior.",
@@ -864,12 +870,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A structure that is showing some descendants is also a tree.",
@@ -885,12 +891,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A technician configures a switch with these commands:SwitchA(config)# interface vlan 1 SwitchA(config-if)#ip address 192.168.1.1 255.255.255.0 SwitchA(config-if)# no shutdown What is the technician configuring?",
@@ -910,10 +916,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -931,12 +937,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A tree is an example of a linear data structure",
@@ -952,12 +958,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "A user is unable to access the company server from a computer. On issuing the ipconfig command, the user finds that the IP address of the computer is displayed as 169.254.0.2. What type of address is this?",
@@ -977,10 +983,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -995,12 +1001,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Accessing a linked list from head node until the last node of the list is",
@@ -1020,12 +1026,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "after creating a Max Heap we then swap the first node to the last node and delete ________________.",
@@ -1045,12 +1051,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Algorithm that finds the location of the smallest element in the unsorted portion of the list and moves it to the top of the unsorted portion of the list",
@@ -1070,12 +1076,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Algorithms that use a list must know whether the list is array based or linked.",
@@ -1088,12 +1094,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "An [____: intranet] is a private connection of LANs and WANs that belongs to an organization, and is designed to be accessible only by the members and employees of the organization, or others with authorization.",
@@ -1104,10 +1110,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1120,12 +1126,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "review_screen",
+      "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "An Abstract Data Type that stores elements hierarchically.",
@@ -1145,12 +1151,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "An administrator has just changed the IP address of an interface on an IOS device. What else must be done in order to apply those changes to the device?",
@@ -1174,10 +1180,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1192,12 +1198,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Another name for directed graph.",
@@ -1217,12 +1223,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Any node of a tree that has child node",
@@ -1242,12 +1248,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Any node that does not have child nodes are also called",
@@ -1267,12 +1273,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Binary search algorithm cannot be applied to _______________.",
@@ -1292,12 +1298,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Binary search trees are ordered.",
@@ -1310,12 +1316,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "C++ Stack Operation to push the element on the top of the stack",
@@ -1335,12 +1341,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Clr() is used to clear the stack.",
@@ -1356,12 +1362,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Compare to Queue, In Heap you can __________ the whole collection.",
@@ -1381,12 +1387,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Deleting an element is only allowed in a singly linked list",
@@ -1402,12 +1408,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Deletion operation is done using __________ in a queue.",
@@ -1420,12 +1426,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "dequeue() takes the last element from the queue.",
@@ -1441,12 +1447,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Describe the following code",
@@ -1466,12 +1472,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Doubly linked list should have maximum size to managed the last node of the list",
@@ -1487,12 +1493,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "During a routine inspection, a technician discovered that software that was installed on a computer was secretly collecting data about websites that were visited by users of the computer. Which type of threat is affecting this computer?",
@@ -1517,10 +1523,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1541,10 +1547,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1564,10 +1570,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1589,12 +1595,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Each node in singly linked list has _______ fields.",
@@ -1614,12 +1620,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Enqueue is also called push",
@@ -1635,12 +1641,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Every node (except the last node) contains the _____________________?",
@@ -1660,12 +1666,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Every node N in a binary tree T except the root has a unique parent called the ________ of N.",
@@ -1685,12 +1691,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Explode is used to delete an element from the stack",
@@ -1706,12 +1712,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "For which three reasons was a packet switched connectionless data communications technology used when developing the Internet (Choose three.)",
@@ -1728,10 +1734,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1749,12 +1755,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Given an empty array with 5 in size and the following operations have been executedEnqueue(8)Enqueue(1)Enqueue(7)Enqueue(2)Enqueue(6)What will happen if an attempt to execute enqueue(3)?",
@@ -1774,12 +1780,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Given the code, the program will ____________",
@@ -1799,12 +1805,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Graphs consists of the following :",
@@ -1824,12 +1830,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Herder node is used as sentinel in __________________.",
@@ -1842,12 +1848,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "How does the network layer use the MTU value?",
@@ -1867,10 +1873,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1894,10 +1900,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -1912,12 +1918,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "If a linked list is unordered, we can insert a new item at either the end or the beginning.",
@@ -1933,12 +1939,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "If Priority queues can be implemented by Heaps, Heaps can be implemented by ___________?",
@@ -1958,12 +1964,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "If the number of records to be sorted is small, then __________ sorting can be efficient.",
@@ -1983,12 +1989,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "in _____________ the parent should always be greater or equal than the child nodes.",
@@ -2008,12 +2014,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In a 2-tree, nodes with 0 children are called ___________.",
@@ -2033,12 +2039,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In a graph, if E=(u,v), it means _____________.",
@@ -2058,12 +2064,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In a graph, if e=[u,v], then u and v are called _______________",
@@ -2083,12 +2089,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In a graph, the vertices represent the items being modeled.",
@@ -2101,12 +2107,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In a linked list, the ____________ contains the address of next element in the list.",
@@ -2126,12 +2132,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In an extended binary tree, nodes with 2 children are called _________________.",
@@ -2151,12 +2157,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In binary trees, nodes with no successor are called _______________.",
@@ -2176,12 +2182,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In C++ using positions() means to Return a position list of all the nodes of the tree.",
@@ -2197,12 +2203,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In C++ using size() means to Return the number/size of nodes in the tree.",
@@ -2218,12 +2224,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In data structure, a pop is when you remove an element in the stack",
@@ -2239,12 +2245,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In fiber optic meda, the signals are represented as patterns of [____: light] .",
@@ -2255,10 +2261,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -2280,12 +2286,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In linked representation of stack, the null pointer of the last node in the list signals ____________",
@@ -2298,12 +2304,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In order to indicate that an object is not present in the map, we assume that there exists a special sentinel ___________ called end.",
@@ -2323,12 +2329,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In priority queue, items are removed according to time they entered",
@@ -2344,12 +2350,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In sequential implementation, the stack stored in a one-dimensional array",
@@ -2365,12 +2371,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In the linked representation of the stack, __________ pointer behaves as the top pointer variable of stack.",
@@ -2390,12 +2396,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In the stack, if the user try to remove element from the empty stack then it is called as",
@@ -2415,12 +2421,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "In which scenario would the use of a WISP be recommended",
@@ -2449,10 +2455,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "a farm in a rural area without wired broadband access",
@@ -2473,6 +2479,14 @@
         {
           "rejectedAnswer": "a farm in a rural area without wired broadband access",
           "timestamp": "2026-11-28T04:17:52Z"
+        },
+        {
+          "rejectedAnswer": "a farm in a rural area without wired broadband access",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "a farm in a rural area without wired broadband access",
+          "timestamp": "2026-11-30T04:38:50Z"
         }
       ]
     },
@@ -2487,12 +2501,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Indicate which structure would be a more suitable choice for each of the following applications.",
@@ -2505,12 +2519,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Inserting an item into the stack when stack is not full is called ____________ while operation and deletion of item from the stack, when stack is not empty is called ________________ operation.",
@@ -2523,12 +2537,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "It doesn't require a binary tree to be traverse when using insertion or deletion.",
@@ -2544,12 +2558,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "It is a pile in which items are added at one end and removed from the other.",
@@ -2562,12 +2576,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "LINK is the pointer pointing to the ____________________.",
@@ -2580,12 +2594,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Linked lists are best suited _____________________.",
@@ -2598,12 +2612,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Linked representation of binary tree needs ______ parallel arrays.",
@@ -2623,12 +2637,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Maps allows us to store elements so they can be located quickly using _________.",
@@ -2648,12 +2662,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Marked the birth of graph theory",
@@ -2673,12 +2687,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Nodes of a binary tree is in particular order",
@@ -2694,12 +2708,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "On average, searching in a binary search tree is faster than searching in a list.",
@@ -2712,12 +2726,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "On Ethernet networks, the hexadecimal address FF-FF-FF-FF-FF-FF represent the [____: broadcast] MAC address.",
@@ -2728,10 +2742,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -2753,12 +2767,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "pop() takes the first element of the stack.",
@@ -2774,12 +2788,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Sequential implementation is represented as a linear list",
@@ -2795,12 +2809,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Sorting algorithm can be characterized as ________________.",
@@ -2820,12 +2834,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stack and Queue is a linear data structure.",
@@ -2841,12 +2855,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stack consists of five basic operations",
@@ -2862,12 +2876,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stack follows the strategy of ________________.",
@@ -2887,12 +2901,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stack imposes the discipline of First In First Out",
@@ -2908,12 +2922,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stack is also called the ________________.",
@@ -2926,12 +2940,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stack is stored in a single dimensional array",
@@ -2947,12 +2961,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "stack() creates an empty stack.",
@@ -2968,12 +2982,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Stacks can only be implemented using a linked list",
@@ -2989,12 +3003,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "State True or False for internal sorting algorithms. i. Internal sorting are applied when the entire collection if data to be sorted is small enough that the sorting can take place within main memory. ii. The time required to read or write is considered significant in evaluating the performance of internal sorting.",
@@ -3012,14 +3026,14 @@
         "False, False"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 5,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The 8-bit binary value for 41 is [____: 00101001]",
@@ -3030,10 +3044,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -3073,12 +3087,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "the association of keys and values defines a ____________.",
@@ -3098,12 +3112,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The average case occurs in linear search algorithm _______________.",
@@ -3123,12 +3137,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The complexity of bubble sort algorithm.",
@@ -3148,12 +3162,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The complexity of linear search algorithm.",
@@ -3173,12 +3187,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The complexity of merge sort algorithm.",
@@ -3198,12 +3212,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The complexity of sorting algorithm measures the __________ as a function of the number n of items to be shorter.",
@@ -3223,12 +3237,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The converse notion of a child, an immediate ancestor",
@@ -3248,12 +3262,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The data structure that consists of finite set of _____________which are also called nodes.",
@@ -3273,12 +3287,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The data structure that stores data in the form of key and value pairs where every key is unique.",
@@ -3298,12 +3312,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The delete operation in the slack is called?",
@@ -3323,12 +3337,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The dummy header in linked list contains ____________________.",
@@ -3348,12 +3362,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The farther you are from the central office when utilizing a DSL connection, the [____: slower] the connection speed",
@@ -3364,10 +3378,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -3380,12 +3394,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-28T04:17:52Z",
-      "source": "review_screen",
+      "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The following are some of the applications of heaps except",
@@ -3405,12 +3419,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The following code illustrates __________________",
@@ -3430,12 +3444,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The heap is an efficient implementation of an abstract data type called _______________",
@@ -3455,12 +3469,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The item search, insertion, and deletion operations all require the binary tree to be traversed.",
@@ -3476,12 +3490,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The last host address on the 10.15.25.0/24 network is [____: 10.15.25.254]",
@@ -3492,10 +3506,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -3513,12 +3527,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The method used by card sorter.",
@@ -3538,12 +3552,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The most important properties of Heap is that its _________________ is at its root.",
@@ -3563,12 +3577,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The operation commonly performed in graphs that store the graph in computer memory using a particular graph representation is called ________________",
@@ -3588,12 +3602,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The operation of processing each element in the list is known as ________________.",
@@ -3606,12 +3620,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The ordering of a linked list follows the rule ________________",
@@ -3631,12 +3645,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The rearranging of pairs of elements which are out of order, until no such pairs remain.",
@@ -3656,12 +3670,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The retrieval of items in a stack is ___________ operation.",
@@ -3674,12 +3688,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The root of a tree is the node that has no ancestors.",
@@ -3692,12 +3706,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The shortest compressed format of the IPv6 address 2001: 0DB8:0000:1470:0000:0000:0000:0200 is [____: 2001:DB8:0:1470::200]",
@@ -3708,10 +3722,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -3733,12 +3747,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The term push and pop is related to _____________",
@@ -3751,12 +3765,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The term used to insert an element into stack.",
@@ -3776,12 +3790,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The terms depth-first and breadth-first are two most common graph ______________ algorithm",
@@ -3801,12 +3815,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The top element of a tree is called the",
@@ -3826,12 +3840,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The tree ADT stores elements at the nodes of the tree.",
@@ -3847,12 +3861,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The upward movement of the newly inserted entry by means of swapping",
@@ -3872,12 +3886,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "the upward movement of the newly inserted entry by means of swaps is conventionally called __________________",
@@ -3897,12 +3911,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The value in the left child of a node (if it exists) in a binary search tree will be greater than the value in the node itself.",
@@ -3915,12 +3929,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "The value in the right child of a node (if it exists) in a binary search tree will be greater than the value in the node itself.",
@@ -3933,12 +3947,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "There are 3 auxiliary operations of a stack",
@@ -3954,12 +3968,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "There are two types of linked lists; sorted lists and unsorted lists.",
@@ -3975,12 +3989,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This form of access is used to add and remove nodes from a queue.",
@@ -4000,12 +4014,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This indicates the end of the list.",
@@ -4025,12 +4039,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This is a binary tree whose every node has either zero or two children.",
@@ -4050,12 +4064,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This is a linear list in which insertions and deletions are made to form either end of the structure.",
@@ -4068,12 +4082,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This is a terminal node in a binary tree.",
@@ -4093,12 +4107,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This is the insertion operation in the stack.",
@@ -4118,12 +4132,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This is the term used to delete an element from the stack.",
@@ -4143,12 +4157,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This is very useful in situation when data have to be stored and then retrieved in reverse order.",
@@ -4161,12 +4175,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This may take place only when there is some minimum amount or no space left in free storage list.",
@@ -4179,12 +4193,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "This refers to a linear collection of data items.",
@@ -4197,12 +4211,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "To delete an element, we get the data from the first node",
@@ -4218,12 +4232,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "To represent a graph (in computer memory), we can use _______________________.",
@@ -4243,12 +4257,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "To return the number of nodes of a Binary Tree ADT in C++ we use number()",
@@ -4264,12 +4278,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "To save time, IOS commands may be partially entered and then completed by typing which key or key combination?",
@@ -4300,10 +4314,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4325,12 +4339,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Tree is usually visualized by connections between parents and children with straight lines.",
@@ -4346,12 +4360,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "TREE[1]=NULL indicates tree is _________",
@@ -4371,12 +4385,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Trees are ________ if they are similar and have the same contents at corresponding nodes.",
@@ -4396,12 +4410,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Two nodes that are children of the same parents",
@@ -4421,12 +4435,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Unlike an array, inserting an element on a particular node is not allowed in a linked list",
@@ -4442,12 +4456,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Unsorted lists are elements arranged according to some criteria.",
@@ -4463,12 +4477,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Using put() can perform",
@@ -4488,12 +4502,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Value of first linked list index is _______________.",
@@ -4513,12 +4527,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "We can also define a binary tree in a recursive way",
@@ -4534,12 +4548,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "We use a ______________, which corresponds to a heap where the largest element is at the top.",
@@ -4559,12 +4573,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What are the basic operations performed on a stack?",
@@ -4584,12 +4598,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What are the primary requirements of information security? (Choose three.)",
@@ -4614,10 +4628,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "Availability, Confidentiality, Integrity",
@@ -4634,6 +4648,14 @@
         {
           "rejectedAnswer": "Availability, Integrity, Confidentiality",
           "timestamp": "2026-11-28T04:17:52Z"
+        },
+        {
+          "rejectedAnswer": "Availability, Integrity, Confidentiality",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "Availability, Integrity, Confidentiality",
+          "timestamp": "2026-11-30T04:38:50Z"
         }
       ]
     },
@@ -4681,10 +4703,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4709,10 +4731,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4740,10 +4762,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4765,12 +4787,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What happens if part of an FTP message is not delivered to the destination?",
@@ -4790,10 +4812,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4816,10 +4838,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4843,10 +4865,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4868,12 +4890,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is a converged network?",
@@ -4895,10 +4917,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4921,10 +4943,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4959,10 +4981,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -4994,13 +5016,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-11-28T04:17:52Z",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is a queue?",
@@ -5013,12 +5035,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is a run list?",
@@ -5038,12 +5060,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is a wiki?",
@@ -5065,10 +5087,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5089,10 +5111,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5116,10 +5138,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5141,10 +5163,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5166,10 +5188,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5193,10 +5215,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5218,12 +5240,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is the Cisco IOS?",
@@ -5247,10 +5269,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5270,10 +5292,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5291,12 +5313,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is the minimum number of stacks needed to implement a queue?",
@@ -5316,12 +5338,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is the minimum size of an Ethernet frame?",
@@ -5337,12 +5359,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What is the name given to a one-to-many message delivery option?",
@@ -5360,10 +5382,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5387,10 +5409,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5415,10 +5437,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5441,10 +5463,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5467,10 +5489,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5491,10 +5513,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5516,12 +5538,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What organization is responsible for the overall management and development of Internet standards?",
@@ -5542,10 +5564,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5574,10 +5596,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "message size, delivery options, data encoding",
@@ -5615,10 +5637,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5636,12 +5658,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:22:49Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "What type of information would be found on a logical topology diagram?",
@@ -5662,10 +5684,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5686,10 +5708,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5716,10 +5738,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5741,10 +5763,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5774,10 +5796,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5799,12 +5821,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "When transporting data from real-time applications, such as streaming audio and video, which field in the IPv6 header can be used to inform the routers and switches to maintain the same path for the packets in the same conversation?",
@@ -5824,10 +5846,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5845,12 +5867,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Where is the configuration used during startup on Cisco IOS devices located?",
@@ -5872,10 +5894,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5896,10 +5918,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5917,12 +5939,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which application layer protocol allows users on one network to reliably transfer files to and from a host on another network?",
@@ -5943,10 +5965,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5971,10 +5993,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -5993,12 +6015,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which data structure allows deleting data elements from and inserting at rear?",
@@ -6011,12 +6033,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which data structure is suitable to represent the hierarchal relationship between elements?",
@@ -6029,12 +6051,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which data structure is used in breadth first search of a graph to hold nodes?",
@@ -6047,12 +6069,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which destination address is used in an ARP request frame?",
@@ -6072,10 +6094,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6099,10 +6121,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6130,10 +6152,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "Tablet computer, Printer, Server, IP phone",
@@ -6146,6 +6168,14 @@
         {
           "rejectedAnswer": "Server, IP phone, Tablet computer, Printer",
           "timestamp": "2026-11-28T04:17:52Z"
+        },
+        {
+          "rejectedAnswer": "Server, IP phone, Tablet computer, Printer",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "Server, IP phone, Tablet computer, Printer",
+          "timestamp": "2026-11-30T04:38:50Z"
         }
       ]
     },
@@ -6169,10 +6199,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6192,10 +6222,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6217,12 +6247,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "which IP address can send traffic to all hosts on network 10.101.0.0/16?",
@@ -6238,12 +6268,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which is a function of the Logical Link Control (LLC) sublayer?",
@@ -6266,10 +6296,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6291,12 +6321,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which is the pointer associated with the stack?",
@@ -6316,12 +6346,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which logical address is used for delivery of data to a remote network?",
@@ -6346,10 +6376,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6369,10 +6399,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6394,10 +6424,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6419,10 +6449,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6444,12 +6474,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following are business-class Internet connection technologies normally supplied by a service provider? (Choose two.)",
@@ -6473,10 +6503,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:49:46Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz",
       "conflictHistory": [
@@ -6487,6 +6517,10 @@
         {
           "rejectedAnswer": "Leased lines, Metro Ethernet",
           "timestamp": "2026-11-28T04:17:52Z"
+        },
+        {
+          "rejectedAnswer": "Leased lines, Metro Ethernet",
+          "timestamp": "2026-11-30T04:38:50Z"
         }
       ]
     },
@@ -6507,10 +6541,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:49:46Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6530,10 +6564,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "AppleTalk, Novell NetWare",
@@ -6561,12 +6595,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following best describes the code spop(10);",
@@ -6586,12 +6620,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following data structure can't store the non-homogeneous data elements?",
@@ -6604,12 +6638,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following data structure is non-linear type?",
@@ -6622,12 +6656,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following data structures is linear type?",
@@ -6640,12 +6674,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following elements do both human and computer communication systems have in common? (Choose three.)",
@@ -6667,10 +6701,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "Receiver, Channel, Source",
@@ -6698,12 +6732,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is a two-way list?",
@@ -6716,12 +6750,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is an application of stack?",
@@ -6734,12 +6768,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is non-linear data structure?",
@@ -6752,12 +6786,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is not a limitation of binary search algorithm?",
@@ -6777,12 +6811,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is not the part of ADT description?",
@@ -6795,12 +6829,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is not the required condition for binary search algorithm?",
@@ -6820,12 +6854,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is two way lists?",
@@ -6845,12 +6879,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following is/are the levels of implementation of data structure?",
@@ -6863,12 +6897,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following names does not relate to stacks?",
@@ -6888,12 +6922,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following OSI model layers have the same functionality as the network access layer in the TCP/IP model? (Choose two.)",
@@ -6918,10 +6952,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6943,12 +6977,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which of the following TCP/IP protocols exist at the transport layer of the TCP/IP reference model? (Choose two.)",
@@ -6968,10 +7002,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6993,12 +7027,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which organization develops the 802 family of standard for wired and wireless LANs and MANs?",
@@ -7025,10 +7059,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7049,10 +7083,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7075,10 +7109,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7103,10 +7137,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7125,12 +7159,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which statement accurately describes public IP addresses?",
@@ -7155,10 +7189,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7183,10 +7217,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7212,10 +7246,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7239,10 +7273,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7266,10 +7300,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-14T02:08:50Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7288,12 +7322,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which statements about NTP operations are true?",
@@ -7310,12 +7344,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which statements about UTP cables are true?",
@@ -7332,12 +7366,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-15T22:34:40Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     },
     {
       "question": "Which TCP/IP model layer is responsible for providing the best path through the network?",
@@ -7356,10 +7390,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7383,10 +7417,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7407,10 +7441,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7434,10 +7468,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "Length, Checksum, Source Port",
@@ -7470,10 +7504,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "frame header, Trailer",
@@ -7504,10 +7538,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "how nodes share the media, how connection between nodes appears to the data link layer",
@@ -7537,10 +7571,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "IOS image, startup configuration",
@@ -7565,10 +7599,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7595,10 +7629,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "response timeout, flow control",
@@ -7631,10 +7665,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-14T10:06:07Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "alternateAnswers": [
         {
           "answer": "Devices take turns transmitting, The throughput is predictable",
@@ -7665,10 +7699,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:54:21Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Only some aspects of the router configuration can be viewed, This is the default mode on an unconfigured router when first powered up.",
@@ -7697,10 +7731,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7724,10 +7758,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7770,10 +7804,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7799,10 +7833,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7827,10 +7861,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-10-13T22:58:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7850,10 +7884,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-10-14T01:57:00Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -7871,12 +7905,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-11-27T04:26:33Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-27T04:26:33Z"
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
     }
   ]
 }

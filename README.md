@@ -124,6 +124,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `BAMM6301` | BAMM6301 | **59** | Active |
 | `CS6200` | CS6200 | **17** | Active |
 | `CS6201` | CS6201 | **98** | Active |
+| `CS6203` | CS6203 | **15** | Active |
 | `CS6204` | Computer Architecture and Organization | **189** | Active |
 | `CS6205` | Automata Theory and Formal Languages | **306** | Active |
 | `CS6206` | Principles of Operating Systems | **189** | Active |
@@ -139,14 +140,15 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `IT6205A` | Information Assurance and Security 1 | **430** | Active |
 | `IT6206` | Information Assurance and Security 2 | **151** | Active |
 | `IT6208` | System Integration and Architecture 1 | **159** | Active |
-| `IT6209` | Introduction to Multimedia | **517** | Active |
-| `IT6224B` | Data Communications and Networking 3 | **527** | Active |
+| `IT6209` | Introduction to Multimedia | **520** | Active |
+| `IT6224B` | Data Communications and Networking 3 | **542** | Active |
 | `IT6310` | Network Security | **223** | Active |
 | `IT6314` | IT6314 | **239** | Active |
 | `IT6322A` | Mobile Application Development | **100** | Active |
 | `ITE6200` | Application Development and Emerging Technology | **656** | Active |
+| `ITE6201` | Data Structures and Algorithm Analysis | **341** | Active |
 | `ITE6202` | ITE6202 | **556** | Active |
-| `ITE6301` | Technopreneurship | **200** | Active |
+| `ITE6301` | Technopreneurship | **218** | Active |
 | `MATH6100` | Calculus 1 | **65** | Active |
 | `MATH6200` | MATH6200 | **80** | Active |
 | `MKTG6256` | MKTG6256 | **54** | Active |
@@ -155,7 +157,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `NSTP6102` | National Service Training Program 2 | **45** | Active |
 | `OFAD6303A` | OFAD6303A | **22** | Active |
 | `PHYED6102` | PHYED6102 | **63** | Active |
-| `PHYED6200` | PHYED6200 | **281** | Active |
+| `PHYED6200` | PHYED6200 | **311** | Active |
 
 Course databases are stored in [`data/`](data/) as structured JSON files named by subject code (e.g., `CS6301.json`).
 

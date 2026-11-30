@@ -1,0 +1,252 @@
+{
+  "subjectCode": "CS6203",
+  "subjectName": "CS6203",
+  "updatedAt": "2026-11-30T04:38:50Z",
+  "totalQuestions": 12,
+  "tier": "verified",
+  "questions": [
+    {
+      "question": "[1] is a possibility whenever numerous processes vie for exclusive access to several locks.",
+      "answer": "Deadlock",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "[1] is a possibility whenever numerous processes vie for exclusive access to several locks.[Fill-in-the-Blank / Short Answer Question][The blank is marked as [____] in the question text above.]Instructions: Answer ONLY with the exact word or phrase that fills the blank [____]. No explanation."
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastEvidenceAt": "2026-11-30T04:38:50Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "A container's GUI java components are laid out using the [1]",
+      "answer": "Layout Manager",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "Components may be placed in up to five locations using a [1]: top, bottom, left, right, and center.",
+      "answer": "BorderLayout",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "Every Java Jframe's default layout manager is called BorderLayout.",
+      "answer": "TRUE",
+      "choices": [
+        "a. TRUE",
+        "b. FALSE",
+        "c. NEITHER",
+        "d. NONE OF THE ABOCE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "NONE OF THE ABOCE"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastEvidenceAt": "2026-11-30T04:38:50Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "Every JPanel has [1] as its default manager.",
+      "answer": "FlowLayout",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "It is a simple container and not a standalone window. Its sole function is to arrange the elements on a window.",
+      "answer": "Panel",
+      "choices": [
+        "a. Panel",
+        "b. Frame",
+        "c. Dialog",
+        "d. None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastEvidenceAt": "2026-11-30T04:38:50Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "It is a whole window with a title and icons.",
+      "answer": "Frame",
+      "choices": [
+        "a. Panel",
+        "b. Frame",
+        "c. Dialog",
+        "d. Swing",
+        "e. None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "It is comparable to a pop-up window that appears when a message needs to be presented. It is not fully operational like other others.",
+      "answer": "Dialog",
+      "choices": [
+        "a. Panel",
+        "b. Frame",
+        "c. Dialog",
+        "d. Swing",
+        "e. None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "The Java Abstract Widget Toolkit (AWT), an older, platform-specific GUI toolkit, is the foundation upon which the [1] library is constructed.",
+      "answer": "Swing",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "What kind of layout manager arranges the elements in a single row, one after the other?",
+      "answer": "FlowLayout",
+      "choices": [
+        "a. FlowLayout",
+        "b. BorderLayout",
+        "c. LayoutManager",
+        "d. Background Layout"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "Which of the following assertions is not a thread characteristic?",
+      "answer": "The capability to let a single activity within a single process",
+      "choices": [
+        "a. The capability to let a single activity within a single process",
+        "b. Procedure that is described as lightweight",
+        "c. A thread is a group of commands that have been performed.",
+        "d. ALL OF THE ABOVE",
+        "e. NONE OF THE ABOVE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "A thread is a group of commands that have been performed."
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastEvidenceAt": "2026-11-30T04:38:50Z",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    },
+    {
+      "question": "Which of the following is NOT a synchronization guideline?",
+      "answer": "NONE OF THE ABOVE",
+      "choices": [
+        "a. Keep blocks short",
+        "b. Don't block",
+        "c. Don't invoke methods on other objects while holding a lock",
+        "d. ALL OF THE ABOVE",
+        "e. NONE OF THE ABOVE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-11-30T04:38:50Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastVerifiedAt": "2026-11-30T04:38:50Z"
+    }
+  ]
+}
