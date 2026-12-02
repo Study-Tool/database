@@ -1,0 +1,2882 @@
+{
+  "subjectCode": "PHYED6104",
+  "subjectName": "PHYED6104",
+  "updatedAt": "2026-12-02T05:28:39Z",
+  "totalQuestions": 119,
+  "tier": "amauoed",
+  "questions": [
+    {
+      "question": "__________ is implemented in at least two classes with inheritance relationship.",
+      "answer": "Overriding",
+      "choices": [
+        "Inheritance",
+        "None of the options",
+        "Overriding",
+        "Polymorphism",
+        "Overloading"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Inheritance",
+        "None of the options",
+        "Polymorphism",
+        "Overloading"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Can we directly compile codes from NetBeans?",
+      "answer": "Yes, because we can call Java compiler from NetBeans",
+      "choices": [
+        "It depends, if there is a compiler embedded in NetBeans",
+        "No, we can only write codes in NetBeans",
+        "Yes, because we can call Java compiler from NetBeans",
+        "Both A and C are correct"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "It depends, if there is a compiler embedded in NetBeans",
+        "No, we can only write codes in NetBeans",
+        "Both A and C are correct"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Can we directly compile codes from notepad?",
+      "answer": "No, We can only write codes in Notepad",
+      "choices": [
+        "Yes, Because we can call Java compiler from notepad",
+        "It depends, if there is a compiler embedded in Notepad",
+        "Both A and C are correct",
+        "No, We can only write codes in Notepad"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Yes, Because we can call Java compiler from notepad",
+        "It depends, if there is a compiler embedded in Notepad",
+        "Both A and C are correct"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Declare a two-dimensional integer array named values of size 6 columns and 4 rows.",
+      "answer": "int[ ][ ] values=new int[4][6];",
+      "choices": [
+        "int[ ][ ] values=new int[4][6];",
+        "int[ 6][4 ] values=new int;",
+        "int values=new int[6][4];",
+        "int[ ][ ] values=new int[6][4];",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "int[ 6][4 ] values=new int;",
+        "int values=new int[6][4];",
+        "int[ ][ ] values=new int[6][4];",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Declare and initialize a double data type array named numbers with the following values: 23.35, 34.45, 56.77.",
+      "answer": "double[ ] numbers={2335, 3445, 5677};",
+      "choices": [
+        "double[ ] numbers={2335, 3445, 5677};",
+        "double[ ] numbers={\"2335, 3445, 5677\"};",
+        "None of the choices",
+        "double[3] numbers={2335, 3445, 5677};",
+        "Double[ ] number={2335, 3445, 5677};"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "double[ ] numbers={\"2335, 3445, 5677\"};",
+        "None of the choices",
+        "double[3] numbers={2335, 3445, 5677};",
+        "Double[ ] number={2335, 3445, 5677};"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "From the array int[] intArray = { 1, 2, 3, 5, 6, 7 };, what is the value of intArray[2]?",
+      "answer": "3",
+      "choices": [
+        "3"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "From the array int[] intArray = { 1, 2, 3, 5, 6, 7 };, what is the value of intArray[3]?",
+      "answer": "5",
+      "choices": [
+        "5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "It is a template for creating an object?",
+      "answer": "Class",
+      "choices": [
+        "None of the above",
+        "Object Oriented",
+        "Method",
+        "Class",
+        "Encapsulation"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "Object Oriented",
+        "Method",
+        "Encapsulation"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "It is the ability of an object to have many forms?",
+      "answer": "Polymorphism",
+      "choices": [
+        "Abstraction",
+        "Polymorphism",
+        "Inheritance",
+        "Interface",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Abstraction",
+        "Inheritance",
+        "Interface",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "It is the method of hiding certain elements of the implementation of a certain class?",
+      "answer": "Encapsulation",
+      "choices": [
+        "Encapsulation",
+        "Class",
+        "Object",
+        "None of the above",
+        "Object Oriented"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Class",
+        "Object",
+        "None of the above",
+        "Object Oriented"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "It is used to access the instance variables shadowed by the parameters.",
+      "answer": "this",
+      "choices": [
+        "this"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "It used to read values from class variables?",
+      "answer": "Accessor",
+      "choices": [
+        "Accessor"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "JVM is responsible for",
+      "answer": "Interpreting bytecode",
+      "choices": [
+        "Generating bytecode",
+        "None of the Above",
+        "Compiling source code",
+        "Interpreting bytecode",
+        "Reading bytecode"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Generating bytecode",
+        "None of the Above",
+        "Compiling source code",
+        "Reading bytecode"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question. What will be the result if you execute this expression x=true ? 1 : 0;?",
+      "answer": "1",
+      "choices": [
+        "1",
+        "0",
+        "false",
+        "true",
+        "none of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "0",
+        "false",
+        "true",
+        "none of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.What will be the value of x after you execute this statement int z=0; for(int x=0; x<10; x++) for(int y=0; y<x; y++) z*=(x*y);?",
+      "answer": "None of the above",
+      "choices": [
+        "236",
+        "128",
+        "512",
+        "None of the above",
+        "1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "236",
+        "128",
+        "512",
+        "1"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which is not a decision control structure?",
+      "answer": "None of the above",
+      "choices": [
+        "switch",
+        "if else-if else",
+        "if else",
+        "None of the above",
+        "if"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "switch",
+        "if else-if else",
+        "if else",
+        "if"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which is not a repetition control structure?",
+      "answer": "loop",
+      "choices": [
+        "loop",
+        "None of the above",
+        "do-while",
+        "for",
+        "while"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "do-while",
+        "for",
+        "while"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which of the following is not a Java Literal?",
+      "answer": "None of the above",
+      "choices": [
+        "Boolean value",
+        "Integer value",
+        "None of the above",
+        "Float value",
+        "Character value"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Boolean value",
+        "Integer value",
+        "Float value",
+        "Character value"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which of the following is not a primitive data type?",
+      "answer": "String",
+      "choices": [
+        "none of the above",
+        "int",
+        "byte",
+        "String",
+        "double"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "none of the above",
+        "int",
+        "byte",
+        "double"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which statement will check if x is less than y?",
+      "answer": "if (x<y);",
+      "choices": [
+        "if (x>y)?:",
+        "if (x<=y)",
+        "if (x<y);",
+        "none of the above",
+        "if (x>y)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "if (x>y)?:",
+        "if (x<=y)",
+        "none of the above",
+        "if (x>y)"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Since Java uses a virtual machine, what does that mean about the versatility of Java?",
+      "answer": "It can run most anywhere without modification",
+      "choices": [
+        "None of the Above",
+        "It can run most anywhere without modification",
+        "Code Security",
+        "It is used almost exclusively on Intel platforms",
+        "It will run on Windows, Linux, Unix, but not Apple"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the Above",
+        "Code Security",
+        "It is used almost exclusively on Intel platforms",
+        "It will run on Windows, Linux, Unix, but not Apple"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "The __________ keyword allocates memory for the array being declared.",
+      "answer": "new",
+      "choices": [
+        "new",
+        "array",
+        "int",
+        "intArray",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "array",
+        "int",
+        "intArray",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "The feature of Java which makes it possible to execute several tasks simultaneously.",
+      "answer": "Multithreaded",
+      "choices": [
+        "Multithreaded"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "The Java feature, \"write once, run anywhere\", is termed as",
+      "answer": "Platform independent",
+      "choices": [
+        "Object Oriented",
+        "None of the Above",
+        "Platform independent",
+        "High Performance",
+        "Robust"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Object Oriented",
+        "None of the Above",
+        "High Performance",
+        "Robust"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "The length of an array is established when the array is created at __________.",
+      "answer": "runtime",
+      "choices": [
+        "None of the above",
+        "runtime",
+        "initialization",
+        "compile time",
+        "declaration"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "initialization",
+        "compile time",
+        "declaration"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.byte, short, int, and for are one of Java's Primitive data types.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.float is one of Java's Primitive data types",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.for, while and do-while is part of Java's Repetition Control Structures",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java is a simple, object-oriented, portable and robust computer language.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java is architecture neutral",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java is secured",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java SE is a Java Platform",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java's control structures are branching, decision, and multithreaded.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Portable is one of Java's control structures",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Repetition is one of Java's control structures",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Use the __________ statement when traversing through arrays.",
+      "answer": "for loop",
+      "choices": [
+        "whilewhile loop",
+        "switch",
+        "do-while loop",
+        "for loop",
+        "none of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "whilewhile loop",
+        "switch",
+        "do-while loop",
+        "none of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What did java generates after compiling the java source code?",
+      "answer": "Byte Code",
+      "choices": [
+        "Byte Code"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What do you call a blueprint of an object?",
+      "answer": "Class",
+      "choices": [
+        "Object",
+        "None of the above",
+        "Class",
+        "Constructor",
+        "Method"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Object",
+        "None of the above",
+        "Constructor",
+        "Method"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What do you call a variable that belong to the whole class?",
+      "answer": "Class Variable",
+      "choices": [
+        "None of the above",
+        "Class Variable",
+        "Class Method",
+        "Static Variable",
+        "Object Variable"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "Class Method",
+        "Static Variable",
+        "Object Variable"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What does Java generate after compiling the java source code?",
+      "answer": "Byte Code",
+      "choices": [
+        "Class Code",
+        "Image file",
+        "Executable file",
+        "None of the Above",
+        "Byte Code"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Class Code",
+        "Image file",
+        "Executable file",
+        "None of the Above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is floating-point literal?",
+      "answer": "All of the above",
+      "choices": [
+        "Can be express in scientific notation",
+        "All of the above",
+        "An integer literal with decimal point",
+        "By default it is double type",
+        "It could be double or float value"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Can be express in scientific notation",
+        "An integer literal with decimal point",
+        "By default it is double type",
+        "It could be double or float value"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the index number of the last element of an array with 20 elements?",
+      "answer": "19",
+      "choices": [
+        "19"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the index number of the last element of an array with 30 elements?",
+      "answer": "29",
+      "choices": [
+        "29"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the length of the array: int[] intArray = { 1, 2, 3, 5, 6, 7 };",
+      "answer": "6",
+      "choices": [
+        "6"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the maximum index of the array: int[] intArray = { 1, 2, 3, 5, 6, 7 };",
+      "answer": "5",
+      "choices": [
+        "5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the name of this method: int test(){return 1;} ?",
+      "answer": "test",
+      "choices": [
+        "7",
+        "None of the choices",
+        "int",
+        "6",
+        "test"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "7",
+        "None of the choices",
+        "int",
+        "6"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the output of the code snippet below: int[] intArray = new int[10];for(int x = 0; x<intArray.length; x++){System.out.print(intArray[x]);}",
+      "answer": "0000000000",
+      "choices": [
+        "0000000000",
+        "012356789",
+        "The given code is not valid",
+        "1235678910",
+        "none of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "012356789",
+        "The given code is not valid",
+        "1235678910",
+        "none of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the output of the code snippet below: int[] intArray = { 1, 2, 3, 5, 6, 7 }; for(int x = intArray.length-1; x>=0; x--){System.out.print(intArray[x]);}",
+      "answer": "765321",
+      "choices": [
+        "765321",
+        "12356",
+        "123567",
+        "The given code is not valid",
+        "none of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "12356",
+        "123567",
+        "The given code is not valid",
+        "none of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test(\"11\");test(\"1\");} void test(String x){System.out.print(x + x);}",
+      "answer": "111111",
+      "choices": [
+        "222",
+        "111111",
+        "6",
+        "None of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "222",
+        "6",
+        "None of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test();test();} void test(){System.out.print(“1”);}",
+      "answer": "11",
+      "choices": [
+        "11"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test(1.0); test(1);} void test(double x){ System.out.print(x); } void test(int x){ System.out.print(x);}",
+      "answer": "1.01",
+      "choices": [
+        "1.01"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the result if we execute this: \"a\" instanceof String; ?",
+      "answer": "true",
+      "choices": [
+        "The code is not valid",
+        "false",
+        "true",
+        "=E2=80=9Ca=E2=80=9D",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "The code is not valid",
+        "false",
+        "=E2=80=9Ca=E2=80=9D",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the result if we execute this: \"a\".equals(\"a\");?",
+      "answer": "true",
+      "choices": [
+        "false",
+        "=E2=80=9Ca=E2=80=9D",
+        "true",
+        "None of the above",
+        "The code is not valid"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "false",
+        "=E2=80=9Ca=E2=80=9D",
+        "None of the above",
+        "The code is not valid"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the return type of this method: int test(){return 1;} ?",
+      "answer": "int",
+      "choices": [
+        "test()",
+        "1",
+        "None of the above",
+        "void",
+        "int"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "test()",
+        "1",
+        "None of the above",
+        "void"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the return value of this method: public void sum(){int x=1;} ?",
+      "answer": "void",
+      "choices": [
+        "1",
+        "sum",
+        "none of the choices",
+        "void",
+        "x"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "1",
+        "sum",
+        "none of the choices",
+        "x"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What keyword is used to perform class inheritance?",
+      "answer": "extends",
+      "choices": [
+        "extends",
+        "derives",
+        "inherits",
+        "implements",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "derives",
+        "inherits",
+        "implements",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What type of value does the nextLine() returns?",
+      "answer": "String",
+      "choices": [
+        "None of the above",
+        "Line",
+        "double",
+        "String",
+        "long"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "Line",
+        "double",
+        "long"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What was the initial name for the Java programming language?",
+      "answer": "Oak",
+      "choices": [
+        "Oak"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the output if you execute this code: int a[] = new int[1]; System.out.println(a[1]);",
+      "answer": "It will produce an exception.",
+      "choices": [
+        "It will produce an exception."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the output if you execute this code? do{System.out.println(\"Hello World!\");}while(false);",
+      "answer": "print \"Hello World\"",
+      "choices": [
+        "print \"Hello World\""
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the output if you execute this code? do{System.out.println(\"Hello World!\");}while(true);",
+      "answer": "print \"Hello World\" infinitely",
+      "choices": [
+        "print \"Hello World\" infinitely"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "what will be the output if you execute this code? int x=1; switch(x){ case 1: System.out.print(“1”); case 2: System.out.print(“1”); case 3: System.out.print(“1”); default: System.out.print(“1”); }",
+      "answer": "display 1111",
+      "choices": [
+        "display 1111"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "what will be the output if you execute this code? int x=2; switch(x){ case 1: System.out.print(“1”); case 2: System.out.print(“1”); case 3: System.out.print(“1”); default: System.out.print(“1”); }",
+      "answer": "display 111",
+      "choices": [
+        "display 111"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the value of x after executing this code for(int x=0; x<=10; x++) {} is run?",
+      "answer": "11",
+      "choices": [
+        "11"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the value of x after executing this code for(int x=0; x<=11; x++) {} is run?",
+      "answer": "12",
+      "choices": [
+        "12"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the value of x after you execute this statement int z=0; for(int x=0; x",
+      "answer": "None of these",
+      "choices": [
+        "None of these"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will be the value of x after you execute this statement int z=0; for(int x=0; x<10; x++) for(int y=0; y<x; y++) z*=(x*y);",
+      "answer": "None of the Choice",
+      "choices": [
+        "None of the Choice",
+        "128",
+        "None of the above",
+        "236",
+        "512",
+        "1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "128",
+        "236",
+        "512",
+        "1"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z",
+      "alternateAnswers": [
+        {
+          "answer": "None of the above",
+          "timestamp": "2026-12-02T05:28:39Z"
+        }
+      ]
+    },
+    {
+      "question": "What will be the value of x if we execute this: String s = \"25\"; int x = Integer.parseInt(s); ?",
+      "answer": "int 25",
+      "choices": [
+        "int 25",
+        "String 25",
+        "The code is not valid",
+        "0",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "String 25",
+        "The code is not valid",
+        "0",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What will happen if we compile the statement below? ~System.out.println(“Hello World!”)",
+      "answer": "There will be a syntax error after compilation.",
+      "choices": [
+        "There will be a syntax error after compilation.",
+        "There will be a syntax error after compilation",
+        "There will be a logical error after compilation",
+        "There will be a runtime error after compilation",
+        "None of the Above",
+        "There will be no error after compilation"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "There will be a logical error after compilation",
+        "There will be a runtime error after compilation",
+        "None of the Above",
+        "There will be no error after compilation"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z",
+      "alternateAnswers": [
+        {
+          "answer": "There will be a syntax error after compilation",
+          "timestamp": "2026-12-02T05:28:39Z"
+        }
+      ]
+    },
+    {
+      "question": "What will happen if you use JOptionPane. showInputDialog statement in your program?",
+      "answer": "The program will display an input dialog box that allows the user to input text and returns String value",
+      "choices": [
+        "The program will display an input dialog box that allows the user to input text and returns String value",
+        "The program will display message dialog box",
+        "None of the above",
+        "The program will display message dialog box returns String value",
+        "The program will display an input dialog box that allows the user to input text and returns the correct type value"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "The program will display message dialog box",
+        "None of the above",
+        "The program will display message dialog box returns String value",
+        "The program will display an input dialog box that allows the user to input text and returns the correct type value"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "When was the officially released of Java?",
+      "answer": "1995",
+      "choices": [
+        "1991",
+        "None of the Above",
+        "1995",
+        "1992",
+        "1996"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "1991",
+        "None of the Above",
+        "1992",
+        "1996"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which is not a decision control structure?",
+      "answer": "None of the above",
+      "choices": [
+        "if else",
+        "if",
+        "if else-if else",
+        "switch",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "if else",
+        "if",
+        "if else-if else",
+        "switch"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which is not a repetition control structure?",
+      "answer": "switch",
+      "choices": [
+        "None of the choices",
+        "switch",
+        "do while",
+        "for",
+        "while"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the choices",
+        "do while",
+        "for",
+        "while"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following a valid Java identifier?",
+      "answer": "all of the above",
+      "choices": [
+        "all of the above",
+        "id",
+        "id_1",
+        "$id",
+        "_id"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "id",
+        "id_1",
+        "$id",
+        "_id"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following array declarations is correct?",
+      "answer": "double[ ] grades;grades = new double[2];",
+      "choices": [
+        "double[ ] grades;grades = new double[2];",
+        "double[10] money=double[ ];",
+        "byte[ ] b=byte[ 20];",
+        "Integer i[ ]=new Integer;",
+        "String names[20]=new String;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "double[10] money=double[ ];",
+        "byte[ ] b=byte[ 20];",
+        "Integer i[ ]=new Integer;",
+        "String names[20]=new String;"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following class declaration is not allowed to be inherited?",
+      "answer": "public final class Person {}",
+      "choices": [
+        "public abstract class Person {}",
+        "None of the above",
+        "public class Person {}",
+        "class Person{}",
+        "public final class Person {}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "public abstract class Person {}",
+        "None of the above",
+        "public class Person {}",
+        "class Person{}"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following class declaration is not allowed to be instantiated?",
+      "answer": "public abstract class Person {}",
+      "choices": [
+        "public abstract class Person {}",
+        "class Person{}",
+        "public class Person {}",
+        "None of the above",
+        "public final class Person {}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "class Person{}",
+        "public class Person {}",
+        "None of the above",
+        "public final class Person {}"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following correctly accesses the sixth element stored in an array of 10 elements?",
+      "answer": "stringArray[5];",
+      "choices": [
+        "stringArray[5];"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following creates an instance of a class?",
+      "answer": "All of the choices",
+      "choices": [
+        "Test t = new Test();",
+        "All of the choices",
+        "String str = new String();",
+        "String str = new String();",
+        "Object obj = new Object();"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Test t = new Test();",
+        "String str = new String();",
+        "Object obj = new Object();"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following declares an array of int named intArray?",
+      "answer": "All of these",
+      "choices": [
+        "All of these"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following does not return numeric value?",
+      "answer": "None of these",
+      "choices": [
+        "None of these"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a correct declaration of an array?",
+      "answer": "EmployeeRecord[ ][ ] er=new EmployeeRecord[10][10];",
+      "choices": [
+        "Double[ ] dbl= new Double(5);",
+        "StudentRecord sr=new StudentRecord[100];",
+        "PaySlip[ ] ps=new ps;",
+        "None of the choices",
+        "EmployeeRecord[ ][ ] er=new EmployeeRecord[10][10];"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Double[ ] dbl= new Double(5);",
+        "StudentRecord sr=new StudentRecord[100];",
+        "PaySlip[ ] ps=new ps;",
+        "None of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a jump statement in java?",
+      "answer": "break",
+      "choices": [
+        "break",
+        "jump",
+        "continue",
+        "else",
+        "default"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "jump",
+        "continue",
+        "else",
+        "default"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid editor for java source code?",
+      "answer": "All of the choices",
+      "choices": [
+        "All of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid identifier?",
+      "answer": "name",
+      "choices": [
+        "true",
+        "static",
+        "name",
+        "None of the above",
+        "public"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "true",
+        "static",
+        "None of the above",
+        "public"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid multidimensional array?",
+      "answer": "All of these",
+      "choices": [
+        "All of these"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid nexDouble() return value?",
+      "answer": "All of the above",
+      "choices": [
+        "31416",
+        "double value",
+        "floating-point literal",
+        "120",
+        "All of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "31416",
+        "double value",
+        "floating-point literal",
+        "120"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid nextByte() return value?",
+      "answer": "3",
+      "choices": [
+        "3",
+        "short value",
+        "None of the above",
+        "128",
+        "int value"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "short value",
+        "None of the above",
+        "128",
+        "int value"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid nextInt() return value?",
+      "answer": "1010",
+      "choices": [
+        "1010",
+        "long value",
+        "floating-point literal",
+        "None of the above",
+        "31416"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "long value",
+        "floating-point literal",
+        "None of the above",
+        "31416"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid statement to accept int input? Let us assume that we have declared scan as Scanner.",
+      "answer": "None of the above",
+      "choices": [
+        "int num = scannextLong();",
+        "short num = scannextInt();",
+        "short num = scannextShort();",
+        "int num = scangetInt();",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "int num = scannextLong();",
+        "short num = scannextInt();",
+        "short num = scannextShort();",
+        "int num = scangetInt();"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is a valid statement to accept String input?",
+      "answer": "String str = JOptionPaneshowInputDialog(\"\");",
+      "choices": [
+        "String num = scannextText();",
+        "None of the above",
+        "string str = scannextShort();",
+        "String str = JOptionPaneshowInputDialog(\"\");",
+        "String str = scannextString();"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "String num = scannextText();",
+        "None of the above",
+        "string str = scannextShort();",
+        "String str = scannextString();"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not a Java comment?",
+      "answer": "Declaration Comments",
+      "choices": [
+        "None of the above",
+        "Multi-Line Comments",
+        "Single Line Comments",
+        "Declaration Comments",
+        "Documentation Comments"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "Multi-Line Comments",
+        "Single Line Comments",
+        "Documentation Comments"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not a java keyword?",
+      "answer": "name",
+      "choices": [
+        "goto",
+        "else",
+        "if",
+        "None of the above",
+        "name"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "goto",
+        "else",
+        "if",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not a primitive data type?",
+      "answer": "String",
+      "choices": [
+        "byte",
+        "short",
+        "none of the above",
+        "long",
+        "String"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "byte",
+        "short",
+        "none of the above",
+        "long"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not a valid Float value?",
+      "answer": "none of the above",
+      "choices": [
+        "12345678910F",
+        "123",
+        "12345E+3",
+        "none of the above",
+        "34028235E+38F"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "12345678910F",
+        "123",
+        "12345E+3",
+        "34028235E+38F"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not a valid variable declaration in Java?",
+      "answer": "float x = 20D;",
+      "choices": [
+        "int x = 1;",
+        "int x;",
+        "float x = 20D;",
+        "short x;",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "int x = 1;",
+        "int x;",
+        "short x;",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not an escape sequence?",
+      "answer": "none of the above",
+      "choices": [
+        "\\t",
+        "\\b",
+        "none of the above",
+        "\\f"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "\\t",
+        "\\b",
+        "\\f"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not Java Literal?",
+      "answer": "None of the above",
+      "choices": [
+        "Character value",
+        "Boolean value",
+        "None of the above",
+        "Integer value",
+        "Float value"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Character value",
+        "Boolean value",
+        "Integer value",
+        "Float value"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is not the feature of java?",
+      "answer": "Static",
+      "choices": [
+        "Static"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is the correct syntax to define a method?",
+      "answer": "package ;",
+      "choices": [
+        "package ;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is the correct way to call the constructor of the parent class?",
+      "answer": "super()",
+      "choices": [
+        "thiscall()",
+        "super()",
+        "supercall()",
+        "this()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "thiscall()",
+        "supercall()",
+        "this()"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is the correct way to define an interface?",
+      "answer": "public interface [InterfaceName] {}",
+      "choices": [
+        "public interface [InterfaceName] {}",
+        "public [InterfaceName] {}",
+        "interface: [InterfaceName]",
+        "public class interface [InterfaceName] {}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "public [InterfaceName] {}",
+        "interface: [InterfaceName]",
+        "public class interface [InterfaceName] {}"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is the correct way to use an interface?",
+      "answer": "public class Person implements [InterfaceName] {}",
+      "choices": [
+        "public class Person use [InterfaceName] {}",
+        "public class Person extends [InterfaceName] {}",
+        "public class Person implements [InterfaceName] {}",
+        "None of the above",
+        "public class Person apply [InterfaceName] {}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "public class Person use [InterfaceName] {}",
+        "public class Person extends [InterfaceName] {}",
+        "None of the above",
+        "public class Person apply [InterfaceName] {}"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is true about constructor?",
+      "answer": "All of the choices",
+      "choices": [
+        "All of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is true about Interface?",
+      "answer": "All of the above",
+      "choices": [
+        "All of the above",
+        "It defines a standard and public way of specifying the behavior of classes",
+        "It is use to model multiple inheritance which allows a class to have more than one superclass",
+        "It is a special kind of block containing method signatures only",
+        "It defines the signatures of a set of methods without the body"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "It defines a standard and public way of specifying the behavior of classes",
+        "It is use to model multiple inheritance which allows a class to have more than one superclass",
+        "It is a special kind of block containing method signatures only",
+        "It defines the signatures of a set of methods without the body"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is true about Runtime errors:",
+      "answer": "Runtime errors occur during run-time",
+      "choices": [
+        "Runtime errors occur after compilation",
+        "Runtime errors occur during run-time",
+        "Runtime errors occur when there is a design flaw in your program",
+        "All of the above",
+        "None of the Above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Runtime errors occur after compilation",
+        "Runtime errors occur when there is a design flaw in your program",
+        "All of the above",
+        "None of the Above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following is true about syntax errors:",
+      "answer": "All of the above",
+      "choices": [
+        "Incorrect capitalization leads to syntax error",
+        "Syntax errors are usually typing errors",
+        "All of the above",
+        "You will have syntax errors if you misspell the Java command",
+        "None of the Above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Incorrect capitalization leads to syntax error",
+        "Syntax errors are usually typing errors",
+        "You will have syntax errors if you misspell the Java command",
+        "None of the Above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following method is allowed to be overriden?",
+      "answer": "public final void setName(){}",
+      "choices": [
+        "public final void setName(){}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following method reads input from the user and return String value?",
+      "answer": "nextLine()",
+      "choices": [
+        "nextLine()",
+        "nextString()",
+        "All of the above",
+        "nextText()",
+        "nextValue()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "nextString()",
+        "All of the above",
+        "nextText()",
+        "nextValue()"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following methods is allowed to be overriden?",
+      "answer": "public void setName(){}",
+      "choices": [
+        "public no_override void setName(){}",
+        "public void setName(){}",
+        "public final void setName(){}",
+        "public static void setName(){}",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "public no_override void setName(){}",
+        "public final void setName(){}",
+        "public static void setName(){}",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following scenarios where an exception may occur?",
+      "answer": "All of the choices",
+      "choices": [
+        "All of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following show casting object?",
+      "answer": "All of the choices",
+      "choices": [
+        "(className) object;",
+        "Employee emp = new Employee(); VicePresident veep = new VicePresident(); veep = (VicePresident)emp;",
+        "SuperClass sc = new SuperClass(); SubClass sbc = new SubClass(); sbc = (SubClass) sc;",
+        "All of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "(className) object;",
+        "Employee emp = new Employee(); VicePresident veep = new VicePresident(); veep = (VicePresident)emp;",
+        "SuperClass sc = new SuperClass(); SubClass sbc = new SubClass(); sbc = (SubClass) sc;"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following shows a valid Overloading method?",
+      "answer": "void test(char x, int y){} void test(int x, char y){}",
+      "choices": [
+        "none of the choices",
+        "void test(int x){} void test(int y){}",
+        "All of the choices",
+        "void test(char x, int y){} void test(int x, char y){}",
+        "void test(){} void test(){}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "none of the choices",
+        "void test(int x){} void test(int y){}",
+        "All of the choices",
+        "void test(){} void test(){}"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following shows Overloading method?",
+      "answer": "void test(int x){} void test(double x){}",
+      "choices": [
+        "void test(int x){} void test(double x){}",
+        "None of the above",
+        "void test(){} void test(){}",
+        "All of the above",
+        "void test(int x){} void test(int y){}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "void test(){} void test(){}",
+        "All of the above",
+        "void test(int x){} void test(int y){}"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following we are not allowed to write java source code?",
+      "answer": "None of the Above",
+      "choices": [
+        "Notepad",
+        "eclipse",
+        "BlueJ",
+        "None of the Above",
+        "NetBeans"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Notepad",
+        "eclipse",
+        "BlueJ",
+        "NetBeans"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which of the following will do implicit cast?",
+      "answer": "short x=1; int y = x;",
+      "choices": [
+        "None of the above",
+        "String x = =E2=80=9C0=E2=80=9D; int y = x;",
+        "All of the above",
+        "short x=1; int y = x;",
+        "Object obj = new Object();"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the above",
+        "String x = =E2=80=9C0=E2=80=9D; int y = x;",
+        "All of the above",
+        "Object obj = new Object();"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which statement will check if x is equal to y?",
+      "answer": "none of the above",
+      "choices": [
+        "if (x>y)",
+        "if (x y)",
+        "none of the above",
+        "if (y>y)",
+        "if (x!<y)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "if (x>y)",
+        "if (x y)",
+        "if (y>y)",
+        "if (x!<y)"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Which statement will check if x is less than y?",
+      "answer": "if (x<y);",
+      "choices": [
+        "if (x<y);",
+        "if (x>y)",
+        "if (x>y)?:",
+        "none of the above",
+        "if (x y)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "if (x>y)",
+        "if (x>y)?:",
+        "none of the above",
+        "if (x y)"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "Why do we need to set the path for javac in command line?",
+      "answer": "To make javac available or accessible in command line",
+      "choices": [
+        "To resolve runtime error",
+        "It is part of the compilation process",
+        "None of the Above",
+        "To make javac available or accessible in command line",
+        "To resolve syntax error"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "To resolve runtime error",
+        "It is part of the compilation process",
+        "None of the Above",
+        "To resolve syntax error"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    }
+  ]
+}

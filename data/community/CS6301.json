@@ -1,8 +1,8 @@
 {
   "subjectCode": "CS6301",
   "subjectName": "Logic Design and Digital Computer Circuits",
-  "updatedAt": "2026-10-04T05:50:01Z",
-  "totalQuestions": 187,
+  "updatedAt": "2026-12-02T05:28:42Z",
+  "totalQuestions": 188,
   "questions": [
     {
       "question": "(1217)₈ is equivalent to",
@@ -24,25 +24,34 @@
         "c. (0B17)₁₆"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 29,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "1 bit is equal to 1 pixel",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "2’s complement is obtained by adding 1 to 1’s complement of a number.",
@@ -52,13 +61,15 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Prelim Quiz 2"
     },
     {
       "question": "3 bits full adder contains ________",
@@ -75,11 +86,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-30T09:52:54Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "7’s complement of 432 is _________________",
@@ -99,13 +112,15 @@
         "d. 345"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": ">> operator is used to denote _________",
@@ -123,13 +138,15 @@
         "c. right shift"
       ],
       "verified": true,
-      "confirmations": 25,
+      "confirmations": 30,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "A ____________ is a circuit with only one output but can have multiple inputs.",
@@ -144,13 +161,15 @@
         "c. Boolean circuit"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "A basic S-R flip-flop can be constructed by cross-coupling of which basic logic gates?",
@@ -162,12 +181,15 @@
         "d. AND or OR gates"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T10:52:42Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "A bit in a computer terminology means either 0 or 1.",
@@ -177,12 +199,14 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 28,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Prelim Quiz 1"
     },
     {
       "question": "A computer language that is written in binary codes only is _____",
@@ -203,12 +227,14 @@
         "d. Pascal"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "A digital multiplexer is a combinational circuit that selects ___________",
@@ -220,11 +246,15 @@
         "d. Many digital information and convert them into one"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "A Karnaugh map (K-map) is an abstract form of ____________ diagram organized as a matrix of squares.",
@@ -236,11 +266,15 @@
         "d. Block diagram"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "A product term containing all K variables of the function in either complemented or uncomplemented form is called a __________",
@@ -252,23 +286,34 @@
         "d. Maxterm"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "A switch holds both of the states",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "A system in which two channels are dedicated to transfer data.",
@@ -283,10 +328,12 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:34:50Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "A technique that allocates time slots dynamically.",
@@ -298,12 +345,15 @@
         "d. WDM"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 8,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "A technique that can be a solution to the problem of synchronizing data sources.",
@@ -317,10 +367,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 4,
       "firstSeenAt": "2026-09-25T10:04:52Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "A variable on its own or in its complemented form is known as a __________",
@@ -332,12 +385,15 @@
         "d. Product Term"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:05:27Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "ABC is a valid hexadecimal number.",
@@ -347,12 +403,14 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 28,
+      "confirmations": 30,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Prelim Quiz 1"
     },
     {
       "question": "According to study reports of Global Entrepreneurship Monitor (GEM), entrepreneurs are most likely to launch businesses when they are between the ages of 35 and 44.",
@@ -362,9 +420,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-11T09:26:31Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "moodle_review_verified",
       "wrongAnswers": [
         "False"
@@ -374,7 +432,11 @@
           "rejectedAnswer": "False",
           "timestamp": "2026-09-14T11:50:00Z"
         }
-      ]
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "An OR gate can be imagined as ____________",
@@ -388,34 +450,51 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:05:27Z",
-      "lastVerifiedAt": "2026-09-30T14:05:27Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Analog Technology still used today",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "ASCII is to 8bits as Unicode is to 16 bits",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Binary coded decimal is a combination of __________",
@@ -429,10 +508,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:52:42Z",
-      "lastVerifiedAt": "2026-09-25T10:52:42Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Boolean Function is of the form of ________",
@@ -453,11 +535,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-30T13:01:39Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "Canonical form is a unique way of representing ____________",
@@ -471,46 +555,74 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:39:20Z",
-      "lastVerifiedAt": "2026-09-25T10:39:20Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Combinational circuits are memory-less, thus, the output value depends ONLY on current input values",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Combinational Circuits can be described by Boolean Functions",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Complete the given Truth Table below:ABC=A* B00001011What are the values under Column B, arranged from top to bottom?",
       "answer": "0, 1, 0, 1",
       "choices": [
-        "0, 1, 0, 1"
+        "0, 1, 0, 1",
+        "1, 0, 0, 1",
+        "1, 1, 0, 1",
+        "1, 0, 1, 0"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "1, 0, 0, 1",
+        "1, 1, 0, 1",
+        "1, 0, 1, 0"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Controlling the frequency is referred as _________",
@@ -522,12 +634,15 @@
         "d. amplitude modulation"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 8,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Convert (22)₈ into its corresponding decimal number.",
@@ -547,12 +662,14 @@
         "b. 18"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Convert (52)₁₆ into its decimal equivalent.",
@@ -571,60 +688,106 @@
         "b. 82"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Convert 1088 to octal",
       "answer": "2100(8)",
       "choices": [
-        "2100(8)"
+        "2100(8)",
+        "2110(8)",
+        "403(8)",
+        "1000(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "2110(8)",
+        "403(8)",
+        "1000(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 259 to hexa",
       "answer": "103(16)",
       "choices": [
-        "103(16)"
+        "103(16)",
+        "112(16)",
+        "205(16)",
+        "12E(16)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "112(16)",
+        "205(16)",
+        "12E(16)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 303 to octal",
       "answer": "457(8)",
       "choices": [
-        "457(8)"
+        "457(8)",
+        "105(8)",
+        "460(8)",
+        "403(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "105(8)",
+        "460(8)",
+        "403(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 4100 to binary",
       "answer": "1000000000100(2)",
       "choices": [
-        "1000000000100(2)"
+        "1000000000100(2)",
+        "10000000001(2)",
+        "100101111(2)",
+        "1000011(2)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "10000000001(2)",
+        "100101111(2)",
+        "1000011(2)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 67 to binary",
@@ -634,9 +797,13 @@
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 16,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert the binary equivalent 10101 to its decimal equivalent.",
@@ -659,12 +826,14 @@
         "d. 12"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "CPU has built-in ability to execute a particular set of machine instructions, called as __________",
@@ -676,12 +845,15 @@
         "d. Registers"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Each product term of a group, w’.x.y’ and w.y, represents the ____________in that group.",
@@ -693,11 +865,15 @@
         "d. Input"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Electronic circuits that operate on one or more input signals to produce standard output _______",
@@ -709,11 +885,15 @@
         "d. Series circuits"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "For a two-input XNOR gate, with the input waveforms as shown below, which output waveform is correct? [Image: [moodle-asset:207777/5.png]]",
@@ -729,23 +909,32 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-30T09:48:44Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "For each binary combination of the input variables, there are three possible outputs",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "For the device shown here, assume the D input is LOW, both S inputs are LOW and the input is LOW. What is the status of the Y’ outputs? [Image: [moodle-asset:207781/8.png]]",
@@ -759,13 +948,15 @@
         "d. All are LOW"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "For voice, each channel contains a ___ word of digitized data.",
@@ -780,46 +971,69 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:34:50Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Frequency = Hertz/second",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Gate array chip design is the most expensive style",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Hierarchy is useful because it reuses blocks if possible",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "How many AND gates are required for a 1-to-8 multiplexer?",
@@ -834,10 +1048,12 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-04T05:50:01Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "How many AND gates are required to realize the following expression Y=AB+BC?",
@@ -851,13 +1067,15 @@
         "c. 8"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "How many inputs of a four-input AND gate must be HIGH in order for the output of the logic gate to go HIGH?",
@@ -869,11 +1087,15 @@
         "d. any one of the inputs"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "How many types of sequential circuits are?",
@@ -885,12 +1107,15 @@
         "d. 2"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "If a 3-input AND gate has eight input possibilities, how many of those possibilities will result in a HIGH output?",
@@ -906,13 +1131,15 @@
         "d. 1"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "If a 3-input NOR gate has eight input possibilities, how many of those possibilities will result in a HIGH output?",
@@ -928,13 +1155,15 @@
         "d. 1"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "If A and B are the inputs of a half adder, the sum is given by __________",
@@ -948,10 +1177,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:05:27Z",
-      "lastVerifiedAt": "2026-09-30T14:05:27Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "If a signal passing through a gate is inhibited by sending a LOW into one of the inputs, and the output is HIGH, the gate is a [Image: No - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/no] :",
@@ -967,13 +1199,15 @@
         "d. NAND"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "If the input to a NOT gate is A and the output is X, then ________.",
@@ -985,11 +1219,15 @@
         "d. [Image: [moodle-asset:528339/1.gif]]"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "In 1-to-4 demultiplexer, how many select lines are required?",
@@ -1001,12 +1239,15 @@
         "d. 2"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 8,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In 1-to-4 multiplexer, if C1 = 1 & C2 = 1, then the output will be ____________",
@@ -1018,11 +1259,15 @@
         "d. Y1"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "In a multiplexer the output depends on its ___________",
@@ -1037,13 +1282,15 @@
         "c. Data inputs"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 11,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In a multiplexer, the selection of a particular input line is controlled by ___________",
@@ -1058,10 +1305,12 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-04T05:50:01Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In a NAND based S’-R’ latch, if S’=1 & R’=1 then the state of the latch is ____________",
@@ -1073,11 +1322,15 @@
         "d. No change"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "In a number system, each position of a digit represents a specific power of the base.",
@@ -1089,12 +1342,14 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 28,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In double precision format, the size of the mantissa is ______",
@@ -1117,13 +1372,15 @@
         "c. 52 bit"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In TDM, the samples occupy adjacent time slots.",
@@ -1133,12 +1390,15 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In the boolean function w=f(X,Y,Z), what is the RHS referred to as ________",
@@ -1152,13 +1412,15 @@
         "c. right hand side"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "In the given 4-to-1 multiplexer, if c1 = 0 and c0 = 1 then the output M is ___________ [Image: [moodle-asset:207874/9.png]]",
@@ -1173,10 +1435,12 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-10-04T05:50:01Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In the IEEE floating point representation, the hexadecimal value 0 × 00000000 corresponds to",
@@ -1196,13 +1460,15 @@
         "c. the special value +0"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In the octal system, there can be _______ choices for each digit of a number.",
@@ -1216,10 +1482,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:52:42Z",
-      "lastVerifiedAt": "2026-09-25T10:52:42Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In this technique, there is a link between subscriber and network and a local loop.",
@@ -1231,12 +1500,15 @@
         "d. SSDL"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In this type of multiplexing time slots are preassigned to sources and fixed.",
@@ -1248,12 +1520,15 @@
         "d. Synchronous TDM"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In which of the following gates the output is 1 if and only if at least one input is 1?",
@@ -1267,10 +1542,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:55:27Z",
-      "lastVerifiedAt": "2026-09-25T10:55:27Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "In which operation carry is obtained?",
@@ -1282,12 +1560,15 @@
         "d. Both addition and subtraction"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:13:05Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "It is possible for an enable or strobe input to undergo an expansion of two or more MUX ICs to the digital multiplexer with the proficiency of large number of ___________",
@@ -1301,22 +1582,32 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-25T10:04:52Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "It is possible to recreate an audio original quality through extract if the pattern fromdigital code",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "It is rooted in binary code, a series of zeroes and ones each having an\nopposite value.",
@@ -1335,12 +1626,14 @@
         "a. Decimal Base"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Latches constructed with NOR and NAND gates tend to remain in the latched condition due to which configuration feature?",
@@ -1352,12 +1645,15 @@
         "d. Low input voltages"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T10:52:42Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Let r denote number system radix. The only value(s) of r that satisfy the equation [Image: 12 - http://www.geeksforgeeks.org/wp-content/uploads/gq/2014/01/12.gif]",
@@ -1377,13 +1673,15 @@
         "a. any value > 2"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Logic Gates are the building blocks of all circuits in a computer.",
@@ -1395,10 +1693,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:05:27Z",
-      "lastVerifiedAt": "2026-09-30T14:05:27Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Many time slots are wasted in __________",
@@ -1410,12 +1711,15 @@
         "d. Synchronous TDM"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Most demultiplexers facilitate which type of conversion?",
@@ -1427,12 +1731,15 @@
         "d. Single input, multiple outputs"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "New CPU whose instruction set includes the instruction set of its predecessor CPU is said to be ___________ with its predecessor.",
@@ -1444,12 +1751,15 @@
         "d. backward compatible"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Number of outputs in a half adder _____________",
@@ -1464,13 +1774,15 @@
         "c. 2"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "Odd parity of word can be conveniently tested by ___________",
@@ -1482,11 +1794,15 @@
         "d. XOR gate"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "One example of the use of an S-R flip-flop is as ___________",
@@ -1498,24 +1814,34 @@
         "d. Switch debouncer"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Only Software is necessary to successfully implement Unicode",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Opcode indicates the operations to be performed.",
@@ -1525,24 +1851,34 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Output inversion for Programmable Logic Array is unavailable",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Output will be a LOW for any case when one or more inputs are zero for a [Image: No - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/no] :",
@@ -1558,25 +1894,34 @@
         "d. NOT Gate"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "Overflow happens under 2 conditions: a) negative added to another negative gives positive; b) positive added to positive gives negative",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "P is a 16-bit signed integer. The 2's complement representation of P is (F87B)₁₆.The 2's complement representation of 8*P",
@@ -1597,73 +1942,118 @@
         "b. (F878)₁₆"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "PAM is for video encoding",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Propagation delay is usually measured at 30% point with respect to the L and H output voltage level",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Sequential circuits consist of combinational logic only",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Solve for the following: 2438 plus 1728=",
       "answer": "435(8)",
       "choices": [
-        "435(8)"
+        "435(8)",
+        "450(8)",
+        "341(8)",
+        "429(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "450(8)",
+        "341(8)",
+        "429(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Solve for the following: 3a1216 less 29A(16)",
       "answer": "3778(16)",
       "choices": [
-        "3778(16)"
+        "3778(16)",
+        "3778(8)",
+        "3415(16)",
+        "3415(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "3778(8)",
+        "3415(16)",
+        "3415(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The 10’s complement of 562 is __________",
@@ -1683,11 +2073,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 16,
       "firstSeenAt": "2026-09-25T11:26:56Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The 16’s complement of 74E will be __________",
@@ -1711,11 +2103,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-25T10:55:27Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The 1’s complement of 1111111110.101 is _______________",
@@ -1736,13 +2130,15 @@
         "d. 1.010"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The 32 bit representation of the decimal number is called as ____",
@@ -1764,13 +2160,15 @@
         "c. Extended format"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The 9’s complement of 6578 is ___________",
@@ -1790,13 +2188,15 @@
         "d. 3420"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The ________ gate is an OR gate followed by a NOT gate.",
@@ -1811,13 +2211,15 @@
         "c. EXOR"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The _________ holds the contents of the accessed memory word.",
@@ -1829,12 +2231,15 @@
         "d. MAR"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The basic latch consists of ___________",
@@ -1846,11 +2251,15 @@
         "d. Two comparators"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The binary equivalent of the decimal number 10 is __________",
@@ -1871,12 +2280,14 @@
         "d. 010"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The binary number 111 in octal format is ________________",
@@ -1892,12 +2303,14 @@
         "d. 6"
       ],
       "verified": true,
-      "confirmations": 27,
+      "confirmations": 32,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The binary number 1110 in hexadecimal format is _____________",
@@ -1920,12 +2333,14 @@
         "d. 14"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The Boolean expression for a 3-input AND gate is ________.",
@@ -1941,13 +2356,15 @@
         "d. X = AB + C"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The carry propagation can be expressed as ________",
@@ -1961,13 +2378,15 @@
         "d. All but Y0 are HIGH"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The characteristic equation of S-R latch is ____________",
@@ -1981,10 +2400,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 4,
       "firstSeenAt": "2026-09-25T10:55:27Z",
-      "lastVerifiedAt": "2026-09-30T14:13:05Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The complement of the input given is obtained in case of:",
@@ -2000,13 +2422,15 @@
         "d. EX-OR"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The complement term for X’.Y’.Z + X.Y will be _____________",
@@ -2020,13 +2444,15 @@
         "d. (X+Y+Z’)(X’+Y’)"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The decimal value 0.5 in IEEE single precision floating point representation has",
@@ -2043,25 +2469,34 @@
         "c. fraction bits of 100…000 and exponent value of 0"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The detailed specification of a cell for the use of a designer is called cell specification",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The device shown here is most likely a ________ [Image: [moodle-asset:207774/3.png]]",
@@ -2079,11 +2514,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-30T09:48:44Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The difference between half adder and full adder is __________",
@@ -2097,10 +2534,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:39:20Z",
-      "lastVerifiedAt": "2026-09-25T10:39:20Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The expression of a NAND gate is_______",
@@ -2116,13 +2556,15 @@
         "d. A.B"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The expression Y=(A+B)(B+C)(C+A) shows the _________ operation.",
@@ -2134,11 +2576,15 @@
         "d. SOP"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The expression Y=AB+BC+AC shows the _________ operation.",
@@ -2150,11 +2596,15 @@
         "d. POS"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The following figure shows a ___________ gate. [Image: computer-fundamentals-questions-answers-universal-gates-q4 - https://www.sanfoundry.com/wp-content/uploads/2018/01/computer-fundamentals-questions-answers-universal-gates-q4.png]",
@@ -2170,13 +2620,15 @@
         "d. NAND"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The format used to present the logic output for the various combinations of logic inputs to a gate is called a [Image: No - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/no] :",
@@ -2192,13 +2644,15 @@
         "c. Boolean constant"
       ],
       "verified": true,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The gate which is used to reverse the output obtained is _____",
@@ -2212,10 +2666,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:39:20Z",
-      "lastVerifiedAt": "2026-09-25T10:39:20Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The general form for calculating the number of rows in a truth table is ________",
@@ -2230,13 +2687,15 @@
         "d. 2ⁿ"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The input hexadecimal representation of 1110 is _______________",
@@ -2256,12 +2715,14 @@
         "c. E"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The K-map based Boolean reduction is based on the following Unifying Theorem: A + A’ = 1.",
@@ -2276,10 +2737,12 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:13:05Z",
-      "lastVerifiedAt": "2026-09-30T14:13:05Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The length of a register is called _______",
@@ -2291,12 +2754,15 @@
         "d. register limit"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The logic circuits whose outputs at any instant of time depends only on the present input but also on the past outputs are called",
@@ -2308,12 +2774,15 @@
         "d. Combinational circuits"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The max term when X=Y=Z=1 is ________",
@@ -2329,13 +2798,15 @@
         "d. x+y+z"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The maximum number of bits sufficient to represent a hexadecimal number in binary:",
@@ -2354,12 +2825,14 @@
         "b. 8"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The min term when X=Y=Z=0 is _____________",
@@ -2375,13 +2848,15 @@
         "d. x’y’z’"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The minterm of any expression is denoted by ___________",
@@ -2393,12 +2868,15 @@
         "d. M"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T13:54:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
     },
     {
       "question": "The normalized representation of 0.0010110 * 2 ₉ is _______",
@@ -2418,13 +2896,15 @@
         "c. 0 10101010 1110"
       ],
       "verified": true,
-      "confirmations": 16,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The number of literals in the expression F=X.Y’ + Z are _____________",
@@ -2439,13 +2919,15 @@
         "d. 3"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The number of sign bits in a 32-bit IEEE format __________",
@@ -2457,12 +2939,15 @@
         "d. 9"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The numbers written to the power of 10 in the representation of decimal numbers are called as _____",
@@ -2476,10 +2961,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-25T10:52:42Z",
-      "lastVerifiedAt": "2026-09-25T10:52:42Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The octal equivalent of 1100101.001010 is ______",
@@ -2498,12 +2986,14 @@
         "d. 154.12"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 29,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The Output is LOW if any one of the inputs is HIGH in case of a _________ gate.",
@@ -2518,13 +3008,15 @@
         "d. NOR"
       ],
       "verified": true,
-      "confirmations": 18,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The output of a NOR gate is HIGH if ________.",
@@ -2540,13 +3032,15 @@
         "d. any input is HIGH"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The output of a NOT gate is HIGH when ________.",
@@ -2558,12 +3052,15 @@
         "d. the input is LOW"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T10:55:27Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The output of an AND gate with three inputs, A, B, and C, is HIGH when ________.",
@@ -2579,13 +3076,15 @@
         "d. A = 1, B = 0, C = 1"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The output of an OR gate with three inputs, A, B, and C, is LOW when ________.",
@@ -2599,25 +3098,34 @@
         "c. A = 0, B = 0, C = 0"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "The output of sequential circuits depend only on input values",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The prime implicant which has at least one element that is not present in any other implicant is known as ___________",
@@ -2631,10 +3139,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:05:27Z",
-      "lastVerifiedAt": "2026-09-30T14:05:27Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The result obtained on subtraction using 2’s complement of 1111-0010 will be _________",
@@ -2656,13 +3167,15 @@
         "a. 11101"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The result of X+X.Y is X.",
@@ -2672,13 +3185,15 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 16,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "The sequential circuit is also called ___________",
@@ -2690,12 +3205,15 @@
         "d. Flip-flop"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The smallest integer that can be represented by an 8-bit number in 2’s complement form is",
@@ -2712,13 +3230,15 @@
         "a. 0"
       ],
       "verified": true,
-      "confirmations": 23,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The subtraction using 1’s complement of 110 – 100 will give the result ___________",
@@ -2738,13 +3258,15 @@
         "c. 010"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The truth table for an S-R flip-flop has how many VALID entries?",
@@ -2756,12 +3278,15 @@
         "d. 3"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The value of radix in binary number system is ___________",
@@ -2790,15 +3315,21 @@
         "d. 1",
         "a. 10",
         "c. 1",
-        "c. 8"
+        "c. 8",
+        "10",
+        "2",
+        "1",
+        "0"
       ],
       "verified": true,
-      "confirmations": 36,
+      "confirmations": 43,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "The word demultiplex means ___________",
@@ -2810,12 +3341,15 @@
         "d. One into many"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T10:04:52Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "There are 5 universal gates.",
@@ -2825,13 +3359,15 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "WDM stands for?",
@@ -2843,12 +3379,15 @@
         "d. Wavelength dependent multiplexing"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What could be the maximum value of a single digit in an octal number system?",
@@ -2868,12 +3407,14 @@
         "d. 8"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What does the small bubble on the output of the NAND gate logic symbol mean?",
@@ -2885,11 +3426,15 @@
         "d. open collector output"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "What does the symbol D represent in a hexadecimal number system?",
@@ -2912,12 +3457,14 @@
         "c. 8"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What is a multiplexer?",
@@ -2929,12 +3476,15 @@
         "d. A multiplexer is a device which converts many signals into one"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What is an ambiguous condition in a NAND based S’-R’ latch?",
@@ -2946,22 +3496,30 @@
         "d. S’=0, R’=1"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "What is binary?",
       "answer": "Base 2",
       "choices": [],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-06T03:05:02Z",
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "shortanswer",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "What is correct instruction if you want the control to go to the location 2000h?",
@@ -2973,12 +3531,15 @@
         "d. JMP 2000h"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What is the 1’s complement of 11010?",
@@ -3000,13 +3561,15 @@
         "c. 11011"
       ],
       "verified": true,
-      "confirmations": 22,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:27:47Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What is the complement of X’Y’Z?",
@@ -3022,13 +3585,15 @@
         "d. X+YZ"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "What is the function of an enable input on a multiplexer chip?",
@@ -3040,12 +3605,15 @@
         "d. To active the entire chip"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What is the indication of a short to ground in the output of a driving gate?",
@@ -3061,11 +3629,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-30T09:48:44Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "what is?",
@@ -3080,10 +3650,12 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:13:05Z",
-      "lastVerifiedAt": "2026-09-30T14:13:05Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What kind of a flag is the sign flag?",
@@ -3095,12 +3667,15 @@
         "d. Address"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T10:55:27Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "What type of logic circuit is represented by the figure shown below? [Image: [moodle-asset:207775/4.png]]",
@@ -3115,13 +3690,15 @@
         "c. AND"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "When both inputs of a J-K flip-flop cycle, the output will ___________",
@@ -3140,10 +3717,12 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-30T14:13:05Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "When logic gates are connected to form a gating/logic network it is called as a ______________ logic circuit.",
@@ -3155,11 +3734,15 @@
         "d. combinational"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Which combinational circuit is renowned for selecting a single input from multiple inputs & directing the binary information to output line?",
@@ -3174,13 +3757,15 @@
         "d. Data Selector"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 11,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-04T05:50:01Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which IC is used for the implementation of 1-to-16 DEMUX?",
@@ -3192,11 +3777,15 @@
         "d. IC 74154a)"
       ],
       "verified": true,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-23T14:53:51Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "community_contribution",
-      "wrongAnswers": []
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Which is the major functioning responsibility of the multiplexing combinational circuit?",
@@ -3208,12 +3797,15 @@
         "d. Generation of selected path between multiple sources and a single destination"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 8,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the circuits in figure (a to d) is the sum-of-products implementation of figure (e)? [Image: [moodle-asset:207776/1.png]]",
@@ -3230,11 +3822,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 12,
       "firstSeenAt": "2026-09-30T13:48:06Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "Which of the following combinations of logic gates can decode binary 1101?",
@@ -3251,11 +3845,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-30T09:48:44Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "Which of the following correctly describes the distributive law.",
@@ -3271,13 +3867,15 @@
         "d. (AB)(A+B)=AB"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "Which of the following gates has the exact inverse output of the OR gate for all possible input combinations?",
@@ -3291,10 +3889,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-30T14:05:27Z",
-      "lastVerifiedAt": "2026-09-30T14:05:27Z",
-      "source": "review_screen"
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "source": "review_screen",
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following is a data transfer instruction?",
@@ -3306,12 +3907,15 @@
         "d. RET"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following is correct for a gated D-type flip-flop?",
@@ -3323,12 +3927,15 @@
         "d. The output toggles if one of the inputs is held HIGH"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following is not a binary number?",
@@ -3347,12 +3954,14 @@
         "c. 1111"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following is not a positional number system?",
@@ -3377,12 +3986,14 @@
         "c. Octal Number System"
       ],
       "verified": true,
-      "confirmations": 28,
+      "confirmations": 33,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following is not a visible register?",
@@ -3394,12 +4005,15 @@
         "d. Address Register"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following is the correct representation of a binary number?",
@@ -3420,12 +4034,14 @@
         "a. (110)²"
       ],
       "verified": true,
-      "confirmations": 26,
+      "confirmations": 31,
       "source": "review_screen",
-      "lastVerifiedAt": "2026-10-03T21:58:39Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Which of the following logic expressions represents the logic diagram shown? [Image: [moodle-asset:207772/2.png]]",
@@ -3439,13 +4055,15 @@
         "d. X=(AB)’+AB"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-10-03T23:36:26Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 2"
     },
     {
       "question": "Which of the following logical operations is represented by the + sign in Boolean algebra?",
@@ -3457,13 +4075,15 @@
         "d. complementation"
       ],
       "verified": true,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-06T01:22:28Z",
-      "lastVerifiedAt": "2026-10-03T23:28:36Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
-      "questionType": "multichoice"
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Midterm Quiz 1"
     },
     {
       "question": "Whose operations are more faster among the following?",
@@ -3475,12 +4095,15 @@
         "d. Flip-flops"
       ],
       "verified": true,
-      "confirmations": 4,
+      "confirmations": 6,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-25T09:49:44Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     },
     {
       "question": "Why is a demultiplexer called a data distributor?",
@@ -3492,12 +4115,36 @@
         "d. Single input to Single Output"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-09-30T14:34:50Z",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
       "source": "review_screen",
       "wrongAnswers": [],
-      "isAiSuggestion": false
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz"
+    },
+    {
+      "question": "₈ is equivalent to",
+      "answer": "(028F)₁₆",
+      "choices": [
+        "a. (0B17)₁₆",
+        "b. (1217)₁₆",
+        "c. (028F)₁₆",
+        "d. (2297)₁₀"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:42Z",
+      "source": "Grades-Harvester",
+      "originType": "quiz",
+      "originLabel": "Prelim Quiz 2",
+      "lastVerifiedAt": "2026-12-02T05:28:42Z"
     }
   ]
 }

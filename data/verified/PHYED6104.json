@@ -1,0 +1,115 @@
+{
+  "subjectCode": "PHYED6104",
+  "subjectName": "PHYED6104",
+  "updatedAt": "2026-12-02T05:28:39Z",
+  "totalQuestions": 4,
+  "tier": "verified",
+  "questions": [
+    {
+      "question": "What is the output of the code snippet below: int[] intArray = new int[10];for(int x = 0; x<intArray.length; x++){System.out.print(intArray[x]);}",
+      "answer": "0000000000",
+      "choices": [
+        "0000000000",
+        "012356789",
+        "The given code is not valid",
+        "1235678910",
+        "none of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "012356789",
+        "The given code is not valid",
+        "1235678910",
+        "none of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test(\"11\");test(\"1\");} void test(String x){System.out.print(x + x);}",
+      "answer": "111111",
+      "choices": [
+        "222",
+        "111111",
+        "6",
+        "None of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "222",
+        "6",
+        "None of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the result if we execute this: \"a\" instanceof String; ?",
+      "answer": "true",
+      "choices": [
+        "The code is not valid",
+        "false",
+        "true",
+        "=E2=80=9Ca=E2=80=9D",
+        "None of the above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "The code is not valid",
+        "false",
+        "=E2=80=9Ca=E2=80=9D",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    },
+    {
+      "question": "What is the result if we execute this: \"a\".equals(\"a\");?",
+      "answer": "true",
+      "choices": [
+        "false",
+        "=E2=80=9Ca=E2=80=9D",
+        "true",
+        "None of the above",
+        "The code is not valid"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "false",
+        "=E2=80=9Ca=E2=80=9D",
+        "None of the above",
+        "The code is not valid"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-02T05:28:39Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+    }
+  ]
+}

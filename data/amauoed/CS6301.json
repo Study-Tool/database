@@ -1,7 +1,7 @@
 {
   "subjectCode": "CS6301",
   "subjectName": "Logic Design and Digital Computer Circuits",
-  "updatedAt": "2026-10-04T05:50:01Z",
+  "updatedAt": "2026-12-02T05:28:42Z",
   "totalQuestions": 27,
   "tier": "amauoed",
   "questions": [
@@ -9,133 +9,230 @@
       "question": "1 bit is equal to 1 pixel",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "A switch holds both of the states",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Analog Technology still used today",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "ASCII is to 8bits as Unicode is to 16 bits",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Combinational circuits are memory-less, thus, the output value depends ONLY on current input values",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Combinational Circuits can be described by Boolean Functions",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Complete the given Truth Table below:ABC=A* B00001011What are the values under Column B, arranged from top to bottom?",
       "answer": "0, 1, 0, 1",
       "choices": [
-        "0, 1, 0, 1"
+        "0, 1, 0, 1",
+        "1, 0, 0, 1",
+        "1, 1, 0, 1",
+        "1, 0, 1, 0"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "1, 0, 0, 1",
+        "1, 1, 0, 1",
+        "1, 0, 1, 0"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 1088 to octal",
       "answer": "2100(8)",
       "choices": [
-        "2100(8)"
+        "2100(8)",
+        "2110(8)",
+        "403(8)",
+        "1000(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "2110(8)",
+        "403(8)",
+        "1000(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 259 to hexa",
       "answer": "103(16)",
       "choices": [
-        "103(16)"
+        "103(16)",
+        "112(16)",
+        "205(16)",
+        "12E(16)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "112(16)",
+        "205(16)",
+        "12E(16)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 303 to octal",
       "answer": "457(8)",
       "choices": [
-        "457(8)"
+        "457(8)",
+        "105(8)",
+        "460(8)",
+        "403(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "105(8)",
+        "460(8)",
+        "403(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 4100 to binary",
       "answer": "1000000000100(2)",
       "choices": [
-        "1000000000100(2)"
+        "1000000000100(2)",
+        "10000000001(2)",
+        "100101111(2)",
+        "1000011(2)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "10000000001(2)",
+        "100101111(2)",
+        "1000011(2)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Convert 67 to binary",
@@ -145,189 +242,306 @@
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 16,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "For each binary combination of the input variables, there are three possible outputs",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Frequency = Hertz/second",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Gate array chip design is the most expensive style",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Hierarchy is useful because it reuses blocks if possible",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "It is possible to recreate an audio original quality through extract if the pattern fromdigital code",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Only Software is necessary to successfully implement Unicode",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Output inversion for Programmable Logic Array is unavailable",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Overflow happens under 2 conditions: a) negative added to another negative gives positive; b) positive added to positive gives negative",
       "answer": "True",
       "choices": [
-        "True"
+        "True",
+        "False"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "False"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "PAM is for video encoding",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Propagation delay is usually measured at 30% point with respect to the L and H output voltage level",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Sequential circuits consist of combinational logic only",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Solve for the following: 2438 plus 1728=",
       "answer": "435(8)",
       "choices": [
-        "435(8)"
+        "435(8)",
+        "450(8)",
+        "341(8)",
+        "429(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "450(8)",
+        "341(8)",
+        "429(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "Solve for the following: 3a1216 less 29A(16)",
       "answer": "3778(16)",
       "choices": [
-        "3778(16)"
+        "3778(16)",
+        "3778(8)",
+        "3415(16)",
+        "3415(8)"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "3778(8)",
+        "3415(16)",
+        "3415(8)"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The detailed specification of a cell for the use of a designer is called cell specification",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     },
     {
       "question": "The output of sequential circuits depend only on input values",
       "answer": "False",
       "choices": [
-        "False"
+        "False",
+        "True"
       ],
       "verified": true,
       "source": "amauoed-cs6301",
-      "confirmations": 14,
-      "lastVerifiedAt": "2026-09-23T14:55:22Z",
-      "wrongAnswers": []
+      "confirmations": 18,
+      "lastVerifiedAt": "2026-12-02T05:28:42Z",
+      "wrongAnswers": [
+        "True"
+      ],
+      "questionType": "multichoice",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "isAiSuggestion": false
     }
   ]
 }
