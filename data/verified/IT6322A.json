@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6322A",
   "subjectName": "Mobile Application Development",
-  "updatedAt": "2026-12-02T05:28:44Z",
+  "updatedAt": "2026-12-03T05:37:10Z",
   "totalQuestions": 100,
   "tier": "verified",
   "questions": [
@@ -21,7 +21,11 @@
         "Quantifier",
         "Padding",
         "a. Exponent",
-        "d. Dividend"
+        "d. Dividend",
+        "a. Padding",
+        "b. Dividend",
+        "c. Exponent",
+        "d. Quantifier"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -32,12 +36,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 20,
       "firstSeenAt": "2026-10-15T16:35:08Z",
-      "source": "review_screen",
+      "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "_________ is a Java-based open source platform that allows a software developer to create a customized integrated development environment (IDE) from plug-in components.",
@@ -58,13 +62,15 @@
         "Apache",
         "Measured Mobile",
         "b. Apache",
-        "d. Eclipse"
+        "d. Eclipse",
+        "a. Eclipse",
+        "b. Measured Mobile"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Microsoft Visual Studio",
         "Apache",
@@ -92,13 +98,16 @@
         "Explicit Dimension",
         "Name Package",
         "match_parent",
-        "Wrap_content"
+        "Wrap_content",
+        "a. Name Package",
+        "b. Wrap_content",
+        "b. match_parent"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Name Package",
         "match_parent",
@@ -136,9 +145,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-30T15:13:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -159,14 +168,14 @@
         "References"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "A ________ is an icon that consists of text or an image, which communicates what action occurs when you touch or click it",
@@ -188,9 +197,9 @@
         "c. Buttoning"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 16,
       "firstSeenAt": "2026-09-14T14:17:14Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -210,9 +219,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-14T14:17:14Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "True"
@@ -234,10 +243,10 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-14T14:12:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "False"
       ],
@@ -258,10 +267,10 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 9,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "False"
       ],
@@ -281,9 +290,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 11,
       "firstSeenAt": "2026-10-02T00:23:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -296,9 +305,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 9,
+      "confirmations": 17,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -317,9 +326,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 13,
       "firstSeenAt": "2026-10-02T00:24:45Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -332,9 +341,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -350,9 +359,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 12,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -368,9 +377,9 @@
         "b. True"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 13,
       "firstSeenAt": "2026-09-14T14:13:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "False"
@@ -378,7 +387,8 @@
       "isAiSuggestion": false,
       "questionType": "multichoice",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "Another way to customize the soft keyboard is with the android.R.simple_spinner_item attribute.",
@@ -388,9 +398,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -406,9 +416,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -427,9 +437,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 11,
       "firstSeenAt": "2026-10-02T00:22:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -450,14 +460,14 @@
         "Federal Communications Conglomeration"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer The NMT (Nordic Mobile Telephone) company was first launched in Denmark, Norway, Sweden and ______________?",
@@ -475,14 +485,14 @@
         "Fiji"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer What device falls between a smartphone and a laptop in usability and functionality?",
@@ -499,15 +509,15 @@
         "Desktop PC",
         "Smartphone"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer What does MTS stand for?",
@@ -524,15 +534,15 @@
         "Mobile Telephony Service",
         "Mobile Telecommunication Service"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer What does the IMTS stand for?",
@@ -550,14 +560,14 @@
         "Ingenious Mobile Telephone System"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer What was the name of the first smartphone released in 1992?",
@@ -574,15 +584,15 @@
         "Samsung Galaxy",
         "Penelope"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer When did Dr Martin Cooper successfully call on a handheld mobile phone?",
@@ -600,14 +610,14 @@
         "1974"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer When did Google announce that the Android mobile operating system will be offered free to the public?",
@@ -624,15 +634,15 @@
         "October 2007",
         "September 2007"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Choose the best answer When did Japan achieve a city-wide commercial mobile phone network?",
@@ -649,15 +659,15 @@
         "1981",
         "1982"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 8,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "Eclipse got its start in 2005 when IBM donated 3 million lines of code from its Java tools",
@@ -670,9 +680,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 13,
       "firstSeenAt": "2026-09-30T15:13:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -685,9 +695,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -700,7 +710,9 @@
       "answer": "True",
       "choices": [
         "a. False",
-        "b. True"
+        "b. True",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -708,19 +720,22 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 12,
       "firstSeenAt": "2026-10-02T00:22:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "Editable text fields or hints do not have a distinct appearance and behavior from static ones.",
       "answer": "a. False",
       "choices": [
         "a. False",
-        "b. True"
+        "b. True",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -728,9 +743,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 7,
       "firstSeenAt": "2026-10-02T00:23:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -739,7 +754,26 @@
         }
       ],
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-03T05:37:10Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-03T05:37:10Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-03T05:37:10Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-03T05:37:10Z"
+        }
+      ],
+      "wrongAnswerEvidence": true
     },
     {
       "question": "Every button is styled using the system’s ___________ button background",
@@ -771,10 +805,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-30T15:16:59Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -798,7 +832,8 @@
         "Android Notepad",
         "Android TDK",
         "Android App",
-        "c. Android SDK"
+        "c. Android SDK",
+        "b. Android App"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -808,10 +843,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 21,
       "firstSeenAt": "2026-10-02T00:20:01Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -837,10 +872,10 @@
         "c. PocketWifi"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Pocket PC",
         "PocketWifi",
@@ -871,19 +906,24 @@
         "b. ViewGroup",
         "c. Relative Layout",
         "c. string resource",
-        "d. state list drawable"
+        "d. state list drawable",
+        "a. ViewGroup",
+        "b. Relative Layout",
+        "a. string resource",
+        "c. state list drawable",
+        "d. Relative Layout"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 18,
       "firstSeenAt": "2026-10-15T16:35:08Z",
-      "source": "review_screen",
+      "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "It can display any kind of bitmap, and it takes care of basic alignment and scaling functionality.",
@@ -900,13 +940,17 @@
         "a. ViewGroup",
         "b. Relative Layout",
         "c. android:onClick",
-        "d. ImageView"
+        "d. ImageView",
+        "a. Relative Layout",
+        "b. ImageView",
+        "c. ViewGroup",
+        "d. android:onClick"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -925,10 +969,10 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-14T14:12:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "True"
       ],
@@ -951,12 +995,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 9,
       "firstSeenAt": "2026-10-15T16:35:08Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "alternateAnswers": [
         {
           "answer": "False",
@@ -983,12 +1027,13 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 10,
       "firstSeenAt": "2026-10-02T00:23:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "On Android 3.0 and higher, items from the options menu are presented by the action bar as a combination of on-screen action items and overflow options.",
@@ -998,9 +1043,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1016,9 +1061,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1036,9 +1081,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 16,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "False"
@@ -1059,9 +1104,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-30T15:16:59Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -1078,9 +1123,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "False"
@@ -1092,7 +1137,7 @@
     },
     {
       "question": "Tabs work in conjunction with the ActionBarMenu.",
-      "answer": "",
+      "answer": "True",
       "choices": [
         "a. False",
         "b. True",
@@ -1101,11 +1146,11 @@
         "False",
         "True"
       ],
-      "verified": false,
-      "confirmations": 5,
+      "verified": true,
+      "confirmations": 1,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-11-26T04:23:54Z",
-      "source": "moodle_review_elimination",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Elimination Deduction",
       "wrongAnswers": [
         "False"
       ],
@@ -1149,13 +1194,15 @@
         "Notes, Fax Messaging and Games",
         "Notes, Emails and Games",
         "a. Notes, Web Browsers and Games",
-        "d. Notes, Fax Messaging and Games"
+        "d. Notes, Fax Messaging and Games",
+        "c. Notes, Emails and Games",
+        "b. Notes, Video Calls and Games"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Notes, Video Calls and Games",
         "Notes, Fax Messaging and Games",
@@ -1189,10 +1236,10 @@
         "b. Windows Phone"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Windows Mobile 2003 SE",
         "Windows Mobile 2003",
@@ -1222,13 +1269,15 @@
         "Quantifier",
         "Exponent",
         "a. Quantifier",
-        "c. Exponent"
+        "c. Exponent",
+        "a. Dividend",
+        "c. Qualifier"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Dividend",
         "Quantifier",
@@ -1272,10 +1321,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-30T15:13:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -1287,9 +1336,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 11,
+      "confirmations": 17,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1309,12 +1358,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 14,
       "firstSeenAt": "2026-10-15T16:32:14Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "The android:inputType attribute lets you specify what kind of input you're expecting.",
@@ -1324,9 +1373,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1348,13 +1397,18 @@
         "b. android:scaleType",
         "c. Scaling Images",
         "d. ImageView",
-        "d. Scaling Images"
+        "d. Scaling Images",
+        "b. Scaling Images",
+        "a. android:scaleType",
+        "a. ImageView",
+        "c. android:scaleType",
+        "d. centerInside"
       ],
       "verified": true,
-      "confirmations": 9,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1372,9 +1426,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 16,
       "firstSeenAt": "2026-09-30T15:16:59Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -1387,9 +1441,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T14:12:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1418,9 +1472,9 @@
         "d. Federal Communications Conglomeration"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1445,13 +1499,14 @@
         "a. Finland",
         "a. Norway",
         "c. Fiji",
-        "b. Finland"
+        "b. Finland",
+        "b. Fiji"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -1469,9 +1524,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 11,
       "firstSeenAt": "2026-10-02T00:22:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -1481,7 +1536,9 @@
       "answer": "False",
       "choices": [
         "a. True",
-        "b. False"
+        "b. False",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1489,12 +1546,13 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 10,
       "firstSeenAt": "2026-10-02T00:23:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "The push notification for 3rd party apps was first seen during this iOS 4 update.",
@@ -1512,10 +1570,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-25T14:27:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
@@ -1525,12 +1583,14 @@
       "answer": "True",
       "choices": [
         "a. True",
-        "b. False"
+        "b. False",
+        "a. False",
+        "b. True"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T14:12:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "False"
@@ -1538,19 +1598,22 @@
       "isAiSuggestion": false,
       "questionType": "multichoice",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "The RecyclerView widget is a more advanced and flexible version of the ListView",
       "answer": "True",
       "choices": [
         "a. False",
-        "b. True"
+        "b. True",
+        "a. True",
+        "b. False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 15,
       "firstSeenAt": "2026-09-14T14:12:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "False"
@@ -1558,7 +1621,8 @@
       "isAiSuggestion": false,
       "questionType": "multichoice",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "The Source code or the src code is the directory which will contain all of you applications source files",
@@ -1568,9 +1632,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 12,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1597,7 +1661,11 @@
         "False",
         "True",
         "a. None of the choices",
-        "c. True"
+        "c. True",
+        "a. Text Views",
+        "d. True",
+        "b. True",
+        "a. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1607,9 +1675,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-30T15:16:59Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -1636,12 +1704,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 11,
       "firstSeenAt": "2026-10-15T16:35:08Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z"
+      "lastVerifiedAt": "2026-12-03T05:37:10Z"
     },
     {
       "question": "The Windows Phone 8 is also known as the __________.",
@@ -1667,10 +1735,10 @@
         "c. Achilles"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-14T14:17:14Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Anchovies",
         "Achilles",
@@ -1705,10 +1773,10 @@
         "d. Source Code, Postal Code, HTML"
       ],
       "verified": true,
-      "confirmations": 12,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Source Code, Auto Generated Code, HTML",
         "Source Code, Postal Code, HTML",
@@ -1736,13 +1804,15 @@
         "Android Platforms",
         "USB Drivers",
         "SDK Platform Tools",
-        "Android App"
+        "Android App",
+        "b. USB Drivers",
+        "c. SDK Platform Tools"
       ],
       "verified": true,
-      "confirmations": 12,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Android Platforms",
         "USB Drivers",
@@ -1768,9 +1838,9 @@
         "d. Toggle Button"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1799,13 +1869,15 @@
         "Package Name",
         "Name Package",
         "Names of Packages",
-        "a. Name Package"
+        "a. Name Package",
+        "c. Name Package",
+        "d. Name of the Packages"
       ],
       "verified": true,
-      "confirmations": 12,
+      "confirmations": 22,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Name of the Packages",
         "Name Package",
@@ -1840,9 +1912,9 @@
         "c. wrap_content"
       ],
       "verified": true,
-      "confirmations": 9,
+      "confirmations": 17,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "Name Package",
@@ -1870,13 +1942,16 @@
         "wrap_content",
         "Explicit Decision",
         "a. Name Package",
-        "c. wrap_content"
+        "c. wrap_content",
+        "b. Name Package",
+        "c. match_parent",
+        "d. Explicit Decision"
       ],
       "verified": true,
-      "confirmations": 8,
+      "confirmations": 17,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Name Package",
         "wrap_content",
@@ -1909,13 +1984,14 @@
         "Outer Space",
         "Layout",
         "c. None of the choices",
-        "d. Outer Space"
+        "d. Outer Space",
+        "a. Interface"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Interface",
         "None of the choices",
@@ -1934,9 +2010,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 12,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1946,17 +2022,19 @@
     },
     {
       "question": "To provide a familliar and consistent user experience, you should use the Menu and Dialogs to present user actions and other options in your activities.",
-      "answer": "True",
+      "answer": "b. False",
       "choices": [
         "a. True",
         "b. False"
       ],
       "verified": true,
-      "confirmations": 5,
+      "confirmations": 3,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "community_contribution",
-      "wrongAnswers": [],
+      "wrongAnswers": [
+        "True"
+      ],
       "isAiSuggestion": false,
       "questionType": "multichoice",
       "conflictHistory": [
@@ -1970,7 +2048,8 @@
         }
       ],
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "Using a Cursor Loader is helpful when avoiding/blocking an Adapter",
@@ -1980,9 +2059,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 16,
       "firstSeenAt": "2026-09-14T14:12:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "True"
@@ -1990,7 +2069,8 @@
       "isAiSuggestion": false,
       "questionType": "multichoice",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "What device falls between a smartphone and a laptop in usability and functionality?",
@@ -2014,9 +2094,9 @@
         "a. Tablet"
       ],
       "verified": true,
-      "confirmations": 16,
+      "confirmations": 24,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2045,9 +2125,9 @@
         "a. Mobile Telepathy Service"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2078,10 +2158,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-25T14:27:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
@@ -2106,12 +2186,15 @@
         "1 Billion units",
         "500 Million units",
         "c. 100 Million units",
-        "d. 1 Billion units"
+        "d. 1 Billion units",
+        "c. 500 Million units",
+        "a. 10 Billion units",
+        "b. 500 Million units"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 27,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "10 Billion units",
@@ -2153,10 +2236,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 25,
       "firstSeenAt": "2026-09-25T14:27:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
@@ -2183,13 +2266,14 @@
         "Android",
         "Symbian",
         "IOS",
-        "Windows Phone"
+        "Windows Phone",
+        "b. Symbian"
       ],
       "verified": true,
-      "confirmations": 15,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Android",
         "Symbian",
@@ -2226,10 +2310,10 @@
         "b. Lollipop"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 26,
       "firstSeenAt": "2026-09-14T14:17:14Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Kitkat",
         "Froyo",
@@ -2261,13 +2345,15 @@
         "Iphone",
         "b. Iphone",
         "c. Blackberry OS",
-        "d. Samsung"
+        "d. Samsung",
+        "a. Blackberry OS",
+        "d. Nokia"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 28,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Samsung",
         "Nokia",
@@ -2298,9 +2384,9 @@
         "d. Blackberry OS 5"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 14,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "Blackberry OS 4",
@@ -2329,14 +2415,15 @@
         "b. IBM Simon Personal Communicator",
         "b. Penelope",
         "c. Nokia 9000 Communicator",
-        "d. Samsung Galaxy"
+        "d. Samsung Galaxy",
+        "d. Penelope"
       ],
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-25T14:27:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -2363,13 +2450,14 @@
         "Reference",
         "None of the Choices",
         "b. Reference",
-        "c. Project"
+        "c. Project",
+        "a. Project"
       ],
       "verified": true,
-      "confirmations": 13,
+      "confirmations": 21,
       "firstSeenAt": "2026-09-14T14:07:03Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "Document",
         "Reference",
@@ -2402,10 +2490,10 @@
         "d. 1977"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-14T14:05:21Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [],
       "isAiSuggestion": false,
       "questionType": "multichoice",
@@ -2435,9 +2523,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-25T14:27:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -2459,12 +2547,13 @@
         "b. 1980",
         "c. 1982",
         "c. 1981",
-        "d. 1979"
+        "d. 1979",
+        "d. 1980"
       ],
       "verified": true,
-      "confirmations": 14,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-14T13:59:09Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2487,7 +2576,10 @@
         "c. android:onClick",
         "d. android:ofClick",
         "a. android:onClick",
-        "b. android:ofClick"
+        "b. android:ofClick",
+        "a. android:inClick",
+        "b. android:onclicks",
+        "d. android:onClick"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2495,10 +2587,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 18,
       "firstSeenAt": "2026-10-02T00:24:45Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswerEvidence": true,
       "lastEvidenceAt": "2026-10-15T16:35:08Z",
       "originType": "exam",
@@ -2514,10 +2606,10 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-14T14:13:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "False"
       ],
@@ -2543,10 +2635,10 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-10-02T00:22:51Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2574,10 +2666,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-25T14:27:29Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
@@ -2594,10 +2686,10 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-14T14:13:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "False"
       ],
@@ -2614,9 +2706,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 16,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2632,9 +2724,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 6,
+      "confirmations": 13,
       "firstSeenAt": "2026-09-14T14:13:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "False"
@@ -2642,7 +2734,8 @@
       "isAiSuggestion": false,
       "questionType": "multichoice",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "You can install your application on the device directly from Android Studio",
@@ -2656,10 +2749,10 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 7,
+      "confirmations": 19,
       "firstSeenAt": "2026-09-14T14:13:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
+      "source": "Review",
       "wrongAnswers": [
         "False"
       ],
@@ -2694,9 +2787,9 @@
         "d. Name Package"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 20,
       "firstSeenAt": "2026-09-18T04:41:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [
         "Wrap_content",
@@ -2716,9 +2809,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 10,
+      "confirmations": 18,
       "firstSeenAt": "2026-09-14T14:11:02Z",
-      "lastVerifiedAt": "2026-12-02T05:28:44Z",
+      "lastVerifiedAt": "2026-12-03T05:37:10Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,

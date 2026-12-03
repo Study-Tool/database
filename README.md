@@ -126,40 +126,40 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `CS6201` | CS6201 | **98** | Active |
 | `CS6203` | CS6203 | **168** | Active |
 | `CS6204` | Computer Architecture and Organization | **189** | Active |
-| `CS6205` | Automata Theory and Formal Languages | **306** | Active |
+| `CS6205` | Automata Theory and Formal Languages | **311** | Active |
 | `CS6206` | Principles of Operating Systems | **189** | Active |
 | `CS6207` | CS6207 | **57** | Active |
 | `CS6209` | Software Engineering 1 | **223** | Active |
-| `CS6301` | Logic Design and Digital Computer Circuits | **188** | Active |
+| `CS6301` | Logic Design and Digital Computer Circuits | **283** | Active |
 | `FILI6201` | FILI6201 | **150** | Active |
 | `FILI6301` | FILI6301 | **222** | Active |
 | `GE6301` | Gender and Society | **0** | Answer sharing disabled (non-reviewable) |
 | `HMS6301` | HMS6301 | **10** | Active |
-| `IT6200` | IT6200 | **443** | Active |
-| `IT6201B` | Data Structures and Algorithm Analysis | **392** | Active |
-| `IT6202` | Data Structures and Algorithms | **258** | Active |
-| `IT6205A` | Information Assurance and Security 1 | **430** | Active |
+| `IT6200` | IT6200 | **444** | Active |
+| `IT6201B` | Data Structures and Algorithm Analysis | **534** | Active |
+| `IT6202` | Data Structures and Algorithms | **278** | Active |
+| `IT6205A` | Information Assurance and Security 1 | **432** | Active |
 | `IT6206` | Information Assurance and Security 2 | **151** | Active |
 | `IT6208` | System Integration and Architecture 1 | **159** | Active |
-| `IT6209` | Introduction to Multimedia | **534** | Active |
-| `IT6224B` | Data Communications and Networking 3 | **546** | Active |
+| `IT6209` | Introduction to Multimedia | **535** | Active |
+| `IT6224B` | Data Communications and Networking 3 | **553** | Active |
 | `IT6310` | Network Security | **223** | Active |
 | `IT6314` | IT6314 | **239** | Active |
 | `IT6322A` | Mobile Application Development | **100** | Active |
-| `ITE6200` | Application Development and Emerging Technology | **668** | Active |
-| `ITE6201` | Data Structures and Algorithm Analysis | **341** | Active |
+| `ITE6200` | Application Development and Emerging Technology | **696** | Active |
+| `ITE6201` | Data Structures and Algorithm Analysis | **417** | Active |
 | `ITE6202` | ITE6202 | **556** | Active |
-| `ITE6301` | Technopreneurship | **218** | Active |
+| `ITE6301` | Technopreneurship | **220** | Active |
 | `MATH6100` | Calculus 1 | **65** | Active |
 | `MATH6200` | MATH6200 | **270** | Active |
 | `MKTG6256` | MKTG6256 | **54** | Active |
-| `NSCI6100` | NSCI6100 | **197** | Active |
+| `NSCI6100` | NSCI6100 | **198** | Active |
 | `NSTP6101` | National Service Training Program 1 | **256** | Active |
 | `NSTP6102` | National Service Training Program 2 | **213** | Active |
 | `OFAD6303A` | OFAD6303A | **22** | Active |
 | `PHYED6102` | PHYED6102 | **63** | Active |
 | `PHYED6104` | PHYED6104 | **119** | Active |
-| `PHYED6105` | PHYED6105 | **347** | Active |
+| `PHYED6105` | PHYED6105 | **365** | Active |
 | `PHYED6200` | PHYED6200 | **316** | Active |
 
 Course databases are stored in [`data/`](data/) as structured JSON files named by subject code (e.g., `CS6301.json`).
