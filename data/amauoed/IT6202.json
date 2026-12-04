@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6202",
   "subjectName": "Data Structures and Algorithms",
-  "updatedAt": "2026-12-03T05:37:12Z",
+  "updatedAt": "2026-12-04T04:38:08Z",
   "totalQuestions": 51,
   "tier": "amauoed",
   "questions": [
@@ -1295,7 +1295,8 @@
         "d. ALTER TABLE STUDENTS ADD COLUMN CITY CHAR(10);",
         "a. ALTER TABLE STUDENTS ADD CITY CHAR(10);",
         "b. ALTER TABLE STUDENTS ADD COLUMN CITY CHAR(10);",
-        "d. ALTER TABLE STUDENTS ADD CITY VARCHAR(10);"
+        "d. ALTER TABLE STUDENTS ADD CITY VARCHAR(10);",
+        "d. ALTER TABLE STUDENTS ADD COLUMN CITY VARCHAR(10);"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1442,6 +1443,10 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
           "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-04T04:38:08Z"
         }
       ]
     },
@@ -1642,6 +1647,10 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
           "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-04T04:38:08Z"
         }
       ]
     },
@@ -2035,6 +2044,10 @@
         {
           "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
           "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-04T04:38:08Z"
         }
       ]
     },

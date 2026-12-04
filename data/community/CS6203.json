@@ -1,8 +1,8 @@
 {
   "subjectCode": "CS6203",
   "subjectName": "CS6203",
-  "updatedAt": "2026-12-02T05:28:39Z",
-  "totalQuestions": 168,
+  "updatedAt": "2026-12-04T04:38:10Z",
+  "totalQuestions": 185,
   "questions": [
     {
       "question": "[1] is a possibility whenever numerous processes vie for exclusive access to several locks.",
@@ -15,13 +15,31 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-11-30T04:38:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "[1] was the codename assigned to J2SE 1.2, which was released on December 8th, 1998.",
+      "answer": "",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Playground"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastEvidenceAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A [1] is a series of method calls that are nested.",
@@ -49,7 +67,11 @@
         "Nested class",
         "Static class",
         "Nested methods",
-        "Static methods"
+        "Static methods",
+        "a. Nested methods",
+        "b. Static class",
+        "c. Nested class",
+        "d. Static methods"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -57,36 +79,38 @@
         "Nested methods",
         "Static methods"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A class can have multiple Static blocks, which will execute in the same sequence in which they have been written into the program.",
       "answer": "True",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A class derived from the abstract class must implement all those methods that are declared as abstract in the parent class.",
@@ -102,12 +126,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A class that is declared using abstract keyword.",
@@ -127,12 +151,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A class which is not abstract is referred as.",
@@ -152,12 +176,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A compact Graphical User Interface toolkit called [1] comes with a wide variety of widgets.",
@@ -183,21 +207,23 @@
       "answer": "False",
       "choices": [
         "False",
-        "True"
+        "True",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A container's GUI java components are laid out using the [1]",
@@ -208,54 +234,79 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A final class can be inherited.",
       "answer": "False",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A final method cannot be overridden.",
       "answer": "True",
       "choices": [
         "False",
-        "True"
+        "True",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "A final variable that is not initialized at the time of declaration is known as _______________.",
+      "answer": "Blank final variable",
+      "choices": [
+        "a. Final variable",
+        "b. Local variable",
+        "c. Blank final variable",
+        "d. Global variable"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "Review",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A Hash can represent either a directory or a file which is the core of the Java.nio package.",
@@ -271,12 +322,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "A popular general-purpose programming language and computing platform. It is fast, reliable, and secure.",
@@ -285,7 +336,11 @@
         "Protected",
         "No Modifier",
         "Public",
-        "Private"
+        "Private",
+        "a. C#",
+        "b. Php",
+        "c. Java",
+        "d. C++"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -301,7 +356,40 @@
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-02T05:28:39Z",
+      "alternateAnswers": [
+        {
+          "answer": "Java",
+          "timestamp": "2026-12-04T04:38:10Z"
+        },
+        {
+          "answer": "Java",
+          "timestamp": "2026-12-04T04:38:10Z"
+        },
+        {
+          "answer": "Java",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
+    },
+    {
+      "question": "A technique known as [1] makes it easier to create and maintain software by laying down some guidelines.",
+      "answer": "",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Abstraction",
+        "object-oriented programming"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastEvidenceAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Abstract method has no body.",
@@ -317,12 +405,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "ALGOL 68 programming language was released in 1968.",
@@ -338,12 +426,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "All programming languages ends each of your statements with a semicolon (;).",
@@ -359,33 +447,35 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "All variables declared in an interface are by default final.",
       "answer": "True",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Allows developers to create Java programs that can be executed and run by the JVM and JRE.",
@@ -394,7 +484,12 @@
         "J2SE",
         "JRE",
         "JVM",
-        "JDK"
+        "JDK",
+        "a. J2SE",
+        "b. JRE",
+        "c. JDK",
+        "d. JVM",
+        "c. JDK Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -402,15 +497,37 @@
         "JRE",
         "JVM"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "JDK Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
+    },
+    {
+      "question": "Along with the Java Virtual Machine and the Java Runtime Environment, the [1] is one of the three primary technology stacks used in Java programming.",
+      "answer": "Java Development Kit (JDK)",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "An abstract class can be instantiated.",
@@ -426,12 +543,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "An abstract class has no use until unless it is extended by some other class.",
@@ -447,12 +564,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "An abstract class must be extended and in a same way abstract method must be overridden.",
@@ -468,12 +585,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "An interface can implement another interface",
@@ -489,12 +606,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "ArrayList and HashMap are classes that allows you to manage ordered and unordered sets of data.",
@@ -510,12 +627,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Attributes and methods with the access modifier protected can be accessed within your class, by all classes within the same package, and by all subclasses within the same or other packages.",
@@ -535,12 +652,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Class that implements any interface must implement all the methods of that interface, else the class should be declared abstract.",
@@ -556,12 +673,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Classes known as [1] allow for the attachment of additional components.",
@@ -596,12 +713,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Components may be placed in up to five locations using a [1]: top, bottom, left, right, and center.",
@@ -612,12 +729,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Constants are simply container of information.",
@@ -633,12 +750,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "CRC stands for:",
@@ -658,12 +775,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "CRCW stands for:",
@@ -683,12 +800,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Every Java Jframe's default layout manager is called BorderLayout.",
@@ -706,13 +823,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-11-30T04:38:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Every JPanel has [1] as its default manager.",
@@ -723,12 +840,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Extending an interface can implement another interface.",
@@ -744,12 +861,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Feature of java that is very easy to learn, and its syntax is simple, clean and easy to understand.",
@@ -758,7 +875,12 @@
         "Platform Independent",
         "Simple",
         "Object-Oriented",
-        "Portable"
+        "Portable",
+        "a. Platform Independent",
+        "b. Portable",
+        "c. Simple",
+        "d. Object-Oriented",
+        "c. Simple Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -766,15 +888,21 @@
         "Object-Oriented",
         "Portable"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Simple Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "Feature of java that means, organizing our software as a combination of different types of objects that incorporates both data and behavior.",
@@ -783,7 +911,12 @@
         "Portable",
         "Platform Independent",
         "Object-Oriented",
-        "Simple"
+        "Simple",
+        "a. Simple",
+        "b. Portable",
+        "c. Platform Independent",
+        "d. Object-Oriented",
+        "d. Object-Oriented Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -791,57 +924,89 @@
         "Platform Independent",
         "Simple"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Object-Oriented Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "finalize is used in exception handling.",
       "answer": "False",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Finally is a method that is called by JVM during garbage collection.",
       "answer": "False",
       "choices": [
         "False",
-        "True"
+        "True",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "Gosling began referring to the tree outside his office as \"__________\" after it remained there. It represents unity and is regarded as the national tree of many countries.",
+      "answer": "Oak",
+      "choices": [
+        "a. Oak",
+        "b. Palm",
+        "c. Maple",
+        "d. Poplar",
+        "e. Beech"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "HashSet implements everything the TreeSet does, but it also keeps everything in an order that you can control by implementing an interface called comparable in the class that you're storing.",
@@ -857,12 +1022,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Have methods and variables just like the class but the methods declared in it are by default abstract.",
@@ -882,12 +1047,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "IDE stands for:",
@@ -907,12 +1072,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "If a child does not implement all the abstract methods of abstract parent class, then the child class must need to be declared abstract as well.",
@@ -928,33 +1093,35 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "If method parameters are declared final then the value of these parameters cannot be changed.",
       "answer": "True",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "If you declare an abstract method in a class then you don't need to declare the class abstract as well.",
@@ -970,12 +1137,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Implements the remote interface of the component on the server.",
@@ -995,12 +1162,44 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "In order to prevent access rights to objects violations, [1] scans the code fragments for any errant code.",
+      "answer": "Bytecode Verifier",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "In the early 1990s, [1] created the object-oriented programming language Java.",
+      "answer": "James Gosling",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Interface provides full abstraction as none of its methods have body.",
@@ -1016,12 +1215,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Interface which is declared inside another interface or class.",
@@ -1041,12 +1240,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It belong to the class instead of a specific instance, this means you can access it without object.",
@@ -1055,7 +1254,11 @@
         "Static Keyword",
         "Static Block",
         "Static variable",
-        "Static members"
+        "Static members",
+        "a. Static Keyword",
+        "b. Static members",
+        "c. Static variable",
+        "d. Static Block"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1063,15 +1266,15 @@
         "Static Block",
         "Static variable"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It can access class variables(static variables) without using object(instance) of the class.",
@@ -1080,7 +1283,11 @@
         "Class variables",
         "Class methods",
         "Static block",
-        "Static methods"
+        "Static methods",
+        "a. Class variables",
+        "b. Static methods",
+        "c. Static block",
+        "d. Class methods"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1088,15 +1295,15 @@
         "Class methods",
         "Static block"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It checks the code fragments for illegal code that can violate access right to objects.",
@@ -1105,7 +1312,12 @@
         "Classloader",
         "JVM",
         "Security Manager",
-        "Bytecode Verifier"
+        "Bytecode Verifier",
+        "a. Bytecode Verifier",
+        "b. JVM",
+        "c. Security Manager",
+        "d. Classloader",
+        "a. Bytecode Verifier Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1113,15 +1325,21 @@
         "JVM",
         "Security Manager"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Bytecode Verifier Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "It determines what resources a class can access such as reading and writing to the local disk.",
@@ -1130,7 +1348,12 @@
         "Bytecode Verifier",
         "JVM",
         "Security Manager",
-        "Classloader"
+        "Classloader",
+        "a. Security Manager",
+        "b. JVM",
+        "c. Bytecode Verifier",
+        "d. Classloader",
+        "a. Security Manager Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1138,15 +1361,21 @@
         "JVM",
         "Classloader"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Security Manager Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "It facilitates you to carry the Java bytecode to any platform.",
@@ -1155,7 +1384,12 @@
         "Platform Independent",
         "Portable",
         "Simple",
-        "Object-Oriented"
+        "Object-Oriented",
+        "a. Platform Independent",
+        "b. Simple",
+        "c. Portable",
+        "d. Object-Oriented",
+        "c. Portable Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1163,15 +1397,21 @@
         "Simple",
         "Object-Oriented"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Portable Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "It has the static keyword as a prefix in its declaration. Its definition occurs only inside a class and outside any function.",
@@ -1191,12 +1431,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a blueprint for objects to follow a specific schema defined in the class.",
@@ -1216,12 +1456,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a data type that accepts only true or false value.",
@@ -1241,33 +1481,35 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a good practice to name final variable in all CAPS.",
       "answer": "True",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a Java platform component that executes programs.",
@@ -1276,7 +1518,12 @@
         "JDK",
         "J2SE",
         "JVM",
-        "JRE"
+        "JRE",
+        "a. JRE",
+        "b. J2SE",
+        "c. JVM",
+        "d. JDK",
+        "c. JVM Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1284,15 +1531,21 @@
         "J2SE",
         "JRE"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "JVM Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "It is a simple container and not a standalone window. Its sole function is to arrange the elements on a window.",
@@ -1310,13 +1563,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-11-30T04:38:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a type of pattern defines as one-to-many dependency between objects so that when one object changes state, all of its dependents are notified and updated automatically.",
@@ -1336,12 +1589,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a type of pattern that allow an object to alter its behavior or when its internal state changes and the object will appear to change its class.",
@@ -1361,12 +1614,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a type of pattern that attaches additional responsibilities to an object dynamically. This pattern provide a flexible alternative to sub-classing for extending functionality.",
@@ -1386,12 +1639,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a type of pattern that ensures a class has only one instance and provide a global access point to it.",
@@ -1411,12 +1664,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a type of pattern that provides a way to access the elements of an aggregate object sequentially without exposing its underlying representation.",
@@ -1436,12 +1689,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a type of programming wherein it generates dynamic pages, takes user input, access and modify temporary local storage and lastly, sends and receive request with server.",
@@ -1461,12 +1714,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is a whole window with a title and icons.",
@@ -1483,12 +1736,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is an interface with blocks of data that deals with moving of complex data.",
@@ -1508,12 +1761,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is an object created within a specific client session, that is usually in conversational state and doesn't use memory outside the client session.",
@@ -1533,12 +1786,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is an object designed to be persistent and has unique primary key identifier, that stores data across client sessions.",
@@ -1558,12 +1811,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is common to all the instances (or objects) of the class because it is a class level variable.",
@@ -1572,7 +1825,11 @@
         "Static members",
         "Static variable",
         "Static Keyword",
-        "Static Block"
+        "Static Block",
+        "a. Static Keyword",
+        "b. Static variable",
+        "c. Static Block",
+        "d. Static members"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1580,15 +1837,15 @@
         "Static Keyword",
         "Static Block"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is comparable to a pop-up window that appears when a message needs to be presented. It is not fully operational like other others.",
@@ -1605,12 +1862,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is define as a family of algorithms, encapsulates each one and makes them interchangeable. This lets the algorithm vary independently from clients that use it.",
@@ -1630,12 +1887,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is not a specific object or program but instead it is a set of programming standards that all properties are private, has getter and setter methods, has public constructors that takes no arguments and can implement serializable API.",
@@ -1655,12 +1912,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is one of the 5 steps of Object Oriented Design Process wherein it is the simple narrative about the application. Typically in use case or user stories.",
@@ -1680,12 +1937,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is one of the Extension features of JavaBeans wherein you focused on making your applications personalized for different regions or different clients.",
@@ -1705,12 +1962,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is one of the several components of Javabeans that receives JMS message asynchronously.",
@@ -1730,12 +1987,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is one way to handle conflicts by allowing only one processor to access a memory location at a given time and the other processor of the server will be locked out. This is considered the safest but slowest solution.",
@@ -1755,12 +2012,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is referred to as the communication speed that is limited by the speed of light and can be reduced through careful workflow balancing.",
@@ -1780,12 +2037,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is the ability of the server to allow multiple clients sending a message into a single bean and the data stored in the server can be accessed by multiple client simultaneously.",
@@ -1805,12 +2062,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is the framework that helps the server to interface with the JavaBeans components.",
@@ -1830,12 +2087,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is the most fundamental entity in Java or any other Object Oriented Language.",
@@ -1855,12 +2112,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is the on-disk part of Java that creates the JVM.",
@@ -1869,7 +2126,12 @@
         "J2SE",
         "JRE",
         "JVM",
-        "JDK"
+        "JDK",
+        "a. JVM",
+        "b. J2SE",
+        "c. JRE",
+        "d. JDK",
+        "c. JRE Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1877,15 +2139,21 @@
         "JVM",
         "JDK"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "JRE Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "It is the process wherein you capitalized the first letter of every word.",
@@ -1905,12 +2173,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is the solutions to common software design problems that occur over and over in software development.",
@@ -1930,12 +2198,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is the Standard Java Program or the Program itself.",
@@ -1955,12 +2223,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "It is used for initializing the static variables.",
@@ -1969,7 +2237,11 @@
         "Static Block",
         "Static Keyword",
         "Static variable",
-        "Static members"
+        "Static members",
+        "a. Static Keyword",
+        "b. Static members",
+        "c. Static Block",
+        "d. Static variable"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1977,15 +2249,59 @@
         "Static variable",
         "Static members"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "J2SE 1.4 / February 6, 2002",
+      "answer": "MERLIN",
+      "choices": [
+        "TIGER",
+        "DOLPHIN",
+        "MUSTANG",
+        "KESTREL",
+        "MERLIN"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "J2SE 5.0 / September 20, 2004",
+      "answer": "TIGER",
+      "choices": [
+        "TIGER",
+        "DOLPHIN",
+        "MUSTANG",
+        "KESTREL",
+        "MERLIN"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Java and Javascript language is the same and related to one another.",
@@ -2001,12 +2317,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Java is a write once, runObject Oriented Programming anywhere language.",
@@ -2015,7 +2331,12 @@
         "Platform Independent",
         "Simple",
         "Portable",
-        "Object-Oriented"
+        "Object-Oriented",
+        "a. Platform Independent",
+        "b. Object-Oriented",
+        "c. Simple",
+        "d. Portable",
+        "b. Object-Oriented Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2023,15 +2344,21 @@
         "Simple",
         "Portable"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Object-Oriented Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "Java is an Object-Oriented programming language developed by ______________ in the early 1990s",
@@ -2040,7 +2367,12 @@
         "James Gosling",
         "Dennis Ritchie",
         "Guido Van Rossum",
-        "Bjarne Stroustrup"
+        "Bjarne Stroustrup",
+        "a. James Gosling",
+        "b. Guido Van Rossum",
+        "c. Bjarne Stroustrup",
+        "d. Dennis Ritchie",
+        "a. James Gosling Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2048,15 +2380,21 @@
         "Guido Van Rossum",
         "Bjarne Stroustrup"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "James Gosling Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "Java is to application programming language and _______________ is to designed for web development.",
@@ -2076,12 +2414,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Java Reflection API gives you tools that let you walk up the inheritance tree.",
@@ -2097,12 +2435,53 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "JAVA SE 6 / December 11, 2006",
+      "answer": "MUSTANG",
+      "choices": [
+        "TIGER",
+        "DOLPHIN",
+        "MUSTANG",
+        "KESTREL",
+        "MERLIN"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "Java's [1] is a component of the Java Runtime Environment that is used to dynamically load Java classes into the Java Virtual Machine.",
+      "answer": "classloader",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Class Loader"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastEvidenceAt": "2026-12-04T04:38:10Z",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Java7 has new file system API with classes Path, Paths, Files, File System and more.",
@@ -2118,12 +2497,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "JavaScript is known to be an interpreted scripting language.",
@@ -2139,12 +2518,34 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "JH2SE 1.3 / May 8, 2000",
+      "answer": "KESTREL",
+      "choices": [
+        "TIGER",
+        "DOLPHIN",
+        "MUSTANG",
+        "KESTREL",
+        "MERLIN"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "JVM stands for:",
@@ -2164,12 +2565,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "LinkedList is a class that is high performance and very easy to use but it has a drawback that you can add new items to the end of an LinkedList but you can't arbitrarily place new items with it.",
@@ -2185,54 +2586,58 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Local final variable must be initializing during declaration.",
       "answer": "True",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Making a member static can access it without object.",
       "answer": "True",
       "choices": [
         "False",
-        "True"
+        "True",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Nested interface are also known as?",
@@ -2252,12 +2657,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "One of the new features of Java 7 is the String values in the Switch Statement.",
@@ -2273,12 +2678,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "One of the OOPs feature that allows us to perform a single action in different ways.",
@@ -2298,12 +2703,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Part of the Java Runtime Environment(JRE) which is used to load Java classes into the Java Virtual Machine dynamically.",
@@ -2312,7 +2717,12 @@
         "Bytecode Verifier",
         "JVM",
         "Classloader",
-        "Security Manager"
+        "Security Manager",
+        "a. Bytecode Verifier",
+        "b. Security Manager",
+        "c. Classloader",
+        "d. JVM",
+        "c. Classloader Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2320,15 +2730,21 @@
         "JVM",
         "Security Manager"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Classloader Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "Phyton 3 programming language was released in 2009.",
@@ -2344,12 +2760,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Programming is the process of giving directions to a computer and this Program has instructions called statements.",
@@ -2365,12 +2781,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Programming language source code can be bolded or underlined or italicized or justified.",
@@ -2386,12 +2802,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Programming Languages are just bridging the gap between human beings and computer hardware.",
@@ -2407,12 +2823,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Red Head Duck __ __ DUCK",
@@ -2432,12 +2848,28 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "Software-based platforms and [1]-based platforms are the two categories of platforms.",
+      "answer": "Hardware",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Static Initializer is a common thing in java programming wherein you initialize the values of fields in constructor methods.",
@@ -2453,12 +2885,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Static variables are also known as ______________________?",
@@ -2467,7 +2899,11 @@
         "Static Keyword",
         "Class variables",
         "Static block",
-        "Class methods"
+        "Class methods",
+        "a. Class methods",
+        "b. Static block",
+        "c. Static Keyword",
+        "d. Class variables"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2475,15 +2911,15 @@
         "Static block",
         "Class methods"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Sub class is invoked when we create the object of subclass, it by default invokes the default constructor of super class.",
@@ -2503,12 +2939,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The capability of a method to do different things based on the object that it is acting upon. In other words, it allows you define one interface and have multiple implementations.",
@@ -2528,12 +2964,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The class that extends the features of another class is known as _____________?",
@@ -2553,12 +2989,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The class that implements interface must implement all the methods of that interface.",
@@ -2574,12 +3010,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The class whose properties and functionalities are use (inherited) by another class is known as _______________?",
@@ -2599,12 +3035,30 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "The component of the Java platform that runs programs is called the [1].",
+      "answer": "",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Java Virtual Machine (JVM)"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastEvidenceAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The following are the advantages of Inheritance except.",
@@ -2624,12 +3078,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The J2SE 1.2 was released on",
@@ -2638,7 +3092,12 @@
         "December 2000",
         "May 1998",
         "December 1998",
-        "May 2000"
+        "May 2000",
+        "a. May 1998",
+        "b. December 1998",
+        "c. May 2000",
+        "d. December 2000",
+        "b. December 1998 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2646,15 +3105,21 @@
         "May 1998",
         "May 2000"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "December 1998 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The J2SE 1.3 was released on",
@@ -2663,7 +3128,12 @@
         "December 1998",
         "May 2000",
         "December 2000",
-        "May 1998"
+        "May 1998",
+        "a. December 1998",
+        "b. May 2000",
+        "c. December 2000",
+        "d. May 1998",
+        "b. May 2000 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2671,15 +3141,21 @@
         "December 2000",
         "May 1998"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "May 2000 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The J2SE 1.4 was released on",
@@ -2688,7 +3164,12 @@
         "September 2004",
         "February 2000",
         "September 2002",
-        "February 2002"
+        "February 2002",
+        "a. September 2002",
+        "b. September 2004",
+        "c. February 2000",
+        "d. February 2002",
+        "d. February 2002 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2696,15 +3177,21 @@
         "February 2000",
         "September 2002"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "February 2002 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The J2SE 5.0 was released on",
@@ -2713,7 +3200,12 @@
         "September 2004",
         "September 2002",
         "February 2000",
-        "February 2002"
+        "February 2002",
+        "a. February 2002",
+        "b. September 2004",
+        "c. February 2000",
+        "d. September 2002",
+        "b. September 2004 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2721,15 +3213,21 @@
         "February 2000",
         "February 2002"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "September 2004 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The Java Abstract Widget Toolkit (AWT), an older, platform-specific GUI toolkit, is the foundation upon which the [1] library is constructed.",
@@ -2740,12 +3238,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "The Java features, often known as [1], are some exceptional characteristics that significantly contribute to the language's success.",
+      "answer": "Java buzzwords",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Features of Java"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastEvidenceAt": "2026-12-04T04:38:10Z",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The Java reflection API contains classes and methods that allow you to dynamically instantiate and interrogate classes.",
@@ -2761,12 +3278,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The JAVA SE 12 was released on",
@@ -2775,7 +3292,12 @@
         "March 2018",
         "March 2019",
         "September 2019",
-        "September 2018"
+        "September 2018",
+        "a. September 2018",
+        "b. March 2018",
+        "c. September 2019",
+        "d. March 2019",
+        "d. March 2019 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2783,15 +3305,21 @@
         "September 2019",
         "September 2018"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "March 2019 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The JDK 1.0 was released on",
@@ -2800,7 +3328,12 @@
         "January 1996",
         "February 1997",
         "February 1996",
-        "January 1997"
+        "January 1997",
+        "a. February 1996",
+        "b. February 1997",
+        "c. January 1996",
+        "d. January 1997",
+        "c. January 1996 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2808,15 +3341,21 @@
         "February 1996",
         "January 1997"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "January 1996 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The JDK 1.1 was released on",
@@ -2825,7 +3364,12 @@
         "January 1997",
         "February 1997",
         "February 1996",
-        "January 1996"
+        "January 1996",
+        "a. January 1997",
+        "b. January 1996",
+        "c. February 1997",
+        "d. February 1996",
+        "c. February 1997 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2833,15 +3377,21 @@
         "February 1996",
         "January 1996"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "February 1997 Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The name Java originates from a sort of ____________",
@@ -2850,7 +3400,12 @@
         "Expresso Bean",
         "Latte Bean",
         "Mocha Bean",
-        "Cappuccino Bean"
+        "Cappuccino Bean",
+        "a. Cappuccino Bean",
+        "b. Expresso Bean",
+        "c. Mocha Bean",
+        "d. Latte Bean",
+        "b. Expresso Bean Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2858,15 +3413,21 @@
         "Mocha Bean",
         "Cappuccino Bean"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Expresso Bean Community Candidate (Unconfirmed) + Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-04T04:38:10Z"
+        }
+      ]
     },
     {
       "question": "The process by which one class acquires the properties (data members) and functionalities(methods) of another class.",
@@ -2886,12 +3447,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The same method in child class which is already present in the parent class.",
@@ -2911,12 +3472,31 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "The software tool that converts plain text Java files, which are raw java files, into executable class files is called a [1].",
+      "answer": "",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "javac",
+        "Java compiler"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastEvidenceAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The super keyword refers to the ______________, immediately above of the calling class in the hierarchy.",
@@ -2936,12 +3516,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The superclass constructor can be called explicitly using the ____________________ ?",
@@ -2961,12 +3541,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "The variables declared in an interface are public, static & final by default.",
@@ -2982,12 +3562,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "These are variables which have declarations inside methods, constructors or blocks.",
@@ -3007,12 +3587,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "These variables are inside a class however outside any method. They come into existence when the class instantiates.",
@@ -3032,12 +3612,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This act both as an interface that our own iterator classes can implement, as well as the type of the Java collection classes built in iterators.",
@@ -3057,12 +3637,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This are blueprints of an Object Oriented Programming wherein it has a detailed description or definition.",
@@ -3082,12 +3662,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This are information that describes a state of a thing or an object.",
@@ -3107,12 +3687,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This are the set of steps needed to solve a problem.",
@@ -3132,12 +3712,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This are the things that an objects can do.",
@@ -3157,12 +3737,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This are use to store and work with multiple values of the same data type using a single variable name.",
@@ -3182,12 +3762,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This is a well-tested proven approach to solve if an object will be changed by a lot of other objects but you need it to be able to undo the last change.",
@@ -3207,12 +3787,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This is a well-tested proven approach to solve if one of your objects changes and it needs to let several other objects know.",
@@ -3232,12 +3812,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This is the idea of taking attributes and behavior of an object and bundling them together in the same unit or same class and at the same time restrict access to its content.",
@@ -3257,12 +3837,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This is the least restrictive access modifier. Methods and attributes that use the public modifier can be accessed within your current class and by all other classes.",
@@ -3282,12 +3862,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This is the most restrictive and most commonly used access modifier. If you use the this modifier with an attribute or method, it can only be accessed within the same class.",
@@ -3307,12 +3887,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This term refers to automatically do the behavior even if what we're working with could take one of many different form",
@@ -3325,12 +3905,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This term refers to automatically do the correct behavior even if what we're working with could take one of many different form.",
@@ -3350,12 +3930,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This term refers to the focus on the essential qualities of something rather one specific example and it discards the irrelevant or the unimportant.",
@@ -3375,12 +3955,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "This terms refers to the ability to surround something or keep things together and protect its content.",
@@ -3400,12 +3980,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "To what programming Language did Java derives it syntax?",
@@ -3425,12 +4005,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "TreeSet is a collection class that lets you store references to objects and ensures that each reference is only stored once.",
@@ -3446,12 +4026,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "UML stands for:",
@@ -3471,12 +4051,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Use to define the visibility of classes, methods, and attributes.",
@@ -3496,33 +4076,56 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
+    },
+    {
+      "question": "Variables that is constants. This variable cannot be change once it is initialized.",
+      "answer": "Final variable",
+      "choices": [
+        "a. Local variable",
+        "b. Blank final variable",
+        "c. Global variable",
+        "d. Final variable"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-04T04:38:10Z",
+      "source": "Review",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "We can change the value of a final variable.",
       "answer": "False",
       "choices": [
         "True",
-        "False"
+        "False",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "We can instantiate an interface in java.",
@@ -3538,12 +4141,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "What data type will you be using for a True or False examination?",
@@ -3563,12 +4166,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "What data type will you be using for the measurement of ingredients for a spaghetti?",
@@ -3588,12 +4191,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "What is the Scanner class for Java?",
@@ -3613,12 +4216,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "What kind of layout manager arranges the elements in a single row, one after the other?",
@@ -3634,12 +4237,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "What type of requirement is the feature/capabilities of a system?",
@@ -3659,12 +4262,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "When was Java first developed by Sun Microsystems?",
@@ -3684,12 +4287,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following assertions is not a thread characteristic?",
@@ -3708,13 +4311,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 3,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-11-30T04:38:50Z",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following does not belong to the 4 Software Designer who invented the Design Pattern?",
@@ -3734,12 +4337,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following is not a key terms in Object Oriented?",
@@ -3759,12 +4362,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following is NOT a synchronization guideline?",
@@ -3781,12 +4384,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 4,
       "firstSeenAt": "2026-11-30T04:38:50Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following is not a type of Session Bean?",
@@ -3806,12 +4409,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following is not an IDE?",
@@ -3831,12 +4434,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following is not an Integer?",
@@ -3856,12 +4459,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Which of the following is not part of the Main Method?",
@@ -3881,12 +4484,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "Writing a code that is based on a set of state and transition.",
@@ -3906,12 +4509,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     },
     {
       "question": "You can not have abstract method in a concrete class.",
@@ -3927,12 +4530,12 @@
       "wrongAnswerEvidence": false,
       "verified": false,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-02T05:28:39Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-02T05:28:39Z"
+      "lastVerifiedAt": "2026-12-04T04:38:10Z"
     }
   ]
 }

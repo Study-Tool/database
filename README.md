@@ -124,13 +124,13 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `BAMM6301` | BAMM6301 | **59** | Active |
 | `CS6200` | CS6200 | **17** | Active |
 | `CS6201` | CS6201 | **98** | Active |
-| `CS6203` | CS6203 | **168** | Active |
+| `CS6203` | CS6203 | **185** | Active |
 | `CS6204` | Computer Architecture and Organization | **189** | Active |
 | `CS6205` | Automata Theory and Formal Languages | **311** | Active |
 | `CS6206` | Principles of Operating Systems | **189** | Active |
 | `CS6207` | CS6207 | **57** | Active |
 | `CS6209` | Software Engineering 1 | **223** | Active |
-| `CS6301` | Logic Design and Digital Computer Circuits | **283** | Active |
+| `CS6301` | Logic Design and Digital Computer Circuits | **285** | Active |
 | `FILI6201` | FILI6201 | **150** | Active |
 | `FILI6301` | FILI6301 | **222** | Active |
 | `GE6301` | Gender and Society | **0** | Answer sharing disabled (non-reviewable) |
@@ -141,12 +141,12 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `IT6205A` | Information Assurance and Security 1 | **432** | Active |
 | `IT6206` | Information Assurance and Security 2 | **151** | Active |
 | `IT6208` | System Integration and Architecture 1 | **159** | Active |
-| `IT6209` | Introduction to Multimedia | **535** | Active |
-| `IT6224B` | Data Communications and Networking 3 | **553** | Active |
+| `IT6209` | Introduction to Multimedia | **542** | Active |
+| `IT6224B` | Data Communications and Networking 3 | **554** | Active |
 | `IT6310` | Network Security | **223** | Active |
 | `IT6314` | IT6314 | **239** | Active |
 | `IT6322A` | Mobile Application Development | **100** | Active |
-| `ITE6200` | Application Development and Emerging Technology | **696** | Active |
+| `ITE6200` | Application Development and Emerging Technology | **697** | Active |
 | `ITE6201` | Data Structures and Algorithm Analysis | **417** | Active |
 | `ITE6202` | ITE6202 | **556** | Active |
 | `ITE6301` | Technopreneurship | **220** | Active |

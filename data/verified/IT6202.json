@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6202",
   "subjectName": "Data Structures and Algorithms",
-  "updatedAt": "2026-12-03T05:37:12Z",
+  "updatedAt": "2026-12-04T04:38:08Z",
   "totalQuestions": 274,
   "tier": "verified",
   "questions": [
@@ -14,12 +14,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204774/Table2.PNG]] SELECT MAX(NAME) FROM STOCKS;",
@@ -30,12 +30,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204775/Table2.PNG]] SELECT COUNT(PRICE) FROM STOCKS;",
@@ -62,12 +62,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204777/Table2.PNG]] SELECT AVG(NVL(QTY,0)) FROM STOCKS;",
@@ -78,12 +78,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 23,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204778/Table2.PNG]] SELECT COUNT(*) FROM STOCKS;",
@@ -94,12 +94,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204779/Table2.PNG]] SELECT COUNT (AVG(PRICE)) FROM STOCKS GROUP BY WAREHOUSE;",
@@ -110,12 +110,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204780/Table2.PNG]] SELECT SUM(QTY) FROM STOCKS WHERE WAREHOUSE IN (1,5) GROUP BY WAREHOUSE HAVING MAX(WAREHOUSE) >=5;",
@@ -126,12 +126,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204781/Table2.PNG]] SELECT COUNT(DISTINCT QTY) FROM STOCKS;",
@@ -142,12 +142,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204782/Table2.PNG]] SELECT MIN(ID) FROM STOCKS;",
@@ -158,12 +158,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "[Image: [moodle-asset:204838/table1.0.PNG]] Refer to table 1.0, suppose that user insert the following values using the statement below what would be the possible output? INSERT INTO ORGCHART VALUES (11,’YAMBAO,JUN’, NULL, NULL);",
@@ -926,19 +926,22 @@
         "c. Rename",
         "d. Update",
         "a. Alias",
-        "b. Name"
+        "b. Name",
+        "b. Update",
+        "c. Name",
+        "d. Rename"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 25,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "A system used to concatenate one column to another column.",
@@ -1016,12 +1019,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "A type of DML statement that is use to remove existing rows in a table.",
@@ -1180,12 +1183,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 47,
+      "confirmations": 48,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "An alter statement that is used to add new column to the table.",
@@ -1209,7 +1212,8 @@
         "d. MODIFY",
         "a. ADD",
         "b. DROP",
-        "d. DELETE"
+        "d. DELETE",
+        "b. DELETE"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1220,12 +1224,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 38,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "An alter statement that is used to delete an existing column in the table.",
@@ -1259,12 +1263,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "An alter statement that is used to update an existing column datatype or datatype size.",
@@ -1327,12 +1331,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 35,
+      "confirmations": 36,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Are said to exhibit physical data independence if they do not depend on the physical schema.",
@@ -1366,12 +1370,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "lastEvidenceAt": "2026-12-03T05:37:12Z"
     },
     {
@@ -1394,7 +1398,9 @@
         "a. Synonym",
         "a. View",
         "c. Table",
-        "b. Synonym"
+        "b. Synonym",
+        "b. Table",
+        "d. View"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1405,12 +1411,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 38,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on table PARTS as shown below [Image: [moodle-asset:206238/capture.PNG]] Which of the following is the correct report that will list only the column DESCRIPTION, PARTNUM, CLASS, and PRICE of all PART whose CLASS is equal to HW.Mark 1.00 out of 1.00",
@@ -1665,19 +1671,21 @@
         "d. 500",
         "a. 563.39",
         "b. 500",
-        "c. 563.3"
+        "c. 563.3",
+        "c. 563",
+        "d. 563.39"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204929/employees_table.JPG]] Based on the given SELECT statement below what would be the possible output? SELECT FIRSTNAME, SALARY, LPAD(SALARY * 0.10 + SALARY – 100, 8, ‘$’) AS BONUS FROM EMPLOYEES WHERE DEPARTMENT_ID NOT IN (10, 110, 50 AND SALARY=17000;",
@@ -1699,12 +1707,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204930/employees_table.JPG]] Based on the given SELECT statement below what would be the possible output? SELECT LASTNAME,SALARY, RPAD(SALARY,4,’@’) FROM EMPLOYEES WHERE SALARY BETWEEN 4000 AND 9000 LASTNAME LIKE ‘%S’;",
@@ -1717,19 +1725,22 @@
         "e. MOURGOS 5800 5800",
         "a. RAJS 3500 3500DAVIES 3100 3100MATOS 2600 2600VARGAS 2500 2500HIGGINS 12000 12000",
         "c. MOURGOS 5800 5800",
-        "e. MOURGOS 5800 5800@@@@"
+        "e. MOURGOS 5800 5800@@@@",
+        "a. MOURGOS 5800 5800DAVIES 3100 3100",
+        "b. MOURGOS 5800 5800",
+        "d. MOURGOS 5800 5800@@@@RAJS 3500 3500@@@@DAVIES 3100 3100@@@@MATOS 2600 2600@@@@VARGAS 2500 2500@@@@HIGGINS 12000 12000@@@"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 6,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204931/employees_table.JPG]] Based on the given SELECT statement below what would be the possible output? SELECT LOWER(LASTNAME||’with a salary of’||SALARY) as Record, LENGTH(LASTNAME) as Lname FROM EMPLOYEES WHERE MANAGER_ID IS NULL OR SALARY IS NULL;",
@@ -1740,7 +1751,9 @@
         "c. KING WITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6",
         "d. KINGWITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6",
         "a. KINGWITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6",
-        "b. KING WITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6"
+        "b. KING WITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6",
+        "c. KINGWITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6",
+        "d. KING WITH A SALARY OF 24000 4HUNOLDWITH A SALARY OF 2400 6"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1749,12 +1762,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "lastEvidenceAt": "2026-12-03T05:37:12Z"
     },
     {
@@ -1793,19 +1806,21 @@
         "a. ZLOYEY TRINA 80 200",
         "b. MOURGOS MOURGOS 50 100",
         "c. RAJS RAJS 50 124",
-        "d. ZLOTKEY ZLOTKEY 80 100"
+        "d. ZLOTKEY ZLOTKEY 80 100",
+        "a. ZLOTKEY ZLOTKEY 80 100",
+        "d. ZLOYEY TRINA 80 200"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204934/employees_table.JPG]] Based on the given SELECT statement below what would be the possible output? SELECT MOD(SALARY,10) AS “EXCESS SALARY” FROM EMPLOYEES WHERE SALARY < 5000;",
@@ -1820,19 +1835,20 @@
         "c. 000000",
         "d. 00000",
         "b. 00000",
-        "c. 33333"
+        "c. 33333",
+        "d. 000000"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204935/employees_table.JPG]] Based on the given SELECT statement below what would be the possible output? SELECT TRUNC(563.396,2)FROM DUAL;",
@@ -1845,19 +1861,22 @@
         "a. 563.39",
         "b. 563.3",
         "c. 563",
-        "a. 563.3"
+        "a. 563.3",
+        "b. 563",
+        "c. 500",
+        "d. 563.39"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204936/employees_table.JPG]] Based on the given SELECT statement below what would be the possible output? SELECT TRUNC(563.396,1)FROM DUAL;",
@@ -1872,19 +1891,20 @@
         "c. 500",
         "d. 563.3",
         "c. 563",
-        "d. 563.39"
+        "d. 563.39",
+        "b. 563"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-03T05:37:12Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204937/v.png]] What query should be used in order to display the employees lastname concatenated with firstname and with a ‘, (comma)’ in between. A rename on the concatenated column as Complete Name. Note all values in Complete Name column should be in lowercase plus display the length of employees lastname for all employees whose lastname starts with letter M sort the lastname in its default order.",
@@ -1902,19 +1922,21 @@
         "d. SELECT LOWER(LASTNAME,FIRSTNAME) AS COMPLETE NAME, LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE 'M%';",
         "a. SELECT LOWER(LASTNAME||','||FIRSTNAME) AS \"COMPLETE NAME\", LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE 'M%';",
         "d. SELECT LOWER(LASTNAME||','||FIRSTNAME) AS COMPLETE NAME, LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE '%M';",
-        "b. SELECT LOWER(LASTNAME||','||FIRSTNAME) AS COMPLETE NAME, LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE '%M';"
+        "b. SELECT LOWER(LASTNAME||','||FIRSTNAME) AS COMPLETE NAME, LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE '%M';",
+        "b. SELECT LOWER(LASTNAME,FIRSTNAME) AS COMPLETE NAME, LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE 'M%';",
+        "c. SELECT LOWER(LASTNAME||','||FIRSTNAME) AS \"COMPLETE NAME\", LENGTH(LASTNAME) FROM EMPLOYEES WHERE LASTNAME LIKE 'M%';"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204938/v.png]] What query should be used in order todisplay the Firstname concatenated to employees original salary plus concatenate again a new column salary that multiplies the original salary into three. Rename the column as Dream Salaries.Note sort the salary in descending order.",
@@ -1934,19 +1956,20 @@
         "c. SELECT (FIRSTNAME||' EARNS '|| SALARY || 'MONTHLY BUT WANTS' || SALARY * 3) AS \"DREAM SALARIES\" FROM EMPLOYEES ORDER BY SALARY DESC;",
         "d. SELECT (FIRSTNAME||' EARNS '|| SALARY || 'MONTHLY BUT WANTS' || SALARY * 3) AS \"DREAM SALARIES\" FROM EMPLOYEES ORDER BY SALARY;",
         "c. SELECT (FIRSTNAME||' EARNS MONTHLY BUT WANTS' || SALARY * 3) AS \"DREAM SALARIES\" FROM EMPLOYEES ORDER BY SALARY;",
-        "a. SELECT (FIRSTNAME||' EARNS '|| SALARY || 'MONTHLY BUT WANTS' || SALARY * 3) AS \"DREAM SALARIES\" FROM EMPLOYEES ORDER BY SALARY;"
+        "a. SELECT (FIRSTNAME||' EARNS '|| SALARY || 'MONTHLY BUT WANTS' || SALARY * 3) AS \"DREAM SALARIES\" FROM EMPLOYEES ORDER BY SALARY;",
+        "b. SELECT (FIRSTNAME||' EARNS MONTHLY BUT WANTS' || SALARY * 3) AS \"DREAM SALARIES\" FROM EMPLOYEES ORDER BY SALARY DESC;"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204939/v.png]] What query should be used in order to display the lastname and salary of all employees whose department_id = 60 or job_id like ‘_T%’. Format the salary to be 15 character long, left padded with ‘$’ as special character. Label the column Salary.",
@@ -1965,19 +1988,21 @@
         "c. SELECT LASTNAME, LPAD(SALARY,15,'$') AS SALARY FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE '_T';",
         "c. SELECT LASTNAME, RPAD(SALARY,15,'$') AS SALARY FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE '_T';",
         "d. SELECT LASTNAME, LPAD(SALARY,15,'$') AS SALARY FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE 'T';",
-        "b. SELECT LASTNAME, LPAD(SALARY,15,'$') AS SALARY FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE '_T';"
+        "b. SELECT LASTNAME, LPAD(SALARY,15,'$') AS SALARY FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE '_T';",
+        "a. SELECT LASTNAME, RPAD(SALARY,15,'$') AS SALARY FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE '_T';",
+        "d. SELECT LASTNAME, LPAD(SALARY,15,'$') FROM EMPLOYEES WHERE DEPARTMENT_ID = 60 OR JOB_ID LIKE '_T';"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204940/v.png]] What query should be used in order to display the employees lastname concatenated to salary. Format the salary column to 6 character long left padded with ‘*’ as special character for all employees whose manager_id is null or salary between 4000 and 6000 Rename the column as employees and their Salaries",
@@ -1994,19 +2019,20 @@
         "d. SELECT (FIRSTNAME||RPAD(SALARY,6,'*')) AS \"EMPLOYEES AND THEIR SALARIES\" FROM EMPLOYEES WHERE MANAGER_ID = NULL OR SALARY BETWEEN 4000 AND 6000;",
         "b. SELECT (FIRSTNAME||RPAD(SALARY,6,'*')) AS \"EMPLOYEES AND THEIR SALARIES\" FROM EMPLOYEES WHERE MANAGER_ID IS NULL OR SALARY BETWEEN 4000 OR 6000;",
         "a. SELECT (FIRSTNAME||RPAD(SALARY,6,'*')) AS \"EMPLOYEES AND THEIR SALARIES\" FROM EMPLOYEES WHERE MANAGER_ID IS NULL OR SALARY BETWEEN 4000 AND 6000;",
-        "d. SELECT (FIRSTNAME||(SALARY,6,'*')) AS \"EMPLOYEES AND THEIR SALARIES\" FROM EMPLOYEES WHERE MANAGER_ID IS NULL OR SALARY BETWEEN 4000 AND 6000;"
+        "d. SELECT (FIRSTNAME||(SALARY,6,'*')) AS \"EMPLOYEES AND THEIR SALARIES\" FROM EMPLOYEES WHERE MANAGER_ID IS NULL OR SALARY BETWEEN 4000 AND 6000;",
+        "a. SELECT (FIRSTNAME||RPAD(SALARY,6,'*')) AS \"EMPLOYEES AND THEIR SALARIES\" FROM EMPLOYEES WHERE MANAGER_ID = NULL OR SALARY BETWEEN 4000 AND 6000;"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204941/v.png]] What query should be used in order todisplay the firstname in capitalized format rename the column as pangalan whose job_id is equal to ‘SA_REP’.",
@@ -2024,19 +2050,21 @@
         "d. SELECT UPPER(FIRSTNAME) PANGALAN FROM EMPLOYEES WHERE JOB_ID = 'SA_REP';",
         "b. SELECT FIRSTNAME AS PANGALAN FROM EMPLOYEES WHERE JOB_ID = 'SA_REP';",
         "c. SELECT UPPER(FIRSTNAME) PANGALAN FROM EMPLOYEES WHERE JOB_ID = 'SA_REP';",
-        "d. SELECT UPPER(FIRSTNAME) AS PANGALAN FROM EMPLOYEES WHERE JOB_ID IS 'SA_REP';"
+        "d. SELECT UPPER(FIRSTNAME) AS PANGALAN FROM EMPLOYEES WHERE JOB_ID IS 'SA_REP';",
+        "a. SELECT UPPER(FIRSTNAME) AS PANGALAN FROM EMPLOYEES WHERE JOB_ID = 'SA_REP';",
+        "c. SELECT UPPER(FIRSTNAME) AS PANGALAN FROM EMPLOYEES WHERE JOB_ID IS 'SA_REP';"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204942/v.png]] What query should be used in order todisplay the firstname and length of firstname rename the column length of firstname as Number of Character of all employees whose salary is between 4400 and 8300",
@@ -2054,19 +2082,20 @@
         "a. SELECT FIRSTNAME, LENGTH(FIRSTNAME) AS \"NUMBER OF CHARACTER\" FROM EMPLOYEES WHERE SALARY BETWEEN 8300 AND 4400;",
         "b. SELECT FIRSTNAME, LENGTH(FIRSTNAME) AS NUMBER OF CHARACTER FROM EMPLOYEES WHERE SALARY BETWEEN 4400 AND 8300;",
         "c. SELECT FIRSTNAME, INSTR(FIRSTNAME) AS \"NUMBER OF CHARACTER\" FROM EMPLOYEES WHERE SALARY BETWEEN 4400 AND 8300;",
-        "d. SELECT FIRSTNAME, LENGTH(FIRSTNAME) AS NUMBER OF CHARACTER FROM EMPLOYEES WHERE SALARY BETWEEN 4400 AND 8300;"
+        "d. SELECT FIRSTNAME, LENGTH(FIRSTNAME) AS NUMBER OF CHARACTER FROM EMPLOYEES WHERE SALARY BETWEEN 4400 AND 8300;",
+        "b. SELECT FIRSTNAME, INSTR(FIRSTNAME) AS \"NUMBER OF CHARACTER\" FROM EMPLOYEES WHERE SALARY BETWEEN 4400 AND 8300;"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 18,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204943/v.png]] What query should be used in order to display the firstname concatenated to salary with additional column salary that provides a computation of salary * 2. Rename the column as Increase of all employees whose lastname ends with N.",
@@ -2094,12 +2123,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204944/v.png]] What query should be used in order to display the salary leftpadded with 15 character long and ‘$’ as special character and another column salary right padded with 10 character long with ‘@’ as special character used of all employees in 201, 176 and 144.",
@@ -2126,12 +2155,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 18,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204945/v.png]] What query should be used in order toget theSUBSTR function that returns the job_id = ‘REP’.",
@@ -2158,12 +2187,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 18,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:204946/v.png]] What query should be used in order todisplay a report that trim the letter ‘A’ from lastname of all employees whose department_id between 60 and 90.",
@@ -2189,12 +2218,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below. Table 1.0 EMPLOYEES [Image: [moodle-asset:206297/v.png]] Which of the following is the correct query that displays the minimum lastname?",
@@ -3178,12 +3207,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Extracts a string of determined length.",
@@ -3220,12 +3249,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 56,
+      "confirmations": 58,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SUBSTR Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4321,12 +4350,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 45,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Dual Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4473,12 +4502,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "It is design to manage large bodies of information.",
@@ -4596,12 +4625,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 56,
+      "confirmations": 58,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Number function Web Study Guide (AMAUOED, Unconfirmed)",
@@ -4667,12 +4696,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 48,
+      "confirmations": 49,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.A type of function returns one result per group of row",
@@ -4689,13 +4718,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-12-03T05:37:12Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.A type of function returns one result per row.",
@@ -4710,13 +4739,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 12,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-12-02T05:28:41Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.A type of function that accept numeric input and return numeric values",
@@ -4729,13 +4758,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 23,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-12-02T05:28:41Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.A type of function that accepts character input and can return both character and number values.",
@@ -4748,13 +4777,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-12-02T05:28:41Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.A type of function that helps how to group rows in a table into smaller sets and how to specify search criteria for groups of rows.",
@@ -4765,12 +4794,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.It combines the results of two or more component queries into one result.",
@@ -4787,13 +4816,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 9,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-12-03T05:37:12Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.This query returns rows from both queries including all duplications",
@@ -4804,12 +4833,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 28,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.This query returns rows in the first query that are not present in the second query.",
@@ -4820,12 +4849,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 28,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.This query returns rows that are common to both queries.",
@@ -4841,13 +4870,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 12,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "lastEvidenceAt": "2026-12-03T05:37:12Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Provide the best answer for the following statement.This query returns the rows from both queries after eliminating duplications.",
@@ -4858,12 +4887,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 29,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE NAME LIKE =E2=80=98%A';",
@@ -5247,7 +5276,8 @@
         "d. ALTER TABLE STUDENTS ADD COLUMN CITY CHAR(10);",
         "a. ALTER TABLE STUDENTS ADD CITY CHAR(10);",
         "b. ALTER TABLE STUDENTS ADD COLUMN CITY CHAR(10);",
-        "d. ALTER TABLE STUDENTS ADD CITY VARCHAR(10);"
+        "d. ALTER TABLE STUDENTS ADD CITY VARCHAR(10);",
+        "d. ALTER TABLE STUDENTS ADD COLUMN CITY VARCHAR(10);"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -5394,6 +5424,10 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
           "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-04T04:38:08Z"
         }
       ]
     },
@@ -5594,6 +5628,10 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
           "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-04T04:38:08Z"
         }
       ]
     },
@@ -5987,6 +6025,10 @@
         {
           "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
           "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-04T04:38:08Z"
         }
       ]
     },
@@ -6152,7 +6194,8 @@
         "c. DELETE",
         "a. ALTER",
         "c. UPDATE",
-        "d. INSERT"
+        "d. INSERT",
+        "b. UPDATE"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -6163,12 +6206,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 48,
+      "confirmations": 49,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER Web Study Guide (AMAUOED, Unconfirmed)",
@@ -6469,12 +6512,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 23,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "This character is used to override the default precedence or to clarify the statement.",
@@ -6779,12 +6822,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 33,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "This is a characteristic of database that includes also the protection of the database from unauthorized access confidentiality and unauthorized changes.",
@@ -6815,12 +6858,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 30,
+      "confirmations": 31,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "This is formed by one or more than one attributes.",
@@ -6908,12 +6951,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 45,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Character function Web Study Guide (AMAUOED, Unconfirmed)",
@@ -7021,12 +7064,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 44,
+      "confirmations": 46,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
@@ -7093,12 +7136,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 46,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Multiple row Web Study Guide (AMAUOED, Unconfirmed)",
@@ -7165,12 +7208,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 56,
+      "confirmations": 57,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Single row Web Study Guide (AMAUOED, Unconfirmed)",
@@ -7352,12 +7395,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 44,
+      "confirmations": 46,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "INITCAT Web Study Guide (AMAUOED, Unconfirmed)",
@@ -7670,12 +7713,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 59,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Trim Web Study Guide (AMAUOED, Unconfirmed)",
@@ -7775,16 +7818,73 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
+      "confirmations": 21,
+      "firstSeenAt": "2026-12-02T05:28:41Z",
+      "source": "review_screen",
+      "originType": "exam",
+      "originLabel": "Final Exam",
+      "lastEvidenceAt": "2026-12-02T05:28:41Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
+    },
+    {
+      "question": "True/False. Database is the term generally used to describe what was done by large mainframe computers from the late 1940's until the early 1980's.",
+      "answer": "False",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 23,
+      "firstSeenAt": "2026-12-02T05:28:41Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
+      "lastEvidenceAt": "2026-12-03T05:37:12Z"
+    },
+    {
+      "question": "True/False. Database Management System is a collection of interrelated data and a set of programs to access those data.",
+      "answer": "True",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 30,
+      "firstSeenAt": "2026-12-02T05:28:41Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
+      "lastEvidenceAt": "2026-12-03T05:37:12Z"
+    },
+    {
+      "question": "True/False. Security is one of the characteristic of database that includes also the protection of the database from unauthorized access confidentiality and unauthorized changes.",
+      "answer": "False",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
       "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
       "lastEvidenceAt": "2026-12-02T05:28:41Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
-      "question": "True/False. Database is the term generally used to describe what was done by large mainframe computers from the late 1940's until the early 1980's.",
+      "question": "True/False. Table is known as the collection of data that contains information relevant to an enterprise.",
       "answer": "False",
       "choices": [],
       "questionType": "shortanswer",
@@ -7799,64 +7899,7 @@
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
-      "lastEvidenceAt": "2026-12-03T05:37:12Z"
-    },
-    {
-      "question": "True/False. Database Management System is a collection of interrelated data and a set of programs to access those data.",
-      "answer": "True",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [
-        "False"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 29,
-      "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "review_screen",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
-      "lastEvidenceAt": "2026-12-03T05:37:12Z"
-    },
-    {
-      "question": "True/False. Security is one of the characteristic of database that includes also the protection of the database from unauthorized access confidentiality and unauthorized changes.",
-      "answer": "False",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [
-        "True"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 17,
-      "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "review_screen",
-      "originType": "exam",
-      "originLabel": "Final Exam",
-      "lastEvidenceAt": "2026-12-02T05:28:41Z",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
-    },
-    {
-      "question": "True/False. Table is known as the collection of data that contains information relevant to an enterprise.",
-      "answer": "False",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [
-        "True"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 20,
-      "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "review_screen",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "lastEvidenceAt": "2026-12-03T05:37:12Z"
     },
     {
@@ -7920,12 +7963,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 46,
+      "confirmations": 48,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following datatype is not being used in oracle?",
@@ -8003,12 +8046,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 42,
+      "confirmations": 44,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Database instance Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8067,7 +8110,8 @@
         "a. Concat",
         "c. Logical condition",
         "d. Alias",
-        "b. Concat"
+        "b. Concat",
+        "c. Specific Column"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -8078,12 +8122,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Logical condition Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8150,12 +8194,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 45,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Data Processing Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8226,12 +8270,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 53,
+      "confirmations": 55,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "LIKE Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8336,12 +8380,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 40,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following is not part of DDL statement?",
@@ -8378,12 +8422,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 43,
+      "confirmations": 45,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "DELETE Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8450,12 +8494,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 44,
+      "confirmations": 46,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Data integrity Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8526,12 +8570,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 47,
+      "confirmations": 49,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "CREATE table Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8601,12 +8645,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 42,
+      "confirmations": 44,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Semi-Computerized Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8683,7 +8727,8 @@
         "c. SAVEPOINT",
         "d. ROLLBACK",
         "a. ROLLBACK",
-        "c. COMMIT"
+        "c. COMMIT",
+        "c. CREATE"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -8694,12 +8739,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 34,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following is not the correct example of entity?",
@@ -8736,12 +8781,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 46,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Phone_no Web Study Guide (AMAUOED, Unconfirmed)",
@@ -8811,12 +8856,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following is not true about writing SQL statements?",
@@ -9230,12 +9275,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 31,
+      "confirmations": 32,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following is the correct example of adding a new column ADDRESS datatypevarchar size 20 to EMPLOYEES table?",
@@ -9272,12 +9317,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 46,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER TABLE EMPLOYEESADD ADDRESS VARCHAR(20);",
@@ -9516,7 +9561,9 @@
         "a. DELETE FROM STUDENTS WHERE COURSE = ‘NULL’;",
         "c. DELETE FROM STUDENTS WHERE COURSE IS NULL;",
         "d. DELETE * FROM STUDENTS WHERE COURSE IS NULL;",
-        "b. DELETE FROM STUDENTS WHERE COURSE IS NULL;"
+        "b. DELETE FROM STUDENTS WHERE COURSE IS NULL;",
+        "a. DELETE * FROM STUDENTS WHERE COURSE IS NULL;",
+        "c. DELETE FROM STUDENTS WHERE COURSE IS =NULL;"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -9527,12 +9574,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 42,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "DELETE FROM STUDENTSWHERE COURSE IS NULL;",
@@ -9876,7 +9923,8 @@
         "a. INSERT INTO STUDENTSVALUES('1','DELA CRUZ','JUANITO','BSIT');",
         "d. INSERT INTO STUDENTS VALUES(1,'DELA CRUZ','JUANITO','BSIT');",
         "b. INSERT INTO STUDENTS VALUES(1,DELA CRUZ,JUANITO,BSIT);",
-        "c. INSERT INTO STUDENTS (1,'DELA CRUZ','JUANITO','BSIT');"
+        "c. INSERT INTO STUDENTS (1,'DELA CRUZ','JUANITO','BSIT');",
+        "c. INSERT INTO STUDENTS VALUES(1,'DELA CRUZ','JUANITO','BSIT');"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -9887,12 +9935,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 26,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "alternateAnswers": [
         {
           "answer": "INSERT INTO STUDENTS VALUES(1,'DELA CRUZ','JUANITO','BSIT'); Web Study Guide (AMAUOED, Unconfirmed)",
@@ -10094,12 +10142,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 46,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER TABLE EMPLOYEESMODIFY LASTNAME VARCHAR(20);",
@@ -10180,12 +10228,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 47,
+      "confirmations": 48,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER TABLE EMPLOYEESDROP COLUMN FIRSTNAME;",
@@ -10268,12 +10316,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 47,
+      "confirmations": 48,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER TABLE EMPLOYEESDROP COLUMN SALARY;",
@@ -10423,12 +10471,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 33,
+      "confirmations": 34,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z",
+      "lastVerifiedAt": "2026-12-04T04:38:08Z",
       "alternateAnswers": [
         {
           "answer": "TRUNCATE TABLE EMPLOYEES; Web Study Guide (AMAUOED, Unconfirmed)",
@@ -10496,12 +10544,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 34,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following is the correct example of updating the LASTNAME to =E2=80=98REYES' of all students from STUDENTS table whose STUD_ID is equal to 01020564?",
@@ -10659,12 +10707,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 34,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-03T05:37:12Z"
+      "lastVerifiedAt": "2026-12-04T04:38:08Z"
     },
     {
       "question": "Which of the following query is correct which will display the same output as shown below?",
