@@ -137,7 +137,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `HMS6301` | HMS6301 | **10** | Active |
 | `IT6200` | IT6200 | **444** | Active |
 | `IT6201B` | Data Structures and Algorithm Analysis | **534** | Active |
-| `IT6202` | Data Structures and Algorithms | **278** | Active |
+| `IT6202` | Data Structures and Algorithms | **279** | Active |
 | `IT6205A` | Information Assurance and Security 1 | **432** | Active |
 | `IT6206` | Information Assurance and Security 2 | **151** | Active |
 | `IT6208` | System Integration and Architecture 1 | **159** | Active |
@@ -146,7 +146,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `IT6310` | Network Security | **223** | Active |
 | `IT6314` | IT6314 | **239** | Active |
 | `IT6322A` | Mobile Application Development | **100** | Active |
-| `ITE6200` | Application Development and Emerging Technology | **697** | Active |
+| `ITE6200` | Application Development and Emerging Technology | **699** | Active |
 | `ITE6201` | Data Structures and Algorithm Analysis | **417** | Active |
 | `ITE6202` | ITE6202 | **556** | Active |
 | `ITE6301` | Technopreneurship | **220** | Active |

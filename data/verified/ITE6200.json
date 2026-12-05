@@ -1,8 +1,8 @@
 {
   "subjectCode": "ITE6200",
   "subjectName": "Application Development and Emerging Technology",
-  "updatedAt": "2026-12-04T04:38:09Z",
-  "totalQuestions": 682,
+  "updatedAt": "2026-12-05T04:24:38Z",
+  "totalQuestions": 684,
   "tier": "verified",
   "questions": [
     {
@@ -72,6 +72,10 @@
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-03T05:37:09Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-05T04:24:38Z"
         }
       ]
     },
@@ -105,9 +109,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 56,
+      "confirmations": 58,
       "firstSeenAt": "2026-10-04T05:45:03Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -143,10 +147,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 40,
       "firstSeenAt": "2026-10-04T06:12:31Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -197,6 +201,10 @@
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-03T05:37:09Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-05T04:24:38Z"
         }
       ]
     },
@@ -281,12 +289,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "____________________ the plugin. We can do this by adding a script attached to an event handler",
@@ -308,12 +316,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "_________________________ justifies that GBV are main cause of international homicides and the record was set from Nepal and Bangladesh.",
@@ -347,10 +355,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 37,
       "firstSeenAt": "2026-10-02T22:25:24Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -374,12 +382,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "A cart library method that displays the total number of items in the cart.",
@@ -2438,16 +2446,22 @@
         "c. Local",
         "a. Worldwide",
         "c. International",
-        "d. Global"
+        "d. Global",
+        "a. Local",
+        "b. International",
+        "c. Global",
+        "d. Worldwide",
+        "a. International",
+        "b. Global"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 39,
       "firstSeenAt": "2026-10-03T13:22:42Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Grades-Harvester",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2460,16 +2474,19 @@
         "c. Local",
         "d. House",
         "a. Local",
-        "c. Global"
+        "c. Global",
+        "a. House",
+        "b. Global",
+        "d. Inside"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 39,
       "firstSeenAt": "2026-10-02T22:24:01Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Google Gemini AI",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2524,19 +2541,23 @@
         "a. Forms",
         "b. Load",
         "c. Options",
-        "d. Images"
+        "d. Images",
+        "a. Images",
+        "b. Options",
+        "c. Forms",
+        "d. Load"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 31,
+      "confirmations": 32,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "A website layout based on a fluid grid, allowing the site to have hundreds of dynamically generated states with mostly minor differences based on browser window size.",
@@ -2745,10 +2766,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 39,
       "firstSeenAt": "2026-10-04T06:19:17Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2783,10 +2804,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 37,
       "firstSeenAt": "2026-10-04T06:12:31Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -3370,10 +3391,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 39,
       "firstSeenAt": "2026-10-02T22:18:38Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -3507,15 +3528,18 @@
         "c. Content",
         "d. Selection",
         "a. Content",
-        "c. Textarea"
+        "c. Textarea",
+        "a. Selection",
+        "b. Textarea",
+        "d. Paragraph"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 35,
+      "confirmations": 36,
       "firstSeenAt": "2026-10-02T22:27:54Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -3752,16 +3776,16 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 40,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "CI function code to load a Model class.",
-      "answer": "",
+      "answer": "$this->load-",
       "choices": [
         "a. $this- b. $this->load- c. $this->load d. $this->load-",
         "b. $this->load-",
@@ -3770,21 +3794,21 @@
         "a. $this->load-",
         "b. $this->load",
         "c. $this->load-",
-        "d. $this-"
+        "d. $this-",
+        "c. $this- d. $this->load",
+        "d. $this->load"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [
-        "$this->load-"
-      ],
+      "wrongAnswers": [],
       "wrongAnswerEvidence": true,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 1,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "moodle_review_elimination",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "lastEvidenceAt": "2026-12-04T04:38:09Z"
     },
     {
@@ -3821,19 +3845,22 @@
         "a. valid_errors()",
         "b. validation_errors()",
         "c. validation_error()",
-        "d. ValidationErrors_()"
+        "d. ValidationErrors_()",
+        "a. validation_error()",
+        "b. valid_errors()",
+        "c. validation_errors()"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 31,
+      "confirmations": 32,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "CI method or code to load the form validation library.",
@@ -3858,15 +3885,17 @@
         "a. $load->library('form_validation')",
         "b. $this->load->library('form_validation')",
         "c. \"library\"",
-        "e. $this->load('library_form_validation')"
+        "e. $this->load('library_form_validation')",
+        "d. $this->load('library_form_validation')",
+        "e. $this->load"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 41,
       "firstSeenAt": "2026-10-03T13:22:42Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -3907,19 +3936,22 @@
         "a. $this->form_validation->set_message()",
         "b. $this->form_validation->error_message()",
         "c. $this->form_validation->set_error()",
-        "d. $this->form_validation->error_()"
+        "d. $this->form_validation->error_()",
+        "a. $this->form_validation->error_()",
+        "c. $this->form_validation->set_message()",
+        "d. $this->form_validation->set_error()"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 33,
+      "confirmations": 34,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "CI uses Model-Viewable-Controller architecture",
@@ -4232,12 +4264,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "CRUD is an architectural style for giving guidelines between PC systems from the web, making it simpler for systems to interact with one another.",
@@ -4311,9 +4343,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 43,
+      "confirmations": 44,
       "firstSeenAt": "2026-10-02T22:25:24Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -4330,10 +4362,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 58,
       "firstSeenAt": "2026-10-04T05:35:07Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -4368,10 +4400,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 38,
       "firstSeenAt": "2026-10-04T06:19:17Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -4418,10 +4450,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 23,
       "firstSeenAt": "2026-10-02T22:25:24Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
       "wrongAnswerEvidence": true,
@@ -4605,15 +4637,19 @@
         "d. PHP choose",
         "a. HTML select",
         "b. PHP choose",
-        "d. HTML options"
+        "d. HTML options",
+        "a. PHP select",
+        "b. HTML options",
+        "c. PHP choose",
+        "d. HTML select"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 38,
       "firstSeenAt": "2026-10-02T22:25:42Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -5627,12 +5663,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Batch-Course-Harvester",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "5.2.0",
@@ -5657,12 +5693,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 30,
+      "confirmations": 32,
       "firstSeenAt": "2026-12-02T05:28:44Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided. [____] Version of PHP that introduces the use of superglobals.",
@@ -5705,12 +5741,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 25,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided. [____] What year did PHP began its development?",
@@ -5721,12 +5757,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 29,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-02T05:28:44Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided. [____] Who is the inventor of PHP?",
@@ -6285,6 +6321,22 @@
       "originLabel": "Exam"
     },
     {
+      "question": "IDENTIFICATION: [____] A grid layout that adapts or resize columns depending on the device screen size.",
+      "answer": "fluid",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
+    },
+    {
       "question": "IDENTIFICATION: [____] A grid layout that is used for static website designs because it has fixed/distributed column sizes.",
       "answer": "fixed",
       "choices": [],
@@ -6309,16 +6361,32 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 9,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] A materializeCSS class that provides a 70% space of the browser's full width and allows you to center the content horizontally.",
       "answer": "container",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 11,
+      "firstSeenAt": "2026-12-03T05:37:09Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
+    },
+    {
+      "question": "IDENTIFICATION: [____] A structure made up of series of intersecting straight (vertical, horizontal and angular) or curved guide lines used to structure content.",
+      "answer": "grid",
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [],
@@ -6330,23 +6398,7 @@
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
-    },
-    {
-      "question": "IDENTIFICATION: [____] A structure made up of series of intersecting straight (vertical, horizontal and angular) or curved guide lines used to structure content.",
-      "answer": "grid",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 8,
-      "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] An input required to verify the user's record existence in order to reset his/her password.",
@@ -6389,12 +6441,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 30,
+      "confirmations": 32,
       "firstSeenAt": "2026-12-02T05:28:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] It is the horizontal dimension of the grid system that separate page contents line after line.",
@@ -6405,12 +6457,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 10,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] It is the vertical dimension of the grid system that hold the actual page contents and is limited into 12s per line.",
@@ -6437,12 +6489,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 6,
       "firstSeenAt": "2026-12-03T05:37:09Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] MaterializeCSS class prefix for mobile devices.",
@@ -6453,12 +6505,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 8,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] MaterializeCSS class prefix for tablet devices.",
@@ -6485,12 +6537,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 35,
+      "confirmations": 36,
       "firstSeenAt": "2026-12-02T05:28:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
+    },
+    {
+      "question": "IDENTIFICATION: [____] Method that accepts recipients that are not visible to the other recipients",
+      "answer": "Bcc()",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] Method that accepts the email's body or content",
@@ -6501,32 +6569,16 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] Method that accepts the email's title or heading text",
       "answer": "Subjec()",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 33,
-      "firstSeenAt": "2026-12-02T05:28:44Z",
-      "source": "review_screen",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
-    },
-    {
-      "question": "IDENTIFICATION: [____] Method that accepts the recipient's email address",
-      "answer": "To()",
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [],
@@ -6538,7 +6590,23 @@
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
+    },
+    {
+      "question": "IDENTIFICATION: [____] Method that accepts the recipient's email address",
+      "answer": "To()",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 35,
+      "firstSeenAt": "2026-12-02T05:28:44Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] Method that accepts the sender's email address",
@@ -6565,12 +6633,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] simply a new method that we use to extend jQuery's prototype object",
@@ -6581,48 +6649,16 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-03T05:37:09Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] This command is used creates a sliding up transition within a given time on a selected element",
       "answer": "slideUp()",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 6,
-      "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
-    },
-    {
-      "question": "IDENTIFICATION: [____] This command is used to create a sliding down transition within a given time on a selected element",
-      "answer": "slideDown()",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 10,
-      "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "review_screen",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
-    },
-    {
-      "question": "IDENTIFICATION: [____] This command is used to create a sliding to the left transition within a given time on a selected element",
-      "answer": "slideLeft()",
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [],
@@ -6634,7 +6670,39 @@
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
+    },
+    {
+      "question": "IDENTIFICATION: [____] This command is used to create a sliding down transition within a given time on a selected element",
+      "answer": "slideDown()",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 11,
+      "firstSeenAt": "2026-12-03T05:37:09Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
+    },
+    {
+      "question": "IDENTIFICATION: [____] This command is used to create a sliding to the left transition within a given time on a selected element",
+      "answer": "slideLeft()",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-03T05:37:09Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] This command is used to get or set values from and to a non-input element like divs.",
@@ -6661,12 +6729,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 7,
+      "confirmations": 9,
       "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] This command is used to produce a fading out effect within a given time on a selected element",
@@ -6677,12 +6745,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-12-03T05:37:09Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] This command is used to show selected element(s)",
@@ -6693,12 +6761,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 9,
       "firstSeenAt": "2026-12-03T05:37:09Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: [____] This command is used to toggle, switch or alternate the selected item's visibility: show and hide",
@@ -6709,12 +6777,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 10,
       "firstSeenAt": "2026-12-03T05:37:09Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: CSS stands for",
@@ -6743,10 +6811,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 33,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-04T06:19:17Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -6762,10 +6830,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 2,
       "firstSeenAt": "2026-10-05T20:33:51Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-03T05:37:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "lastEvidenceAt": "2026-10-16T10:59:48Z",
       "originType": "quiz",
       "originLabel": "Quiz 2"
@@ -6790,7 +6858,7 @@
       "lastVerifiedAt": "2026-10-05T20:34:54Z",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastEvidenceAt": "2026-12-03T05:37:09Z"
+      "lastEvidenceAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "IDENTIFICATION: JQuery method used to hide selected element(s)",
@@ -6801,10 +6869,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 35,
+      "confirmations": 36,
       "firstSeenAt": "2026-10-04T06:20:47Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -6934,13 +7002,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 12,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
       "lastEvidenceAt": "2026-10-16T11:17:19Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "In 2011 and 2015, ________ has recorded 40,000 dowry-related deaths.",
@@ -7448,12 +7516,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 5,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-03T05:37:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "lastEvidenceAt": "2026-10-16T11:17:19Z"
     },
     {
@@ -7501,12 +7569,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "Is a type of challenge-response test used in computing to ensure that the response is not generated by a computer.",
@@ -7588,9 +7656,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 65,
+      "confirmations": 66,
       "firstSeenAt": "2026-10-03T13:28:42Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -7607,9 +7675,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 61,
+      "confirmations": 63,
       "firstSeenAt": "2026-10-03T13:32:56Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -8362,16 +8430,18 @@
         "Model",
         "a. Example",
         "b. Structure",
-        "c. Model"
+        "c. Model",
+        "b. Sample",
+        "d. Model"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 50,
       "firstSeenAt": "2026-10-02T22:25:42Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -8434,19 +8504,20 @@
         "a. Routing",
         "b. Rotate",
         "c. Router",
-        "d. Routed"
+        "d. Routed",
+        "a. Router"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 39,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used creates a sliding to the left transition within a given time on a selected element",
@@ -8468,12 +8539,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used creates a sliding to the right transition within a given time on a selected element",
@@ -8495,12 +8566,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used creates a sliding up transition within a given time on a selected element",
@@ -8522,12 +8593,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used to alter how a connection is shown when a client hovers over it.",
@@ -8599,12 +8670,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used to get or set values from and to an input element particularly textboxes.",
@@ -8627,12 +8698,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 43,
       "firstSeenAt": "2026-10-15T16:16:46Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used to hide selected element(s)",
@@ -8654,12 +8725,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used to present explicit elements of the HTML to be shown with uniformity in the browser.",
@@ -8707,12 +8778,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 43,
       "firstSeenAt": "2026-10-15T16:16:46Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used to show selected element(s)",
@@ -8734,12 +8805,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is used to toggle, switch or alternate the selected item’s visibility: show and hide",
@@ -8761,12 +8832,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-15T16:16:46Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "It is very useful on web forms security against online bots, crawlers and spammers",
@@ -9667,6 +9738,14 @@
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-03T05:37:09Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-05T04:24:38Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-05T04:24:38Z"
         }
       ],
       "originType": "exam",
@@ -10348,15 +10427,17 @@
         "c. Selection Buttons",
         "d. Radio Buttons",
         "a. Select Buttons",
-        "b. Selection Buttons"
+        "b. Selection Buttons",
+        "c. Television Buttons",
+        "d. Select Buttons"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 46,
+      "confirmations": 47,
       "firstSeenAt": "2026-10-02T22:25:24Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -10373,10 +10454,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 51,
       "firstSeenAt": "2026-10-02T22:18:38Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -10601,10 +10682,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 45,
+      "confirmations": 46,
       "firstSeenAt": "2026-10-02T22:22:00Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -10619,10 +10700,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 40,
       "firstSeenAt": "2026-10-02T22:22:00Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -10769,13 +10850,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 12,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
       "lastEvidenceAt": "2026-10-16T11:17:19Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "Process.env represents the state of the system environment your application is in when it starts.",
@@ -10873,19 +10954,23 @@
       "question": "Query Builder class method that inserts record on the database.",
       "answer": "$this->db->insert()",
       "choices": [
-        "$this->db->insert()"
+        "$this->db->insert()",
+        "a. $this->data->insert()",
+        "b. $this->db->insert()",
+        "c. &this->db->insert()",
+        "d. $this->data_base->insert()"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 28,
+      "confirmations": 29,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "Query Builder or Active Record pattern in CI replaces the traditional query string in php coding.",
@@ -11044,9 +11129,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 59,
+      "confirmations": 62,
       "firstSeenAt": "2026-10-03T13:32:56Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -11152,9 +11237,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 40,
       "firstSeenAt": "2026-10-02T22:27:54Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -11461,19 +11546,21 @@
         "c. Echo",
         "b. Echo",
         "c. Box",
-        "d. variables"
+        "d. variables",
+        "b. cloud",
+        "c. variables"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 34,
+      "confirmations": 35,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "amauoed",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "Stored object properties permit a designer to write data into customary information structures, which causes it to feel like a characteristic expansion to storing data in our programs.",
@@ -11509,10 +11596,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 41,
       "firstSeenAt": "2026-10-04T06:19:17Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -11540,9 +11627,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 44,
+      "confirmations": 45,
       "firstSeenAt": "2026-10-02T22:26:36Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -11608,12 +11695,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 31,
+      "confirmations": 33,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "lastEvidenceAt": "2026-10-16T11:17:19Z"
     },
     {
@@ -11636,12 +11723,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "The a element can be customized simply like any other DOM element through CSS.",
@@ -11933,10 +12020,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 50,
       "firstSeenAt": "2026-10-02T22:18:38Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -12155,16 +12242,17 @@
         "b. $that->uri->segment",
         "c. $this->uri->segment",
         "d. %this->uri->segment",
-        "c. $this->uri->segment Community Candidate (Unconfirmed)"
+        "c. $this->uri->segment Community Candidate (Unconfirmed)",
+        "a. $that->uri->segment"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 44,
+      "confirmations": 45,
       "firstSeenAt": "2026-10-02T22:19:10Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Google Gemini AI",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -12281,16 +12369,19 @@
         "b. show()_504",
         "c. show_405()",
         "d. show_444()",
-        "show_404()"
+        "show_404()",
+        "b. show_405()",
+        "c. show_444()",
+        "d. show()_504"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 39,
       "firstSeenAt": "2026-10-02T22:22:00Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -12521,10 +12612,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 37,
       "firstSeenAt": "2026-10-02T22:24:01Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -12754,19 +12845,21 @@
         "a. Error 404",
         "b. Error 405",
         "d. Error 504",
-        "a. Error 405"
+        "a. Error 405",
+        "c. Error 405",
+        "d. Error 444"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 40,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "The person that introduce MVC.",
@@ -12940,12 +13033,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-16T11:16:05Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "The term referred to inputs that are indicated inside the open and close parenthesis of the function definition.",
@@ -12985,16 +13078,18 @@
         "d. method",
         "b. method",
         "c. parameter",
-        "d. address"
+        "d. address",
+        "a. parameter",
+        "c. method"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 38,
       "firstSeenAt": "2026-10-03T13:22:42Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
-      "source": "Grades-Harvester",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -13829,9 +13924,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 60,
+      "confirmations": 61,
       "firstSeenAt": "2026-10-03T13:32:56Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -14136,9 +14231,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 43,
       "firstSeenAt": "2026-10-04T05:33:16Z",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam"
@@ -14520,19 +14615,21 @@
         "d. United Resource Locator",
         "c. Uniform Resource Locator",
         "d. Uniform Resources Locator",
-        "a. Uniform Resources Locator"
+        "a. Uniform Resources Locator",
+        "a. United Resource Locator",
+        "b. Uniform Resource Locator"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 43,
+      "confirmations": 45,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-05T04:24:38Z"
     },
     {
       "question": "What method is also given with a different function as a parameter?",
@@ -14796,10 +14893,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 33,
+      "confirmations": 34,
       "firstSeenAt": "2026-10-04T06:12:31Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-04T04:38:09Z",
+      "lastVerifiedAt": "2026-12-05T04:24:38Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
