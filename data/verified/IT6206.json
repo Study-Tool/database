@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6206",
   "subjectName": "Information Assurance and Security 2",
-  "updatedAt": "2026-12-06T14:10:10Z",
+  "updatedAt": "2026-12-06T15:56:01Z",
   "totalQuestions": 135,
   "tier": "verified",
   "questions": [
@@ -12,9 +12,9 @@
         "Security, Medical, Political, Environmental and Infrastructural Risks"
       ],
       "verified": true,
-      "confirmations": 66,
+      "confirmations": 67,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -151,12 +151,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 140,
+      "confirmations": 146,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "[____] was stored in servers in multiple areas, leaving us open to risk.",
@@ -169,12 +169,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 115,
+      "confirmations": 119,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "_______ : assuring that authorized users have continued access to information and resources",
@@ -183,9 +184,9 @@
         "Availability"
       ],
       "verified": true,
-      "confirmations": 166,
+      "confirmations": 171,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -200,9 +201,9 @@
         "Vulnerability"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -217,9 +218,9 @@
         "Integrity"
       ],
       "verified": true,
-      "confirmations": 117,
+      "confirmations": 120,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -234,15 +235,18 @@
         "Management controls"
       ],
       "verified": true,
-      "confirmations": 216,
+      "confirmations": 223,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
-      "wrongAnswers": [],
+      "wrongAnswers": [
+        "Security Controls"
+      ],
       "questionType": "multichoice",
       "isAiSuggestion": false,
       "originType": "quiz",
-      "originLabel": "Quiz 2"
+      "originLabel": "Quiz 2",
+      "wrongAnswerEvidence": true
     },
     {
       "question": "__________:controlling who gets to read information",
@@ -251,9 +255,9 @@
         "Confidentiality"
       ],
       "verified": true,
-      "confirmations": 166,
+      "confirmations": 171,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -276,9 +280,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -308,9 +312,9 @@
         "security policy"
       ],
       "verified": true,
-      "confirmations": 182,
+      "confirmations": 187,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -325,9 +329,9 @@
         "system"
       ],
       "verified": true,
-      "confirmations": 141,
+      "confirmations": 146,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -342,9 +346,9 @@
         "Information"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -374,9 +378,9 @@
         "articulation"
       ],
       "verified": true,
-      "confirmations": 168,
+      "confirmations": 174,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -410,12 +414,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 75,
+      "confirmations": 78,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "lastEvidenceAt": "2026-12-06T04:19:13Z"
     },
     {
@@ -425,9 +429,9 @@
         "Personnel security"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -442,9 +446,9 @@
         "Knowledge"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -459,9 +463,9 @@
         "Blyth and Kovacich"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -476,9 +480,9 @@
         "Debra Herrmann"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -493,9 +497,9 @@
         "Raggad’s"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -510,9 +514,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -527,9 +531,9 @@
         "organization"
       ],
       "verified": true,
-      "confirmations": 159,
+      "confirmations": 163,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "communicating internal"
@@ -562,9 +566,9 @@
         "program of management"
       ],
       "verified": true,
-      "confirmations": 140,
+      "confirmations": 144,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -583,12 +587,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 139,
+      "confirmations": 144,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "As viruses have escalated from a hypothetical to a commonplace threat, it has become necessary to rethink such policies in regard to methods of distribution and acquisition of",
@@ -597,9 +602,9 @@
         "software"
       ],
       "verified": true,
-      "confirmations": 210,
+      "confirmations": 217,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -614,9 +619,9 @@
         "Confidentiality"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -631,9 +636,9 @@
         "Non-repudiation"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -656,9 +661,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -677,9 +682,9 @@
         "fusion"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "fusion"
@@ -706,9 +711,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -723,9 +728,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -742,12 +747,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 116,
+      "confirmations": 120,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "Computer security and cybersecurity are both children of ______________________.",
@@ -764,9 +769,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -789,9 +794,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -821,9 +826,9 @@
         "active"
       ],
       "verified": true,
-      "confirmations": 193,
+      "confirmations": 200,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -838,9 +843,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -859,9 +864,9 @@
         "cyber risk management"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "information security professional",
@@ -881,9 +886,9 @@
         "physical"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -917,10 +922,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 79,
+      "confirmations": 81,
       "firstSeenAt": "2026-10-04T12:54:46Z",
-      "source": "Review",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "originType": "quiz",
       "originLabel": "Quiz 2"
     },
@@ -933,9 +938,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 195,
+      "confirmations": 202,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -965,9 +970,9 @@
         "competitive"
       ],
       "verified": true,
-      "confirmations": 190,
+      "confirmations": 197,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -990,9 +995,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 116,
+      "confirmations": 118,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1009,9 +1014,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 260,
+      "confirmations": 270,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -1026,10 +1031,10 @@
         "Regulatory compliance's"
       ],
       "verified": true,
-      "confirmations": 170,
+      "confirmations": 180,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "moodle_100_percent",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "alternateAnswers": [
         {
           "answer": "REGULATORY COMPLIANCES",
@@ -1125,12 +1130,13 @@
         "Compliance with regulations",
         "Compliance with regulatory requirements",
         "Sign up and repeat your request.",
-        "REGULAFTORY COMPLIANCES"
+        "REGULAFTORY COMPLIANCES",
+        "To maintain business continuity."
       ],
       "isAiSuggestion": false,
       "wrongAnswerEvidence": true,
       "questionType": "shortanswer",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z",
       "originType": "quiz",
       "originLabel": "Quiz 1"
     },
@@ -1141,10 +1147,10 @@
         "Rising cost of breaches"
       ],
       "verified": true,
-      "confirmations": 240,
+      "confirmations": 247,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "moodle_100_percent",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [
         "Protect sensitive and confidential information.",
         "breaches",
@@ -1157,14 +1163,17 @@
         "Preventing unauthorized access to critical information systems",
         "Preventing identity theft and unauthorized data access",
         "PROLIFERATION OF IoT DEVICES",
-        "RISING COST OF BREACHESx"
+        "RISING COST OF BREACHESx",
+        "To protect sensitive and confidential information.",
+        "Cyberattacks are becoming more common",
+        "Cost of breaches"
       ],
       "isAiSuggestion": false,
       "questionType": "shortanswer",
       "originType": "quiz",
       "originLabel": "Quiz 1",
       "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-12-06T04:19:13Z"
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "For a [____: national defense system] , the chief concern may be ensuring the confidentiality of classified information, whereas a funds transfer system may require strong integrity controls.",
@@ -1188,9 +1197,9 @@
         "national defense system"
       ],
       "verified": true,
-      "confirmations": 166,
+      "confirmations": 171,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1205,9 +1214,9 @@
         "hostile environment"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1222,10 +1231,10 @@
         "Funded hackers and wide availability of hacking tool"
       ],
       "verified": true,
-      "confirmations": 41,
+      "confirmations": 44,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "moodle_100_percent",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "alternateAnswers": [
         {
           "answer": "Founded hackers and wide availability of hacking tools",
@@ -1293,12 +1302,14 @@
         "Funded hackers and readily available hacking tools",
         "Funded hackers, wide availability of hacking tools",
         "Increasing number of cybercriminals and easy access to hacking tools",
-        "Regulatory compliance"
+        "Regulatory compliance",
+        "Proliferation of IoT devices",
+        "Funded hackers and wide availability of hacking tools (or Funded hackers and the wide availability of hacking tools)"
       ],
       "isAiSuggestion": false,
       "wrongAnswerEvidence": true,
       "questionType": "shortanswer",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z",
       "originType": "quiz",
       "originLabel": "Quiz 1",
       "conflictHistory": [
@@ -1319,9 +1330,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1336,9 +1347,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1357,9 +1368,9 @@
         "cyber risk management"
       ],
       "verified": true,
-      "confirmations": 97,
+      "confirmations": 100,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "information security professional"
@@ -1395,12 +1406,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 47,
+      "confirmations": 49,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "In any particular circumstance, some threats are more probable than others, and a______ must assess the threats, assign a level of concern to each, and state a policy in terms of which threats are to be resisted.",
@@ -1409,15 +1420,19 @@
         "prudent policy setter"
       ],
       "verified": true,
-      "confirmations": 159,
+      "confirmations": 162,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
-      "wrongAnswers": [],
+      "wrongAnswers": [
+        "prudent policymaker"
+      ],
       "questionType": "multichoice",
       "isAiSuggestion": false,
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true,
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "In some scenarios, an __________________ would help a cybersecurity professional prioritize data protection — and then the cybersecurity professional would determine the best course of action for the data protection.",
@@ -1430,9 +1445,9 @@
         "cyber risk management"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "data evaluation business"
@@ -1451,10 +1466,10 @@
         "cybersecurity"
       ],
       "verified": true,
-      "confirmations": 98,
+      "confirmations": 103,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "isAiSuggestion": false,
@@ -1483,9 +1498,9 @@
         "information infrastructure"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1520,20 +1535,21 @@
         "non-substantial"
       ],
       "verified": true,
-      "confirmations": 215,
+      "confirmations": 221,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "Organizational",
-        "organization's"
+        "organization's",
+        "business"
       ],
       "questionType": "multichoice",
       "isAiSuggestion": false,
       "originType": "quiz",
       "originLabel": "Quiz 2",
       "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-12-04T04:38:09Z"
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "involves the implementation of standard operational security procedures that define the nature and frequency of the interaction between users, systems, and system resources, the purpose.",
@@ -1542,9 +1558,9 @@
         "Operational security"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1559,9 +1575,9 @@
         "enclave"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1576,9 +1592,9 @@
         "Benign environment"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1593,9 +1609,9 @@
         "Confidentiality"
       ],
       "verified": true,
-      "confirmations": 138,
+      "confirmations": 141,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1610,10 +1626,10 @@
         "Cybersecurity"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 97,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "isAiSuggestion": false,
@@ -1627,10 +1643,10 @@
         "Information security"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 97,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "isAiSuggestion": false,
@@ -1644,9 +1660,9 @@
         "Information Assurance"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1669,9 +1685,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1694,9 +1710,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1719,9 +1735,9 @@
         "information security"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1736,9 +1752,9 @@
         "perceptual"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1753,9 +1769,9 @@
         "data in motion"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1770,9 +1786,9 @@
         "Physical Access"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1818,15 +1834,19 @@
         "Technical measure"
       ],
       "verified": true,
-      "confirmations": 133,
+      "confirmations": 134,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
-      "wrongAnswers": [],
+      "wrongAnswers": [
+        "Technical controls (or Access controls)"
+      ],
       "questionType": "multichoice",
       "isAiSuggestion": false,
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true,
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "Method of reducing criminal opportunity.",
@@ -1835,9 +1855,9 @@
         "Be alert and aware, Display confidence, Keep your hands free, Trust your instincts, Ask for help, Closely Guard your personal Effects"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1852,9 +1872,9 @@
         "mechanisms"
       ],
       "verified": true,
-      "confirmations": 158,
+      "confirmations": 161,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1873,9 +1893,9 @@
         "cyber risk management"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "cyber risk management"
@@ -1894,9 +1914,9 @@
         "Integrity"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1911,9 +1931,9 @@
         "Data"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1928,9 +1948,9 @@
         "Noise"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1945,9 +1965,9 @@
         "Physical security"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -1962,10 +1982,10 @@
         "Increasingly sophisticated attacker"
       ],
       "verified": true,
-      "confirmations": 139,
+      "confirmations": 145,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "moodle_100_percent",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "alternateAnswers": [
         {
           "answer": "increasing sophisticated attackers",
@@ -2108,7 +2128,7 @@
       "isAiSuggestion": false,
       "wrongAnswerEvidence": true,
       "questionType": "shortanswer",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z",
       "originType": "quiz",
       "originLabel": "Quiz 1"
     },
@@ -2119,9 +2139,9 @@
         "Authentication"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2144,9 +2164,9 @@
         "secure for the history of data predating"
       ],
       "verified": true,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2176,9 +2196,9 @@
         "management controls"
       ],
       "verified": true,
-      "confirmations": 168,
+      "confirmations": 174,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2206,16 +2226,19 @@
       "answer": "Application Access",
       "choices": [],
       "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Application"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 107,
+      "confirmations": 109,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The [____] Layer describes the notion that access to infrastructure components has to be constrained to business ought-to-know. For instance, access to servers.",
@@ -2224,7 +2247,8 @@
       "questionType": "shortanswer",
       "wrongAnswers": [
         "System",
-        "Infrastructure Layer"
+        "Infrastructure Layer",
+        "Physical"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
@@ -2235,7 +2259,7 @@
       "originType": "exam",
       "originLabel": "Prelim Exam",
       "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "lastEvidenceAt": "2026-12-04T04:38:09Z"
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The [____] Layer describes the notion that data ought to be secured while in motion.",
@@ -2244,17 +2268,19 @@
       "questionType": "shortanswer",
       "wrongAnswers": [
         "Network",
-        "Presentation"
+        "Presentation",
+        "Transport"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 90,
+      "confirmations": 92,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The [____] Layer describes the notion that the physical access to any system, server, computer, data center, or another physical object storing confidential information has to be constrained to business ought-to-know.",
@@ -2267,17 +2293,17 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 97,
+      "confirmations": 99,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "lastEvidenceAt": "2026-12-04T04:38:09Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The [____] principle dictates that information should solely be viewed by people with appropriate and correct privileges.",
-      "answer": "",
+      "answer": "confidentiality",
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [
@@ -2293,19 +2319,18 @@
         "privacy",
         "separation of duties",
         "Confidentiality principle",
-        "the confidentiality",
-        "Confidentiality"
+        "the confidentiality"
       ],
       "wrongAnswerEvidence": true,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 1,
       "firstSeenAt": "2026-11-27T04:26:31Z",
-      "source": "moodle_review_elimination",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The aim of [____] is to ensure that information is hidden from people unauthorized to access it.",
@@ -2316,12 +2341,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 190,
+      "confirmations": 199,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The contemporary [____] differs substantially from the classic one, which used pen and paper for encryption and which was far less complex.",
@@ -2334,12 +2359,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 137,
+      "confirmations": 143,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The establishment of the [____] rotor machine and the subsequent emergence of electronics and computing enabled the usage of much more elaborate schemes and allowed confidentiality to be protected much more effectively.",
@@ -2350,12 +2375,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 109,
+      "confirmations": 113,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "The framework within which an organization strives to meet its needs for information security is codified as _____",
@@ -2364,9 +2389,9 @@
         "Security policy"
       ],
       "verified": true,
-      "confirmations": 184,
+      "confirmations": 189,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2381,9 +2406,9 @@
         "IT security"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2400,9 +2425,9 @@
         "b. False"
       ],
       "verified": true,
-      "confirmations": 201,
+      "confirmations": 207,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2417,10 +2442,10 @@
         "IT security tool"
       ],
       "verified": true,
-      "confirmations": 92,
+      "confirmations": 97,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
       "isAiSuggestion": false,
@@ -2464,9 +2489,9 @@
         "external systems"
       ],
       "verified": true,
-      "confirmations": 238,
+      "confirmations": 245,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2481,9 +2506,9 @@
         "circumstances"
       ],
       "verified": true,
-      "confirmations": 190,
+      "confirmations": 197,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2513,18 +2538,20 @@
         "residual risk"
       ],
       "verified": true,
-      "confirmations": 219,
+      "confirmations": 226,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
-        "Information"
+        "Information",
+        "risk of disaster (or disaster risk)"
       ],
       "questionType": "multichoice",
       "isAiSuggestion": false,
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "wrongAnswerEvidence": true
+      "wrongAnswerEvidence": true,
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "Theft of personal items such as pursues can result in more criminal opportunities such as:",
@@ -2533,9 +2560,9 @@
         "Identity Theft, Stolen Auto, Residential Burglary"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2550,10 +2577,10 @@
         "Proliferation of IoT devices"
       ],
       "verified": true,
-      "confirmations": 250,
+      "confirmations": 260,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "moodle_100_percent",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [
         "Prevent data breaches and cyberattacks.",
         "Growing reliance on digital technologies",
@@ -2574,14 +2601,15 @@
         "Ransomware and malware threats",
         "Proliferation of Internet of Things devices",
         "Increasing digital interconnectedness",
-        "ROLIFERATION OF IoT DEVICES"
+        "ROLIFERATION OF IoT DEVICES",
+        "Data breaches are costly"
       ],
       "isAiSuggestion": false,
       "questionType": "shortanswer",
       "originType": "quiz",
       "originLabel": "Quiz 1",
       "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z",
       "conflictHistory": []
     },
     {
@@ -2591,9 +2619,9 @@
         "Availability"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2608,9 +2636,9 @@
         "Security policy"
       ],
       "verified": true,
-      "confirmations": 210,
+      "confirmations": 217,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2627,12 +2655,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 115,
+      "confirmations": 119,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "Types of private security.",
@@ -2641,9 +2669,9 @@
         "Technology, Private Alarm Response, Private Patrol Services, Private Security Guards"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2658,9 +2686,9 @@
         "False"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2675,10 +2703,10 @@
         "Software developer"
       ],
       "verified": true,
-      "confirmations": 265,
+      "confirmations": 274,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "source": "Batch-Course-Harvester",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "source": "review_screen",
       "wrongAnswers": [
         "Software nDeveloper"
       ],
@@ -2696,9 +2724,9 @@
         "Computer Network Architects"
       ],
       "verified": true,
-      "confirmations": 155,
+      "confirmations": 164,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "Computer Network Architect",
@@ -2724,9 +2752,9 @@
         "Computer and Information Systems Managers"
       ],
       "verified": true,
-      "confirmations": 122,
+      "confirmations": 128,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "conflictHistory": [
         {
@@ -2755,12 +2783,13 @@
         "**Information Systems Manager",
         "Computer Network Architects",
         "Information Systems Manager.",
-        "Funded hackers and wide availability of hacking tools"
+        "Funded hackers and wide availability of hacking tools",
+        "Information Systems Manager (ISM)"
       ],
       "questionType": "shortanswer",
       "isAiSuggestion": false,
       "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z",
       "originType": "quiz",
       "originLabel": "Quiz 1"
     },
@@ -2771,19 +2800,20 @@
         "Information Security Analyst"
       ],
       "verified": true,
-      "confirmations": 224,
+      "confirmations": 231,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
-        "Information Security Analystn"
+        "Information Security Analystn",
+        "Information Security Analysts"
       ],
       "isAiSuggestion": false,
       "questionType": "shortanswer",
       "wrongAnswerEvidence": true,
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastEvidenceAt": "2026-11-27T04:26:31Z"
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     },
     {
       "question": "While you are walking, keep your mind on what is going on around you.",
@@ -2792,9 +2822,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 52,
+      "confirmations": 53,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "questionType": "multichoice",
@@ -2824,9 +2854,9 @@
         "Trojan horse"
       ],
       "verified": true,
-      "confirmations": 167,
+      "confirmations": 174,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
       "source": "review_screen",
       "wrongAnswers": [
         "phishing"
@@ -2843,17 +2873,19 @@
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [
-        "Networks"
+        "Networks",
+        "network protocols"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 109,
+      "confirmations": 111,
       "firstSeenAt": "2026-11-27T04:26:31Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-06T15:56:01Z",
+      "lastEvidenceAt": "2026-12-06T15:56:01Z"
     }
   ]
 }

@@ -70,10 +70,33 @@ async function status(subjectCode) {
   ), env, { corsHeaders });
 }
 
-const forcedRestrictedStatus = await (await status("GE6301")).json();
-assert.equal(forcedRestrictedStatus.status, "restricted-reported",
-  "Maintainer-confirmed non-reviewable courses must show the shared warning immediately");
-assert.equal(forcedRestrictedStatus.answerSharingDisabled, true);
+const unblockedStatus = await (await status("GE6301")).json();
+assert.equal(unblockedStatus.status, "unknown",
+  "GE6301 must no longer be hardcoded restricted");
+assert.equal(unblockedStatus.answerSharingDisabled, false);
+
+const ge6301Contribution = await worker.fetch(new Request("https://relay.example/", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-AMAES-Client-Version": "1.11.0"
+  },
+  body: JSON.stringify({
+    subjectCode: "GE6301",
+    source: "review_screen",
+    evidenceType: "moodle_100_percent",
+    questions: [{
+      question: "It is also known as Batas Kasambahay.",
+      answer: "RA 10361",
+      choices: ["RA 10361", "RA 10354", "RA 9710", "RA 9262"],
+      verified: true,
+      source: "moodle_100_percent",
+      evidenceType: "moodle_100_percent"
+    }]
+  })
+}), env);
+assert.equal(ge6301Contribution.status, 200,
+  "GE6301 must accept verified and 100%-score contributions once unblocked");
 
 for (const installationId of ["installation-identifier-0001", "installation-identifier-0002"]) {
   const response = await worker.fetch(reportRequest("GE6106", installationId), env, { corsHeaders });
@@ -107,12 +130,12 @@ const blockedContribution = await worker.fetch(new Request("https://relay.exampl
     "X-AMAES-Client-Version": "1.11.0"
   },
   body: JSON.stringify({
-    subjectCode: "GE6301",
+    subjectCode: "GE6106",
     questions: [{ question: "Question", answer: "Answer", verified: true }]
   })
 }), env);
 assert.equal(blockedContribution.status, 403,
-  "Maintainer-confirmed restricted courses must reject new answer contributions");
+  "Courses reaching the dynamic restricted-reported threshold must reject new answer contributions");
 assert.equal((await blockedContribution.json()).code, "course_reviewability_restricted");
 
 assert.equal((await worker.fetch(

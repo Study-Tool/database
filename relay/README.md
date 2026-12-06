@@ -1,112 +1,79 @@
 # Free Background Serverless Relay (Cloudflare Worker)
 
-Enables zero-friction, background submission of verified answers directly from students' userscripts without requiring students to log in, create a GitHub account, or configure a PAT.
+Enables zero-friction, background submission of verified answers, anomaly telemetry, and encrypted multi-provider AI key sharing directly from students' browser extensions without requiring students to log in or create a GitHub account.
 
-## 2-Minute Deployment Guide (100% Free)
+## Deployment Overview
 
-1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages** -> **Create Application** -> **Create Worker**.
-2. Name it `amaes-community-relay` and click **Deploy**.
-3. Click **Quick Edit** on the worker and paste the code from `worker.js`.
-4. Go to **Settings** -> **Variables and Secrets**:
-   - Add a secret: `GITHUB_BOT_TOKEN` = `<your_github_token_with_repo_or_issues_permission>`
-   - Add a variable: `REPO_OWNER` = `Acads-Tools`
-   - Add a variable: `REPO_NAME` = `database`
-5. Save & Deploy.
-6. Copy the worker URL (e.g., `https://amaes-community-relay.<your-subdomain>.workers.dev`).
-7. Paste this URL into the userscript's `COMMUNITY_RELAY_URL` constant.
-8. Optional: configure the project-managed shared AI pool with `wrangler secret put`
-   for `GEMINI_SHARED_KEY_1`, `GEMINI_SHARED_KEY_2`, and `GEMINI_SHARED_KEY_3`,
-   then deploy again. Do not put these values in this repository or in the userscript.
+1. Create the Cloudflare D1 database and apply migrations from `database/migrations/`:
+   ```sh
+   wrangler d1 create amaes-community-relay
+   wrangler d1 migrations apply amaes-community-relay --remote
+   ```
+2. Set the returned `database_id` in `database/relay/wrangler.toml` under `[[d1_databases]]`.
+3. Configure Wrangler secrets:
+   - `EXPORT_SECRET`: shared secret used by `GET /v1/export` and `POST /v1/export/ack`
+   - `GEMINI_KEY_ENCRYPTION_SECRET`: server-side secret used to derive the AES-GCM key for encrypted contributor keys
+   - Optional shared fallback keys: `GEMINI_SHARED_KEY_1`, `GEMINI_SHARED_KEY_2`, `GEMINI_SHARED_KEY_3`
+4. Deploy the worker from `database/relay/`:
+   ```sh
+   wrangler deploy
+   ```
 
 ## Client compatibility and privacy
 
-The relay requires `X-AMAES-Client-Version` to be at least `MIN_CLIENT_VERSION`
-(`1.7.5` by default). Older clients receive `426 Upgrade Required` with the
-official update URL. Keep the minimum version aligned with the first release
-that supports the current payload and schema.
+The relay checks `X-AMAES-Client-Version` against `MIN_CLIENT_VERSION` when `REQUIRE_CLIENT_VERSION = "true"`. Older clients receive `426 Upgrade Required` with the official update URL (`https://study-tool-amaes.pages.dev/#install-step`).
 
-The relay does not collect IP addresses, client identifiers, active-user
-counts, or presence telemetry. `/ping` is a stateless health response, and
-`/version` exposes the current compatibility policy.
+The relay does not collect IP addresses or personally identifiable account data. `/ping` is a stateless health response, `/version` exposes compatibility metadata, and `/v1/config` exposes dynamic links, feature flags, and remote rules (default `copyCardCollapseMinItems: 5`).
 
-The current deployed policy is **1.7.8 or newer**, with toolkit release **1.7.9**. Keep
-[CLIENT-COMPATIBILITY.md](https://github.com/Acads-Tools/amaes-toolkit/blob/main/CLIENT-COMPATIBILITY.md)
-aligned with `MIN_CLIENT_VERSION` when changing the client, payload, or schema.
-# Shared AI fallback and opt-in contributor key sharing
+Repository links:
+- Extension: [Study-Tool/amaes](https://github.com/Study-Tool/amaes)
+- Database: [Study-Tool/database](https://github.com/Study-Tool/database)
 
-The relay exposes `POST /ai` for the toolkit's explicit shared-AI fallback.
-The client must opt in locally; the personal Gemini key is always attempted
-first and is never sent to this endpoint.
+## Shared AI fallback and opt-in contributor key sharing
 
-Configure the optional project-managed pool as Wrangler secrets:
+The relay exposes `POST /ai` for unified shared-AI routing and opt-in encrypted contributor key proxying.
 
-```sh
-wrangler secret put GEMINI_SHARED_KEY_1
-wrangler secret put GEMINI_SHARED_KEY_2
-wrangler secret put GEMINI_SHARED_KEY_3
-```
+### Supported providers
 
-The relay enforces a small per-installation burst limit, a global in-memory
-window limit, provider-key cooldowns, request-size limits, supported-client
-validation, and bounded provider calls. Application code does not log prompts,
-API keys, or provider responses. Shared capacity is best-effort: if no key is
-configured, rate-limited, or available, the client receives a readable retry
-message. The free-tier-safe starting ceiling is 20 shared requests per Worker
-isolate per minute, with one request per installation per minute.
+`POST /keys/register` and `POST /ai` support:
 
-The opt-in contributor system is available when a D1 binding and
-`GEMINI_KEY_ENCRYPTION_SECRET` are configured. It is deliberately fail-closed
-when either is absent.
+- `gemini` (default): keys matching `AIza...`, default model `gemini-2.0-flash`
+- `anthropic`: keys matching `sk-ant-...`, default model `claude-3-5-haiku-latest`
+- `openai`: keys matching `sk-...` (excluding `sk-ant-`), default model `gpt-4o-mini`
+- `openai_compatible`: arbitrary secret (`8..512` chars), requires a public `https://` `baseUrl` (localhost, loopback, link-local, IPv6 literals, and private IP ranges are rejected to prevent SSRF) and optional/default `modelHint`
 
-## Contributor key sharing
+### Contributor key lifecycle and 30-minute inactivity window
 
-Create the D1 database and apply migrations before deploying:
-
-```sh
-wrangler d1 create amaes-community-relay
-wrangler d1 migrations apply amaes-community-relay
-wrangler secret put GEMINI_KEY_ENCRYPTION_SECRET
-```
-
-Set the returned database ID in `wrangler.toml`. The secret is used only to
-derive an AES-GCM encryption key; Gemini keys are encrypted before D1 storage.
-The relay never logs, returns, or sends a stored Gemini key except as the
-provider authentication header for the selected request.
+Create D1 tables with migrations `0001` through `0004` (`0004_multiprovider_contributor_keys.sql` adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`). The relay never logs, returns, or forwards raw keys or `owner_hash` except in the upstream provider authentication header for the active request.
 
 Registration requires:
+- `consent: true` as explicit opt-in;
+- a valid provider API key (`apiKey` or `geminiKey`);
+- a random owner token (`32..256` chars) sent strictly in the `X-AMAES-Owner-Token` header; and
+- one mode: `private`, `contributor`, or `community`.
 
-* `consent: true` as explicit opt-in;
-* a valid Gemini key;
-* a separate, random owner token (at least 32 characters), supplied by the
-  client and retained locally; and
-* one mode: `private`, `contributor`, or `community`.
-
-Example request shape (do not put real secrets in documentation or logs):
+Example registration request:
 
 ```json
 {
-  "geminiKey": "<user-supplied-key>",
+  "provider": "gemini",
+  "apiKey": "<user-supplied-key>",
+  "modelHint": "gemini-2.0-flash",
   "consent": true,
   "mode": "contributor"
 }
 ```
 
-Send the separate random owner token only in the
-`X-AMAES-Owner-Token` header; it is never accepted in the request body.
-`POST /keys/register` returns only a generated `keyId`, never the Gemini key
-or owner token. Use `POST /keys/activity`, `/keys/revoke`, and `/keys/delete`
-with `X-AMAES-Owner-Token` to manage the key. Activity renews a 20-minute
-lease; a further 20-minute grace period prevents abrupt expiry. Inactive keys
-are automatically deleted after 30 days by the scheduled handler.
+Key sharing behavior:
+- A newly registered key starts with `last_activity_at = now` and is **not** available to community borrowers until the owner has been inactive for **30 minutes** (`CONTRIBUTOR_INACTIVITY_MS = 30 * 60 * 1000`).
+- Calling `POST /keys/activity` (with optional `paused: true` / `false`) or making an owner request (`mode: "private"` or `"contributor"`) on `POST /ai` immediately updates `last_activity_at` (and `paused_by_owner`), immediately excluding the key from the 30-minute idle community pool.
+- Calling `POST /keys/revoke` or `POST /keys/delete` with `X-AMAES-Owner-Token` immediately disables or removes the key.
+- Inactive keys older than 30 days are cleaned up automatically by the scheduled cron handler.
 
-`POST /ai` accepts `mode: "private"`, `"contributor"`, or `"community"` for
-the D1-backed pool. Private and contributor requests require the key ID and
-owner token. Community requests select an active contributor/community key.
-Per-key and per-owner minute quotas are enforced in D1, along with daily
-limits of 100 owner requests, 20 community requests per contributor key, and
-10 community requests per community-only key. Each key also has one
-in-flight reservation at a time; reservations are released on success,
-provider failure, and decryption failure. Provider failures temporarily
-quarantine the key. If contributor configuration is
-missing, the D1 routes fail closed; the existing project-managed fallback
-continues to work independently when its Wrangler secrets are configured.
+### Unified `POST /ai` routing
+
+- When `mode` is `"private"` or `"contributor"`: requires `keyId` and `X-AMAES-Owner-Token`, updates owner activity immediately, and proxies the request to the registered provider.
+- When `mode` is omitted or `"community"`: requires `X-AMAES-Installation`, enforces per-installation and global burst limits, tries configured `GEMINI_SHARED_KEY_1..3` first (for `gemini` or unspecified provider), and seamlessly falls back to the 30-minute-idle D1 contributor pool across all supported providers ordered by `in_flight_count ASC, last_activity_at ASC`.
+- Up to 3 eligible non-quarantined contributor keys are tried on transient `429`/`5xx` responses; `cooldown_until` is persisted in D1 on `429`/`5xx`, and `401`/`403` auth failures persist a long cooldown and auto-revoke the dead key.
+- Each key allows `1` concurrent `in_flight_count` reservation, released atomically in `try/finally`.
+- Responses return only `{ success: true, text, provider, modelUsed }` with zero key or owner metadata.

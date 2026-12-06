@@ -91,7 +91,22 @@ const env = {
   }
 };
 
-// 1. Verify GET /v1/config returns dynamic links without hardcoded Acads-Tools
+// 1a. Verify GET /v1/config defaults copyCardCollapseMinItems to 5 when REMOTE_RULES_JSON is omitted or omits it
+const defaultRulesEnv = { ...env };
+delete defaultRulesEnv.REMOTE_RULES_JSON;
+const defaultConfigRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/v1/config"), defaultRulesEnv);
+assert.equal(defaultConfigRes.status, 200);
+const defaultConfigData = await defaultConfigRes.json();
+assert.equal(defaultConfigData.rules.copyCardCollapseMinItems, 5);
+
+const partialRulesEnv = { ...env, REMOTE_RULES_JSON: JSON.stringify({ autoAnswerTextInputs: true }) };
+const partialConfigRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/v1/config"), partialRulesEnv);
+assert.equal(partialConfigRes.status, 200);
+const partialConfigData = await partialConfigRes.json();
+assert.equal(partialConfigData.rules.copyCardCollapseMinItems, 5);
+assert.equal(partialConfigData.rules.autoAnswerTextInputs, true);
+
+// 1b. Verify GET /v1/config returns dynamic links without hardcoded legacy org names and honors env rule overrides
 const configRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/v1/config"), env);
 assert.equal(configRes.status, 200);
 const configData = await configRes.json();

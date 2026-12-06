@@ -95,6 +95,39 @@ class ReviewEliminationMergeTests(unittest.TestCase):
             self.assertTrue(stored["verified"])
             self.assertNotIn("Subject()", stored["wrongAnswers"])
 
+    def test_unicode_hyphen_variants_match_during_elimination_and_merge(self):
+        with tempfile.TemporaryDirectory() as data_dir:
+            path = os.path.join(data_dir, "CS6205.json")
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({
+                    "subjectCode": "CS6205",
+                    "questions": [{
+                        "question": "Which side of a production is replaced in bottom-up parsing?",
+                        "answer": "right\u2011hand side",
+                        "verified": False,
+                        "source": "amauoed",
+                        "wrongAnswers": []
+                    }]
+                }, file)
+
+            result = validate_and_merge({
+                "subjectCode": "CS6205",
+                "questions": [{
+                    "question": "Which side of a production is replaced in bottom-up parsing?",
+                    "answer": "",
+                    "wrongAnswers": ["right-hand side"],
+                    "wrongAnswerEvidence": True,
+                    "evidenceType": "moodle_review_elimination",
+                    "source": "review_screen"
+                }]
+            }, data_dir)
+            self.assertEqual(result["updatedConfirmations"], 1)
+            with open(path, encoding="utf-8") as file:
+                stored = json.load(file)["questions"][0]
+            self.assertEqual(stored["answer"], "")
+            self.assertFalse(stored["verified"])
+            self.assertIn("right-hand side", stored["wrongAnswers"])
+
 
 if __name__ == "__main__":
     unittest.main()

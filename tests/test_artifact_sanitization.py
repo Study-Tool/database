@@ -181,6 +181,173 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
             with self.subTest(literal=literal):
                 self.assertEqual(mc.clean_text(literal), literal)
 
+    def test_split_multi_blank_answers_safe_respects_brackets_braces_and_parens(self):
+        self.assertEqual(mc.split_multi_blank_answers_safe("{3, 6}"), ["{3, 6}"])
+        self.assertEqual(mc.split_multi_blank_answers_safe("{a,b}"), ["{a,b}"])
+        self.assertEqual(
+            mc.split_multi_blank_answers_safe("by a 5-tuple which is {Q, Σ, q0, F, δ}"),
+            ["by a 5-tuple which is {Q, Σ, q0, F, δ}"],
+        )
+        self.assertEqual(mc.split_multi_blank_answers_safe("[(a+b)*]"), ["[(a+b)*]"])
+        self.assertEqual(mc.split_multi_blank_answers_safe("{0a1b|a=2,b=3}"), ["{0a1b|a=2,b=3}"])
+        self.assertEqual(mc.split_multi_blank_answers_safe("a, b"), ["a", "b"])
+        self.assertEqual(mc.split_multi_blank_answers_safe("first; second | third\nfourth"), ["first", "second", "third", "fourth"])
+
+    def test_unicode_hyphen_normalization_and_sentence_bracket_unwrapper(self):
+        self.assertEqual(mc.clean_text("right\u2011hand and left\u2011hand"), "right-hand and left-hand")
+        self.assertEqual(
+            mc.normalize_unicode_hyphens("a\u2010b\u2011c\u2012d\u2013e\u2014f\u2212g"),
+            "a-b-c-d-e-f-g",
+        )
+        self.assertEqual(
+            mc.normalize_question_key("Replace the right\u2011hand side"),
+            mc.normalize_question_key("Replace the right-hand side"),
+        )
+
+        # Sentence-wrapped .rightanswer unwrapping
+        self.assertEqual(
+            mc.unwrap_sentence_bracket_answers(
+                "[Pumping Lemma] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
+                "[Dropdown 1: DFA complement] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
+            ),
+            "Pumping Lemma",
+        )
+        self.assertEqual(
+            mc.unwrap_sentence_bracket_answers(
+                "The language L contains all strings over the alphabet {a,b} that begin with [a] and end with [b]",
+                "The language L contains all strings over the alphabet {a,b} that begin with [Dropdown 1: a] and end with [Dropdown 2: b]",
+            ),
+            "a, b",
+        )
+
+        # Guarded non-sentence literals MUST remain untouched
+        php_dump = "Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ( [0] => red )"
+        self.assertEqual(
+            mc.unwrap_sentence_bracket_answers(php_dump, "What will be the output of the following PHP code? [Image: [moodle-asset:151150/q8.PNG]]"),
+            php_dump,
+        )
+        java_code = "public class Person implements [InterfaceName] {}"
+        self.assertEqual(
+            mc.unwrap_sentence_bracket_answers(java_code, "Which of the following is the correct way to use an interface?"),
+            java_code,
+        )
+
+        with tempfile.TemporaryDirectory() as data_dir:
+            res = mc.validate_and_merge(
+                {
+                    "subjectCode": "CS6205",
+                    "questions": [
+                        {
+                            "question": "A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: alphabet] .",
+                            "answer": "A formal language is a set of strings, each string composed of symbols from a finite set called [alphabet] .",
+                            "verified": True,
+                            "evidenceType": "moodle_review",
+                            "source": "review_screen",
+                        },
+                        {
+                            "question": "What will be the output of the following PHP code? [Image: [moodle-asset:151150/q8.PNG]]",
+                            "answer": php_dump,
+                            "verified": True,
+                            "evidenceType": "moodle_review",
+                            "source": "review_screen",
+                        },
+                    ],
+                },
+                data_dir,
+            )
+            self.assertEqual(res["newMerged"], 2)
+            cs_qs = {q["question"]: q for q in json.loads(Path(data_dir, "CS6205.json").read_text(encoding="utf-8"))["questions"]}
+            self.assertEqual(
+                cs_qs["A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: alphabet] ."]["answer"],
+                "alphabet",
+            )
+            self.assertEqual(
+                cs_qs["What will be the output of the following PHP code? [Image: [moodle-asset:151150/q8.PNG]]"]["answer"],
+                php_dump,
+            )
+
+    def test_rejects_truncated_amauoed_fragments_and_blocks_anomaly_demoted_repromotion(self):
+        with tempfile.TemporaryDirectory() as data_dir:
+            # 1. Truncated amauoed set fragment ("If A = {3, 4, 6, 8} and" -> "{ 4,6}") must be rejected
+            res_cs = mc.validate_and_merge(
+                {
+                    "subjectCode": "CS6205",
+                    "source": "Study-Guide-Amauoed",
+                    "questions": [
+                        {
+                            "question": "If A = {3, 4, 6, 8} and",
+                            "answer": "{ 4,6}",
+                            "choices": ["{ 4,6}"],
+                            "verified": True,
+                            "source": "amauoed",
+                            "evidenceType": "study_guide_candidate",
+                        },
+                        {
+                            "question": "If A = {3, 4, 6, 8} and B = { 1, 2, 3, 5, 6} then A ∩ B = [Dropdown 1: {3, 6}]",
+                            "answer": "{3, 6}",
+                            "verified": True,
+                            "source": "review_screen",
+                            "evidenceType": "moodle_review",
+                        },
+                    ],
+                },
+                data_dir,
+            )
+            self.assertEqual(res_cs["rejected"], 1)
+            self.assertEqual(res_cs["newMerged"], 1)
+            cs_qs = json.loads(Path(data_dir, "CS6205.json").read_text(encoding="utf-8"))["questions"]
+            self.assertEqual(len(cs_qs), 1)
+            self.assertNotIn("If A = {3, 4, 6, 8} and", [q["question"] for q in cs_qs])
+
+            # 2. Batch-Course-Harvester cached replay (even tagged evidenceType: moodle_review)
+            #    must NOT re-promote an anomaly_demoted entry in ITE6200.
+            ite_path = Path(data_dir, "ITE6200.json")
+            ite_path.write_text(
+                json.dumps(
+                    {
+                        "subjectCode": "ITE6200",
+                        "subjectName": "Application Development and Emerging Technology",
+                        "questions": [
+                            {
+                                "question": "CI function code to load a Model class.",
+                                "answer": "",
+                                "choices": ["a. $this->load", "b. $this->load-", "c. $this->load-", "d. $this-"],
+                                "wrongAnswers": ["$this->load-"],
+                                "wrongAnswerEvidence": True,
+                                "verified": False,
+                                "source": "anomaly_demoted",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res_ite = mc.validate_and_merge(
+                {
+                    "subjectCode": "ITE6200",
+                    "source": "Batch-Course-Harvester",
+                    "questions": [
+                        {
+                            "question": "CI function code to load a Model class.",
+                            "answer": "$this->load-",
+                            "choices": ["a. $this->load", "b. $this->load-", "c. $this->load-", "d. $this-"],
+                            "wrongAnswers": [],
+                            "wrongAnswerEvidence": False,
+                            "verified": True,
+                            "source": "Batch-Course-Harvester",
+                            "evidenceType": "moodle_review",
+                        }
+                    ],
+                },
+                data_dir,
+            )
+            self.assertEqual(res_ite["rejected"], 1)
+            ite_stored = json.loads(ite_path.read_text(encoding="utf-8"))["questions"][0]
+            self.assertEqual(ite_stored["source"], "anomaly_demoted")
+            self.assertFalse(ite_stored["verified"])
+            self.assertEqual(ite_stored["answer"], "")
+            self.assertIn("$this->load-", ite_stored["wrongAnswers"])
+
 
 class RepoWideArtifactIntegrityTests(unittest.TestCase):
     @classmethod
@@ -300,6 +467,56 @@ class RepoWideArtifactIntegrityTests(unittest.TestCase):
         self.assertEqual(shot_clock[0].get("source"), "anomaly_demoted")
         self.assertTrue(shot_clock[0].get("wrongAnswerEvidence"))
         self.assertIn("24", shot_clock[0].get("wrongAnswers", []))
+
+    def test_cs6205_cleanups_and_it6314_php_outputs_preserved(self):
+        cs6205 = json.loads((self.data_dir / "CS6205.json").read_text(encoding="utf-8"))
+        by_q = {q["question"]: q for q in cs6205["questions"]}
+
+        self.assertEqual(
+            by_q["[Dropdown 1: DFA complement] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular."]["answer"],
+            "Pumping Lemma",
+        )
+        self.assertEqual(
+            by_q["[Dropdown 1: Pumping Lemma] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular."]["answer"],
+            "Pumping Lemma",
+        )
+        self.assertNotIn(
+            "conflictHistory",
+            by_q["[Dropdown 1: Pumping Lemma] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular."],
+        )
+        self.assertEqual(
+            by_q["A Finite Automaton with null moves (FA-ε) does transit not only after giving input from the alphabet set but also without any input symbol. This transition without input is called a [Dropdown 1: null move] ."]["answer"],
+            "null move",
+        )
+        self.assertEqual(
+            by_q["A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: alphabet] ."]["answer"],
+            "alphabet",
+        )
+        self.assertEqual(
+            by_q["A set of strings of a’s and b’s of any length including the null string. So L= { ε, a, b, aa , ab , bb , ba, aaa…….}, the regular expression is [Blank 1] ."]["answer"],
+            "(a+b)*",
+        )
+        self.assertEqual(
+            by_q["The language L contains all strings over the alphabet {a,b} that begin with [Dropdown 1: a] and end with [Dropdown 2: b]"]["answer"],
+            "a, b",
+        )
+        self.assertEqual(
+            by_q["The language L contains all strings over the alphabet {a,b} that begin with and end with"]["answer"],
+            "a, b",
+        )
+        self.assertNotIn("\u2011", by_q["For bottom-up parsing, a PDA has the following four types of transitions:"]["answer"])
+        self.assertNotIn("If A = {3, 4, 6, 8} and", by_q)
+        self.assertEqual(by_q['Identify the modeling recognition of the word "then"']["answer"], "Start State")
+
+        it6314 = json.loads((self.data_dir / "IT6314.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            it6314["questions"][199]["answer"],
+            "Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ( [0] => red )",
+        )
+        self.assertEqual(
+            it6314["questions"][200]["answer"],
+            "Array ( [0] => red [1] => green [2] => blue [3] => yellow )",
+        )
 
     def test_tiers_are_synchronized_and_have_no_verified_wrong_answer_collisions(self):
         for root_path in self.root_files:

@@ -39,8 +39,8 @@ const SHARED_POOL_WINDOW_MS = 60_000;
 const SHARED_POOL_MAX_REQUESTS_PER_INSTALLATION = 1;
 const SHARED_POOL_MAX_REQUESTS_GLOBAL = 20;
 const SHARED_POOL_KEY_COOLDOWN_MS = 30_000;
-const CONTRIBUTOR_LEASE_MS = 20 * 60 * 1000;
-const CONTRIBUTOR_GRACE_MS = 20 * 60 * 1000;
+const CONTRIBUTOR_INACTIVITY_MS = 30 * 60 * 1000;
+const CONTRIBUTOR_LEASE_MS = CONTRIBUTOR_INACTIVITY_MS;
 const CONTRIBUTOR_WINDOW_MS = 60 * 1000;
 const CONTRIBUTOR_DAY_MS = 24 * 60 * 60 * 1000;
 const CONTRIBUTOR_MAX_REQUESTS_PER_KEY = 5;
@@ -50,6 +50,9 @@ const CONTRIBUTOR_KEY_DAILY_LIMIT = 20;
 const COMMUNITY_KEY_DAILY_LIMIT = 10;
 const CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY = 1;
 const CONTRIBUTOR_MAX_PROMPT_LENGTH = 12_000;
+const CONTRIBUTOR_AUTH_FAILURE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const CONTRIBUTOR_COMMUNITY_MAX_CANDIDATES = 3;
+const SUPPORTED_AI_PROVIDERS = new Set(["gemini", "anthropic", "openai", "openai_compatible"]);
 const ACCOUNT_TRANSFER_MAX_BODY_BYTES = 90 * 1024;
 const sharedPoolState = {
   windowStartedAt: 0,
@@ -233,10 +236,10 @@ function resetSharedPoolWindow(now) {
   sharedPoolState.installationRequests.clear();
 }
 
-function reserveSharedPoolRequest(installationId, keyCount) {
+function reserveSharedPoolRequest(installationId, hasAnyCapacity) {
   const now = Date.now();
   resetSharedPoolWindow(now);
-  if (!keyCount || sharedPoolState.globalRequests >= SHARED_POOL_MAX_REQUESTS_GLOBAL) {
+  if (!hasAnyCapacity || sharedPoolState.globalRequests >= SHARED_POOL_MAX_REQUESTS_GLOBAL) {
     return { ok: false, reason: "shared_capacity" };
   }
   const current = sharedPoolState.installationRequests.get(installationId) || 0;
@@ -257,8 +260,12 @@ function quarantineSharedPoolKey(key) {
   sharedPoolState.keyCooldowns.set(key, Date.now() + SHARED_POOL_KEY_COOLDOWN_MS);
 }
 
+function contributorEncryptionSecret(env) {
+  return String(env.GEMINI_KEY_ENCRYPTION_SECRET || env.CONTRIBUTOR_KEY_ENCRYPTION_SECRET || "").trim();
+}
+
 function contributorConfigAvailable(env) {
-  return Boolean(env.DB && String(env.GEMINI_KEY_ENCRYPTION_SECRET || "").trim());
+  return Boolean(env.DB && contributorEncryptionSecret(env));
 }
 
 function bytesToBase64(bytes) {
@@ -273,7 +280,7 @@ function base64ToBytes(value) {
 }
 
 async function encryptionKey(env) {
-  const secret = new TextEncoder().encode(String(env.GEMINI_KEY_ENCRYPTION_SECRET || ""));
+  const secret = new TextEncoder().encode(contributorEncryptionSecret(env));
   const digest = await crypto.subtle.digest("SHA-256", secret);
   return crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
 }
@@ -309,14 +316,96 @@ function contributorMode(value) {
   return ["contributor", "private", "community"].includes(value) ? value : "";
 }
 
-function contributorLeaseValid(row, now = Date.now()) {
-  const lease = Date.parse(row.lease_until || "");
-  return Number.isFinite(lease) && now <= lease + CONTRIBUTOR_GRACE_MS;
+function normalizeAiProvider(value) {
+  if (value === undefined || value === null || value === "") return "";
+  const normalized = String(value).trim().toLowerCase();
+  return SUPPORTED_AI_PROVIDERS.has(normalized) ? normalized : "";
+}
+
+function cleanModelHint(value) {
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > 128) return "";
+  return /^[A-Za-z0-9._:/-]+$/.test(trimmed) ? trimmed : "";
+}
+
+function isPrivateOrReservedIpv4(hostname) {
+  const match = hostname.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!match) return false;
+  const parts = match.slice(1).map(Number);
+  if (parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+  const [a, b] = parts;
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 0) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 198 && (b === 18 || b === 19)) return true;
+  if (a >= 224) return true;
+  return false;
+}
+
+function validateSafeBaseUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return "";
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 512) return "";
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch (_) {
+    return "";
+  }
+  if (parsed.protocol !== "https:") return "";
+  const authorityMatch = trimmed.match(/^https:\/\/([^/?#]+)/i);
+  if (!authorityMatch || authorityMatch[1].includes("@")) return "";
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) return "";
+  if (parsed.port && parsed.port !== "443") return "";
+  const host = parsed.hostname.toLowerCase().replace(/\.+$/, "");
+  if (!host) return "";
+  if (
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    host.endsWith(".localdomain")
+  ) {
+    return "";
+  }
+  if (host.includes(":") || host.startsWith("[") || /^\d+$/.test(host) || /^0x[0-9a-f]+$/i.test(host)) {
+    return "";
+  }
+  const labels = host.split(".");
+  if (labels.every(part => /^(0x[0-9a-f]+|\d+)$/i.test(part))) {
+    if (labels.some(part => /^0x/i.test(part) || (part.length > 1 && part.startsWith("0")))) {
+      return "";
+    }
+  }
+  if (isPrivateOrReservedIpv4(host)) return "";
+  const normalizedPath = parsed.pathname.replace(/\/+$/, "");
+  return `${parsed.origin}${normalizedPath}`;
+}
+
+function validateProviderApiKey(provider, apiKey) {
+  if (typeof apiKey !== "string") return false;
+  const key = apiKey.trim();
+  if (!key || key.length > 512) return false;
+  if (provider === "gemini") return /^AIza[0-9A-Za-z_-]{20,}$/.test(key);
+  if (provider === "anthropic") return /^sk-ant-[0-9A-Za-z_-]{20,}$/.test(key);
+  if (provider === "openai") return !key.startsWith("sk-ant-") && /^sk-[0-9A-Za-z_-]{20,}$/.test(key);
+  if (provider === "openai_compatible") return key.length >= 8 && !/\s/.test(key);
+  return false;
 }
 
 function contributorAvailableToCommunity(row, now = Date.now()) {
-  const lease = Date.parse(row.lease_until || "");
-  return Number.isFinite(lease) && now > lease + CONTRIBUTOR_GRACE_MS;
+  if (!row || row.revoked_at) return false;
+  if (Number(row.paused_by_owner || 0) !== 0) return false;
+  if (row.cooldown_until) {
+    const cooldownMs = Date.parse(row.cooldown_until);
+    if (Number.isFinite(cooldownMs) && cooldownMs > now) return false;
+  }
+  const lastActivity = Date.parse(row.last_activity_at || "");
+  return Number.isFinite(lastActivity) && (now - lastActivity) >= CONTRIBUTOR_INACTIVITY_MS;
 }
 
 function contributorKeyQuarantined(keyId) {
@@ -327,38 +416,68 @@ async function registerContributorKey(request, env, corsHeaders) {
   if (!contributorConfigAvailable(env)) {
     return jsonResponse({ error: "Contributor key sharing is not configured" }, 503, corsHeaders);
   }
-  const contentLength = Number(request.headers.get("Content-Length") || 0);
-  if (contentLength > 2_048) {
+  const parsed = await readBoundedJson(request, 4_096);
+  if (parsed.tooLarge) {
     return jsonResponse({ error: "Contributor registration request is too large" }, 413, corsHeaders);
   }
-  let payload;
-  try { payload = await request.json(); } catch (_) {
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
-  const geminiKey = typeof payload.geminiKey === "string" ? payload.geminiKey.trim() : "";
+  const payload = parsed.payload;
+  const provider = payload.provider === undefined || payload.provider === null || payload.provider === ""
+    ? "gemini"
+    : normalizeAiProvider(payload.provider);
+  if (!provider) {
+    return jsonResponse({ error: "Unsupported AI provider" }, 400, corsHeaders);
+  }
+  const rawApiKey = typeof payload.apiKey === "string"
+    ? payload.apiKey.trim()
+    : (typeof payload.geminiKey === "string" ? payload.geminiKey.trim() : "");
   const ownerToken = contributorOwnerToken(request);
   const mode = contributorMode(payload.mode);
-  if (payload.consent !== true || !geminiKey || geminiKey.length > 512 ||
-      !/^AIza[0-9A-Za-z_-]{20,}$/.test(geminiKey) ||
+  const rawModelHint = typeof payload.modelHint === "string" ? payload.modelHint.trim() : "";
+  const modelHint = rawModelHint ? cleanModelHint(rawModelHint) : "";
+  if (rawModelHint && !modelHint) {
+    return jsonResponse({ error: "Invalid modelHint format" }, 400, corsHeaders);
+  }
+  let safeBaseUrl = null;
+  if (provider === "openai_compatible") {
+    safeBaseUrl = validateSafeBaseUrl(payload.baseUrl);
+    if (!safeBaseUrl) {
+      return jsonResponse({ error: "A valid public HTTPS baseUrl is required for openai_compatible providers" }, 400, corsHeaders);
+    }
+  }
+  if (payload.consent !== true || !validateProviderApiKey(provider, rawApiKey) ||
       !/^[A-Za-z0-9_-]{32,256}$/.test(ownerToken) || !mode) {
-    return jsonResponse({ error: "Explicit consent, a valid Gemini key, owner token, and mode are required" }, 400, corsHeaders);
+    return jsonResponse({ error: "Explicit consent, a valid provider API key, owner token, and mode are required" }, 400, corsHeaders);
   }
   try {
-    const now = new Date().toISOString();
+    const nowMs = Date.now();
+    const now = new Date(nowMs).toISOString();
+    const leaseUntil = new Date(nowMs + CONTRIBUTOR_INACTIVITY_MS).toISOString();
     const keyId = crypto.randomUUID();
     const ownerHash = await hashOwnerToken(ownerToken);
-    const encrypted = await encryptContributorKey(geminiKey, env);
+    const encrypted = await encryptContributorKey(rawApiKey, env);
+    const storedModelHint = modelHint || (provider === "openai_compatible" ? (env.OPENAI_COMPATIBLE_DEFAULT_MODEL || "gpt-4o-mini") : null);
     await env.DB.prepare(
       `INSERT INTO contributor_gemini_keys
-       (key_id, owner_hash, encrypted_key, iv, mode, consented_at, created_at, updated_at,
+       (key_id, owner_hash, encrypted_key, iv, mode, provider, model_hint, base_url,
+        paused_by_owner, cooldown_until, consented_at, created_at, updated_at,
         last_activity_at, lease_until, key_window_started_at, owner_window_started_at,
         daily_window_started_at, daily_community_count, in_flight_count)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, NULL, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0)`
     ).bind(
-      keyId, ownerHash, encrypted.encryptedKey, encrypted.iv, mode, now, now, now, now,
-      new Date(Date.now() + CONTRIBUTOR_LEASE_MS).toISOString(), now, now, now, 0, 0
+      keyId, ownerHash, encrypted.encryptedKey, encrypted.iv, mode, provider, storedModelHint, safeBaseUrl,
+      now, now, now, now, leaseUntil, now, now, now
     ).run();
-    return jsonResponse({ success: true, keyId, mode, leaseMinutes: 20 }, 201, corsHeaders);
+    return jsonResponse({
+      success: true,
+      keyId,
+      mode,
+      provider,
+      inactivityMinutes: 30,
+      leaseMinutes: 30
+    }, 201, corsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Contributor key registration failed" }, 503, corsHeaders);
   }
@@ -368,29 +487,43 @@ async function updateContributorActivity(request, env, corsHeaders, action) {
   if (!contributorConfigAvailable(env)) {
     return jsonResponse({ error: "Contributor key sharing is not configured" }, 503, corsHeaders);
   }
-  let payload;
-  try { payload = await request.json(); } catch (_) {
+  const parsed = await readBoundedJson(request, 2_048);
+  if (parsed.tooLarge) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
+  const payload = parsed.payload;
   const keyId = typeof payload.keyId === "string" ? payload.keyId.trim() : "";
   const ownerToken = contributorOwnerToken(request);
   if (!keyId || !/^[0-9a-f-]{36}$/i.test(keyId) || !/^[A-Za-z0-9_-]{32,256}$/.test(ownerToken)) {
     return jsonResponse({ error: "Valid key ID and owner token are required" }, 400, corsHeaders);
   }
+  if (action === "activity" && payload.paused !== undefined && typeof payload.paused !== "boolean") {
+    return jsonResponse({ error: "Invalid paused flag" }, 400, corsHeaders);
+  }
   try {
     const ownerHash = await hashOwnerToken(ownerToken);
-    const now = new Date().toISOString();
-    const result = action === "revoke"
-      ? await env.DB.prepare(
+    const nowMs = Date.now();
+    const now = new Date(nowMs).toISOString();
+    const leaseUntil = new Date(nowMs + CONTRIBUTOR_INACTIVITY_MS).toISOString();
+    let result;
+    if (action === "revoke") {
+      result = await env.DB.prepare(
         "UPDATE contributor_gemini_keys SET revoked_at = ?, updated_at = ? WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
-      ).bind(now, now, keyId, ownerHash).run()
-      : action === "delete"
-        ? await env.DB.prepare(
-          "DELETE FROM contributor_gemini_keys WHERE key_id = ? AND owner_hash = ?"
-        ).bind(keyId, ownerHash).run()
-        : await env.DB.prepare(
-          "UPDATE contributor_gemini_keys SET last_activity_at = ?, lease_until = ?, updated_at = ? WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
-        ).bind(now, new Date(Date.now() + CONTRIBUTOR_LEASE_MS).toISOString(), now, keyId, ownerHash).run();
+      ).bind(now, now, keyId, ownerHash).run();
+    } else if (action === "delete") {
+      result = await env.DB.prepare(
+        "DELETE FROM contributor_gemini_keys WHERE key_id = ? AND owner_hash = ?"
+      ).bind(keyId, ownerHash).run();
+    } else if (typeof payload.paused === "boolean") {
+      result = await env.DB.prepare(
+        "UPDATE contributor_gemini_keys SET last_activity_at = ?, lease_until = ?, paused_by_owner = ?, updated_at = ? WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
+      ).bind(now, leaseUntil, payload.paused ? 1 : 0, now, keyId, ownerHash).run();
+    } else {
+      result = await env.DB.prepare(
+        "UPDATE contributor_gemini_keys SET last_activity_at = ?, lease_until = ?, updated_at = ? WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
+      ).bind(now, leaseUntil, now, keyId, ownerHash).run();
+    }
     if (!result.meta || result.meta.changes !== 1) return jsonResponse({ error: "Contributor key not found" }, 404, corsHeaders);
     return jsonResponse({ success: true }, 200, corsHeaders);
   } catch (_) {
@@ -398,14 +531,45 @@ async function updateContributorActivity(request, env, corsHeaders, action) {
   }
 }
 
+async function markOwnerKeyActive(env, keyId, ownerHash) {
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  const leaseUntil = new Date(nowMs + CONTRIBUTOR_INACTIVITY_MS).toISOString();
+  await env.DB.prepare(
+    "UPDATE contributor_gemini_keys SET last_activity_at = ?, lease_until = ?, updated_at = ? WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
+  ).bind(nowIso, leaseUntil, nowIso, keyId, ownerHash).run();
+}
+
+async function persistContributorCooldown(env, keyId, status) {
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  const isAuthFailure = status === 401 || status === 403;
+  const cooldownMs = isAuthFailure ? CONTRIBUTOR_AUTH_FAILURE_COOLDOWN_MS : SHARED_POOL_KEY_COOLDOWN_MS;
+  const cooldownUntil = new Date(nowMs + cooldownMs).toISOString();
+  sharedPoolState.keyCooldowns.set(`contributor:${keyId}`, nowMs + cooldownMs);
+  if (!env.DB) return;
+  try {
+    if (isAuthFailure) {
+      await env.DB.prepare(
+        "UPDATE contributor_gemini_keys SET cooldown_until = ?, revoked_at = COALESCE(revoked_at, ?), updated_at = ? WHERE key_id = ?"
+      ).bind(cooldownUntil, nowIso, nowIso, keyId).run();
+    } else {
+      await env.DB.prepare(
+        "UPDATE contributor_gemini_keys SET cooldown_until = ?, updated_at = ? WHERE key_id = ?"
+      ).bind(cooldownUntil, nowIso, keyId).run();
+    }
+  } catch (_) {}
+}
+
 async function reserveContributorQuota(env, row, ownerHash, requestMode) {
   const now = Date.now();
   const window = new Date(now).toISOString();
+  const cutoffIso = new Date(now - CONTRIBUTOR_INACTIVITY_MS).toISOString();
+  const isCommunity = requestMode === "community";
   const keyWindowStart = Date.parse(row.key_window_started_at || "");
   const keyWindowReset = !Number.isFinite(keyWindowStart) || now - keyWindowStart >= CONTRIBUTOR_WINDOW_MS;
-  const keyWindowCount = keyWindowReset ? 0 : Number(row.key_window_count || 0);
   const dayStart = Date.parse(row.daily_window_started_at || "");
-  const keyDailyReset = !Number.isFinite(dayStart) || now - dayStart >= CONTRIBUTOR_DAY_MS;
+  const keyDailyReset = Number(row.daily_community_count || 0) === 0 || !Number.isFinite(dayStart) || now - dayStart >= CONTRIBUTOR_DAY_MS;
   const keyDailyLimit = row.mode === "community" ? COMMUNITY_KEY_DAILY_LIMIT : CONTRIBUTOR_KEY_DAILY_LIMIT;
   const keyResult = await env.DB.prepare(
     `UPDATE contributor_gemini_keys
@@ -420,17 +584,20 @@ async function reserveContributorQuota(env, row, ownerHash, requestMode) {
          END,
          updated_at = ?
      WHERE key_id = ? AND revoked_at IS NULL
+       AND (? OR (COALESCE(paused_by_owner, 0) = 0 AND (cooldown_until IS NULL OR cooldown_until <= ?) AND last_activity_at <= ?))
        AND in_flight_count < ?
        AND (? OR key_window_count < ?)
        AND (? OR daily_community_count < ?)`
   ).bind(
     keyWindowReset, window, keyWindowReset,
-    requestMode === "community", window,
-    requestMode === "community", keyDailyReset, requestMode === "community",
+    isCommunity && keyDailyReset, window,
+    isCommunity, keyDailyReset, isCommunity,
     window,
-    row.key_id, CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY,
-    keyWindowReset || keyWindowCount < CONTRIBUTOR_MAX_REQUESTS_PER_KEY, CONTRIBUTOR_MAX_REQUESTS_PER_KEY,
-    requestMode !== "community" || keyDailyReset, keyDailyLimit
+    row.key_id,
+    !isCommunity, window, cutoffIso,
+    CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY,
+    keyWindowReset, CONTRIBUTOR_MAX_REQUESTS_PER_KEY,
+    !isCommunity || keyDailyReset, keyDailyLimit
   ).run();
   if (!keyResult.meta || keyResult.meta.changes !== 1) return false;
 
@@ -477,73 +644,141 @@ async function releaseContributorReservation(env, keyId) {
   ).bind(new Date().toISOString(), keyId).run();
 }
 
-async function contributorAiRequest(request, env, corsHeaders) {
+async function callProviderInference({ provider, apiKey, modelHint, baseUrl, prompt, maxOutputTokens, env, signal }) {
+  const activeProvider = normalizeAiProvider(provider || "gemini") || "gemini";
+  const hint = cleanModelHint(modelHint);
+  let modelUsed = "";
+  let endpoint = "";
+  let headers = { "Content-Type": "application/json" };
+  let requestBody = null;
+
+  if (activeProvider === "gemini") {
+    modelUsed = hint || env.GEMINI_SHARED_MODEL || "gemini-2.0-flash";
+    endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelUsed)}:generateContent`;
+    headers["x-goog-api-key"] = apiKey;
+    requestBody = {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { maxOutputTokens }
+    };
+  } else if (activeProvider === "anthropic") {
+    modelUsed = hint || "claude-3-5-haiku-latest";
+    endpoint = "https://api.anthropic.com/v1/messages";
+    headers["x-api-key"] = apiKey;
+    headers["anthropic-version"] = "2023-06-01";
+    requestBody = {
+      model: modelUsed,
+      max_tokens: maxOutputTokens,
+      messages: [{ role: "user", content: prompt }]
+    };
+  } else if (activeProvider === "openai") {
+    modelUsed = hint || "gpt-4o-mini";
+    endpoint = "https://api.openai.com/v1/chat/completions";
+    headers["Authorization"] = `Bearer ${apiKey}`;
+    requestBody = {
+      model: modelUsed,
+      max_tokens: maxOutputTokens,
+      messages: [{ role: "user", content: prompt }]
+    };
+  } else if (activeProvider === "openai_compatible") {
+    const safeBaseUrl = validateSafeBaseUrl(baseUrl);
+    if (!safeBaseUrl) {
+      return { ok: false, status: 400, provider: activeProvider, modelUsed: "" };
+    }
+    modelUsed = hint || env.OPENAI_COMPATIBLE_DEFAULT_MODEL || "gpt-4o-mini";
+    endpoint = `${safeBaseUrl}/chat/completions`;
+    headers["Authorization"] = `Bearer ${apiKey}`;
+    requestBody = {
+      model: modelUsed,
+      max_tokens: maxOutputTokens,
+      messages: [{ role: "user", content: prompt }]
+    };
+  }
+
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(requestBody),
+    signal
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    return { ok: false, status: response.status, provider: activeProvider, modelUsed };
+  }
+  let text = "";
+  if (activeProvider === "gemini") {
+    text = String(data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+  } else if (activeProvider === "anthropic") {
+    text = Array.isArray(data?.content)
+      ? data.content.filter(block => block && block.type === "text" && block.text).map(block => block.text).join("\n").trim()
+      : "";
+  } else {
+    text = String(data?.choices?.[0]?.message?.content || "").trim();
+  }
+  if (!text) {
+    return { ok: false, status: 503, provider: activeProvider, modelUsed };
+  }
+  return { ok: true, status: 200, text, provider: activeProvider, modelUsed };
+}
+
+async function handleOwnerContributorAiRequest(request, env, corsHeaders, { prompt, mode, keyId, maxOutputTokens }) {
   if (!contributorConfigAvailable(env)) {
     return jsonResponse({ error: "Contributor key sharing is not configured" }, 503, corsHeaders);
   }
-  let payload;
-  try { payload = await request.json(); } catch (_) {
-    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
-  }
-  const prompt = typeof payload.prompt === "string" ? payload.prompt.trim() : "";
-  const mode = contributorMode(payload.mode) || "community";
-  const keyId = typeof payload.keyId === "string" ? payload.keyId.trim() : "";
   const ownerToken = contributorOwnerToken(request);
-  if (!prompt || prompt.length > CONTRIBUTOR_MAX_PROMPT_LENGTH) {
-    return jsonResponse({ error: "Invalid shared AI request" }, 400, corsHeaders);
+  const ownerHash = ownerToken ? await hashOwnerToken(ownerToken) : "";
+  if (!keyId || !ownerHash) {
+    return jsonResponse({ error: "Owner authentication is required for this mode" }, 401, corsHeaders);
   }
   try {
-    const ownerHash = ownerToken ? await hashOwnerToken(ownerToken) : "";
-    let row;
-    if (mode === "private" || mode === "contributor") {
-      if (!keyId || !ownerHash) return jsonResponse({ error: "Owner authentication is required for this mode" }, 401, corsHeaders);
-      row = await env.DB.prepare(
-        "SELECT * FROM contributor_gemini_keys WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
-      ).bind(keyId, ownerHash).first();
-    } else {
-      const candidates = await env.DB.prepare(
-        `SELECT * FROM contributor_gemini_keys
-         WHERE mode IN ('contributor', 'community') AND revoked_at IS NULL
-           AND lease_until < ?
-         ORDER BY last_activity_at DESC LIMIT 20`
-      ).bind(new Date(Date.now() - CONTRIBUTOR_GRACE_MS).toISOString()).all();
-      row = (candidates.results || []).find(candidate => !contributorKeyQuarantined(candidate.key_id));
-    }
-    if (!row || contributorKeyQuarantined(row.key_id) || (mode === "community"
-      ? !contributorAvailableToCommunity(row)
-      : !contributorLeaseValid(row))) {
+    const row = await env.DB.prepare(
+      "SELECT * FROM contributor_gemini_keys WHERE key_id = ? AND owner_hash = ? AND revoked_at IS NULL"
+    ).bind(keyId, ownerHash).first();
+    if (!row) {
       return jsonResponse({ error: "No active contributor capacity is available", retryable: true }, 503, corsHeaders);
     }
-    if (mode === "private" && row.mode !== "private") return jsonResponse({ error: "Private key mode is unavailable for this key" }, 403, corsHeaders);
-    if (mode === "contributor" && row.mode !== "contributor") return jsonResponse({ error: "Contributor mode is unavailable for this key" }, 403, corsHeaders);
+    if (mode === "private" && row.mode !== "private") {
+      return jsonResponse({ error: "Private key mode is unavailable for this key" }, 403, corsHeaders);
+    }
+    if (mode === "contributor" && row.mode !== "contributor") {
+      return jsonResponse({ error: "Contributor mode is unavailable for this key" }, 403, corsHeaders);
+    }
+    await markOwnerKeyActive(env, row.key_id, row.owner_hash);
     if (!await reserveContributorQuota(env, row, row.owner_hash, mode)) {
       return jsonResponse({ error: "Contributor AI quota is temporarily unavailable", retryable: true }, 429, corsHeaders);
     }
     try {
-      const key = await decryptContributorKey(row, env);
-      const model = env.GEMINI_SHARED_MODEL || "gemini-1.5-flash";
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 64 } }),
-          signal: request.signal
+      const apiKey = await decryptContributorKey(row, env);
+      const provider = normalizeAiProvider(row.provider || "gemini") || "gemini";
+      const result = await callProviderInference({
+        provider,
+        apiKey,
+        modelHint: row.model_hint,
+        baseUrl: row.base_url,
+        prompt,
+        maxOutputTokens,
+        env,
+        signal: request.signal
+      });
+      if (!result.ok) {
+        if (!request.signal?.aborted) {
+          await persistContributorCooldown(env, row.key_id, result.status || 503);
         }
-      );
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        sharedPoolState.keyCooldowns.set(`contributor:${row.key_id}`, Date.now() + SHARED_POOL_KEY_COOLDOWN_MS);
-        return jsonResponse({ error: "Contributor AI provider is temporarily unavailable", retryable: true }, response.status === 429 ? 429 : 503, corsHeaders);
+        return jsonResponse(
+          { error: "Contributor AI provider is temporarily unavailable", retryable: true },
+          result.status === 429 ? 429 : 503,
+          corsHeaders
+        );
       }
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) {
-        sharedPoolState.keyCooldowns.set(`contributor:${row.key_id}`, Date.now() + SHARED_POOL_KEY_COOLDOWN_MS);
-        return jsonResponse({ error: "Contributor AI provider returned no answer", retryable: true }, 503, corsHeaders);
-      }
-      return jsonResponse({ success: true, text: String(text).trim(), modelUsed: model }, 200, corsHeaders);
+      return jsonResponse({
+        success: true,
+        text: result.text,
+        provider: result.provider,
+        modelUsed: result.modelUsed
+      }, 200, corsHeaders);
     } catch (_) {
-      sharedPoolState.keyCooldowns.set(`contributor:${row.key_id}`, Date.now() + SHARED_POOL_KEY_COOLDOWN_MS);
+      if (!request.signal?.aborted) {
+        await persistContributorCooldown(env, row.key_id, 503);
+      }
       return jsonResponse({ error: "Contributor AI provider is temporarily unavailable", retryable: true }, 503, corsHeaders);
     } finally {
       await releaseContributorReservation(env, row.key_id);
@@ -553,33 +788,63 @@ async function contributorAiRequest(request, env, corsHeaders) {
   }
 }
 
-async function handleSharedAiRequest(request, env, corsHeaders) {
-  const contentLength = Number(request.headers.get("Content-Length") || 0);
-  if (contentLength > 16_384) {
+async function handleAiRequest(request, env, corsHeaders) {
+  const parsed = await readBoundedJson(request, 16_384);
+  if (parsed.tooLarge) {
     return jsonResponse({ error: "Shared AI request is too large" }, 413, corsHeaders);
   }
-  let payload;
-  try {
-    payload = await request.json();
-  } catch (_) {
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
+  const payload = parsed.payload;
   const prompt = typeof payload.prompt === "string" ? payload.prompt.trim() : "";
-  const installationId = request.headers.get("X-AMAES-Installation");
   const maxOutputTokens = Number.isInteger(payload.maxOutputTokens)
-    ? Math.min(128, Math.max(1, payload.maxOutputTokens))
+    ? Math.min(512, Math.max(1, payload.maxOutputTokens))
     : 64;
-  if (!prompt || prompt.length > 12_000 || !installationId || installationId.length > 128) {
+  if (!prompt || prompt.length > CONTRIBUTOR_MAX_PROMPT_LENGTH) {
     return jsonResponse({ error: "Invalid shared AI request" }, 400, corsHeaders);
   }
-  const keys = sharedPoolKeys(env);
-  if (keys.length === 0) {
+
+  let requestedMode = "";
+  if (payload.mode !== undefined && payload.mode !== null && payload.mode !== "") {
+    requestedMode = contributorMode(payload.mode);
+    if (!requestedMode) {
+      return jsonResponse({ error: "Invalid AI mode" }, 400, corsHeaders);
+    }
+  }
+  let requestedProvider = "";
+  if (payload.provider !== undefined && payload.provider !== null && payload.provider !== "") {
+    requestedProvider = normalizeAiProvider(payload.provider);
+    if (!requestedProvider) {
+      return jsonResponse({ error: "Unsupported AI provider" }, 400, corsHeaders);
+    }
+  }
+
+  const keyId = typeof payload.keyId === "string" ? payload.keyId.trim() : "";
+  if (requestedMode === "private" || requestedMode === "contributor") {
+    return handleOwnerContributorAiRequest(request, env, corsHeaders, {
+      prompt,
+      mode: requestedMode,
+      keyId,
+      maxOutputTokens
+    });
+  }
+
+  const installationId = request.headers.get("X-AMAES-Installation") || "";
+  if (!installationId || installationId.length > 128) {
+    return jsonResponse({ error: "Invalid shared AI request" }, 400, corsHeaders);
+  }
+
+  const sharedKeys = sharedPoolKeys(env);
+  const hasContributorPool = contributorConfigAvailable(env);
+  if (sharedKeys.length === 0 && !hasContributorPool) {
     return jsonResponse({
       error: "Shared AI help is not currently configured",
       retryable: true
     }, 503, corsHeaders);
   }
-  const reservation = reserveSharedPoolRequest(installationId, keys.length);
+
+  const reservation = reserveSharedPoolRequest(installationId, true);
   if (!reservation.ok) {
     return jsonResponse({
       error: "Shared AI capacity is temporarily unavailable",
@@ -587,42 +852,118 @@ async function handleSharedAiRequest(request, env, corsHeaders) {
       retryable: true
     }, 429, corsHeaders);
   }
-  const key = chooseSharedPoolKey(keys);
-  if (!key) {
-    return jsonResponse({ error: "Shared AI keys are temporarily rate-limited", retryable: true }, 429, corsHeaders);
-  }
-  try {
-    const model = env.GEMINI_SHARED_MODEL || "gemini-1.5-flash";
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens }
-        }),
-        signal: request.signal
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      if (response.status === 401 || response.status === 403 || response.status === 429 || response.status >= 500) {
+
+  if ((!requestedProvider || requestedProvider === "gemini") && sharedKeys.length > 0) {
+    const triedShared = new Set();
+    while (triedShared.size < sharedKeys.length) {
+      const key = chooseSharedPoolKey(sharedKeys.filter(k => !triedShared.has(k)));
+      if (!key) break;
+      triedShared.add(key);
+      try {
+        const result = await callProviderInference({
+          provider: "gemini",
+          apiKey: key,
+          modelHint: "",
+          baseUrl: "",
+          prompt,
+          maxOutputTokens,
+          env,
+          signal: request.signal
+        });
+        if (result.ok) {
+          return jsonResponse({
+            success: true,
+            text: result.text,
+            provider: "gemini",
+            modelUsed: result.modelUsed
+          }, 200, corsHeaders);
+        }
+        if (result.status === 401 || result.status === 403 || result.status === 429 || result.status >= 500) {
+          quarantineSharedPoolKey(key);
+        }
+      } catch (_) {
+        if (request.signal?.aborted) {
+          return jsonResponse({ error: "Request cancelled", retryable: false }, 499, corsHeaders);
+        }
         quarantineSharedPoolKey(key);
       }
-      return jsonResponse({
-        error: response.status === 429
-          ? "Shared AI capacity is rate-limited"
-          : "Shared AI provider is temporarily unavailable",
-        retryable: true
-      }, response.status === 429 ? 429 : 503, corsHeaders);
     }
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return jsonResponse({ error: "Shared AI provider returned no answer", retryable: true }, 503, corsHeaders);
-    return jsonResponse({ success: true, text: String(text).trim(), modelUsed: model }, 200, corsHeaders);
+  }
+
+  if (!hasContributorPool) {
+    return jsonResponse({ error: "No active contributor capacity is available", retryable: true }, 503, corsHeaders);
+  }
+
+  try {
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const cutoffIso = new Date(nowMs - CONTRIBUTOR_INACTIVITY_MS).toISOString();
+    const query = requestedProvider
+      ? `SELECT * FROM contributor_gemini_keys
+         WHERE mode IN ('contributor', 'community') AND revoked_at IS NULL
+           AND COALESCE(paused_by_owner, 0) = 0
+           AND (cooldown_until IS NULL OR cooldown_until <= ?)
+           AND last_activity_at <= ?
+           AND in_flight_count < ?
+           AND COALESCE(provider, 'gemini') = ?
+         ORDER BY in_flight_count ASC, last_activity_at ASC LIMIT 20`
+      : `SELECT * FROM contributor_gemini_keys
+         WHERE mode IN ('contributor', 'community') AND revoked_at IS NULL
+           AND COALESCE(paused_by_owner, 0) = 0
+           AND (cooldown_until IS NULL OR cooldown_until <= ?)
+           AND last_activity_at <= ?
+           AND in_flight_count < ?
+         ORDER BY in_flight_count ASC, last_activity_at ASC LIMIT 20`;
+    const stmt = env.DB.prepare(query);
+    const candidatesRes = requestedProvider
+      ? await stmt.bind(nowIso, cutoffIso, CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY, requestedProvider).all()
+      : await stmt.bind(nowIso, cutoffIso, CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY).all();
+    const eligible = (candidatesRes?.results || []).filter(
+      candidate => !contributorKeyQuarantined(candidate.key_id) && contributorAvailableToCommunity(candidate, nowMs)
+    );
+
+    let attempts = 0;
+    for (const candidate of eligible) {
+      if (attempts >= CONTRIBUTOR_COMMUNITY_MAX_CANDIDATES) break;
+      const reserved = await reserveContributorQuota(env, candidate, candidate.owner_hash, "community");
+      if (!reserved) continue;
+      attempts += 1;
+      try {
+        const apiKey = await decryptContributorKey(candidate, env);
+        const provider = normalizeAiProvider(candidate.provider || "gemini") || "gemini";
+        const result = await callProviderInference({
+          provider,
+          apiKey,
+          modelHint: candidate.model_hint,
+          baseUrl: candidate.base_url,
+          prompt,
+          maxOutputTokens,
+          env,
+          signal: request.signal
+        });
+        if (result.ok) {
+          return jsonResponse({
+            success: true,
+            text: result.text,
+            provider: result.provider,
+            modelUsed: result.modelUsed
+          }, 200, corsHeaders);
+        }
+        if (!request.signal?.aborted) {
+          await persistContributorCooldown(env, candidate.key_id, result.status || 503);
+        }
+      } catch (_) {
+        if (request.signal?.aborted) {
+          return jsonResponse({ error: "Request cancelled", retryable: false }, 499, corsHeaders);
+        }
+        await persistContributorCooldown(env, candidate.key_id, 503);
+      } finally {
+        await releaseContributorReservation(env, candidate.key_id);
+      }
+    }
+    return jsonResponse({ error: "No active contributor capacity is available", retryable: true }, 503, corsHeaders);
   } catch (_) {
-    quarantineSharedPoolKey(key);
-    return jsonResponse({ error: "Shared AI provider is temporarily unavailable", retryable: true }, 503, corsHeaders);
+    return jsonResponse({ error: "No active contributor capacity is available", retryable: true }, 503, corsHeaders);
   }
 }
 
@@ -730,7 +1071,7 @@ async function handleUnknownQuestionTelemetry(request, env, corsHeaders) {
       headers: { ...corsHeaders, "Content-Type": "application/json" }
     });
 
-    const title = `❓ New Question Format Detected — ${subjectCode} — ${signature.slice(0, 50)}`;
+    const title = `New Question Format Detected — ${subjectCode} — ${signature.slice(0, 50)}`;
     const body = [
       `## Unknown / New Question Format Detected`,
       ``,
@@ -889,7 +1230,7 @@ async function handleAnomalyReport(request, env, corsHeaders) {
       });
     }
 
-    const title = `🚨 [Anomaly: ${anomalyType}] ${subjectCode} — "${qShort.slice(0, 45)}..."`;
+    const title = `[Anomaly: ${anomalyType}] ${subjectCode} — "${qShort.slice(0, 45)}..."`;
     const candidateSection = dbCandidate
       ? [
           `- **DB Candidate Answer:** \`${dbCandidate.ansRaw || dbCandidate.answer || 'None'}\``,
@@ -907,7 +1248,7 @@ async function handleAnomalyReport(request, env, corsHeaders) {
       : `*Single attempt recorded.*`;
 
     const body = [
-      `## 🚨 Automated Quiz Answer Anomaly Detected`,
+      `## Automated Quiz Answer Anomaly Detected`,
       ``,
       `A live quiz attempt or review session detected an anomaly requiring attention in course **${subjectCode}**.`,
       ``,
@@ -1026,7 +1367,7 @@ async function handleUserBugReport(request, env, corsHeaders) {
     const settings = (payload.settings && typeof payload.settings === 'object') ? payload.settings : {};
 
     const summaryLine = description.replace(/\r?\n/g, ' ').slice(0, 55);
-    const title = `🐛 Bug Report: [${subjectCode}] — ${summaryLine}${description.length > 55 ? '...' : ''}`;
+    const title = `Bug Report: [${subjectCode}] — ${summaryLine}${description.length > 55 ? '...' : ''}`;
 
     const breadcrumbsSection = breadcrumbs.length > 0
       ? [
@@ -1047,7 +1388,7 @@ async function handleUserBugReport(request, env, corsHeaders) {
           ``,
           `| Question | Type | Answered? | Grade / Score |`,
           `| :--- | :--- | :--- | :--- |`,
-          ...questionsSummary.map(q => `| ${q.num || 'Q'} | \`${q.type || 'unknown'}\` | ${q.answered ? '✅ Yes' : '❌ No'} | ${q.grade || '—'} |`),
+          ...questionsSummary.map(q => `| ${q.num || 'Q'} | \`${q.type || 'unknown'}\` | ${q.answered ? 'Yes' : 'No'} | ${q.grade || '—'} |`),
           `</details>`
         ].join('\n')
       : `*No questions detected on this page.*`;
@@ -1325,7 +1666,7 @@ async function handleTelemetryStats(request, env, corsHeaders) {
 
 const COURSE_REVIEWABILITY_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 const COURSE_REVIEWABILITY_MIN_REPORTS = 3;
-const ANSWER_SHARING_DISABLED_COURSES = new Set(["GE6301"]);
+const ANSWER_SHARING_DISABLED_COURSES = new Set();
 
 async function getCourseReviewabilityReportSummary(env, subjectCode) {
   if (!env.DB) throw new Error("Course reviewability database is not configured");
@@ -1495,13 +1836,13 @@ async function handleStudyGuideRefreshRequest(request, env, corsHeaders) {
   }
 }
 
-async function resolveRemoteConfigSection(env, sectionKey, envJsonKey) {
-  let base = {};
+async function resolveRemoteConfigSection(env, sectionKey, envJsonKey, defaultValues = {}) {
+  let base = { ...defaultValues };
   if (envJsonKey && env[envJsonKey]) {
     try {
       const parsed = JSON.parse(env[envJsonKey]);
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        base = parsed;
+        base = { ...base, ...parsed };
       }
     } catch (_) {}
   }
@@ -1543,7 +1884,7 @@ async function handlePublicConfig(env, corsHeaders) {
   const [flags, selectors, rules, themeVars, cssRules, announcement] = await Promise.all([
     resolveFeatureFlags(env),
     resolveRemoteConfigSection(env, "selectors", "MOODLE_SELECTORS_JSON"),
-    resolveRemoteConfigSection(env, "rules", "REMOTE_RULES_JSON"),
+    resolveRemoteConfigSection(env, "rules", "REMOTE_RULES_JSON", { copyCardCollapseMinItems: 5 }),
     resolveRemoteConfigSection(env, "themeVars", "REMOTE_THEME_VARS_JSON"),
     resolveRemoteConfigSection(env, "cssRules", "REMOTE_CSS_RULES_JSON"),
     resolveRemoteAnnouncement(env)
@@ -1902,12 +2243,7 @@ export default {
           updateUrl: getUpdateUrl(env)
         }, 426, corsHeaders);
       }
-      let aiPayload = {};
-      try { aiPayload = await request.clone().json(); } catch (_) {}
-      if (contributorMode(aiPayload.mode)) {
-        return contributorAiRequest(request, env, corsHeaders);
-      }
-      return handleSharedAiRequest(request, env, corsHeaders);
+      return handleAiRequest(request, env, corsHeaders);
     }
 
     if (request.method === "POST" && (path === "/ai/jev" || path === "/jev")) {
