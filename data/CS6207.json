@@ -1,0 +1,1343 @@
+{
+  "subjectCode": "CS6207",
+  "subjectName": "CS6207",
+  "updatedAt": "2026-12-06T14:10:10Z",
+  "totalQuestions": 57,
+  "questions": [
+    {
+      "question": "_____ is a command line interface that lets you run Unix commands to explore _____ is a command line interface that lets you run Unix commands to explore directories, execute scripts, and work with Python",
+      "answer": "Terminal",
+      "choices": [
+        "Script",
+        "PyCommand",
+        "None of the choices",
+        "Terminal"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Script",
+        "PyCommand",
+        "None of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "_____, a unique feature of VSCode, allows you to get code suggestions while you're typing",
+      "answer": "IntelliSense",
+      "choices": [
+        "TypingSense",
+        "IntelliSense",
+        "None of the choices",
+        "Code Completion"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "TypingSense",
+        "None of the choices",
+        "Code Completion"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "A hand-made scanner its basic approach is to ready one or more characters at a time.",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z",
+      "alternateAnswers": [
+        {
+          "answer": "False",
+          "timestamp": "2026-10-12T09:10:18Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-10-18T14:32:03Z"
+        }
+      ]
+    },
+    {
+      "question": "A top-down parser is that a parse tree created by bottom to top.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "An approach in parsing that starts with the start symbol and apply the productions until it arrives at the desired string.",
+      "answer": "Top-Down",
+      "choices": [
+        "a. None of the Above",
+        "b. Top-Down",
+        "c. Bottom-down",
+        "d. Bottom-up Parsing",
+        "e. Middle-up",
+        "b. Bottom-up Parsing",
+        "d. Top-Down",
+        "a. Middle-up",
+        "b. Bottom-down",
+        "c. Bottom-up Parsing",
+        "e. None of the Above",
+        "a. Bottom-up Parsing",
+        "d. Middle-up",
+        "c. Top-Down",
+        "d. None of the Above",
+        "c. None of the Above",
+        "e. Bottom-down",
+        "a. Top-Down",
+        "c. Middle-up",
+        "d. Bottom-down",
+        "b. None of the Above",
+        "a. Bottom-down",
+        "e. Bottom-up Parsing",
+        "e. Top-Down",
+        "b. Middle-up"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "Another approach in parsing that starts with the string and reduce it to the start symbol by applying the productions backwards",
+      "answer": "Bottom-up Parsing",
+      "choices": [
+        "a. Bottom-up Parsing",
+        "b. Bottom-down",
+        "c. Middle-up",
+        "d. Top-Down",
+        "a. Bottom-down",
+        "b. Top-Down",
+        "c. Bottom-up Parsing",
+        "d. Middle-up",
+        "a. Top-Down",
+        "b. Middle-up",
+        "d. Bottom-down",
+        "b. Bottom-up Parsing",
+        "c. Bottom-down",
+        "d. Bottom-up Parsing",
+        "c. Top-Down",
+        "a. Middle-up"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "Any expression that breaks down to either true or false is called a conditional, or _____",
+      "answer": "boolean expression",
+      "choices": [
+        "float expression",
+        "boolean expression",
+        "string expression",
+        "truthy expression"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "float expression",
+        "string expression",
+        "truthy expression"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Are a language that is for expressing patterns that first described in the 1950s.",
+      "answer": "Regular Expressions",
+      "choices": [
+        "A. NOTA",
+        "B. Hand-made Scanner",
+        "C. Scanner",
+        "D. Regular Expressions",
+        "A. Regular Expressions",
+        "B. NOTA",
+        "C. Hand-made Scanner",
+        "D. Scanner",
+        "A. Hand-made Scanner",
+        "B. Scanner",
+        "C. NOTA"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "Backtracking come up in every stage of the compiler with an unexpected item that doesn't match the current objective, so it must be put back.",
+      "answer": "a. True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z",
+      "alternateAnswers": [
+        {
+          "answer": "True",
+          "timestamp": "2026-10-12T09:10:18Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-10-18T14:32:03Z"
+        }
+      ]
+    },
+    {
+      "question": "Bottom-down and Top-up are the two major parsing approaches in parsing.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 23,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "b. False",
+          "timestamp": "2026-10-18T14:24:51Z"
+        }
+      ]
+    },
+    {
+      "question": "Finite Automation (FA) is an abstract machine that can be used to certain forms of computation.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "How would you write the \"Hello, world!\" program in Python?",
+      "answer": "print (\"Hello World!\")",
+      "choices": [
+        "put 'Hello, world!'",
+        "print (\"Hello World!\")",
+        "print \"Hello, world!\"",
+        "write(\"Hello, world!\")"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "put 'Hello, world!'",
+        "print \"Hello, world!\"",
+        "write(\"Hello, world!\")"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "If the scanner encounters (!) that couldn't represent logical-not operation by itself or couldn't be the first character.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "If you execute the following expression, what is the output? >>> 3 + 5 * 2",
+      "answer": "13",
+      "choices": [
+        "13",
+        "10",
+        "11",
+        "16"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "10",
+        "11",
+        "16"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "If you were developing an application for an iPhone, which IDE would you use?",
+      "answer": "XCode",
+      "choices": [
+        "RubyMine",
+        "Android Studio",
+        "IPS",
+        "XCode"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "RubyMine",
+        "Android Studio",
+        "IPS"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "If you were writing your source code in the JavaScript programming language, what file extension would you use to save your file?",
+      "answer": "js",
+      "choices": [
+        "py",
+        "js",
+        "java",
+        "script"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "py",
+        "java",
+        "script"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "In programming, a crash is when your program stops early or freezes because something unexpected happened",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "In this function definition, the variable \"name\" is _____def hello(name): print(\"Hey,\", name)",
+      "answer": "a parameter",
+      "choices": [
+        "a parameter",
+        "a string",
+        "a function body",
+        "an argument"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "a string",
+        "a function body",
+        "an argument"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "It is characterized by its ability to choose the production to apply solely on the basis of the next input symbol and the current non-terminal being processed.",
+      "answer": "Predictive Parser",
+      "choices": [
+        "a. Historical Parser",
+        "b. Predictive Parser",
+        "c. None of the above",
+        "d. Analytical Parser",
+        "e. Comparative Parser",
+        "a. None of the above",
+        "c. Analytical Parser",
+        "d. Comparative Parser",
+        "e. Historical Parser",
+        "a. Analytical Parser",
+        "b. Comparative Parser",
+        "c. Historical Parser",
+        "d. None of the above",
+        "e. Predictive Parser",
+        "a. Comparative Parser",
+        "b. Historical Parser",
+        "e. Analytical Parser",
+        "d. Historical Parser",
+        "d. Predictive Parser",
+        "e. None of the above",
+        "a. Predictive Parser",
+        "b. Analytical Parser",
+        "b. None of the above",
+        "c. Comparative Parser",
+        "c. Predictive Parser"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "It is the next symbol coming up in the input.",
+      "answer": "Lookahead",
+      "choices": [
+        "a. Lookahead",
+        "b. Predecessor",
+        "c. Successor",
+        "d. None of the above",
+        "a. None of the above",
+        "b. Successor",
+        "c. Lookahead",
+        "d. Predecessor",
+        "c. None of the above",
+        "d. Successor",
+        "c. Predecessor",
+        "d. Lookahead",
+        "a. Successor",
+        "b. None of the above",
+        "a. Predecessor",
+        "b. Lookahead"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "It’s a way to implement a non-backtracking top-down parser.",
+      "answer": "Predictive Parser",
+      "choices": [
+        "a. Analytical Parser",
+        "b. None of the Above",
+        "c. Historical Parser",
+        "d. Comparative Parsera. Comparative Parser",
+        "e. Predictive Parser",
+        "a. Predictive Parser",
+        "b. Analytical Parser",
+        "e. None of the Above",
+        "c. Comparative Parsera. Comparative Parser",
+        "d. Historical Parser",
+        "a. Comparative Parsera. Comparative Parser",
+        "c. None of the Above",
+        "d. Predictive Parser",
+        "e. Historical Parser",
+        "b. Predictive Parser",
+        "d. None of the Above",
+        "e. Comparative Parsera. Comparative Parser",
+        "b. Comparative Parsera. Comparative Parser",
+        "c. Predictive Parser",
+        "b. Historical Parser",
+        "e. Analytical Parser",
+        "c. Analytical Parser",
+        "d. Analytical Parser",
+        "a. Historical Parser",
+        "a. None of the Above"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "Multiple statements grouped together are called a _____",
+      "answer": "block",
+      "choices": [
+        "block",
+        "grouping",
+        "cluster",
+        "lists"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "grouping",
+        "cluster",
+        "lists"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Placing some restrictions on how to process the input is done in creating a parser for a compiler.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "Programming can be defined as: converting ideas into _____ that a computer can understand",
+      "answer": "instructions",
+      "choices": [
+        "recommendations",
+        "appeals",
+        "logic",
+        "instructions"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "recommendations",
+        "appeals",
+        "logic"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Python treats all numbers the same, regardless of numerical value",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Scanners is sometimes called lexical analyzer or lexers.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "Some of the single character tokens are easy; if the scanner reads a * character then it immediately returns [Dropdown 1: TOKEN IDENTIFIER] .",
+      "answer": "",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "TOKEN IDENTIFIER"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T09:10:18Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T09:10:18Z"
+    },
+    {
+      "question": "Some of the single character tokens are easy; if the scanner reads a * character then it immediately returns [Dropdown 1: TOKEN MULTIPLY] .",
+      "answer": "TOKEN MULTIPLY",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "Source code is written in rich text",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "The _____ keyword is used to send back values from a Python function",
+      "answer": "return",
+      "choices": [
+        "receive",
+        "give",
+        "send",
+        "return"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "receive",
+        "give",
+        "send"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "The code that's contained inside of a function is often called the function's legs",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "The lexical analysis phase of a compiler verifies that the sequence of tokens extracted by the scanner represents a valid sentence in the grammar of the programming language",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 24,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "The scanner returns TOKEN NOT and will consume the put-back character on the next call to scan token.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "These are seen in order appearance in the token stream.",
+      "answer": "Terminal",
+      "choices": [
+        "a. Segments",
+        "b. None of the above",
+        "c. Leaves",
+        "d. Terminal",
+        "e. Nodes",
+        "b. Terminal",
+        "c. None of the above",
+        "d. Leaves",
+        "b. Nodes",
+        "e. Leaves",
+        "a. Nodes",
+        "d. Segments",
+        "e. Terminal",
+        "a. Terminal",
+        "d. Nodes",
+        "e. Segments",
+        "a. None of the above",
+        "b. Leaves",
+        "c. Nodes",
+        "a. Leaves",
+        "b. Segments",
+        "c. Terminal",
+        "d. None of the above",
+        "e. None of the above",
+        "c. Segments"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Leaves",
+        "Segments",
+        "Nodes",
+        "None of the above"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 16,
+      "firstSeenAt": "2026-10-11T18:25:54Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-11T19:09:53Z",
+      "lastVerifiedAt": "2026-10-18T14:26:11Z"
+    },
+    {
+      "question": "This if-else statement is written in _____if \"apples\" = \"apples\" puts \"You're comparing the same thing\" end",
+      "answer": "Ruby",
+      "choices": [
+        "Ruby",
+        "Python",
+        "C++",
+        "Java"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Python",
+        "C++",
+        "Java"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "To get Python code suggestions, you need to tell VS Code which Python interpreter to use",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Typing \"What is 2 plus 2?\" into the Python prompt causes a _____",
+      "answer": "syntax error",
+      "choices": [
+        "syntax error",
+        "computer meltdown",
+        "system command",
+        "segmentation fault"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "computer meltdown",
+        "system command",
+        "segmentation fault"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "What are the category on most languages have tokens?",
+      "answer": "All of the above",
+      "choices": [
+        "A. Numbers",
+        "B. Identifiers",
+        "C. All of the above",
+        "D. Keywords",
+        "A. All of the above",
+        "B. Keywords",
+        "C. Identifiers",
+        "D. Numbers",
+        "C. Numbers"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "What does this expression evaluate to? 2 * 3 + 2 * 5",
+      "answer": "16",
+      "choices": [
+        "40",
+        "16",
+        "32",
+        "26"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "40",
+        "32",
+        "26"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "What does this expression evaluate to? 3 + 2 * 5",
+      "answer": "13",
+      "choices": [
+        "20",
+        "13",
+        "25",
+        "30"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "20",
+        "25",
+        "30"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "What is the definition of Scanning?",
+      "answer": "The process of identifying tokens from the raw text source code of a program.",
+      "choices": [
+        "A. The process of identifying tokens from the raw text source code of a program.",
+        "B. Are words in the language structure itself, like while or class or true.",
+        "C. Are literal character sequences that must be clearly distinguished from keywords or identifiers.",
+        "D. NOTA"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:58:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-18T14:32:03Z"
+    },
+    {
+      "question": "What is the output of the following program?defisEven(num): return num % 2 = 0 if isEven(3): print(\"3 is even\") else: print(\"3 is not even\")",
+      "answer": "3 is not even",
+      "choices": [
+        "3 is the final output",
+        "3 is even",
+        "3 is not even",
+        "There is no output"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "3 is the final output",
+        "3 is even",
+        "There is no output"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "What is the type of the following value: '12'?",
+      "answer": "str",
+      "choices": [
+        "bool",
+        "int",
+        "float",
+        "str"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "bool",
+        "int",
+        "float"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "What programming language is this function written in?defcalculate_check(hourly_rate) hourly_rate * 40 end",
+      "answer": "Ruby",
+      "choices": [
+        "Ruby",
+        "C++",
+        "Python",
+        "Java"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "C++",
+        "Python",
+        "Java"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "When working with the Terminal inside of VSCode, how can you expand the pane?",
+      "answer": "Click the up arrow",
+      "choices": [
+        "Click the trash can",
+        "Click the home button",
+        "Click the up arrow",
+        "Click the plus button"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Click the trash can",
+        "Click the home button",
+        "Click the plus button"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which command will start the Python prompt on your computer?",
+      "answer": "python3",
+      "choices": [
+        "open_python",
+        "pypy",
+        "python3",
+        "start_python"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "open_python",
+        "pypy",
+        "start_python"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which expression evaluates to 2?",
+      "answer": "5 % 3",
+      "choices": [
+        "2 / 4",
+        "5 % 3",
+        "2 % 6",
+        "5 // 3"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "2 / 4",
+        "2 % 6",
+        "5 // 3"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which if-else statement will not produce this output?is divisible by 3",
+      "answer": "num = 16 if num % 3 = 0: print(\"is divisible by 3\") else: print(\"is not divisible by 3\")",
+      "choices": [
+        "None of the choices",
+        "num = 16 if num % 3 = 0: print(\"is divisible by 3\") else: print(\"is not divisible by 3\")",
+        "num = 15 if num % 3 = 0: print(\"is divisible by 3\") else: print(\"is not divisible by 3\")",
+        "num = 36 if num % 3 = 0: print(\"is divisible by 3\") else: print(\"is not divisible by 3\")"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the choices",
+        "num = 15 if num % 3 = 0: print(\"is divisible by 3\") else: print(\"is not divisible by 3\")",
+        "num = 36 if num % 3 = 0: print(\"is divisible by 3\") else: print(\"is not divisible by 3\")"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which is an example of a runtime error?",
+      "answer": "name = \"It's me!\" print(\"Hello\", Name)",
+      "choices": [
+        "name = \"It's me!\" print(\"Hello\", Name)",
+        "All of the choices",
+        "print(\"Hello\", \"It's me!)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "All of the choices",
+        "print(\"Hello\", \"It's me!)"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which is an example of a syntax error?",
+      "answer": "2 (4*2)",
+      "choices": [
+        "2 / (4+2)",
+        "2 + (4*2)",
+        "2 (4*2)",
+        "2 + (4/0)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "2 / (4+2)",
+        "2 + (4*2)",
+        "2 + (4/0)"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which of these is NOT a reason why we chose Python as the language for the course?",
+      "answer": "highly performant",
+      "choices": [
+        "relevant",
+        "beginner-friendly",
+        "popular",
+        "highly performant"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "relevant",
+        "beginner-friendly",
+        "popular"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which of these will not output:I'm learning a lot!",
+      "answer": "print('I'm learning a lot!')",
+      "choices": [
+        "All of the choices",
+        "message = \"I'm learning a lot!\" print(message)",
+        "print('I'm learning a lot!')",
+        "print(\"I'm learning a lot!\")"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "All of the choices",
+        "message = \"I'm learning a lot!\" print(message)",
+        "print(\"I'm learning a lot!\")"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which value is not an argument to the \"hello\" function?def hello(name): print(\"Hey,\", name) hello(\"John\") hello(\"Mya\")",
+      "answer": "\"Hey\"",
+      "choices": [
+        "\"Mya\"",
+        "\"John\"",
+        "\"Hey\"",
+        "None of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "\"Mya\"",
+        "\"John\"",
+        "None of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Which variable name is valid in Python?",
+      "answer": "account_balance",
+      "choices": [
+        "None of the choices",
+        "3blindmice",
+        "account_balance",
+        "$money"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the choices",
+        "3blindmice",
+        "$money"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Why doesn't a Python file execute when you double-click it?",
+      "answer": "Double-clicking does not run the Python Interpreter on the source code",
+      "choices": [
+        "You need to use the exe file extension",
+        "Python code needs to be compiled to bytecode before it can be executed",
+        "All of the choices",
+        "Double-clicking does not run the Python Interpreter on the source code"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "You need to use the exe file extension",
+        "Python code needs to be compiled to bytecode before it can be executed",
+        "All of the choices"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "Why is there no output for this program?def goodbye(): print(\"Bye\")",
+      "answer": "We never called the goodbye function",
+      "choices": [
+        "We didn't spell goodbye properly",
+        "It's so hard to say goodbye",
+        "bye doesn't go last",
+        "We never called the goodbye function"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "We didn't spell goodbye properly",
+        "It's so hard to say goodbye",
+        "bye doesn't go last"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    },
+    {
+      "question": "With if-else statements, we will always execute one of the code blocks depending on the result of the condition test",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:13:44Z",
+      "source": "amauoed",
+      "lastVerifiedAt": "2026-10-18T11:28:19Z"
+    }
+  ]
+}

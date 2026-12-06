@@ -1,0 +1,4491 @@
+{
+  "subjectCode": "IT6314",
+  "subjectName": "IT6314",
+  "updatedAt": "2026-12-06T13:42:29Z",
+  "totalQuestions": 210,
+  "tier": "verified",
+  "questions": [
+    {
+      "question": "A NULL value is treated as a blank or 0.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T20:35:55Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "AJAX is a programming language",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Ajax Stands for",
+      "answer": "Asynchronous JavaScript And XML.",
+      "choices": [
+        "a. Asynchronous JavaScript And XHML.",
+        "b. Asynchronous JavaScript And XMLs.",
+        "c. Asynchronous JavaScript And XML.",
+        "d. Asynchronous JavaScripts And XML.",
+        "a. Asynchronous JavaScript And XMLs.",
+        "b. Asynchronous JavaScript And XML.",
+        "c. Asynchronous JavaScript And XHML.",
+        "b. Asynchronous JavaScripts And XML.",
+        "d. Asynchronous JavaScript And XHML.",
+        "d. Asynchronous JavaScript And XML."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:40:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "An object-oriented computer programming language commonly used to create interactive effects within web browsers",
+      "answer": "JavaScript",
+      "choices": [
+        "a. JavaScript",
+        "b. AJAX",
+        "c. PHP",
+        "d. HTML"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:10:01Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:01Z"
+    },
+    {
+      "question": "Andi Gutmans was the inventor of PHP.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T18:53:46Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "Array values are keyed by ______ values (called indexed arrays) or using ______ values (called associative arrays). Of course, these key methods can be combined as well.",
+      "answer": "Integer, String",
+      "choices": [
+        "a. Float, String",
+        "b. Positive number, negative number",
+        "c. Integer, String",
+        "d. Even Number, String",
+        "a. Positive number, negative number",
+        "b. Integer, String",
+        "c. Even Number, String",
+        "d. Float, String"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:36:43Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "Assume you would like to sort an array in ascending order by value while preserving key associations. Which of the following PHP sorting functions would you use?",
+      "answer": "asort()",
+      "choices": [
+        "a. krsort()",
+        "b. sort()",
+        "c. ksort()",
+        "d. asort()",
+        "a. ksort()",
+        "c. asort()",
+        "d. krsort()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:06:34Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "Assuming the table and fields below exists, what is wrong with the following mysql query example: mysql_query(\"INSERT INTO contacts (firstName, lastName) VALUES ('Robert', 'Smith', '123-983-2929')\");",
+      "answer": "There are more values than fields",
+      "choices": [
+        "a. There are more fields than values",
+        "b. Nothing, everything is fine",
+        "c. There are more values than fields"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:38:11Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:38:11Z"
+    },
+    {
+      "question": "Assuming the table and fields below exists, what is wrong with the following mysql query example: mysql_query(\"INSERT INTO contacts (firstName, lastName, phoneNumber) VALUES ('Robert', 'Smith')\");",
+      "answer": "There are more fields than values",
+      "choices": [
+        "a. There are more fields than values",
+        "b. Nothing, everything is fine",
+        "c. There are more values than fields",
+        "a. Nothing, everything is fine",
+        "b. There are more fields than values"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Assuming the table and fields below exists, what is wrong with the following mysql query example: mysql_query(\"INSERT INTO contacts (firstName, lastName, phoneNumber) VALUES ('Robert', 'Smith', '123-983-2929')\");",
+      "answer": "Nothing, everything is fine",
+      "choices": [
+        "a. There are more values than fields",
+        "b. There are more fields than values",
+        "c. Nothing, everything is fine",
+        "a. Nothing, everything is fine",
+        "c. There are more values than fields",
+        "b. Nothing, everything is fine",
+        "c. There are more fields than values"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T20:38:11Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Consider the following snippet code var string1 = \"123\"; var intvalue = 123; alert( string1 + intvalue );",
+      "answer": "123123",
+      "choices": [
+        "a. 246",
+        "b. 123123",
+        "c. 123246",
+        "d. Error",
+        "a. 123246",
+        "b. Error",
+        "c. 123123",
+        "d. 246",
+        "c. 246",
+        "d. 123123"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:25Z"
+    },
+    {
+      "question": "Converts text to uppercase",
+      "answer": "Upper()",
+      "choices": [
+        "a. UpperCases()",
+        "b. UCases()",
+        "c. UpperCase()",
+        "d. Upper()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Facebook, wordpress uses php as script language.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-09T06:21:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-09T06:21:45Z"
+    },
+    {
+      "question": "Find the SQL statement below that is equal to the following: SELECT NAME FROM CUSTOMER WHERE STATE = 'VA';",
+      "answer": "SELECT NAME FROM CUSTOMER WHERE STATE IN ('VA');",
+      "choices": [
+        "a. SELECT NAME IN CUSTOMER WHERE STATE IN ('VA');",
+        "b. SELECT NAME FROM CUSTOMER WHERE STATE IN ('VA');",
+        "c. 'V';",
+        "d. 'VA';",
+        "e. SELECT NAME IN CUSTOMER WHERE STATE",
+        "f. SELECT NAME IN CUSTOMER WHERE STATE",
+        "a. SELECT NAME FROM CUSTOMER WHERE STATE IN ('VA');",
+        "b. 'VA';",
+        "d. SELECT NAME IN CUSTOMER WHERE STATE IN ('VA');",
+        "a. SELECT NAME IN CUSTOMER WHERE STATE",
+        "b. SELECT NAME IN CUSTOMER WHERE STATE IN ('VA');",
+        "c. 'VA';",
+        "d. SELECT NAME IN CUSTOMER WHERE STATE",
+        "e. SELECT NAME FROM CUSTOMER WHERE STATE IN ('VA');",
+        "f. 'V';",
+        "b. SELECT NAME IN CUSTOMER WHERE STATE",
+        "d. 'V';",
+        "f. SELECT NAME IN CUSTOMER WHERE STATE IN ('VA');"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "Function is used to convert a human readable string to a Unix time.",
+      "answer": "strtotime()",
+      "choices": [
+        "a. totime()",
+        "b. strtime()",
+        "c. strtotime()",
+        "d. time()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Function that select database.",
+      "answer": "mysql_select_db();",
+      "choices": [
+        "a. select_db();",
+        "b. my_db_select();",
+        "c. mysql_select_db();",
+        "a. mysql_select_db();",
+        "c. select_db();",
+        "a. my_db_select();",
+        "b. mysql_select_db();",
+        "c. my_db_select();"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Function trims all spaces from the right of a value",
+      "answer": "RTRIM()",
+      "choices": [
+        "a. Trim()",
+        "b. RightTrim()",
+        "c. RTRIM()",
+        "d. Trims()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided. Area that can be specified by the cols and rows attributes, or even better; through CSS' height and width properties.",
+      "answer": "Textarea",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided. Can hold an unlimited number of characters, and the text renders in a fixed-width font",
+      "answer": "textarea",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-12T10:16:29Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.A variable declared outside a function.",
+      "answer": "Global variable",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.A variable declared within a function",
+      "answer": "Local variable",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:57:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Define styles for your documents, including the design, layout and variations in display for different devices and screen sizes.",
+      "answer": "CSS",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:18:50Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Element can be placed onto a web page in a pre-checked fashion by setting the checked attribute",
+      "answer": "Checkbox",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Function is used to display structured information (type and value) about one or more variables.",
+      "answer": "var_dump()",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:02:29Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Inventor of PHP",
+      "answer": "Rasmus Lerdorf",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:53:46Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Is a line that is not read/executed as part of the program.",
+      "answer": "Comment",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.It allows us to collect data from the htm file and display to the php script.",
+      "answer": "$_POST",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Form",
+        "HTML"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T18:57:45Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T10:18:50Z",
+      "lastVerifiedAt": "2026-10-12T11:02:29Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Other term use for Option buttons?",
+      "answer": "Radio button",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-12T10:16:29Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.PHP variables starts with what symbol.",
+      "answer": "$",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:57:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:00:53Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.PHP version currently in use on most websites and included several new features such as support for object-oriented programming",
+      "answer": "PHP 5",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Storage of data in PHP",
+      "answer": "Variables",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:02:29Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Symbol use to append data or string",
+      "answer": ".",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "Concatenation operator"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T18:56:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T18:56:14Z",
+      "alternateAnswers": [
+        {
+          "answer": "period",
+          "timestamp": "2026-10-12T10:16:29Z"
+        }
+      ],
+      "lastEvidenceAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Symbol used to combine 2 sting values to create one string.",
+      "answer": ".",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "dot",
+        "\\."
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:57:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z",
+      "lastEvidenceAt": "2026-10-12T11:02:29Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Version of PHP that introduces the use of superglobals",
+      "answer": "PHP 4.1",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T18:53:46Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:00:26Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Version of PHP what uses namespace support late static binding",
+      "answer": "PHP 5.3",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.What year did PHP began its development?",
+      "answer": "1994",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T18:53:46Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T18:53:46Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Year that PHP 3 was released.",
+      "answer": "1998",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "IDENTIFICATION. Read the question carefully and type your answer in the space provided.Year that PHP was officially called Personal Home Page Tools.",
+      "answer": "1995",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. &&, ||, ! are examples of what operator",
+      "answer": "Logical operators",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T19:09:33Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. +, -, *, /, %, are all examples of what category of operators",
+      "answer": "arithmetic operators",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-12T11:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. PHP version that enabled the filter extension by default Native JSON default",
+      "answer": "PHP 5.2",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. PHP version that uses void return type, class constant visibility modifiers, null types",
+      "answer": "PHP 7.1",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T10:56:40Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. Symbol use as identical",
+      "answer": "===",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "=="
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T10:39:08Z",
+      "lastVerifiedAt": "2026-10-12T11:05:25Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. The basic assignment operator in PHP is [____: =]",
+      "answer": "=",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:08:38Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:39:08Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. The concatenation operator in PHP?",
+      "answer": ".",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [
+        "period",
+        "dot operator"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:06:05Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-17T12:16:19Z",
+      "lastVerifiedAt": "2026-10-12T10:39:08Z"
+    },
+    {
+      "question": "Identification. Write your answer on the space provided. Which operator will check if two variables are the same?",
+      "answer": "==",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T19:08:38Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "If a PHP script opens a MySQL connection, the script will automatically close the connection after the script has finished executing?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "If the variable $x = 10; , what will $x equal if it is incremented, that is, if I write $x++; what value will $x contain after it has been incremented?",
+      "answer": "11",
+      "choices": [
+        "a. 10",
+        "b. 12",
+        "c. 9",
+        "d. 11"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "If the variable $x = 11; , what will $x equal if it is incremented, that is, if I write $x++; what value will $x contain after it has been incremented?",
+      "answer": "12",
+      "choices": [
+        "a. 12",
+        "b. 10",
+        "c. 11",
+        "d. 13",
+        "b. 11",
+        "c. 10",
+        "a. 11",
+        "c. 12",
+        "a. 13",
+        "d. 11"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T19:06:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "In a LIKE clause, you can could ask for any value ending in \"qpt\" by writing",
+      "answer": "LIKE %qpt",
+      "choices": [
+        "a. LIKE ^.*ton$",
+        "b. LIKE ton$",
+        "c. LIKE *ton",
+        "d. LIKE %qpt",
+        "a. LIKE %qpt",
+        "b. LIKE ^.*ton$",
+        "c. LIKE ton$",
+        "d. LIKE *ton"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-12T11:01:41Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "In an SQL SELECT statement querying a single table, the asterisk (*) means that:",
+      "answer": "all columns of the table are to be returned.",
+      "choices": [
+        "a. all records with even partial criteria met are to be returned.",
+        "b. all records meeting the full criteria are to be returned.",
+        "c. all columns of the table are to be returned.",
+        "d. No correct answer",
+        "a. all records meeting the full criteria are to be returned.",
+        "b. all columns of the table are to be returned.",
+        "c. No correct answer",
+        "d. all records with even partial criteria met are to be returned.",
+        "a. No correct answer",
+        "b. all records with even partial criteria met are to be returned.",
+        "c. all records meeting the full criteria are to be returned.",
+        "d. all columns of the table are to be returned."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-12T11:10:44Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "In which positions PHP's indexed array begin?",
+      "answer": "0",
+      "choices": [
+        "a. None",
+        "b. Start",
+        "c. 0",
+        "d. 1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "Insert into employee _____ (1002,Jeiven,2000); In the given query which of the keyword has to be inserted ?",
+      "answer": "Values",
+      "choices": [
+        "a. Relation",
+        "b. Values",
+        "c. Table",
+        "d. Field",
+        "b. Table",
+        "c. Values",
+        "a. Values",
+        "b. Field",
+        "c. Relation",
+        "d. Table",
+        "c. Field"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Is the SQL statement correct or not. SELECT vend_name, prod_name, prod_price, vendors.vend_id, products.vend_id FROM vendors INNER JOINS products ON vendors.vend_id = products.vend_id;",
+      "answer": "No",
+      "choices": [
+        "a. No",
+        "b. Yes"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "It refers to a client-side script that communicates to and from a server/database without the need for a postback or a complete page refresh",
+      "answer": "Ajax",
+      "choices": [
+        "a. HTML",
+        "b. jQuery",
+        "c. Ajax",
+        "d. PHP",
+        "b. PHP",
+        "d. jQuery",
+        "b. Ajax",
+        "c. jQuery",
+        "a. jQuery",
+        "b. HTML"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:25Z"
+    },
+    {
+      "question": "It's a function returns the Unix timestamp for a date.",
+      "answer": "mktime()",
+      "choices": [
+        "a. mktime()",
+        "b. date ()",
+        "c. dates()",
+        "d. d()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "It's a function that is used to convert a human readable string to a Unix time.",
+      "answer": "strtotime()",
+      "choices": [
+        "a. strtotime()",
+        "b. sttotime()",
+        "c. strstostime()",
+        "d. strtotimes()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "It's a text function that returns convert string to lowercase",
+      "answer": "Lower()",
+      "choices": [
+        "a. Lcase()",
+        "b. toLower()",
+        "c. Lower()",
+        "d. LowerCase()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "It's a time manipulation function that returns the current date.",
+      "answer": "CurDate()",
+      "choices": [
+        "a. CurDate()",
+        "b. datesnow()",
+        "c. currentdate()",
+        "d. date()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Its a client-side script that communicates to and from a server/database without the need for a postback or a complete page refresh",
+      "answer": "AJAX",
+      "choices": [
+        "a. JavaScript",
+        "b. AJAX",
+        "c. PHP",
+        "d. HTML",
+        "a. AJAX",
+        "b. PHP",
+        "c. JavaScript"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:25Z"
+    },
+    {
+      "question": "JavaScript Code can be called by using",
+      "answer": "Function/Method",
+      "choices": [
+        "a. Preprocessor",
+        "b. Event",
+        "c. Function/Method",
+        "d. Trigger",
+        "a. Function/Method",
+        "b. Trigger",
+        "c. Event",
+        "d. Preprocessor"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:40:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Joining values together (by appending them to each other) to form a single long value.",
+      "answer": "concatenate",
+      "choices": [
+        "a. join",
+        "b. concatenate",
+        "c. appending",
+        "d. concatenations"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Multiple Choice. Select the best answer If a source file contains PHP code, what extension should be used?",
+      "answer": ".php",
+      "choices": [
+        "a. .psd",
+        "b. .php",
+        "c. .jpeg",
+        "d. .html"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Multiple Choice. Select the best answer The PHP syntax is most similar to:",
+      "answer": "Perl and C",
+      "choices": [
+        "a. DotNet",
+        "b. Perl and C",
+        "c. JavaScript",
+        "d. VBScript"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Multiple Choice. Select the best answer What does PHP stand for?",
+      "answer": "PHP: Hypertext Preprocessor",
+      "choices": [
+        "a. Private Hypertext Processor",
+        "b. PHP: Hypertext Preprocessor",
+        "c. Personal Hypertext Processor",
+        "d. Private Home Page"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Multiple Choice. Select the best answer Which of the following is the incorrect way to declare a PHP variable?",
+      "answer": "$a Variable;",
+      "choices": [
+        "a. $AVariable;",
+        "b. $a Variable;",
+        "c. $aVariable;",
+        "d. $a_Variable = 9;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Multiple Choice. Select the best answer Which one of these variables has an illegal name?",
+      "answer": "$my-Var",
+      "choices": [
+        "a. $myVar",
+        "b. $my_Var",
+        "c. $my_Vars",
+        "d. $my-Var"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Multiple choice. Select the best answer. What will be the output of the following PHP code ?",
+      "answer": "*********",
+      "choices": [
+        "a. infinite loop",
+        "b. *********",
+        "c. **********",
+        "d. ***********",
+        "a. error",
+        "b. red",
+        "c. no output",
+        "d. red green blue yellow",
+        "a. In for loopAfter for loop",
+        "b. After for loop",
+        "c. In for loop",
+        "d. infinite loop",
+        "a. no output",
+        "b. infinite loop",
+        "c. -3-4-5",
+        "d. -3-4",
+        "a. After for loop",
+        "b. In for loopAfter for loop",
+        "a. *********",
+        "c. ***********",
+        "d. **********",
+        "b. no output",
+        "c. The number is: 0 The number is: 1 The number is: 2 The number is: 3 The number is: 4 The number is: 5 The number is: 6 The number is: 7 The number is: 8 The number is: 9 The number is: 10",
+        "d. The number is: 0",
+        "d. 0",
+        "c. After for loop",
+        "d. In for loop",
+        "b. -3-4",
+        "d. -3-4-5",
+        "a. 12345678910",
+        "c. 1234567891011",
+        "d. 123456789101112",
+        "a. In for loopAfter for loopIn for loopAfter for loopIn for loopAfter for loop…..infinitely",
+        "b. In for loopIn for loopIn for loopIn for loop……infinitely",
+        "d. After for loopAfter for loopAfter for loop……..infinitely",
+        "c. In for loopAfter for loop",
+        "b. -3-4-5",
+        "c. -3-4",
+        "c. 0",
+        "a. After for loopAfter for loopAfter for loop……..infinitely",
+        "d. In for loopAfter for loopIn for loopAfter for loopIn for loopAfter for loop…..infinitely",
+        "b. In for loopAfter for loopIn for loopAfter for loopIn for loopAfter for loop…..infinitely",
+        "d. In for loopIn for loopIn for loopIn for loop……infinitely",
+        "c. infinite loop",
+        "b. 123456789101112",
+        "d. 1234567891011"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "After for loop",
+        "In for loop",
+        "infinite loop",
+        "12345678910",
+        "-3-4-5",
+        "In for loopAfter for loopIn for loopAfter for loopIn for loopAfter for loop…..infinitely"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T19:36:43Z",
+      "alternateAnswers": [
+        {
+          "answer": "red green blue yellow",
+          "timestamp": "2026-10-11T19:33:34Z"
+        },
+        {
+          "answer": "no output",
+          "timestamp": "2026-10-11T19:33:34Z"
+        },
+        {
+          "answer": "no output",
+          "timestamp": "2026-10-11T19:33:34Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "error",
+          "timestamp": "2026-10-11T19:52:29Z"
+        },
+        {
+          "rejectedAnswer": "In for loopIn for loopIn for loopIn for loop……infinitely",
+          "timestamp": "2026-10-12T10:43:54Z"
+        },
+        {
+          "rejectedAnswer": "no output",
+          "timestamp": "2026-10-12T10:43:54Z"
+        },
+        {
+          "rejectedAnswer": "infinite loop",
+          "timestamp": "2026-10-12T10:43:54Z"
+        },
+        {
+          "rejectedAnswer": "In for loopAfter for loop",
+          "timestamp": "2026-10-17T12:16:19Z"
+        }
+      ],
+      "lastEvidenceAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "MYSQL can be used to:",
+      "answer": "All of the given choices can be done by MYSQL.",
+      "choices": [
+        "a. modify database data only",
+        "b. All of the given choices can be done by MYSQL.",
+        "c. create database structures only.",
+        "d. query database data only.",
+        "a. query database data only.",
+        "b. modify database data only",
+        "c. All of the given choices can be done by MYSQL.",
+        "d. create database structures only.",
+        "a. All of the given choices can be done by MYSQL.",
+        "b. query database data only.",
+        "d. modify database data only"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "MySQL COUNT() function returns",
+      "answer": "a count of number of non-NULL values of a given expression",
+      "choices": [
+        "a. a count of number of non-NULL values of a given expression",
+        "b. None of the choices",
+        "c. a count of number of string values of a given expression",
+        "d. a count of number of values of a given expression"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:13:47Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "MySQL is",
+      "answer": "A Relational Database Management System",
+      "choices": [
+        "a. A Relational Database Management System",
+        "b. A Programming language",
+        "c. A technique for writing reliable programs",
+        "b. A technique for writing reliable programs",
+        "c. A Programming language",
+        "a. A Programming language",
+        "c. A Relational Database Management System"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "MySQL runs on which operating systems?",
+      "answer": "Unix, Linux, Windows and others",
+      "choices": [
+        "a. Unix, Linux, Windows and others",
+        "b. Linux and Mac OS-X only",
+        "c. Unix and Linux only",
+        "d. Any operating system at all",
+        "a. Any operating system at all",
+        "b. Unix, Linux, Windows and others",
+        "d. Linux and Mac OS-X only",
+        "a. Linux and Mac OS-X only",
+        "b. Unix and Linux only",
+        "c. Any operating system at all",
+        "d. Unix, Linux, Windows and others",
+        "a. Unix and Linux only",
+        "c. Unix, Linux, Windows and others",
+        "d. Unix and Linux only"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "MySQL was invented in the year:",
+      "answer": "1994",
+      "choices": [
+        "a. 1997",
+        "b. 1994",
+        "c. 1996",
+        "d. 1999"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:42:51Z"
+    },
+    {
+      "question": "Object is used to exchange data with a server behind the scenes.",
+      "answer": "XMLHttpRequest",
+      "choices": [
+        "a. HTML Request",
+        "b. HTTPXMLHttpRequest",
+        "c. XMLHttpRequests",
+        "d. XMLHttpRequest",
+        "a. XMLHttpRequest",
+        "b. HTML Request",
+        "d. HTTPXMLHttpRequest",
+        "b. XMLHttpRequests",
+        "c. HTTPXMLHttpRequest",
+        "d. HTML Request"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:25Z"
+    },
+    {
+      "question": "One of the parameters to represent the day of the month",
+      "answer": "d",
+      "choices": [
+        "a. d",
+        "b. days",
+        "c. day",
+        "d. D"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Originally PHP is known as \"Personal Home Pages\"",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T10:00:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:00:26Z",
+      "alternateAnswers": [
+        {
+          "answer": "False",
+          "timestamp": "2026-10-12T10:57:01Z"
+        }
+      ]
+    },
+    {
+      "question": "Originally PHP is known as PHP: Hypertext Preprocessor (Personal Home Page)",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "PDO stands for Personal Data Objects",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T18:53:46Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:13:25Z"
+    },
+    {
+      "question": "PHP 3 was released in 1998.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-12T10:13:25Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "PHP development began in 1995.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T10:13:25Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:13:25Z"
+    },
+    {
+      "question": "PHP in now known as \"PHP: Hypertexts Preprocessor\"",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-09T06:21:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "PHP is one of the most widely used and recognizable web technology use on the internet.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-12T10:00:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "PHP is proprietary software.",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-09T06:21:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-09T06:21:45Z"
+    },
+    {
+      "question": "PHP only runs in Apache web server.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T18:52:15Z"
+    },
+    {
+      "question": "PHP project originally started in 1995 by RasmusLerdorf. (1994)",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T10:56:40Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:56:40Z"
+    },
+    {
+      "question": "PHP runs on various platforms operating system such as apache and IIS",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:56:40Z"
+    },
+    {
+      "question": "PHP's numerically indexed array begin with position __.",
+      "answer": "0",
+      "choices": [
+        "a. 2",
+        "b. 1",
+        "c. -1",
+        "d. 0",
+        "c. 0",
+        "d. -1",
+        "a. 0",
+        "b. -1",
+        "c. 1",
+        "d. 2"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:43:54Z"
+    },
+    {
+      "question": "php.org is the official php resource.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-12T10:00:26Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "Returns header information",
+      "answer": "getAllResponseHeaders()",
+      "choices": [
+        "a. getAllResponsesHeaders()",
+        "b. getAllResponseHeader()",
+        "c. getAllResponseHeaders()",
+        "d. getsAllResponseHeaders()",
+        "b. getsAllResponseHeaders()",
+        "c. getAllResponseHeader()",
+        "d. getAllResponseHeaders()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:10:25Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Returns the status-number of a request if \"OK\"",
+      "answer": "200",
+      "choices": [
+        "a. 300",
+        "b. 400",
+        "c. 200",
+        "d. 500",
+        "a. 400",
+        "b. 500",
+        "c. 300",
+        "d. 200",
+        "b. 200",
+        "c. 500",
+        "d. 300",
+        "a. 200",
+        "a. 500"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Security is not an issue with JavaScript",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Select * from employee where salary>10000 and dept_id=101; Which of the following fields are displayed as output?",
+      "answer": "All the field of employee relation",
+      "choices": [
+        "a. Salary, dept_id",
+        "b. Salary",
+        "c. Employee",
+        "d. All the field of employee relation",
+        "b. All the field of employee relation",
+        "c. Salary",
+        "d. Employee"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:08:34Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Select name, course_id from instructor, teaches where instructor_ID= teaches_ID; This Query can be replaced by which one of the following ?",
+      "answer": "Select name, course_id from instructor natural join teaches;",
+      "choices": [
+        "a. Select name, course_id from instructor natural join teaches;",
+        "b. Select name ,course_id from instructor;",
+        "c. Select course_id from instructor join teaches;",
+        "d. Select name,course_id from teaches,instructor where instructor_id=course_id;",
+        "a. Select name,course_id from teaches,instructor where instructor_id=course_id;",
+        "b. Select name, course_id from instructor natural join teaches;",
+        "c. Select name ,course_id from instructor;",
+        "d. Select course_id from instructor join teaches;",
+        "a. Select name ,course_id from instructor;",
+        "b. Select name,course_id from teaches,instructor where instructor_id=course_id;",
+        "c. Select name, course_id from instructor natural join teaches;",
+        "b. Select course_id from instructor join teaches;",
+        "c. Select name,course_id from teaches,instructor where instructor_id=course_id;",
+        "d. Select name, course_id from instructor natural join teaches;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:08:10Z"
+    },
+    {
+      "question": "Server command that calls itself",
+      "answer": "$_SERVER['PHP_SELF']",
+      "choices": [
+        "a. $_SERVER['PHP_SELF']",
+        "b. $_SERVER['PHP_SELFS']",
+        "c. $_SERVER['PHP_SELFIE']",
+        "d. $_SERVERS['PHP_SELF']",
+        "a. $_SERVER['PHP_SELFIE']",
+        "b. $_SERVER['PHP_SELF']",
+        "c. $_SERVERS['PHP_SELF']",
+        "d. $_SERVER['PHP_SELFS']",
+        "b. $_SERVERS['PHP_SELF']",
+        "c. $_SERVER['PHP_SELF']"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:40:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Status 200 means",
+      "answer": "OK",
+      "choices": [
+        "a. Continue",
+        "b. Error",
+        "c. OK",
+        "d. Cancel",
+        "a. OK",
+        "b. Continue",
+        "c. Cancel",
+        "d. Error",
+        "a. Cancel"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "The \"I\" in MySQLi stands for",
+      "answer": "improved",
+      "choices": [
+        "a. improvement",
+        "b. improved",
+        "c. increase",
+        "d. improve",
+        "a. increase",
+        "b. improvement",
+        "c. improved",
+        "a. improve",
+        "b. increase",
+        "c. improvement",
+        "d. improved"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The \"mysql_close()\" function allows you to close a MySQL connection?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:38:11Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The \"mysql_connect()\" function opens a MySQL connection?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The \"mysql_error()\" function returns the error description for a MYSQL operation?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The \"mysql_select_db()\" function allows you to select a particular database ?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The \"or die()\" part of a MySQL command will execute if the connection fails?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The ______ clause allows us to select only those rows in the result relation of the ____ clause that satisfy a specified predicate.",
+      "answer": "Where, from",
+      "choices": [
+        "a. Where, from",
+        "b. From, select",
+        "c. From, where",
+        "d. Select, from",
+        "a. From, select",
+        "b. From, where",
+        "c. Where, from",
+        "b. Select, from",
+        "c. From, select",
+        "d. From, where"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:35:55Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The ________ clause is used to list the attributes desired in the result of a query.",
+      "answer": "Select",
+      "choices": [
+        "a. Select",
+        "b. Distinct",
+        "c. From",
+        "d. Where",
+        "a. Where",
+        "b. Select",
+        "d. Distinct"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:01:41Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The command to eliminate a table from a database is:",
+      "answer": "DROP TABLE CUSTOMER;",
+      "choices": [
+        "a. REMOVE TABLE CUSTOMER;",
+        "b. UPDATE TABLE CUSTOMER;",
+        "c. DROP TABLE CUSTOMER;",
+        "d. DELETE TABLE CUSTOMER;",
+        "b. DELETE TABLE CUSTOMER;",
+        "d. UPDATE TABLE CUSTOMER;",
+        "a. DROP TABLE CUSTOMER;",
+        "c. REMOVE TABLE CUSTOMER;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "The default file extension for PHP files is \".php\".",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 8,
+      "firstSeenAt": "2026-10-11T18:52:15Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "The following are examples of >, =, ==________ Operators",
+      "answer": "Comparison",
+      "choices": [
+        "a. Assignment",
+        "b. Comparison",
+        "c. Arithmetic",
+        "d. Logical",
+        "a. Bitwise",
+        "b. Escape Sequence",
+        "c. Equality",
+        "d. Arithmetic"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z",
+      "alternateAnswers": [
+        {
+          "answer": "Equality",
+          "timestamp": "2026-10-17T12:16:19Z"
+        }
+      ]
+    },
+    {
+      "question": "The following comparison condition would return TRUE or FALSE [Image: sad - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/sad] 3 6)",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T19:08:38Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:05:25Z"
+    },
+    {
+      "question": "The following comparison condition would return TRUE or FALSE [Image: sad - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1786935029/s/sad] 4 7)",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "The following condition will return TRUE or FALSE ( (2 >= 2 && 8 3) )",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:06:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T19:08:38Z"
+    },
+    {
+      "question": "The following condition will return TRUE or FALSE [Image: sad - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/sad] 7 >= 7 && 9 < 2)",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T19:08:38Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:05:25Z"
+    },
+    {
+      "question": "The following condition will return TRUE or FALSE: !(3 >= 3 || 8 < 1)",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:08:38Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:05:25Z"
+    },
+    {
+      "question": "The following condition will return TRUE or FALSE: (4 >= 4 && 8 < 1)",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z",
+      "alternateAnswers": [
+        {
+          "answer": "b. False",
+          "timestamp": "2026-10-17T12:16:19Z"
+        }
+      ]
+    },
+    {
+      "question": "The following condition will return TRUE or FALSE: (7 >= 7 && 9 < 2)",
+      "answer": "a. True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T19:04:05Z",
+      "alternateAnswers": [
+        {
+          "answer": "True",
+          "timestamp": "2026-10-11T19:06:05Z"
+        },
+        {
+          "answer": "True",
+          "timestamp": "2026-10-12T10:40:04Z"
+        }
+      ]
+    },
+    {
+      "question": "The following example $x -= $y; is the same as?",
+      "answer": "$x = $x – $y;",
+      "choices": [
+        "a. $x = $y – $x;",
+        "b. y = $y – $x;",
+        "c. $y = $x – $y;",
+        "d. $x = $x – $y;",
+        "a. $x = $x – $y;",
+        "b. $y = $x – $y;",
+        "c. y = $y – $x;",
+        "d. $x = $y – $x;",
+        "a. $y = $x – $y;",
+        "b. $x = $y – $x;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "The HAVING clause does which of the following?",
+      "answer": "Acts like a WHERE clause but is used for groups rather than rows.",
+      "choices": [
+        "a. Acts like a WHERE clause but is used for groups rather than rows.",
+        "b. Acts like a WHERE clause but is used for columns rather than groups.",
+        "c. Acts like a WHERE clause but is used for rows rather than columns.",
+        "d. Acts EXACTLY like a WHERE clause."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:13:47Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "The INSERT INTO statement is not used to add new records to a database table?",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The keystone of AJAX",
+      "answer": "XMLHttpRequest",
+      "choices": [
+        "a. XMLHttpRequests",
+        "b. XMLHttpRequest",
+        "c. XMLHttpsRequest",
+        "d. XMLsHttpRequest",
+        "a. XMLHttpsRequest",
+        "b. XMLsHttpRequest",
+        "c. XMLHttpRequest",
+        "d. XMLHttpRequests",
+        "a. XMLHttpRequest",
+        "c. XMLHttpRequests",
+        "d. XMLHttpsRequest",
+        "b. XMLHttpRequests"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "The logical operator && stands for?",
+      "answer": "AND",
+      "choices": [
+        "a. AND",
+        "b. NOT",
+        "c. OR",
+        "a. OR",
+        "b. AND",
+        "c. NOT",
+        "a. NOT",
+        "b. OR",
+        "c. AND",
+        "c. NOT MAYBE",
+        "d. MAYBE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z",
+      "alternateAnswers": [
+        {
+          "answer": "NOT",
+          "timestamp": "2026-10-11T19:04:05Z"
+        },
+        {
+          "answer": "OR",
+          "timestamp": "2026-10-11T19:06:05Z"
+        },
+        {
+          "answer": "OR",
+          "timestamp": "2026-10-11T19:08:38Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "NOT",
+          "timestamp": "2026-10-11T19:09:33Z"
+        },
+        {
+          "rejectedAnswer": "OR",
+          "timestamp": "2026-10-12T10:39:08Z"
+        }
+      ]
+    },
+    {
+      "question": "The PHP If Else Statement can execute the code within the if and else segments at the same time?",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "The query given below will not give an error. Which one of the following has to be replaced to get the desired output? Select ID, name, dept name, sal * 1.1 where instructor;",
+      "answer": "WHERE",
+      "choices": [
+        "a. Instructor",
+        "b. sal *1.1",
+        "c. WHERE",
+        "d. ID",
+        "a. WHERE",
+        "b. Instructor",
+        "c. ID",
+        "d. sal *1.1",
+        "d. WHERE",
+        "a. ID",
+        "c. Instructor"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Instructor",
+        "ID"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:35:55Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T11:05:43Z",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "The result of a SELECT statement can contain duplicate rows.",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:08:35Z",
+      "alternateAnswers": [
+        {
+          "answer": "False",
+          "timestamp": "2026-10-12T11:08:34Z"
+        },
+        {
+          "answer": "False",
+          "timestamp": "2026-10-17T13:20:55Z"
+        }
+      ]
+    },
+    {
+      "question": "The SQL keyword BETWEEN is used:",
+      "answer": "for ranges.",
+      "choices": [
+        "a. as a wildcard.",
+        "b. for ranges.",
+        "c. to limit the columns displayed.",
+        "d. None of the above is correct.",
+        "b. None of the above is correct.",
+        "d. for ranges."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "The SQL keyword(s) ________ is used with wildcards.",
+      "answer": "LIKE only",
+      "choices": [
+        "a. IN and NOT IN",
+        "b. LIKE only",
+        "c. IN only",
+        "d. NOT IN only"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:41:53Z"
+    },
+    {
+      "question": "The SQL statement that queries or reads data from a table is ________ .",
+      "answer": "SELECT",
+      "choices": [
+        "a. SELECT",
+        "b. READ",
+        "c. None of the above is correct.",
+        "d. QUERY"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:11:21Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:21Z"
+    },
+    {
+      "question": "The SQL WHERE clause:",
+      "answer": "limits the row data that are returned.",
+      "choices": [
+        "a. limits the column data that are returned.",
+        "b. limits the row data that are returned.",
+        "c. Limits both the column data and row data returned.",
+        "d. No correct answer",
+        "a. Limits both the column data and row data returned.",
+        "b. limits the column data that are returned.",
+        "c. limits the row data that are returned."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:13:47Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "The wildcard in a WHERE clause is useful when?",
+      "answer": "An exact match is not possible in a SELECT statement.",
+      "choices": [
+        "a. An exact match is not possible in a CREATE statement.",
+        "b. An exact match is not possible in a SELECT statement.",
+        "c. An exact match is necessary in a SELECT statement.",
+        "d. An exact match is necessary in a CREATE statement."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:10:44Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "There are three different kind of arrays:",
+      "answer": "Numeric array, Associative array, Multidimensional array",
+      "choices": [
+        "a. Const array, Associative array, Multidimensional array",
+        "b. Numeric array, String array, Multidimensional array",
+        "c. Numeric array, Associative array, Multidimensional array",
+        "d. Numeric array, Associative array, Dimensional array",
+        "a. Numeric array, Associative array, Dimensional array",
+        "c. Const array, Associative array, Multidimensional array",
+        "d. Numeric array, Associative array, Multidimensional array"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Const array, Associative array, Multidimensional array"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:52:29Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-11T19:52:29Z",
+      "lastVerifiedAt": "2026-10-12T11:07:23Z"
+    },
+    {
+      "question": "This are functions that operate on a set of rows to calculate and return a single value.",
+      "answer": "Aggregate functions",
+      "choices": [
+        "a. AVG()",
+        "b. Aggregate functions",
+        "c. ABS()",
+        "d. COUNT()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "This command sends active query to the database",
+      "answer": "mysql_query()",
+      "choices": [
+        "a. query();",
+        "b. mysql_query()",
+        "c. my_query();",
+        "d. mysql_queries();",
+        "a. my_query();",
+        "b. query();",
+        "c. mysql_query()",
+        "b. mysql_queries();",
+        "d. query();"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:38:11Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "This function allows you to close the current connection.",
+      "answer": "close();",
+      "choices": [
+        "a. closed();",
+        "b. close();",
+        "c. close_database();",
+        "d. mysql_close();",
+        "a. close();",
+        "b. close_database();",
+        "c. mysql_close();",
+        "d. closed();",
+        "b. closed();"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "mysql_close();"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:07:49Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T11:07:49Z",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "This function allows you to connect to MySQL database",
+      "answer": "mysql_connect(),",
+      "choices": [
+        "a. mysql_connected();",
+        "b. mysql_connect(),",
+        "c. connect();",
+        "d. mysqlconnect(),"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "This is Employee table. [Image: [moodle-asset:151160/q8.PNG]] Select * from employee where employee_id>1009; Which of the following employee_id will be displayed?",
+      "answer": "1018",
+      "choices": [
+        "a. 1009, 1001, 1018",
+        "b. 1018",
+        "c. 1009, 1018",
+        "d. 1001",
+        "a. 1018",
+        "b. 1001",
+        "c. 1009, 1001, 1018",
+        "d. 1009, 1018",
+        "a. 1001",
+        "b. 1009, 1018",
+        "d. 1018",
+        "b. 1009, 1001, 1018",
+        "c. 1001"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "1009, 1001, 1018"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:01:41Z",
+      "lastEvidenceAt": "2026-10-12T11:08:10Z"
+    },
+    {
+      "question": "This is Employee table. [Image: [moodle-asset:6336251/q8.PNG]] Select * from employee where employee_id>1009; Which of the following employee_id will be displayed?",
+      "answer": "1018",
+      "choices": [
+        "a. 1009, 1001, 1018",
+        "b. 1009, 1018",
+        "c. 1001",
+        "d. 1018"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "To remove duplicate rows from the result set of a SELECT use the following keyword:",
+      "answer": "DISTINCT",
+      "choices": [
+        "a. NO DUPLICATE",
+        "b. UNIQUE",
+        "c. None of the above",
+        "d. DISTINCT",
+        "a. UNIQUE",
+        "b. NO DUPLICATE",
+        "b. DISTINCT",
+        "c. UNIQUE",
+        "d. None of the above",
+        "a. DISTINCT",
+        "b. None of the above",
+        "c. NO DUPLICATE",
+        "d. UNIQUE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "To remove duplicate rows from the results of an SQL SELECT statement, the ________ qualifier specified must be included.",
+      "answer": "DISTINCT",
+      "choices": [
+        "a. DISTINCT",
+        "b. SINGLE",
+        "c. UNIQUE",
+        "d. ONLY",
+        "a. ONLY",
+        "d. DISTINCT",
+        "a. SINGLE",
+        "b. DISTINCT",
+        "c. ONLY",
+        "d. UNIQUE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "To use MySQL on your computer, you'll need?",
+      "answer": "Some sort of client program to access the databases",
+      "choices": [
+        "a. A Browser",
+        "b. FTP and Telnet",
+        "c. Perl, PHP or Java",
+        "d. Some sort of client program to access the databases",
+        "a. FTP and Telnet",
+        "b. Perl, PHP or Java",
+        "c. A Browser",
+        "b. Some sort of client program to access the databases",
+        "d. FTP and Telnet",
+        "d. Perl, PHP or Java"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "True or False - The following search statement will exclude any records that contain the term \"poodle.\" (dogs OR canines) NOT cats.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "True or False - The operator AND, when used to link two concept terms (e.g. children and violence) will retrieve only those records that contain both concept terms.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:09:33Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "True or False - The operator NOT is another way to broaden a search or retrieve more records.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-10-11T19:06:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "True or False - The operator OR, when used to link two or concept terms will retrieve fewer records because both terms need not be present in each article.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:04:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "True or False - Using the operator AND to combine concept terms is a good way to increase the number of records retrieved in a search.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:06:05Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:39:08Z"
+    },
+    {
+      "question": "True or False For maximum compatibility, you should use the shorthand form to create PHP scripts?",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "True or False PHP can be run on Microsoft Windows IIS(Internet Information Server):",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "True or False PHP variables are case-sensitive?",
+      "answer": "a. True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "True or False The echo command is a means of outputting text to the web browser?",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "True or False When a variable is declared, it can only be used 1 time in your PHP source file?",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "True or False. JavaScript can be inserted into any web page regardless of the file extension.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:11:37Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:37Z"
+    },
+    {
+      "question": "Using XAMPP server you can use SQL Server database.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T11:59:02Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T11:59:02Z"
+    },
+    {
+      "question": "Version 4 of php supports global variables $Get etc. (v4.1)",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-09T06:21:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "What does SQL stand for?",
+      "answer": "Structured Query Language",
+      "choices": [
+        "a. Structured Question Language",
+        "b. Strong Question Language",
+        "c. None of the above",
+        "d. Structured Query Language",
+        "a. Strong Question Language",
+        "b. Structured Query Language",
+        "d. Structured Question Language"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:44Z"
+    },
+    {
+      "question": "What does the following MySQL command do? SELECT * FROM author WHERE auth_name LIKE 'W%';",
+      "answer": "Return those rows from the table author in which the name of the author starts with the character 'W'",
+      "choices": [
+        "a. None of the above",
+        "b. Return those rows from the table author in which the name of the author starts with the character 'W'",
+        "c. Return those rows from the table author in which the name of the author ends with the character 'W'",
+        "d. Return those rows from the table author in which the name of the author contains the character 'W' somewhere in the middle of the author name"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:11:21Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:21Z"
+    },
+    {
+      "question": "What functions count elements in an array?",
+      "answer": "count",
+      "choices": [
+        "a. array_count",
+        "b. count",
+        "c. count_array",
+        "d. counts",
+        "a. counts",
+        "b. array_count",
+        "d. count"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:52:29Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:43:54Z"
+    },
+    {
+      "question": "What is the function of the ucfirst and lcfirst functions?",
+      "answer": "To make the string's first character uppercase or lowercase, respectively",
+      "choices": [
+        "a. To make the string's first word uppercase or lowercase, respectively.",
+        "b. To make the string's first character uppercase or lowercase, respectively",
+        "a. To make the string's first character uppercase or lowercase, respectively",
+        "b. To make the string's first word uppercase or lowercase, respectively."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:07:23Z"
+    },
+    {
+      "question": "What is the original name of JavaScript?",
+      "answer": "LiveScript",
+      "choices": [
+        "a. LiveScript",
+        "b. LivesScript",
+        "c. LiveScripting",
+        "d. LiveScripts",
+        "a. LiveScripting",
+        "c. LiveScript",
+        "a. LiveScripts",
+        "d. LiveScripting"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:39:09Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:01Z"
+    },
+    {
+      "question": "What is the output of the following code snippet? $str = 'asdfghyo off on off'; $replace_pairs = array('a' => 'q', 's' => 'w', 'd' => 'e', 'f' => 'r', 'y' => 'z', 'o' => 'i', 'off' => 'on', 'on' => 'off'); echo strtr($str, $replace_pairs);",
+      "answer": "Qwerghzi on off on",
+      "choices": [
+        "a. Qwerghzi off offoff",
+        "b. Qwerghzi on off on",
+        "c. Qwerghzi on onon",
+        "d. Qwerghzo on off on",
+        "a. Qwerghzi on off on",
+        "b. Qwerghzi on onon",
+        "c. Qwerghzi off offoff"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:36:43Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:06:34Z"
+    },
+    {
+      "question": "What is the output of the following code? $a=1; ++$a; $a*=$a; echo $a- -;",
+      "answer": "4",
+      "choices": [
+        "a. 3",
+        "b. 6",
+        "c. 5",
+        "d. 4"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What is the output of the following code? [Image: 16 - [moodle-asset:6335973/16.png]]",
+      "answer": "Infinitive",
+      "choices": [
+        "a. Infinitive",
+        "b. 10",
+        "c. 1",
+        "d. 5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What is the output of the following? echo strcmp('first', 'second'), \", \"; echo strcmp('44', '054'), \", \"; echo strcmp('0x80', 'a'), \", \"; echo strcmp('a', 'A');",
+      "answer": "1, 0, -1, 1",
+      "choices": [
+        "a. 1, 1, -1, 1",
+        "b. 1, 0, -1, 1",
+        "c. 1, -1, -1, -1",
+        "d. -1, -1, 1, -1",
+        "a. -1, -1, 1, -1",
+        "b. 1, -1, -1, -1",
+        "c. 1, 0, -1, 1",
+        "d. 1, 1, -1, 1",
+        "a. 1, 0, -1, 1",
+        "b. -1, -1, 1, -1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "1, 1, -1, 1",
+        "1, -1, -1, -1"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:52:29Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T10:58:42Z",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What is the output of the following? echo substr(\"abcdef\", -2), ', '; echo substr(\"abcdef\", 4), ', '; echo substr(\"abcdef\", -3, -1), ', '; echo substr(\"abcdef\", 4, -2), ', '; echo substr(\"abcdef\", 2, -1)",
+      "answer": "Ef, ef, de, , cde",
+      "choices": [
+        "a. Ef, ef, de, e, cde",
+        "b. Ef, ef, de, , cde",
+        "c. Abcd, de, de, , cde",
+        "d. Ef, ef, de, , cdef",
+        "a. Abcd, de, de, , cde",
+        "b. Ef, ef, de, e, cde",
+        "c. Ef, ef, de, , cde",
+        "a. Ef, ef, de, , cde",
+        "b. Ef, ef, de, , cdef",
+        "c. Ef, ef, de, e, cde",
+        "d. Abcd, de, de, , cde"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:36:43Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be displayed in a browser when the following PHP code is executed [Image: 26 - [moodle-asset:6335981/26.png]]",
+      "answer": "Nothing Will Be Displayed",
+      "choices": [
+        "a. Nothing Will Be Displayed",
+        "b. Hello World"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be displayed in a browser when the following PHP code is executed: [Image: 27 - [moodle-asset:6335982/27.png]]",
+      "answer": "Hello World",
+      "choices": [
+        "a. Hello World",
+        "b. Nothing Will Be Displayed"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be the output of the following code? If say date is 16/04/2017. [Image: [moodle-asset:6336265/q2.PNG]]",
+      "answer": "Today is April 16, 2017",
+      "choices": [
+        "a. Today is April 16, 2017",
+        "b. Today is 16April, 2017",
+        "c. Today is 16-04-2017",
+        "d. Today is 04-16-2017"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:151135/w6-q3.PNG]]",
+      "answer": "abcd",
+      "choices": [
+        "a. no output",
+        "b. b",
+        "c. error",
+        "d. abcd",
+        "a. abcd",
+        "b. no output",
+        "c. b",
+        "d. error",
+        "a. error",
+        "c. no output"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "no output"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T19:52:29Z",
+      "lastEvidenceAt": "2026-10-12T11:06:34Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:151137/w6-q5.PNG]]",
+      "answer": "no output",
+      "choices": [
+        "a. -6-7",
+        "b. -6-7-8",
+        "c. no output",
+        "d. infinite loop",
+        "a. no output",
+        "b. infinite loop",
+        "c. -6-7",
+        "d. -6-7-8",
+        "b. -6-7",
+        "c. infinite loop"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "-6-7-8"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:33:34Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-11T19:33:34Z",
+      "lastVerifiedAt": "2026-10-12T11:06:34Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:151139/w6-q7.PNG]]",
+      "answer": "JohannJeiven",
+      "choices": [
+        "a. JohannJeiven",
+        "b. Johann",
+        "c. No Output",
+        "d. Jeiven",
+        "a. No Output",
+        "b. JohannJeiven",
+        "c. Johann"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "No Output"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:33:34Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-11T19:33:34Z",
+      "lastVerifiedAt": "2026-10-12T10:58:42Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:151141/w6-q9.PNG]]",
+      "answer": "Error",
+      "choices": [
+        "a. JohannJeiven",
+        "b. Jeiven",
+        "c. Error",
+        "d. Johann",
+        "a. Jeiven",
+        "b. Error",
+        "c. Johann",
+        "d. JohannJeiven"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Johann"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:33:34Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T19:33:34Z",
+      "lastEvidenceAt": "2026-10-12T11:07:23Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:6336227/w6-q4.PNG]]",
+      "answer": "error",
+      "choices": [
+        "a. 123456789101112",
+        "b. 1234567891011",
+        "c. error",
+        "d. 12345678910"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:6336228/w6-q5.PNG]]",
+      "answer": "no output",
+      "choices": [
+        "a. -6-7-8",
+        "b. no output",
+        "c. -6-7",
+        "d. infinite loop"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: [moodle-asset:6336229/w6-q6.PNG]]",
+      "answer": "infinite loop",
+      "choices": [
+        "a. 1234567891011",
+        "b. infinite loop",
+        "c. 12345678910",
+        "d. 123456789101112"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code ? [Image: w6-q1 - [moodle-asset:6336224/w6-q1.PNG]]",
+      "answer": "Error",
+      "choices": [
+        "a. 0",
+        "b. Error",
+        "c. No output",
+        "d. infinite loop"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code? [Image: [moodle-asset:151144/q2.PNG]]",
+      "answer": "1",
+      "choices": [
+        "a. Sum",
+        "b. 49",
+        "c. Error",
+        "d. 1",
+        "a. 49",
+        "b. Error",
+        "c. Sum",
+        "a. Error",
+        "b. 1",
+        "d. 49"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "49",
+        "Sum"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T11:06:34Z",
+      "lastVerifiedAt": "2026-10-11T19:52:29Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code? [Image: [moodle-asset:151148/q6.PNG]]",
+      "answer": "A",
+      "choices": [
+        "a. A",
+        "b. B",
+        "c. D",
+        "d. C",
+        "b. D",
+        "c. B"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:43:54Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code? [Image: [moodle-asset:151150/q8.PNG]]",
+      "answer": "Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ( [0] => red )",
+      "choices": [
+        "a. Array ( [3] => blue [4] => blue) Array ( [0] => red )",
+        "b. Array ( [4] => blue [5] => blue [6] => blue) Array ( [0] => red )",
+        "c. Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ()",
+        "d. Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ( [0] => red )",
+        "a. Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ( [0] => red )",
+        "c. Array ( [3] => blue [4] => blue) Array ( [0] => red )",
+        "d. Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ()",
+        "b. Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ()",
+        "c. Array ( [3] => blue [4] => blue [5] => blue [6] => blue ) Array ( [0] => red )",
+        "d. Array ( [4] => blue [5] => blue [6] => blue) Array ( [0] => red )"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Array ( [3] => blue [4] => blue) Array ( [0] => red )"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T10:58:42Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-12T11:07:23Z",
+      "lastVerifiedAt": "2026-10-12T11:06:34Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code? [Image: [moodle-asset:151151/q9.PNG]]",
+      "answer": "Array ( [0] => red [1] => green [2] => blue [3] => yellow )",
+      "choices": [
+        "a. Array ( [0] => blue [1] => yellow )",
+        "b. Array ( [0] => red [1] => green)",
+        "c. Array ( [0] => red [1] => green [2] => blue [3] => yellow )",
+        "d. Array ( [0] => blue [1] => yellow [2] => red [3] => green )",
+        "a. Array ( [0] => red [1] => green [2] => blue [3] => yellow )",
+        "c. Array ( [0] => blue [1] => yellow [2] => red [3] => green )",
+        "d. Array ( [0] => blue [1] => yellow )",
+        "a. Array ( [0] => red [1] => green)",
+        "b. Array ( [0] => red [1] => green [2] => blue [3] => yellow )"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T19:16:32Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:58:42Z"
+    },
+    {
+      "question": "What will be the output of the following PHP code? [Image: [moodle-asset:6336234/q1.PNG]]",
+      "answer": "Error",
+      "choices": [
+        "a. 0",
+        "b. 13",
+        "c. Error",
+        "d. 16"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will happen in this function call? [Image: [moodle-asset:151149/q7.PNG]]",
+      "answer": "Call By Value",
+      "choices": [
+        "a. Type Hinting",
+        "b. Call By Reference",
+        "c. Call By Value",
+        "d. Default Argument Value",
+        "b. Call By Value",
+        "c. Default Argument Value",
+        "d. Call By Reference"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Type Hinting"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T19:33:34Z",
+      "source": "review_screen",
+      "lastEvidenceAt": "2026-10-11T19:33:34Z",
+      "lastVerifiedAt": "2026-10-12T10:58:42Z"
+    },
+    {
+      "question": "What will happen in this function call? [Image: [moodle-asset:6336240/q7.PNG]]",
+      "answer": "Call By Value",
+      "choices": [
+        "a. Call By Value",
+        "b. Type Hinting",
+        "c. Call By Reference",
+        "d. Default Argument Value"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "What will the following script output? [Image: WebDev2 shortquiz6 - [moodle-asset:150759/vvz.png]]",
+      "answer": "78",
+      "choices": [
+        "a. 78",
+        "b. 68",
+        "c. 98",
+        "d. 88",
+        "a. 98",
+        "c. 88",
+        "d. 78"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T10:43:54Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:07:23Z"
+    },
+    {
+      "question": "When three or more AND and OR conditions are combined, it is easier to use the SQL keyword(s):",
+      "answer": "Both IN and NOT IN.",
+      "choices": [
+        "a. Both IN and NOT IN.",
+        "b. NOT IN only.",
+        "c. IN only.",
+        "d. LIKE only",
+        "a. IN only.",
+        "c. Both IN and NOT IN."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:11:21Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "Which function used to get the current time in mysql?",
+      "answer": "NOW()",
+      "choices": [
+        "a. NOW()",
+        "b. Time()",
+        "c. getTime()",
+        "b. getTime()",
+        "c. Time()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-12T11:01:41Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which is identified as a special variable, which can store multiple values in one single variable?",
+      "answer": "Array",
+      "choices": [
+        "a. Operator",
+        "b. Functions",
+        "c. Array",
+        "d. Variable"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "Which of the following are the five built-in functions provided by SQL?",
+      "answer": "COUNT, SUM, AVG, MAX, MIN",
+      "choices": [
+        "a. SUM, AVG, MULT, DIV, MIN",
+        "b. SUM, AVG, MIN, MAX, MULT",
+        "c. SUM, AVG, MIN, MAX, NAME",
+        "d. COUNT, SUM, AVG, MAX, MIN"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:41:53Z"
+    },
+    {
+      "question": "Which of the following can add a row to a table?",
+      "answer": "Insert",
+      "choices": [
+        "a. Update",
+        "b. Insert",
+        "c. Alter",
+        "d. Add",
+        "a. Insert",
+        "b. Add",
+        "d. Update",
+        "b. Alter",
+        "c. Insert"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:35:55Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:08:34Z"
+    },
+    {
+      "question": "Which of the following displays the unique values of the column. Select ________ dept_name from instructor;",
+      "answer": "Distinct",
+      "choices": [
+        "a. Name",
+        "b. Distinct",
+        "c. All",
+        "d. From",
+        "a. All",
+        "b. Name",
+        "c. From",
+        "d. Distinct",
+        "b. From",
+        "c. Distinct",
+        "d. All"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:35:55Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which of the following is the correct order of keywords for SQL SELECT statements?",
+      "answer": "SELECT, FROM, WHERE",
+      "choices": [
+        "a. SELECT, FROM, WHERE",
+        "b. SELECT,WHERE,FROM",
+        "c. FROM, WHERE, SELECT",
+        "d. WHERE, FROM,SELECT",
+        "a. FROM, WHERE, SELECT",
+        "c. SELECT, FROM, WHERE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:10:44Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "Which of the following is the original purpose of SQL?",
+      "answer": "All of the above.",
+      "choices": [
+        "a. To define the data structures",
+        "b. To specify the syntax and semantics of SQL manipulation language",
+        "c. All of the above.",
+        "d. To specify the syntax and semantics of SQL data definition language",
+        "a. To specify the syntax and semantics of SQL manipulation language",
+        "b. To define the data structures"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "Which of the following returns the numbers of rows in a column?",
+      "answer": "count()",
+      "choices": [
+        "a. return_count();",
+        "b. count()",
+        "c. counts()",
+        "d. counting()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which of the following statement is not true about MySQL DROP command?",
+      "answer": "It can be used to delete only data but not structure of a table",
+      "choices": [
+        "a. It can be used to delete an index",
+        "b. It can be used to remove a database",
+        "c. It can be used to remove a table with all data",
+        "d. It can be used to delete only data but not structure of a table",
+        "a. It can be used to delete only data but not structure of a table",
+        "d. It can be used to delete an index"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "Which of the following statements contains an error?",
+      "answer": "Select empid where empid = 1009 and lastname = ‘JOHANN;",
+      "choices": [
+        "a. Select empid from emp;",
+        "b. Select * from emp where empid = 10003;",
+        "c. Select empid where empid = 1009 and lastname = ‘JOHANN;",
+        "d. Select empid from emp where empid = 10006;",
+        "a. Select * from emp where empid = 10003;",
+        "b. Select empid from emp;",
+        "a. Select empid from emp where empid = 10006;",
+        "c. Select * from emp where empid = 10003;",
+        "d. Select empid where empid = 1009 and lastname = ‘JOHANN;",
+        "b. Select empid from emp where empid = 10006;",
+        "c. Select empid from emp;",
+        "d. Select * from emp where empid = 10003;"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which of these query will display the result, assume table name is employee ? [Image: [moodle-asset:151153/q1.PNG]]",
+      "answer": "Select name from employee",
+      "choices": [
+        "a. Select name",
+        "b. Select name from employee",
+        "c. Select employee from name",
+        "d. elect employee",
+        "a. elect employee",
+        "b. Select employee from name",
+        "c. Select name from employee",
+        "d. Select name"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Select name"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:08:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:35:55Z",
+      "lastEvidenceAt": "2026-10-12T11:08:34Z"
+    },
+    {
+      "question": "Which of these query will display the result, assume table name is employee ? [Image: [moodle-asset:6336244/q1.PNG]]",
+      "answer": "Select name from employee",
+      "choices": [
+        "a. Select employee from name",
+        "b. Select name",
+        "c. elect employee",
+        "d. Select name from employee"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T13:20:55Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which one of the following databases has PHP supported almost since the beginning?",
+      "answer": "MYSQL",
+      "choices": [
+        "a. Oracle Database",
+        "b. SQL+",
+        "c. SQL",
+        "d. MYSQL",
+        "a. SQL+",
+        "b. SQL",
+        "c. Oracle Database",
+        "b. MYSQL",
+        "c. SQL+",
+        "d. SQL",
+        "d. SQL+"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:37:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:09:28Z"
+    },
+    {
+      "question": "Which one of the following denotes the difference between SELECT and USE command?",
+      "answer": "SELECT checks which database is currently selected, USE selects a database",
+      "choices": [
+        "a. None of the above",
+        "b. SELECT checks which database is currently selected, USE selects a database",
+        "c. SELECT is for querying a database, USE is for selecting the database.SELECT is for querying a database, USE is for selecting the database.",
+        "d. Both of them selects a database"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:10:44Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:44Z"
+    },
+    {
+      "question": "Which one of the following is the right way of defining a function in PHP?",
+      "answer": "functionfumctionName(parameters) { function body }",
+      "choices": [
+        "a. function { function body }",
+        "b. data type functionName(parameters) { function body }",
+        "c. functionName(parameters) { function body }",
+        "d. functionfumctionName(parameters) { function body }",
+        "a. functionfumctionName(parameters) { function body }",
+        "d. function { function body }"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T19:36:43Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:58:42Z"
+    },
+    {
+      "question": "Which one of the following method is used to retrieve the number of rows affected by an INSERT, UPDATE, or DELETE query",
+      "answer": "affected_rows()",
+      "choices": [
+        "a. changed_rows()",
+        "b. new_rows()",
+        "c. affected_rows()",
+        "d. num_rows()",
+        "a. affected_rows()",
+        "b. num_rows()",
+        "c. changed_rows()",
+        "d. new_rows()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:09:10Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which one of the following methods is responsible for sending the query to the database?",
+      "answer": "query()",
+      "choices": [
+        "a. sendquery()",
+        "b. query_send()",
+        "c. query()",
+        "d. send_query()",
+        "a. query_send()",
+        "b. sendquery()",
+        "c. send_query()",
+        "d. query()",
+        "b. query()",
+        "d. query_send()",
+        "a. send_query()",
+        "c. sendquery()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:38:11Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which one of the following sorts rows in SQL?",
+      "answer": "ORDER BY",
+      "choices": [
+        "a. SORT BY",
+        "b. GROUP BY",
+        "c. ALIGN BY",
+        "d. ORDER BY",
+        "a. ORDER BY",
+        "b. ALIGN BY",
+        "c. SORT BY",
+        "d. GROUP BY"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "Which one of the following statements is used to create a table?",
+      "answer": "CREATE TABLE table_name (column_namecolumn_type);",
+      "choices": [
+        "a. CREATE TABLE table_name (column_typecolumn_name);",
+        "b. CREATE table_name (column_typecolumn_name);",
+        "c. CREATE table_name (column_namecolumn_type);",
+        "d. CREATE TABLE table_name (column_namecolumn_type);",
+        "a. CREATE TABLE table_name (column_namecolumn_type);",
+        "b. CREATE TABLE table_name (column_typecolumn_name);",
+        "d. CREATE table_name (column_typecolumn_name);",
+        "a. CREATE table_name (column_typecolumn_name);",
+        "b. CREATE table_name (column_namecolumn_type);",
+        "c. CREATE TABLE table_name (column_typecolumn_name);"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-12T11:07:49Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which one of the following statements should be used to include a file?",
+      "answer": "include 'filename';",
+      "choices": [
+        "a. #include ;",
+        "b. include 'filename';",
+        "c. @include 'filename';",
+        "d. #include ‘filename’;",
+        "a. include 'filename';",
+        "b. @include 'filename';",
+        "c. #include ;",
+        "a. #include ‘filename’;",
+        "d. #include ;",
+        "b. #include ‘filename’;",
+        "d. @include 'filename';"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 4,
+      "firstSeenAt": "2026-10-11T20:38:11Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which SQL statement is used to delete data from a database?",
+      "answer": "DELETE",
+      "choices": [
+        "a. COLLAPSE",
+        "b. REMOVE",
+        "c. DELETE",
+        "d. None of the above",
+        "a. REMOVE",
+        "b. DELETE",
+        "c. COLLAPSE",
+        "c. REMOVE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:13:47Z"
+    },
+    {
+      "question": "Which SQL statement is used to insert a new data in a database?",
+      "answer": "INSERT INTO",
+      "choices": [
+        "a. INSERT NEW",
+        "b. ADD",
+        "c. INSERT INTO",
+        "d. UPDATE",
+        "b. INSERT INTO",
+        "c. ADD"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:05:43Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-17T13:20:55Z"
+    },
+    {
+      "question": "Which SQL statement is used to insert new data in a database?",
+      "answer": "INSERT INTO",
+      "choices": [
+        "a. INSERT INTO",
+        "b. ADD NEW",
+        "c. ADD RECORD",
+        "d. INSERT NEW"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:41:53Z"
+    },
+    {
+      "question": "Which statement will evaluate and include a file into the location where it is called.",
+      "answer": "include statement",
+      "choices": [
+        "a. include statement",
+        "b. require_one statement",
+        "c. inc statement"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-17T12:16:19Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "lastVerifiedAt": "2026-10-17T12:16:19Z"
+    },
+    {
+      "question": "Who is the original developer of JavaScript?",
+      "answer": "Brendan Eich",
+      "choices": [
+        "a. Brendan Eich",
+        "b. Wally Eich",
+        "c. Jason Eich",
+        "d. Brendan Smith",
+        "a. Jason Eich",
+        "c. Brendan Eich",
+        "a. Wally Eich",
+        "b. Jason Eich",
+        "c. Brendan Smith",
+        "d. Brendan Eich"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-12T11:09:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:25Z"
+    },
+    {
+      "question": "With SQL, how do you select a column named \"FirstName\" from a table named \"Persons\"?",
+      "answer": "SELECT FirstName FROM Persons",
+      "choices": [
+        "a. EXTRACT FirstName FROM Persons",
+        "b. SELECT FirstName FROM Persons",
+        "c. None of the choices",
+        "d. SELECT Persons.FirstName"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-11T20:42:51Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-11T20:42:51Z"
+    },
+    {
+      "question": "With SQL, how do you select all the columns from a table named \"Persons\"?",
+      "answer": "SELECT * FROM Persons",
+      "choices": [
+        "a. SELECT [all] FROM Persons",
+        "b. SELECT * FROM Persons",
+        "c. SELECT Persons",
+        "d. SELECT *.Persons"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-10-12T11:16:35Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:16:35Z"
+    },
+    {
+      "question": "With SQL, how do you select all the records from a table named \"Persons\" where the value of the column \"FirstName\" is \"Peter\"?",
+      "answer": "SELECT * FROM Persons WHERE FirstName='Peter'",
+      "choices": [
+        "a. SELECT * FROM Persons WHERE FirstName='Peter'",
+        "b. SELECT * FROM Persons WHERE FirstName 'Peter'",
+        "c. SELECT [all] FROM Persons WHERE FirstName='Peter'",
+        "d. SELECT [all] FROM Persons WHERE FirstName LIKE 'Peter'",
+        "a. SELECT [all] FROM Persons WHERE FirstName LIKE 'Peter'",
+        "b. SELECT [all] FROM Persons WHERE FirstName='Peter'",
+        "c. SELECT * FROM Persons WHERE FirstName 'Peter'",
+        "d. SELECT * FROM Persons WHERE FirstName='Peter'",
+        "c. SELECT [all] FROM Persons WHERE FirstName LIKE 'Peter'",
+        "d. SELECT * FROM Persons WHERE FirstName 'Peter'"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:41:53Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:21Z"
+    },
+    {
+      "question": "Working locally you an access php script by using http://localhosts/filename.php",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 5,
+      "firstSeenAt": "2026-10-09T06:21:45Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T10:57:01Z"
+    },
+    {
+      "question": "XMLHttpRequest object function that cancel request.",
+      "answer": "Abort()",
+      "choices": [
+        "a. Abort()",
+        "b. Stop()",
+        "c. Cancel()",
+        "d. Ignore()",
+        "a. Ignore()",
+        "c. Abort()",
+        "d. Cancel()",
+        "a. Cancel()",
+        "b. Ignore()",
+        "c. Stop()",
+        "d. Abort()"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 3,
+      "firstSeenAt": "2026-10-11T20:40:14Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:10:01Z"
+    },
+    {
+      "question": "You can add a row using SQL in a database with which of the following?",
+      "answer": "INSERT",
+      "choices": [
+        "a. CREATE",
+        "b. INSERT",
+        "c. ADD",
+        "d. MAKE",
+        "a. ADD",
+        "b. MAKE",
+        "c. INSERT",
+        "d. CREATE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-10-12T11:10:44Z",
+      "source": "review_screen",
+      "lastVerifiedAt": "2026-10-12T11:11:21Z"
+    }
+  ]
+}
