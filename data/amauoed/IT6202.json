@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6202",
   "subjectName": "Data Structures and Algorithms",
-  "updatedAt": "2026-12-06T04:19:13Z",
+  "updatedAt": "2026-12-07T04:37:26Z",
   "totalQuestions": 51,
   "tier": "amauoed",
   "questions": [
@@ -16,12 +16,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT FIRSTNAME, SALARY, LPAD(SALARY * 0.10 + SALARY - 100, 8, =E2=80=98$') AS BONUSFROM EMPLOYEESWHERE DEPARTMENT_ID NOT IN (10, 110, 50AND SALARY=17000;",
@@ -41,12 +41,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT INITCAP(LASTNAME||','||FIRSTNAME) AS NAMEFROM EMPLOYEESWHERE JOB_ID LIKE '%PR%';",
@@ -64,12 +64,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT LOWER(LASTNAME||'with a salary of'||SALARY) as Record, LENGTH(LASTNAME) as LnameFROM EMPLOYEESWHERE MANAGER_ID IS NULLOR SALARY IS NULL;",
@@ -88,12 +88,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT TRIM(=E2=80=98K' FROM LASTNAME)AS TRIM, LASTNAME, DEPARTMENT_ID, MANAGER_IDFROM EMPLOYEESWHERE DEPARTMENT_ID = 50AND MANAGER_ID = 100;",
@@ -113,12 +113,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT TRUNC(563.396,-2) FROM DUAL;",
@@ -138,12 +138,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the employees lastname concatenated to salary. Format the salary column to 6 character long right padded with =E2=80=98*' as special character for all employees whose manager_id is null or salary between 4000 and 6000 Rename the column as employees and their Salaries",
@@ -163,12 +163,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the employees lastname concatenated with firstname and with a =E2=80=98, (comma)' in between. A rename on the concatenated column as Complete Name. Note all values in Complete Name column should be in lowercase plus display the length of employees lastname for all employees whose lastname starts with letter M sort the lastname in its default order.",
@@ -188,12 +188,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the firstname concatenated to salary with additional column salary that provides a computation of salary * 2. Rename the column as Increase of all employees whose lastname ends with N.",
@@ -213,12 +213,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the lastname and salary of all employees whose department_id = 60 or job_id like =E2=80=98_T%'. Format the salary to be 15 character long, left padded with =E2=80=98$' as special character. Label the column Salary.",
@@ -238,12 +238,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the salary leftpadded with 15 character long and =E2=80=98$' as special character and another column salary right padded with 10 character long with =E2=80=98@' as special character used of all employees in 201, 176 and 144.",
@@ -263,12 +263,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay a report that trim the letter =E2=80=98A' from lastname of all employees whose department_id between 60 and 90.",
@@ -288,12 +288,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay the firstname and length of firstname rename the column length of firstname as Number of Character of all employees whose salary is between 4400 and 8300",
@@ -313,12 +313,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay the Firstname concatenated to employees original salary plus concatenate again a new column salary that multiplies the original salary into three. Rename the column as Dream Salaries.Note sort the salary in descending order.",
@@ -338,12 +338,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay the firstname in capitalized format rename the column as pangalan whose job_id is equal to =E2=80=98SA_REP'.",
@@ -363,12 +363,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order toget theSUBSTR function that returns the job_id = =E2=80=98REP'.",
@@ -388,12 +388,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that counts the number of ST_CLERK job_id? Rename the column as \"Total no. of ST_CLERK\".",
@@ -413,12 +413,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that display the Job_id and add the ff: function:Count the total number of job_id per distinct values; Compute for the summary of salary per job_id; and Compute for the average salary per job_id",
@@ -438,12 +438,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that display the maximum lastname concatenated to firstname and rename the column as \"Employees Name\", Job_id and apply the ff. functions:Count the Job_id; Apply where condition whose lastname ends with letter =E2=80=98N'; Group the job_id; and Apply having clause of employees having average salary that is greater than 10000.",
@@ -463,12 +463,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that display the Minimum firstname concatenated to lastname? Look for the maximum salary that is less than 10000 per department_id.",
@@ -488,12 +488,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the lowest salary rename as \"LOWEST SALARY\", maximum salary rename as \"HIGHEST SALARY\" and department_id concatenated to job_id?",
@@ -513,12 +513,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the maximum salary?",
@@ -538,12 +538,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the minimum lastname?",
@@ -563,12 +563,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the MINIMUM salary of employees per job_id? Note job_id should be in lowercase.",
@@ -588,12 +588,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct report that display the smallest (minimum) Surname.. and apply the ff. functions:Get the average salary; Group the data per job_id; Get only job_id with a keyword \"REP\"; and Apply having clause, which the max salary per job_id is greater than 5000.",
@@ -613,12 +613,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct that display distinct job_id and the the total number per distinct (unique) job_id.",
@@ -638,12 +638,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown belowTable 10 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT LASTNAME,SALARY, RPAD(SALARY,4,'@')FROM EMPLOYEESWHERE SALARY BETWEEN 4000 AND 9000LASTNAME LIKE =E2=80=98%S';",
@@ -656,12 +656,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Given the output below. Which of the following is the correct PL/SQL to be used",
@@ -685,12 +685,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SELECT DESCRIPTION, PRICE *.5 +PRICE-100 FROM PARTS WHERE PRICE >10000;",
@@ -792,12 +792,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 26,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Dr. E.F Codd",
@@ -1018,6 +1018,18 @@
         {
           "rejectedAnswer": "Dr. E.F Codd",
           "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -1039,12 +1051,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE NAME LIKE =E2=80=98A%'AND POSITION = =E2=80=98SEC';",
@@ -1064,12 +1076,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE ORG 'JPCS'OR POSITION = =E2=80=98SEC';",
@@ -1089,12 +1101,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE ORG 'JPCS'OR POSITION = =E2=80=98SEC'AND NAME LIKE =E2=80=98%N';",
@@ -1114,12 +1126,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Refer to table 1.0, suppose that user insert the following values using the statement below what would be the possible output?INSERT INTO ORGCHART (ID, NAME)VALUES (11,'YAMBAO,JUN');",
@@ -1139,12 +1151,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Refer to table 1.0, suppose that user insert the following values using the statement below what would be the possible output?INSERT INTO ORGCHART VALUES (11,'YAMBAO,JUN', NULL, NULL);",
@@ -1164,12 +1176,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Refer to table 1.0, suppose that user update the table using the statement below what would be the possible output?UPDATE ORGCHARTSET ORG = =E2=80=98PCS'WHERE ORG IS NULL;",
@@ -1189,12 +1201,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 60,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Suppose that a user uses the DELETE statement as shown below: what is/are the possible output. DELETE from STUDENT;",
@@ -1230,12 +1242,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "alternateAnswers": [
         {
           "answer": "All rows are deleted but the table is still intact.",
@@ -1450,6 +1462,34 @@
         {
           "rejectedAnswer": "All rows are deleted but the table is still intact.",
           "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -1486,12 +1526,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 25,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "alternateAnswers": [
         {
           "answer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
@@ -1654,6 +1694,18 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
           "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ],
       "lastEvidenceAt": "2026-12-05T04:24:36Z"
@@ -1693,12 +1745,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "alternateAnswers": [
         {
           "answer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
@@ -1889,6 +1941,14 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
           "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ],
       "lastEvidenceAt": "2026-12-06T04:19:13Z"
@@ -1940,12 +2000,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "lastEvidenceAt": "2026-12-06T04:19:13Z",
       "conflictHistory": [
         {
@@ -2151,6 +2211,30 @@
         {
           "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
           "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -2188,7 +2272,8 @@
         "b. INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
         "a. INSERT INTO STUDENTS VALUES (10,’ELENA’);",
         "c. INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
-        "d. INSERT INTO STUDENTS VALUES (10,’ELENA’);"
+        "d. INSERT INTO STUDENTS VALUES (10,’ELENA’);",
+        "c. INSERT INTO STUDENTS VALUES (USN_ID, FIRSTNAME) (10,’ELENA’);"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2201,12 +2286,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "lastEvidenceAt": "2026-12-06T04:19:13Z",
       "conflictHistory": [
         {
@@ -2396,6 +2481,30 @@
         {
           "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
           "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -2428,17 +2537,18 @@
       "wrongAnswers": [
         "ALTER PARTSSET CUST_NAME = CHAR(6);",
         "ALTER TABLE PARTSSET CUST_NAME = CHAR(6);",
-        "ALTER PARTSADD CUST_NAME CHAR(6);"
+        "ALTER PARTSADD CUST_NAME CHAR(6);",
+        "ALTER TABLE PARTS SET CUST_NAME = CHAR(6);"
       ],
-      "wrongAnswerEvidence": false,
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 39,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
@@ -2495,8 +2605,13 @@
         {
           "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
           "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
-      ]
+      ],
+      "lastEvidenceAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Supposed that the user uses the ff SELECT statement: what will be the possible output.SELECT GRADE AS STUDENT MARK FROM GRADE_REPORT;",
@@ -2532,18 +2647,19 @@
         "Will display the column GRADE rename as STUDENT MARK",
         "Error because of the keyword AS",
         "Will display all rows and columns",
-        "Error because of the keyword AS."
+        "Error because of the keyword AS.",
+        "Will display all rows and columns."
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 39,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
+      "lastEvidenceAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Error because of missing “” mark.",
@@ -2772,6 +2888,22 @@
         {
           "rejectedAnswer": "Error because of missing “” mark.",
           "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -2813,12 +2945,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
@@ -3131,6 +3263,22 @@
         {
           "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
           "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -3169,12 +3317,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SQL statements are not case sensitive.",
@@ -3459,6 +3607,26 @@
         {
           "rejectedAnswer": "SQL statements are not case sensitive.",
           "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
         }
       ]
     },
@@ -3480,12 +3648,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Which of the following is the correct example of updating the COURSE to =E2=80=98N/A' of all students from STUDENTS table whose course IS NULL;",
@@ -3505,12 +3673,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Which of the following is the correct example of updating the LASTNAME to =E2=80=98REYES' of all students from STUDENTS table whose STUD_ID is equal to 01020564?",
@@ -3530,12 +3698,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Which of the following is the correct example updating all student COURSE to =E2=80=98BSIT' from STUDENTS table?",
@@ -3555,12 +3723,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Which of the following is the correct example updating the student LASTNAME TO =E2=80=98SANTOS' and course to =E2=80=98BSCS' whose STUD_ID is equal to 109?",
@@ -3580,12 +3748,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Which of the following query is correct which will display the same output as shown below?",
@@ -3607,12 +3775,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SELECT MAX(FIRSTNAME), MANAGER_ID, COUNT(SALARY), AVG(SALARY) FROM EMPLOYEES WHERE SALARY BETWEEN 10000 AND 6000 GROUP BY MANAGER_ID HAVING MIN(SALARY) >= 5000;",
