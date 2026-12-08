@@ -1,8 +1,8 @@
 {
   "subjectCode": "CS6205",
   "subjectName": "Automata Theory and Formal Languages",
-  "updatedAt": "2026-12-07T04:37:20Z",
-  "totalQuestions": 326,
+  "updatedAt": "2026-12-08T04:27:41Z",
+  "totalQuestions": 324,
   "tier": "verified",
   "questions": [
     {
@@ -20,10 +20,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 85,
+      "confirmations": 93,
       "firstSeenAt": "2026-10-11T18:38:40Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "lastEvidenceAt": "2026-12-07T04:37:20Z"
@@ -43,10 +43,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 77,
+      "confirmations": 85,
       "firstSeenAt": "2026-10-11T18:38:40Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "lastEvidenceAt": "2026-12-07T04:37:20Z"
@@ -58,9 +58,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 65,
+      "confirmations": 67,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -75,12 +75,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 60,
+      "confirmations": 63,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Prelim Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "[Dropdown 1 (Contrapositive | Predicates | Subject | Concatenation)] AI are parameterized statement, they are true or false depending on the values of their parameters.",
@@ -91,12 +91,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 50,
+      "confirmations": 52,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "[Dropdown 1 (Pumping Lemma | DFA complement | Arden's Theorem)] AI is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
@@ -107,12 +107,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "[Dropdown 1: Arden's Theorem] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
@@ -120,17 +120,18 @@
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [
-        "Arden's Theorem"
+        "Arden's Theorem",
+        "DFA complement"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 8,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "[Dropdown 1: computer science] is the study of algorithmic processes including their theory, analysis, design, efficiency, implementation and application.",
@@ -141,12 +142,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 45,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "[Dropdown 1: DFA complement] is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
@@ -160,12 +161,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 34,
+      "confirmations": 36,
       "firstSeenAt": "2026-12-03T05:37:14Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "alternateAnswers": [
         {
           "answer": "[Pumping Lemma] is, to be applied to show that certain languages are not regular. It should never, be used to show a language is regular.",
@@ -196,12 +197,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 50,
+      "confirmations": 52,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "[Dropdown 1: Predicates] are parameterized statement, they are true or false depending on the values of their parameters.",
@@ -212,9 +213,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 73,
+      "confirmations": 76,
       "firstSeenAt": "2026-09-25T14:27:17Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -233,10 +234,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 48,
+      "confirmations": 50,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -315,6 +316,22 @@
         {
           "rejectedAnswer": "Pumping Lemma",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Pumping Lemma",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "Pumping Lemma",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "Pumping Lemma",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "Pumping Lemma",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -329,12 +346,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "__ is a finite set of symbols called the alphabet.",
@@ -347,12 +364,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "__ is the initial state from where any input is processed (q0 ∈ Q).",
@@ -365,12 +382,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "______ is used to derive a string using the production rules of a grammar.",
@@ -384,12 +401,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 60,
+      "confirmations": 62,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "alternateAnswers": [
         {
           "answer": "Production",
@@ -485,12 +502,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A 2-Tape Turing Machine ___________________.",
@@ -510,12 +527,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A [____: graph] is a tree if it is connected and has no simple cycles.",
@@ -526,9 +543,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 64,
+      "confirmations": 66,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -544,12 +561,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 39,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A [____] is a tree if it is connected and has no simple cycles.",
@@ -562,12 +579,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 60,
+      "confirmations": 65,
       "firstSeenAt": "2026-11-27T04:26:32Z",
-      "source": "Review",
+      "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Prelim Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A [Dropdown 1: partial derivation tree] sub-tree of a derivation tree/parse tree such that either all of its children are in the sub-tree or none of them are in the [Dropdown 2: sub-tree] .",
@@ -596,19 +613,20 @@
         "c. nodes",
         "a. nodes",
         "b. vertex",
-        "c. vertex"
+        "c. vertex",
+        "a. parse tree"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 84,
+      "confirmations": 91,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A clear sequence of instructions for performing a well-ordered sequence of tasks.",
@@ -619,12 +637,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 42,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A compact textual representation of a set of strings representing a language.",
@@ -646,10 +664,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 125,
+      "confirmations": 134,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -678,10 +696,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 125,
+      "confirmations": 129,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
@@ -698,9 +716,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -734,9 +752,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 139,
+      "confirmations": 147,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -760,12 +778,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A DFA is represented by digraphs called [____] diagram.",
@@ -792,16 +810,18 @@
       "answer": "state diagram",
       "choices": [],
       "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "final state"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 57,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A DFA is represented by digraphs called finite diagram.",
@@ -815,12 +835,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A DFA is represented by digraphs called.",
@@ -829,16 +849,18 @@
         "State Diagram"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "final state"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A DPDA is a PDA in which",
@@ -851,12 +873,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A Finite Automaton with null moves (FA-ε) does transit not only after giving input from the alphabet set but also without any input symbol. This transition without input is called a",
@@ -871,12 +893,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A Finite Automaton with null moves (FA-ε) does transit not only after giving input from the alphabet set but also without any input symbol. This transition without input is called a [Dropdown 1 (NFA-ε | null move | regular move)] AI .",
@@ -887,12 +909,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A Finite Automaton with null moves (FA-ε) does transit not only after giving input from the alphabet set but also without any input symbol. This transition without input is called a [Dropdown 1: NFA-ε] .",
@@ -905,12 +927,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 34,
+      "confirmations": 36,
       "firstSeenAt": "2026-12-03T05:37:14Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "alternateAnswers": [
         {
           "answer": "A Finite Automaton, with null moves (FA-ε) does transit not only after giving input from the, alphabet set but also without any input symbol. This transition without input, is called a [null move].",
@@ -939,10 +961,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 51,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -1017,6 +1039,26 @@
         {
           "rejectedAnswer": "null move",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "null move",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "null move",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "null move",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "null move",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "null move",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -1037,7 +1079,9 @@
       "wrongAnswers": [
         "F",
         "q2",
-        "O"
+        "O",
+        "Σ",
+        "δ"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
@@ -1048,7 +1092,7 @@
       "lastVerifiedAt": "2026-12-07T04:37:20Z",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A finite set of alphabet or terminals.",
@@ -1064,18 +1108,19 @@
       "questionType": "multichoice",
       "wrongAnswers": [
         "P",
-        "V"
+        "V",
+        "S"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 53,
+      "confirmations": 57,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A finite set of input symbols.",
@@ -1098,11 +1143,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 70,
+      "confirmations": 73,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -1120,18 +1165,19 @@
       "questionType": "multichoice",
       "wrongAnswers": [
         "S",
-        "Σ"
+        "Σ",
+        "T"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 59,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A finite set of states",
@@ -1152,11 +1198,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 26,
+      "confirmations": 29,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -1173,18 +1219,19 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "T"
+        "T",
+        "Σ"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 60,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1 (alphabet | language | string)] AI .",
@@ -1195,12 +1242,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: alphabet] .",
@@ -1273,6 +1320,26 @@
         {
           "rejectedAnswer": "alphabet",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "alphabet",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "alphabet",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "alphabet",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "alphabet",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "alphabet",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -1282,18 +1349,19 @@
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [
-        "language"
+        "language",
+        "string"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Midterm Exam",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: string] .",
@@ -1301,17 +1369,18 @@
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [
-        "string"
+        "string",
+        "language"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called.",
@@ -1320,16 +1389,19 @@
         "Alphabet"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "language",
+        "string"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A general purpose, programmable, information processor with input and output.",
@@ -1341,9 +1413,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 87,
+      "confirmations": 89,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "moodle_100_percent",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -1367,12 +1439,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A grammar G is ambiguous if there is a word w Î L(G) having are least two different parse trees.",
@@ -1387,12 +1459,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 95,
+      "confirmations": 103,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A grammar is a collection of sentences of finite length all constructed from a finite alphabet of symbols.",
@@ -1406,12 +1478,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 58,
+      "confirmations": 62,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A language accepted by Deterministic Push down automata is closed under which of the following?",
@@ -1431,9 +1503,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 114,
+      "confirmations": 122,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -1448,12 +1520,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 63,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A language is regular if and only if.",
@@ -1472,19 +1544,22 @@
         "b. accepted by DFA",
         "d. accepted by Turing machine",
         "a. accepted by PDA",
-        "c. accepted by Turing machine"
+        "c. accepted by Turing machine",
+        "b. accepted by NDFA",
+        "a. accepted by DFA",
+        "c. accepted by NDFA"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 97,
+      "confirmations": 105,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A may or may not read an input symbol, but it has to read the top of the stack in every transition.",
@@ -1497,12 +1572,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A Moore machine can be described by a [____: 6-tuple] tuple.",
@@ -1515,10 +1590,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 52,
+      "confirmations": 54,
       "firstSeenAt": "2026-10-13T23:59:20Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -1531,9 +1606,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 67,
+      "confirmations": 69,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -1553,12 +1628,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 77,
+      "confirmations": 80,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "6-tuple",
@@ -1591,6 +1666,10 @@
         {
           "rejectedAnswer": "6-tuple",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "6-tuple",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -1612,12 +1691,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A new symbol is added at the top.",
@@ -1629,16 +1708,20 @@
         "Pop"
       ],
       "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Up",
+        "Pop"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 86,
+      "confirmations": 90,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A parsing that starts from the top with the start-symbol and derives a string using a parsetree.",
@@ -1649,9 +1732,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 82,
+      "confirmations": 88,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -1668,9 +1751,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 122,
+      "confirmations": 131,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -1690,9 +1773,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -1722,12 +1805,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A PDA machine configuration (p, w, y) can be correctly represented as ____________ .",
@@ -1749,10 +1832,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 136,
+      "confirmations": 144,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -1767,12 +1850,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A pushdown automata can be regarded as:",
@@ -1792,12 +1875,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A pushdown automaton is a way to implement a context-free grammar in a similar way to design DFA for a regular grammar.",
@@ -1810,9 +1893,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 108,
+      "confirmations": 116,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -1831,12 +1914,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 91,
+      "confirmations": 100,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A right-most derivation of a sentential form is one in which rules transforming the [____] are always applied.",
@@ -1854,13 +1937,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 65,
+      "confirmations": 71,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
       "lastEvidenceAt": "2026-10-17T18:03:16Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Context",
@@ -1890,12 +1973,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A set of accepting states (F ∈ Q)",
@@ -1919,13 +2002,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 92,
+      "confirmations": 95,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "amauoed",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A set of final state/states of Q (F⊆Q).",
@@ -1948,11 +2031,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 71,
+      "confirmations": 74,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -1976,13 +2059,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 72,
+      "confirmations": 77,
       "firstSeenAt": "2026-10-11T18:38:40Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A set of strings of a's and b's of any length including the null string. So L= { ε, a, b, aa , ab , bb , ba, aaa.......}, the regular",
@@ -1995,12 +2078,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A set of strings of a's and b's of any length including the null string. So L= { ε, a, b, aa , ab , bb , ba, aaa.......}, the regular expression is.",
@@ -2013,12 +2096,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A set of strings of a’s and b’s of any length including the null string. So L= { ε, a, b, aa , ab , bb , ba, aaa…….}, the regular expression is [Blank 1] .",
@@ -2034,10 +2117,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 60,
+      "confirmations": 62,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -2065,12 +2148,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "(a+b)*",
@@ -2102,13 +2185,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 71,
+      "confirmations": 75,
       "firstSeenAt": "2026-10-11T18:38:40Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A set on non-terminal symbols.",
@@ -2133,11 +2216,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 92,
+      "confirmations": 97,
       "firstSeenAt": "2026-10-11T18:38:40Z",
       "source": "review_screen",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -2217,11 +2300,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 83,
+      "confirmations": 85,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2238,18 +2321,20 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "Σ"
+        "Σ",
+        "P",
+        "V"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 60,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A string is accepted by a, iff the DFA/NDFA starting at the initial state ends in an after reading the string.",
@@ -2262,12 +2347,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "DFA/NDFA",
@@ -2356,6 +2441,18 @@
         {
           "rejectedAnswer": "DFA/NDFA",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -2395,12 +2492,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A transition function δ : Q × (Σ ∪ {ε}) → 2Q.",
@@ -2424,11 +2521,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 69,
+      "confirmations": 72,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2449,18 +2546,19 @@
       "wrongAnswers": [
         "q2",
         "F",
-        "O"
+        "O",
+        "Σ"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 93,
+      "confirmations": 96,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A ⊂ B is read as ________________.",
@@ -2480,12 +2578,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "A' will contain how many elements from the original set A?",
@@ -2505,12 +2603,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "According to the 5-tuple representation i.e. FA= {Q, ∑, δ, q, F} Statement 1: q ϵ Q'; Statement 2: FϵQ",
@@ -2532,12 +2630,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 69,
+      "confirmations": 71,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "According to what concept is CFL a superset of RL?",
@@ -2557,12 +2655,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "All functions are relations",
@@ -2578,12 +2676,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "All relations are functions",
@@ -2599,12 +2697,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "All trees contain loops.",
@@ -2620,12 +2718,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An algorithms to shampoo your hair.",
@@ -2638,12 +2736,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An alphabet is any finite set of symbols.",
@@ -2658,12 +2756,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 96,
+      "confirmations": 99,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An automaton that produces output based on current input and/or previous state is called ____________.",
@@ -2676,19 +2774,20 @@
         "c. transducer",
         "a. acceptor",
         "c. classifier",
-        "b. classifier"
+        "b. classifier",
+        "a. transducer"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 44,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An automaton that produces outputs based on current input and/or previous state is called ____________.",
@@ -2706,9 +2805,9 @@
         "Transducer"
       ],
       "verified": true,
-      "confirmations": 149,
+      "confirmations": 154,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2739,9 +2838,9 @@
         "b. High-level Language"
       ],
       "verified": true,
-      "confirmations": 153,
+      "confirmations": 157,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -2758,12 +2857,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 44,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An example string w of a language L characterized by equal number of As and Bs is _______________.",
@@ -2783,12 +2882,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An indirect way of building a CFG is to _____________",
@@ -2808,12 +2907,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An initial state q0 ∈ Q",
@@ -2836,11 +2935,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 28,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -2853,12 +2952,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "An order rooted tree that graphically represents the semantic information a string derived from a context-free grammar.",
@@ -2885,9 +2984,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 127,
+      "confirmations": 137,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -2911,12 +3010,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Any production rule in the form A → B where A, B ∈ Non-terminal is called unit production.",
@@ -2931,12 +3030,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "True",
@@ -3121,6 +3220,30 @@
         {
           "rejectedAnswer": "True",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -3135,12 +3258,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 86,
+      "confirmations": 94,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Any set that represents the value of the Regular Expression is called a Property set.",
@@ -3155,12 +3278,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 91,
+      "confirmations": 98,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Are ambiguous grammar context free?",
@@ -3173,9 +3296,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 116,
+      "confirmations": 123,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -3194,12 +3317,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Blank symbol",
@@ -3222,11 +3345,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 107,
+      "confirmations": 114,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -3295,12 +3418,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Checking whether there is a matching parenthesis in a computer code can be done by a ______________.",
@@ -3320,12 +3443,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Circuits in graphs are always simple paths.",
@@ -3341,12 +3464,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Computer science has roots in two fields :",
@@ -3359,12 +3482,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Computers are general purpose because they can perform many different tasks.",
@@ -3377,9 +3500,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 116,
+      "confirmations": 120,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -3392,9 +3515,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 57,
       "firstSeenAt": "2026-09-25T06:10:56Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Review",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -3414,12 +3537,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Context Free Languages is closed under intersection.",
@@ -3435,12 +3558,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Context-free grammars are more expressive than finite automata; if a language L is _____ by a finite automata then L can be _______ by a context-free grammar.",
@@ -3454,12 +3577,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 60,
+      "confirmations": 62,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "alternateAnswers": [
         {
           "answer": "Accepted, Ignored",
@@ -3548,12 +3671,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "ContrapositiveConcatenationSubjectPredicates are parameterized statement, they are true or false depending on the values of their parameters.",
@@ -3562,9 +3685,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 56,
+      "confirmations": 58,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -3594,12 +3717,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 33,
+      "confirmations": 36,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prefinal Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Different approaches to draw a derivation tree:",
@@ -3611,9 +3734,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -3636,12 +3759,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Empty string",
@@ -3656,16 +3779,20 @@
         "S & A"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "N",
+        "P",
+        "S & A"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 59,
+      "confirmations": 61,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ε",
@@ -3790,8 +3917,25 @@
         {
           "rejectedAnswer": "ε",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
-      ]
+      ],
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Every context free grammar can be transformed into an equvalent non deterministic push down automata.",
@@ -3804,9 +3948,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 109,
+      "confirmations": 117,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -3821,12 +3965,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 60,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Finite Automata all regular languages and only regular languages.",
@@ -3839,12 +3983,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Finite set of input alphabets",
@@ -3869,11 +4013,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 119,
+      "confirmations": 126,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -3912,39 +4056,6 @@
       ]
     },
     {
-      "question": "Finite set of states",
-      "answer": "",
-      "choices": [
-        "Q",
-        "Γ",
-        "F",
-        "M",
-        "∑",
-        "δ",
-        "q0",
-        "∆"
-      ],
-      "questionType": "shortanswer",
-      "wrongAnswers": [
-        "F",
-        "∆",
-        "δ",
-        "Γ",
-        "q",
-        "M"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 2,
-      "firstSeenAt": "2026-10-11T18:45:32Z",
-      "source": "moodle_review_elimination",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "originType": "exam",
-      "originLabel": "Exam"
-    },
-    {
       "question": "For a regular expression 'a', we can construct the following FA:",
       "answer": "TRUE",
       "choices": [
@@ -3955,12 +4066,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "For a regular expression ‘a’, we can construct the following FA: [Image: [moodle-asset:39744/FA-a.PNG]]",
@@ -3974,10 +4085,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 62,
+      "confirmations": 64,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -3993,12 +4104,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 61,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "For bottom-up parsing, a PDA has the following four types of transitions:",
@@ -4011,12 +4122,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "For every CFL, G, there exists a PDA M such that L(G) = L(M) and vice versa.",
@@ -4031,10 +4142,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 111,
+      "confirmations": 119,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -4051,10 +4162,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 103,
+      "confirmations": 109,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -4069,12 +4180,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Given that the language L = {ε}, is L empty?",
@@ -4094,12 +4205,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Given the language L = {ε}, is L empty?",
@@ -4119,12 +4230,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Given the productions S → αXβ, X → a, ___________________.",
@@ -4144,12 +4255,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Global Positioning System (GPS) calculates latitude and longitude from satellite signals.",
@@ -4160,9 +4271,9 @@
         "True"
       ],
       "verified": true,
-      "confirmations": 133,
+      "confirmations": 137,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -4181,12 +4292,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Having the initial state as a final state, give the deterministic finite state automaton that accepts the regular expression. [Image: [moodle-asset:49674/finite%20automaton.PNG]]",
@@ -4206,19 +4317,20 @@
         "d. ((a.b)+(a.c))",
         "a. ((a+(b.c)*",
         "c. ((a.b)+c)*",
-        "d. ((a.b)+c)*"
+        "d. ((a.b)+c)*",
+        "a. ((a.b)+(a.c))"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 88,
+      "confirmations": 95,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "He introduced the binary notation of calculation wherein computers use the binary number for logic and arithmetic.",
@@ -4232,19 +4344,22 @@
         "c. George Boole",
         "d. Alan Turing",
         "a. Alan Turing",
-        "b. David Hilbert"
+        "b. David Hilbert",
+        "a. George Boole",
+        "c. Alan Turing",
+        "d. Kurt Godel"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 38,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "How many sets belong to the power set of A = {a,b,c,d}?",
@@ -4264,12 +4379,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Identify the modeling recognition of the word \"then\"",
@@ -4282,12 +4397,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A = {0,2) and B = {1,3), then Cartesian product is?",
@@ -4307,12 +4422,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A = {3, 4, 6, 8} and",
@@ -4325,12 +4440,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A = {3, 4, 6, 8} and B = { 1, 2, 3, 5, 6} then A ∩ B = [Dropdown 1 ({3, 5, 6} | {3, 6} | {4, 6} | {3, 4, 6})]",
@@ -4344,12 +4459,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 50,
+      "confirmations": 52,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A = {3, 4, 6, 8} and B = { 1, 2, 3, 5, 6} then A ∩ B = [Dropdown 1: {3, 6}]",
@@ -4361,9 +4476,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 73,
+      "confirmations": 76,
       "firstSeenAt": "2026-09-25T14:27:17Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -4377,9 +4492,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 56,
+      "confirmations": 58,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -4392,9 +4507,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 57,
       "firstSeenAt": "2026-09-25T06:10:56Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Review",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -4418,12 +4533,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If a context free grammar G has more than one derivation tree for some string w ∈ L(G), it is called ________________.",
@@ -4444,12 +4559,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 69,
+      "confirmations": 77,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A has m elements and B has n elements, then A x B has elements?",
@@ -4469,12 +4584,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A is a subset of B and B contains elements which are not in A, then A is a [Dropdown 1: proper subset] of B.",
@@ -4485,12 +4600,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 40,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If a problem can be shown that it belongs to the class of recursively enumerable languages then ______________________.",
@@ -4510,12 +4625,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If A →* ε, then we can say that:",
@@ -4535,12 +4650,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If L is recursively enumerable then ________________.",
@@ -4560,12 +4675,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If L1 and L2 are regular sets then intersection of these two will be __________.",
@@ -4591,10 +4706,10 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 133,
+      "confirmations": 137,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "source": "Review",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
@@ -4617,12 +4732,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If R ={(1,1),(2,3),(4,5)}, then the Range of the function is?",
@@ -4642,12 +4757,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If we can successfully and correctly stimulate a TM with storage by two standard TMs, then ______________________.",
@@ -4667,12 +4782,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If we can successfully and ly stimulate a TM with storage by two standard TMs, then ______________________",
@@ -4685,12 +4800,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "If Σ2 is {00, 01, 10, 11}, then Σ =",
@@ -4710,12 +4825,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "In Allan M. Turing proposed the Turing machine as a model of \"any possible computation\".",
@@ -4728,12 +4843,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "In mathematical notation, the symbol → means...",
@@ -4753,12 +4868,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "In the Chomsky Hierarchy:",
@@ -4778,12 +4893,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "In words, H → C means…",
@@ -4803,12 +4918,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Increasing accuracy, or precision",
@@ -4828,11 +4943,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 73,
+      "confirmations": 78,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -4854,10 +4969,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 83,
+      "confirmations": 88,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "lastEvidenceAt": "2026-12-07T04:37:20Z"
@@ -4873,12 +4988,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Is the transition function where δ: Q × Σ → Q.",
@@ -4891,12 +5006,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
@@ -4912,12 +5027,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "It generate context-free languages. The productions must be in the form A → γ",
@@ -4946,10 +5061,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 117,
+      "confirmations": 124,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -4964,12 +5079,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "IT generate recursively enumerable languages. The productions have no restrictions and phase structure grammar including all formal grammars. They generate the languages that are recognized by a Turing machine.",
@@ -4998,10 +5113,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 129,
+      "confirmations": 138,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5018,19 +5133,21 @@
         "c. transducer",
         "d. classifier",
         "a. transducer",
-        "d. acceptor"
+        "d. acceptor",
+        "b. transducer",
+        "c. classifier"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 31,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "It is a finite, non-empty set of symbols.",
@@ -5045,19 +5162,20 @@
         "c. language",
         "a. alphabet",
         "d. none of the mentioned",
-        "a. expression"
+        "a. expression",
+        "b. language"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 65,
+      "confirmations": 69,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "It is a machine in FSM whose output depends on the present state as well as the present input.",
@@ -5068,12 +5186,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 61,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "It is a mathematical model of a computing device or machines.",
@@ -5084,12 +5202,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 58,
+      "confirmations": 62,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "It is a unary operator on a set of symbols or strings, that gives the infinite set of all possible strings of all possible lengths.",
@@ -5107,9 +5225,9 @@
         "Σ *"
       ],
       "verified": true,
-      "confirmations": 143,
+      "confirmations": 145,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -5128,10 +5246,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 68,
+      "confirmations": 73,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5147,9 +5265,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 70,
+      "confirmations": 72,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -5184,10 +5302,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 136,
+      "confirmations": 144,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5208,11 +5326,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 82,
+      "confirmations": 89,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-03T05:37:14Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5233,11 +5351,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 82,
+      "confirmations": 89,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-03T05:37:14Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5259,12 +5377,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Labeled by a non-terminal symbol.",
@@ -5284,12 +5402,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 66,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "lastEvidenceAt": "2026-12-07T04:37:20Z"
     },
     {
@@ -5307,12 +5425,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 64,
+      "confirmations": 69,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Labeled by the start symbol.",
@@ -5331,12 +5449,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 66,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "lastEvidenceAt": "2026-12-07T04:37:20Z"
     },
     {
@@ -5352,10 +5470,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 123,
+      "confirmations": 129,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5369,37 +5487,13 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 73,
+      "confirmations": 80,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
-    },
-    {
-      "question": "Left recursion:",
-      "answer": "A → A a",
-      "choices": [
-        "A ← a A",
-        "A → a A",
-        "A ← A a",
-        "A → A a"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "A ← a A"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 1,
-      "firstSeenAt": "2026-11-27T04:26:32Z",
-      "source": "review_screen",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
     },
     {
       "question": "Leibniz introduced binary notation of calculation.",
@@ -5412,9 +5506,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 115,
+      "confirmations": 120,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -5447,10 +5541,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 135,
+      "confirmations": 142,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -5472,12 +5566,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Living organisms [____: process] information in their efforts to eat, survive, and reproduce.",
@@ -5493,9 +5587,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 69,
+      "confirmations": 71,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -5636,6 +5730,22 @@
         {
           "rejectedAnswer": "True",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ],
       "wrongAnswerEvidence": true
@@ -5653,12 +5763,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 65,
+      "confirmations": 69,
       "firstSeenAt": "2026-10-18T15:01:53Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "NFA means:",
@@ -5678,12 +5788,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Noam Chomsky gave a mathematical model in _______ which is effective for writing computer languages.",
@@ -5696,12 +5806,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Non-terminal symbols",
@@ -5721,12 +5831,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 70,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "NP-Hard problems are problems that are...",
@@ -5746,12 +5856,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Number of final state require to accept in minimal finite automata.",
@@ -5780,9 +5890,9 @@
         "d. none of the mentioned"
       ],
       "verified": true,
-      "confirmations": 139,
+      "confirmations": 143,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [
         "1",
@@ -5985,9 +6095,9 @@
         "3"
       ],
       "verified": true,
-      "confirmations": 89,
+      "confirmations": 93,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -6002,9 +6112,9 @@
         "ENIAC"
       ],
       "verified": true,
-      "confirmations": 84,
+      "confirmations": 86,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -6037,9 +6147,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 119,
+      "confirmations": 125,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -6063,12 +6173,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Reducing the error rate for an application often involves two antagonistic efforts:",
@@ -6079,12 +6189,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Regular expression Φ* is equivalent to _________ .",
@@ -6113,10 +6223,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 136,
+      "confirmations": 142,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -6131,9 +6241,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 107,
+      "confirmations": 114,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -6150,7 +6260,8 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "A → A a"
+        "A → A a",
+        "A ← a A"
       ],
       "wrongAnswerEvidence": true,
       "verified": false,
@@ -6161,7 +6272,7 @@
       "originType": "quiz",
       "originLabel": "Quiz",
       "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "S → aAb, aA →aaAb, A→ε",
@@ -6175,16 +6286,20 @@
         "S & A"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "N",
+        "ε"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 68,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Set of all tape symbols",
@@ -6209,11 +6324,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 107,
+      "confirmations": 114,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -6240,11 +6355,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 116,
+      "confirmations": 123,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -6258,9 +6373,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 78,
+      "confirmations": 84,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -6280,12 +6395,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "start state",
@@ -6300,12 +6415,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Start symbol, S ∈ N",
@@ -6323,12 +6438,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 70,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Starting state",
@@ -6353,11 +6468,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 69,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "quiz",
       "originLabel": "Quiz"
     },
@@ -6372,12 +6487,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Telegraph uses electricity to convey letters and transmit information quickly.",
@@ -6391,12 +6506,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 60,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Terminal symbols",
@@ -6414,12 +6529,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 63,
+      "confirmations": 70,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The [Dropdown 1: union] of two sets A and B is the set containing those elements which are elements of A or elements of B.",
@@ -6430,12 +6545,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The _____ of two sets A and B is the set containing those elements which are elements of A or elements of B.",
@@ -6448,12 +6563,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The __________ of a Turing machine depends on the current state of finite control and the tape symbol present in the input tape.",
@@ -6470,10 +6585,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 127,
+      "confirmations": 136,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -6495,12 +6610,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The basic model of a Turing machine consists of _______ and _______ , in which the finite control has finite set of states and the transition between the states.",
@@ -6513,12 +6628,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The body of a production in CFG is composed of:",
@@ -6538,12 +6653,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The cardinality of the union of two disjoint sets is less than the sum of the cardinality of the given sets.",
@@ -6559,12 +6674,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The CFG \"S → (S) | SS | ε\" accepts:",
@@ -6584,12 +6699,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 68,
+      "confirmations": 70,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The commutativity property of set operations states that the union of any set with same set is the set itself.",
@@ -6605,12 +6720,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The complement of an infinite language is necessarily finite.",
@@ -6625,12 +6740,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 81,
+      "confirmations": 87,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The difference between DFA and NFA",
@@ -6650,12 +6765,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The difference between regular expressions and finite automata is _____________.",
@@ -6675,12 +6790,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The empty set is always a subset of any set.",
@@ -6696,12 +6811,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The entity which generate Language is termed as regular languages.",
@@ -6716,12 +6831,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 93,
+      "confirmations": 100,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The entity which generate Language is termed as:",
@@ -6748,9 +6863,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 119,
+      "confirmations": 125,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -6766,9 +6881,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 90,
+      "confirmations": 92,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -6792,9 +6907,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 126,
+      "confirmations": 130,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -6809,12 +6924,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 62,
       "firstSeenAt": "2026-10-17T18:03:16Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The following are phases of C++ Programs except __________.",
@@ -6839,9 +6954,9 @@
         "Process"
       ],
       "verified": true,
-      "confirmations": 156,
+      "confirmations": 158,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -6869,10 +6984,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 95,
+      "confirmations": 100,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "lastEvidenceAt": "2026-12-03T05:37:14Z"
@@ -6898,10 +7013,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 85,
+      "confirmations": 90,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "lastEvidenceAt": "2026-12-03T05:37:14Z"
@@ -6917,9 +7032,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 55,
+      "confirmations": 57,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -6936,9 +7051,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -6968,12 +7083,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The language L contains all strings over the alphabet {a,b} that begin with [Dropdown 1 (ab | ba | b | a)] AI and end with [Dropdown 2 (ab | ba | b | a)] AI",
@@ -6984,12 +7099,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The language L contains all strings over the alphabet {a,b} that begin with [Dropdown 1: a] and end with [Dropdown 2: a]",
@@ -7000,12 +7115,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 3,
       "firstSeenAt": "2026-12-07T04:37:20Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The language L contains all strings over the alphabet {a,b} that begin with [Dropdown 1: a] and end with [Dropdown 2: b]",
@@ -7016,10 +7131,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 59,
+      "confirmations": 61,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -7040,12 +7155,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The minimum number of states required to recognize an octal number divisible by 3 are/is.",
@@ -7064,19 +7179,20 @@
         "b. 7",
         "a. 1",
         "c. 3",
-        "d. 5"
+        "d. 5",
+        "d. 7"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 94,
+      "confirmations": 99,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The number of edges attached to a node is called its [____: degree] .",
@@ -7085,9 +7201,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 65,
+      "confirmations": 67,
       "firstSeenAt": "2026-09-23T15:14:23Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "Grades-Harvester",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -7102,12 +7218,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 58,
+      "confirmations": 60,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Prelim Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The number of elements in the set for the Language L={xϵ(∑r) *|length if x is at most 2} and ∑={0,1} is_________",
@@ -7136,10 +7252,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 128,
+      "confirmations": 135,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -7156,12 +7272,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 40,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The output depends only on the current state.",
@@ -7176,12 +7292,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 37,
+      "confirmations": 40,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The PDA has infinite memory and access in _____ order and the finite automata has ____ memory.",
@@ -7194,12 +7310,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The power set of a given set does not contain the set itself.",
@@ -7215,12 +7331,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The recursive inference procedure determines that string w is in the language of the variable A, A being the starting variable.",
@@ -7233,9 +7349,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 119,
+      "confirmations": 128,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -7259,12 +7375,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The stack content",
@@ -7277,12 +7393,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The stack contents",
@@ -7304,10 +7420,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 151,
+      "confirmations": 160,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
       "originType": "exam",
       "originLabel": "Exam"
@@ -7322,9 +7438,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -7348,16 +7464,19 @@
         "T"
       ],
       "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "T"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 76,
+      "confirmations": 81,
       "firstSeenAt": "2026-10-11T18:38:40Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The state",
@@ -7379,11 +7498,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 141,
+      "confirmations": 150,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -7405,12 +7524,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The symbol used for the empty string is ____________.",
@@ -7430,12 +7549,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The tape head is positioned at one of the tape cells for scanning the input symbol from the input tape and initially the tape head points at the left most cell of the input tape.",
@@ -7450,10 +7569,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 124,
+      "confirmations": 133,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -7468,12 +7587,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The top symbol is read and removed.",
@@ -7485,16 +7604,19 @@
         "Pop"
       ],
       "questionType": "shortanswer",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Push"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 86,
+      "confirmations": 91,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
-      "originLabel": "Exam"
+      "originLabel": "Exam",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The transition a Push down automaton makes it additionally dependent upon the _____.",
@@ -7507,12 +7629,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "The unconsumed input",
@@ -7531,10 +7653,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 95,
+      "confirmations": 100,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "lastEvidenceAt": "2026-12-03T05:37:14Z"
@@ -7557,12 +7679,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "There are 5 tuples in finite state machine.",
@@ -7573,9 +7695,9 @@
         "TRUE"
       ],
       "verified": true,
-      "confirmations": 140,
+      "confirmations": 146,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -7598,12 +7720,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 40,
+      "confirmations": 44,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Transition function",
@@ -7627,11 +7749,11 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 111,
+      "confirmations": 118,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -7648,10 +7770,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 122,
+      "confirmations": 131,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -7665,9 +7787,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-09-30T11:50:33Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "alternateAnswers": [
         {
@@ -7699,10 +7821,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 81,
+      "confirmations": 86,
       "firstSeenAt": "2026-10-11T18:47:19Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "lastEvidenceAt": "2026-12-07T04:37:20Z",
       "originType": "exam",
       "originLabel": "Exam"
@@ -7725,12 +7847,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What can be said about CFLs?",
@@ -7750,12 +7872,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What can be said about undecidable problems?",
@@ -7775,12 +7897,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What can not be said about CFLs?",
@@ -7800,12 +7922,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What cannot be said about automata theory?",
@@ -7825,12 +7947,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What concept did Alan Turing introduce?",
@@ -7850,12 +7972,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is a grammar?",
@@ -7875,12 +7997,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is a language?",
@@ -7900,12 +8022,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is a Universal TM?",
@@ -7925,12 +8047,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is an undecidable problem?",
@@ -7950,12 +8072,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is an ε-NFA?",
@@ -7975,12 +8097,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is automata theory?",
@@ -8000,12 +8122,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is the final result after converting the following NFA-ε to NFA without Null move.",
@@ -8022,12 +8144,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What is the final result after converting the following NFA-ε to NFA without Null move. [Image: [moodle-asset:39741/ndfa%20question.PNG]]",
@@ -8052,10 +8174,10 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 93,
+      "confirmations": 95,
       "firstSeenAt": "2026-10-11T18:36:42Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -8082,12 +8204,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 91,
+      "confirmations": 99,
       "firstSeenAt": "2026-11-27T04:26:32Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "What kind of languages does a TM decide?",
@@ -8107,12 +8229,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "When the edges have a direction (usually drawn with an arrow) the graph is called a [____] graph.",
@@ -8123,12 +8245,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 42,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which among the following cannot be accepted by a regular grammar?",
@@ -8157,10 +8279,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 121,
+      "confirmations": 127,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -8265,10 +8387,10 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 137,
+      "confirmations": 147,
       "firstSeenAt": "2026-10-11T18:45:32Z",
       "source": "review_screen",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam",
       "conflictHistory": [
@@ -8362,19 +8484,22 @@
         "d. {0ᵃ1ᵇ|a=b}",
         "b. {0ᵃ1ᵇ|a=b}",
         "c. {0ᵃ1ᵇ|a=2,b=3}",
-        "d. {0ᵃ1ᵇ|a=1,b=5}"
+        "d. {0ᵃ1ᵇ|a=1,b=5}",
+        "a. {0ᵃ1ᵇ|a=2,b=3}",
+        "a. {0ᵃ1ᵇ|a=b}",
+        "b. More than one of the mentioned is correct"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 56,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
@@ -8547,6 +8672,30 @@
         {
           "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -8561,12 +8710,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following is a not a part of 5-tuple finite automata?",
@@ -8586,19 +8735,22 @@
         "b. transition function",
         "c. final state",
         "d. output alphabet",
-        "e. input alphabet"
+        "e. input alphabet",
+        "a. output alphabet",
+        "b. initial state",
+        "d. transition function"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 86,
+      "confirmations": 91,
       "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "Batch-Course-Harvester",
+      "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following Set Operations produces the set that contains everything that is in Set A and in Set B?",
@@ -8618,12 +8770,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following statement is false in context of tree terminology?",
@@ -8642,19 +8794,21 @@
         "d. Root with no children is called a leaf",
         "a. A node can have three children",
         "b. Trees are collection of nodes, with a parent child relationship",
-        "c. Root has no parent"
+        "c. Root has no parent",
+        "c. Trees are collection of nodes, with a parent child relationship",
+        "a. Root with no children is called a leaf"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 84,
+      "confirmations": 90,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following statement is false?",
@@ -8680,9 +8834,9 @@
       "wrongAnswers": [],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 131,
+      "confirmations": 140,
       "firstSeenAt": "2026-09-30T10:43:07Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "questionType": "multichoice",
       "originType": "exam",
@@ -8715,12 +8869,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 97,
+      "confirmations": 104,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following statements are for a concept called inherent ambiguity in CFL?",
@@ -8733,12 +8887,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following statements is true about NPDA, DPDA, and RL?",
@@ -8758,12 +8912,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following ways can be done to simplify a CFG?",
@@ -8782,12 +8936,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which of the following will not be accepted by the following DFA?",
@@ -8797,17 +8951,18 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "abbbaabb"
+        "abbbaabb",
+        "abbbaa"
       ],
-      "wrongAnswerEvidence": false,
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 41,
+      "confirmations": 43,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
@@ -8868,22 +9023,24 @@
         "b. abbbaabb",
         "c. ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
         "d. abbaabbaa",
-        "a. ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata."
+        "a. ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+        "c. ababaabaa"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "abbbaabb"
+        "abbbaabb",
+        "abbbaa"
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 50,
+      "confirmations": 54,
       "firstSeenAt": "2026-12-06T04:19:18Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
-      "lastEvidenceAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Which one is a computer system?",
@@ -8899,9 +9056,9 @@
         "d. [Image: [moodle-asset:84854/washing%20machine.PNG]]"
       ],
       "verified": true,
-      "confirmations": 84,
+      "confirmations": 86,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "community_contribution",
       "wrongAnswers": [],
       "isAiSuggestion": false,
@@ -9052,6 +9209,14 @@
         {
           "rejectedAnswer": "[Image: [moodle-asset:84851/computer.PNG]]",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "[Image: [moodle-asset:84851/computer.PNG]]",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: [moodle-asset:84851/computer.PNG]]",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -9066,12 +9231,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "Who is the father of modern computer science?",
@@ -9083,9 +9248,9 @@
         "Bill Gates"
       ],
       "verified": true,
-      "confirmations": 74,
+      "confirmations": 76,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "community_contribution",
       "wrongAnswers": [
         "Charles Babbage",
@@ -9094,12 +9259,13 @@
         "Bill Gates",
         "Galileo Galilei",
         "na",
-        "I dont know"
+        "I dont know",
+        "Allan M. Turing"
       ],
       "isAiSuggestion": false,
       "questionType": "shortanswer",
       "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-12-07T04:37:20Z",
+      "lastEvidenceAt": "2026-12-08T04:27:41Z",
       "originType": "exam",
       "originLabel": "Exam"
     },
@@ -9117,9 +9283,9 @@
       ],
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 72,
+      "confirmations": 74,
       "firstSeenAt": "2026-09-30T10:00:58Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "moodle_100_percent",
       "questionType": "shortanswer",
       "originType": "exam",
@@ -9136,9 +9302,9 @@
         "TRUE"
       ],
       "verified": true,
-      "confirmations": 21,
+      "confirmations": 23,
       "firstSeenAt": "2026-09-16T01:21:50Z",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z",
+      "lastVerifiedAt": "2026-12-08T04:27:41Z",
       "source": "review_screen",
       "wrongAnswers": [
         "True"
@@ -9562,6 +9728,18 @@
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-08T04:27:41Z"
         }
       ]
     },
@@ -9583,12 +9761,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "|-* is the _____ closure of |-",
@@ -9601,12 +9779,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "“C if H” is also the same as saying _______.",
@@ -9626,12 +9804,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "“If H then ” is also the same as saying _______.",
@@ -9651,12 +9829,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     },
     {
       "question": "“Whenever H holds, C follows” can also be said as _______.",
@@ -9676,12 +9854,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 51,
+      "confirmations": 53,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-07T04:37:20Z"
+      "lastVerifiedAt": "2026-12-08T04:27:41Z"
     }
   ]
 }
