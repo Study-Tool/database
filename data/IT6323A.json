@@ -1,7 +1,7 @@
 {
   "subjectCode": "IT6323A",
   "subjectName": "Human Computer Interaction",
-  "updatedAt": "2026-12-08T04:27:44Z",
+  "updatedAt": "2026-12-09T04:52:42Z",
   "totalQuestions": 101,
   "questions": [
     {
@@ -18,7 +18,8 @@
         "d. Quantifier",
         "a. Quantifier",
         "b. Padding",
-        "d. Dividend"
+        "d. Dividend",
+        "d. Padding"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -29,12 +30,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 33,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "_________ is a Java-based open source platform that allows a software developer to create a customized integrated development environment (IDE) from plug-in components",
@@ -62,12 +63,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "____________ can be measured in pixels (px), density-independent pixels, and scaled pixels based on preferred font size",
@@ -85,7 +86,11 @@
         "c. Name Package",
         "d. Explicit Decision",
         "b. Wrap_content",
-        "c. match_parent"
+        "c. match_parent",
+        "a. Explicit Decision",
+        "b. Name Package",
+        "c. Wrap_content",
+        "d. match_parent"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -94,14 +99,14 @@
         "Wrap_content"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 11,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Explicit Decision",
@@ -230,6 +235,18 @@
         {
           "rejectedAnswer": "Explicit Decision",
           "timestamp": "2026-12-08T04:27:44Z"
+        },
+        {
+          "rejectedAnswer": "Explicit Decision",
+          "timestamp": "2026-12-09T04:52:42Z"
+        },
+        {
+          "rejectedAnswer": "Explicit Decision",
+          "timestamp": "2026-12-09T04:52:42Z"
+        },
+        {
+          "rejectedAnswer": "Explicit Decision",
+          "timestamp": "2026-12-09T04:52:42Z"
         }
       ]
     },
@@ -244,7 +261,10 @@
         "a. References",
         "b. Online Tools",
         "c. Sources",
-        "a. Online Tools"
+        "a. Online Tools",
+        "b. Documentation",
+        "c. References",
+        "d. Sources"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -253,12 +273,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 8,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "lastEvidenceAt": "2026-12-08T04:27:44Z",
       "alternateAnswers": [
         {
@@ -283,14 +303,14 @@
         "References"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "A ________ is an icon that consists of text or an image, which communicates what action occurs when you touch or click it",
@@ -301,19 +321,23 @@
         "c. Button",
         "d. Buttoning",
         "b. Buttoning",
-        "d. Image"
+        "d. Image",
+        "a. Image",
+        "b. Button",
+        "c. Buttoning",
+        "d. Android"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "A ContextualMenu offers actions that affect general items or constant frame in the UI",
@@ -331,12 +355,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "A layout manager positions item views inside the RecylerView",
@@ -356,12 +380,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "A PopupMenu is a modal menu anchored to a View",
@@ -381,34 +405,15 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "actionDone is one of most common values for android.",
-      "answer": "True",
-      "choices": [
-        "a. True",
-        "b. False"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 3,
-      "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
-      "originType": "exam",
-      "originLabel": "Prefinal Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
-    },
-    {
-      "question": "Although the Eclipse Platform is written in Java, it supports plug-ins that allows developers to develop and test code written in other languages.",
       "answer": "True",
       "choices": [
         "a. True",
@@ -423,8 +428,27 @@
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "exam",
+      "originLabel": "Prefinal Exam",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
+    },
+    {
+      "question": "Although the Eclipse Platform is written in Java, it supports plug-ins that allows developers to develop and test code written in other languages.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 11,
+      "firstSeenAt": "2026-12-08T04:27:44Z",
+      "source": "review_screen",
+      "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "An Activity Life Cycle consists of the following six states: Created, Started, Ended, Paused, Stopped, Destroyed",
@@ -438,12 +462,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 18,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Android apps use HTML to define thier user interfaces",
@@ -457,12 +481,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 23,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Android offers custom plugin for the Eclipse IDE and it is called the ADK(Android Development Kit)",
@@ -476,12 +500,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 12,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Android-powered devices have a host of developer options that you can access on the phone",
@@ -499,12 +523,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Another way to customize the soft keyboard is with the android.R.simple_spinner_item attribute.",
@@ -518,12 +542,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Application Name is used as the title of your application launcher icon when it is installed on your device",
@@ -537,12 +561,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 10,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Midterm Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Beginning with Android 2.5, Android-powered devices are no longer required to provide a dedicated Menu button.",
@@ -556,12 +580,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer The Motorola Dynatec was the first ever mobile phone to be approved by the FCC What does the FCC stand for?",
@@ -579,14 +603,14 @@
         "Federal Communications Conglomeration"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer The NMT (Nordic Mobile Telephone) company was first launched in Denmark, Norway, Sweden and ______________?",
@@ -605,12 +629,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer What device falls between a smartphone and a laptop in usability and functionality?",
@@ -630,12 +654,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer What does MTS stand for?",
@@ -655,12 +679,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer What does the IMTS stand for?",
@@ -680,12 +704,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer What was the name of the first smartphone released in 1992?",
@@ -705,12 +729,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer When did Dr Martin Cooper successfully call on a handheld mobile phone?",
@@ -728,14 +752,14 @@
         "1974"
       ],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer When did Google announce that the Android mobile operating system will be offered free to the public?",
@@ -755,12 +779,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer When did Japan achieve a city-wide commercial mobile phone network?",
@@ -780,12 +804,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Choose the best answer. Who conceptualized the Dynabook?",
@@ -801,12 +825,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Elimination Deduction",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Eclipse got its start in 2005 when IBM donated 3 million lines of code from its Java tools",
@@ -820,12 +844,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 12,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Eclipse Technology Project is focused on creating best-of-breed tools for the Eclipse platform",
@@ -841,12 +865,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -879,6 +903,10 @@
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-08T04:27:44Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-09T04:52:42Z"
         }
       ]
     },
@@ -898,12 +926,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Editable text fields or hints do not have a distinct appearance and behavior from static ones",
@@ -923,12 +951,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Every button is styled using the system's ___________ button background",
@@ -945,7 +973,8 @@
         "a. Common",
         "b. Default",
         "c. Varying",
-        "d. Fixed"
+        "d. Fixed",
+        "b. Fixed"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -956,12 +985,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 32,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "In setting up the Android Virtual Device (AVD), and the recommended version that you will use in creating your own android-based mobile applications, you must first finish downloading and installing the __________",
@@ -987,12 +1016,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "In the early 2000s, Symbian, BlackBerry OS, Palm OS and ________ (now known as Windows Mobile) became increasingly popular They are gadgets with capabilities such as email, fax, Web browsing, etc",
@@ -1005,7 +1034,11 @@
         "a. PocketCD",
         "b. PocketPC2000",
         "c. PocketWifi",
-        "d. Pocket PC"
+        "d. Pocket PC",
+        "a. Pocket PC",
+        "b. PocketCD",
+        "c. PocketPC2000",
+        "d. PocketWifi"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1014,14 +1047,14 @@
         "PocketCD"
       ],
       "wrongAnswerEvidence": true,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "amauoed",
+      "source": "Batch-Course-Harvester",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "lastEvidenceAt": "2026-12-08T04:27:44Z"
     },
     {
@@ -1038,19 +1071,20 @@
         "d. state list drawable",
         "b. ViewGroup",
         "c. state list drawable",
-        "d. Relative Layout"
+        "d. Relative Layout",
+        "b. Relative Layout"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "It can display any kind of bitmap, and it takes care of basic alignment and scaling functionality.",
@@ -1075,12 +1109,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "ListView is a view group that displays a list of un scrollable items",
@@ -1089,7 +1123,9 @@
         "False",
         "True",
         "a. True",
-        "b. False"
+        "b. False",
+        "a. False",
+        "b. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1098,12 +1134,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 40,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "match_parent makes the element match the height and dimension of the parent element.",
@@ -1119,12 +1155,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 6,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "exam",
       "originLabel": "Midterm Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -1147,15 +1183,15 @@
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "On Android 3.0 and higher, items from the options menu are presented by the action bar as a combination of on-screen action items and overflow options.",
@@ -1169,12 +1205,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "onItemSelected() is one of most common values for android.",
@@ -1190,12 +1226,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 10,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -1204,6 +1240,10 @@
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-08T04:27:44Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-09T04:52:42Z"
         }
       ]
     },
@@ -1223,12 +1263,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 31,
+      "confirmations": 39,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "RelativeLayout lets you specify where each element should be placed with respect to the other elements in the interface.",
@@ -1242,12 +1282,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Spinners are drop-down menus that allow users to pick one item from a group of choices",
@@ -1260,15 +1300,15 @@
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Tabs work in conjunction with the ActionBarMenu",
@@ -1286,12 +1326,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The 2nd Blackberry OS included the same features as the first version but included ___________ to its repertoire",
@@ -1321,12 +1361,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 26,
+      "confirmations": 34,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "lastEvidenceAt": "2026-12-08T04:27:44Z"
     },
     {
@@ -1353,12 +1393,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The _________ tells the system when to use the contained resources",
@@ -1386,12 +1426,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The _____________ is responsible for developing the Eclipse IDE workbench",
@@ -1421,12 +1461,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The ADK plugin will be able to provide a new project wizard where you can create a new project or open one from an existing code",
@@ -1442,12 +1482,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 6,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "exam",
       "originLabel": "Midterm Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -1467,12 +1507,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 25,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The android:inputType attribute lets you specify what kind of input you're expecting.",
@@ -1486,12 +1526,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 19,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The attribute that determines whether it stretches the image to the specified dimensions.",
@@ -1502,19 +1542,21 @@
         "c. android:scaleType",
         "d. centerInside",
         "a. android:scaleType",
-        "c. ImageView"
+        "c. ImageView",
+        "c. centerInside",
+        "d. ImageView"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The LinearLayout class arranges all of the contained UI elements either horizontally or vertically.",
@@ -1528,12 +1570,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The Menu button is deprecated on Android 2, so you should migrate toward using the action bar to provide access to actions and other options.",
@@ -1549,16 +1591,20 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-08T04:27:44Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-09T04:52:42Z"
         }
       ]
     },
@@ -1577,19 +1623,21 @@
         "c. Federal Communications Conference",
         "d. Federal Communications Council",
         "a. Federal Communications Conglomeration",
-        "b. Federal Communications Commission"
+        "b. Federal Communications Commission",
+        "b. Federal Communications Council",
+        "c. Federal Communications Conglomeration"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The NMT (Nordic Mobile Telephone) company was first launched in Denmark, Norway, Sweden and ______________?",
@@ -1600,19 +1648,22 @@
         "c. Norway",
         "d. Fiji",
         "c. Fiji",
-        "d. Norway"
+        "d. Norway",
+        "a. Norway",
+        "b. Netherlands",
+        "d. Finland"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The onItemSelected() method is where the click is handled.",
@@ -1622,16 +1673,24 @@
         "b. False"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "a. True",
+          "timestamp": "2026-12-09T04:52:42Z"
+        }
+      ]
     },
     {
       "question": "The OptionsMenu is the tertiary collection of menu items for an activity",
@@ -1644,15 +1703,15 @@
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": false,
+      "wrongAnswerEvidence": true,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 19,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The push notification for 3rd party apps was first seen during this iOS 4 update",
@@ -1672,12 +1731,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The RecyclerView provides layout managers for positioning items",
@@ -1697,12 +1756,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The RecyclerView widget is a more advanced and flexible version of the ListView",
@@ -1722,12 +1781,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The Source code or the src code is the directory which will contain all of you applications source files",
@@ -1741,12 +1800,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The TextView is a subclass of View that represents a substandard text field component True or False?",
@@ -1763,7 +1822,10 @@
         "c. None of the choices",
         "d. True",
         "a. None of the choices",
-        "c. Text Views"
+        "c. Text Views",
+        "c. False",
+        "d. Text Views",
+        "a. True"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1774,12 +1836,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 34,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "lastEvidenceAt": "2026-12-08T04:27:44Z"
     },
     {
@@ -1793,19 +1855,23 @@
         "a. button",
         "b. Relative Layout",
         "c. string resource",
-        "d. ViewGroup"
+        "d. ViewGroup",
+        "a. ViewGroup",
+        "b. string resource",
+        "c. Relative Layout",
+        "d. button"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 11,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "exam",
       "originLabel": "Midterm Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "The Windows Phone 8 is also known as the __________",
@@ -1840,12 +1906,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 33,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "There are three important items to note when talking about the Android Project Components These are:",
@@ -1861,7 +1927,10 @@
         "d. Source Code, Auto Generated Code, Included Libraries",
         "a. Source Code, Auto Generated Code, HTML",
         "b. Source Code, Auto Generated Code, Included Sections",
-        "c. Source Code, Postal Code, HTML"
+        "c. Source Code, Postal Code, HTML",
+        "a. Source Code, Auto Generated Code, Included Libraries",
+        "b. Source Code, Postal Code, HTML",
+        "d. Source Code, Auto Generated Code, HTML"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1872,12 +1941,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 33,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "These tools contain platform-dependent tools for developing and debugging your application",
@@ -1909,12 +1978,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "They resemble basic buttons except they have no borders or background but still change appearance during different states.",
@@ -1933,12 +2002,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 9,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "exam",
       "originLabel": "Midterm Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "This class namespace creates the initial package structure",
@@ -1966,12 +2035,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "This constant makes the element as big as it needs to contain its content",
@@ -2003,12 +2072,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "This constant makes the element match the width and height of the parent element",
@@ -2032,12 +2101,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "This defines the visual structure for a user interface (UI)",
@@ -2067,12 +2136,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "To display the raw HTML, click the activity_main.html tab in the bottom-left of Eclipse's editing area",
@@ -2082,16 +2151,24 @@
         "b. False"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 8,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Midterm Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "b. False",
+          "timestamp": "2026-12-09T04:52:42Z"
+        }
+      ]
     },
     {
       "question": "To provide a familliar and consistent user experience, you should use the Menu and Dialogs to present user actions and other options in your activities.",
@@ -2107,16 +2184,20 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 12,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
           "timestamp": "2026-12-08T04:27:44Z"
+        },
+        {
+          "rejectedAnswer": "False",
+          "timestamp": "2026-12-09T04:52:42Z"
         }
       ]
     },
@@ -2136,12 +2217,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What device falls between a smartphone and a laptop in usability and functionality?",
@@ -2158,16 +2239,20 @@
         "d. Desktop PC"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Ipod Touch",
+        "Desktop PC",
+        "Smartphone"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 6,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What does MTS stand for?",
@@ -2185,16 +2270,20 @@
         "c. Mobile Telecommunication Service"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Mobile Telepathy Service",
+        "Mobile Telephony Service",
+        "Mobile Telecommunication Service"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What does the IMTS stand for?",
@@ -2220,12 +2309,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What is the estimated total number of Android devices sold in 2014?",
@@ -2257,12 +2346,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What is the operating system for the Blackberry line of smartphones?",
@@ -2289,12 +2378,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What is the operating system of Iphone?",
@@ -2323,12 +2412,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What is the other name for Android 50?",
@@ -2347,7 +2436,8 @@
         "c. Kitkat",
         "d. Froyo",
         "a. Froyo",
-        "b. Kitkat"
+        "b. Kitkat",
+        "c. Lollipop"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2358,12 +2448,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 35,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Batch-Course-Harvester",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What smartphone product first allowed the capacitive touch capabilities?",
@@ -2389,12 +2479,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What version did Java Support first appear in the Blackberry OS updates?",
@@ -2412,7 +2502,9 @@
         "b. Blackberry OS 5",
         "c. Blackberry OS 5",
         "d. Blackberry OS 4",
-        "c. Blackberry OS 4"
+        "c. Blackberry OS 4",
+        "a. Blackberry OS 4",
+        "d. Blackberry OS 3"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2422,12 +2514,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 26,
+      "confirmations": 33,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "What was the name of the first smartphone released in 1992?",
@@ -2445,16 +2537,20 @@
         "b. IBM Simon Personal Communicator"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Nokia 9000 Communicator",
+        "Samsung Galaxy",
+        "Penelope"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "When creating a new Android Project, you first SELECT FILE > NEW >________",
@@ -2486,12 +2582,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "When did Dr. Martin Cooper successfully call on a handheld mobile phone?",
@@ -2511,19 +2607,23 @@
         "d. None of the choices Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
         "a. 1971",
         "a. None of the choices Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
-        "c. 1974"
+        "c. 1974",
+        "b. None of the above Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
+        "b. 1977",
+        "c. None of the choices Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
+        "d. 1974"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 35,
+      "confirmations": 41,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z",
+      "lastVerifiedAt": "2026-12-09T04:52:42Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "None of the above",
@@ -2588,6 +2688,14 @@
         {
           "rejectedAnswer": "None of the above Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
           "timestamp": "2026-12-08T04:27:44Z"
+        },
+        {
+          "rejectedAnswer": "None of the above Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
+          "timestamp": "2026-12-09T04:52:42Z"
+        },
+        {
+          "rejectedAnswer": "None of the above Dr. Martin Cooper was successfully able to call on a handheld mobile phone in 1973.",
+          "timestamp": "2026-12-09T04:52:42Z"
         }
       ]
     },
@@ -2607,16 +2715,20 @@
         "c. October 2007"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "December 2007",
+        "October 2007",
+        "September 2007"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "When did Japan achieve a city-wide commercial mobile phone network?",
@@ -2636,16 +2748,20 @@
         "c. 1980"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "1980",
+        "1981",
+        "1982"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "When the user clicks a button, the Button object receives and on-click event. To define the click event handler for a button, add the _______________.",
@@ -2657,19 +2773,21 @@
         "d. android:onclicks",
         "a. android:onclicks",
         "c. android:inClick",
-        "d. android:onClick"
+        "d. android:onClick",
+        "a. android:ofClick",
+        "b. android:onclicks"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "When you connect a device running Android 422 or higher to your computer, the system shows a dialog asking whether to accept an RSA key that allows debugging through the computer",
@@ -2678,7 +2796,9 @@
         "False",
         "True",
         "a. False",
-        "b. True"
+        "b. True",
+        "a. True",
+        "b. False"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -2687,12 +2807,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 29,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "While spinners may offer similar functionality as radio buttons, they do not require an entirely different API",
@@ -2710,12 +2830,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "Who conceptualized the Dynabook?",
@@ -2730,19 +2850,20 @@
         "d. Alan Kate",
         "a. Alan Kaye",
         "b. Alan K",
-        "c. Federal Communications Conference Alan Kay"
+        "c. Federal Communications Conference Alan Kay",
+        "c. Alan Kate"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 7,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "With an Android-powered device, you can develop and debug your Android applications just as you would on the emulator",
@@ -2762,12 +2883,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "wrap_content makes the element as big as it needs to be to contain its content",
@@ -2781,12 +2902,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "You are in your final chapter of Mobile Programming",
@@ -2806,12 +2927,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "You can install your application on the device directly from Android Studio",
@@ -2831,12 +2952,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 22,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "You can scale images by defining layout_width and layout_height attributes on the ____________ element",
@@ -2863,12 +2984,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 21,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-08T04:27:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     },
     {
       "question": "You create new tabs by requesting one from the ActionBar using its newTab() method.",
@@ -2882,12 +3003,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-08T04:27:44Z",
-      "source": "review_screen",
+      "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-08T04:27:44Z"
+      "lastVerifiedAt": "2026-12-09T04:52:42Z"
     }
   ]
 }

@@ -122,7 +122,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | Subject Code | Course Title | Verified Questions | Status |
 | :--- | :--- | :---: | :--- |
 | `BAMM6301` | BAMM6301 | **59** | Active |
-| `COMP6103` | COMP6103 | **461** | Active |
+| `COMP6103` | COMP6103 | **552** | Active |
 | `CS6200` | CS6200 | **17** | Active |
 | `CS6201` | CS6201 | **98** | Active |
 | `CS6203` | CS6203 | **185** | Active |
@@ -132,8 +132,14 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `CS6207` | CS6207 | **57** | Active |
 | `CS6209` | Software Engineering 1 | **223** | Active |
 | `CS6301` | Logic Design and Digital Computer Circuits | **379** | Active |
+| `CS6303` | CS6303 | **238** | Active |
+| `CS6304` | CS6304 | **147** | Active |
+| `CS6305` | CS6305 | **95** | Active |
+| `CS6398` | CS6398 | **202** | Active |
 | `FILI6201` | FILI6201 | **150** | Active |
 | `FILI6301` | FILI6301 | **222** | Active |
+| `GE6115` | Art Appreciation | **275** | Active |
+| `GE6116` | GE6116 | **409** | Active |
 | `GE6301` | Gender and Society | **0** | Answer sharing disabled (non-reviewable) |
 | `HMS6301` | HMS6301 | **10** | Active |
 | `IT5262` | IT5262 | **399** | Active |
@@ -149,11 +155,11 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `IT6314` | IT6314 | **239** | Active |
 | `IT6322A` | Mobile Application Development | **100** | Active |
 | `IT6323A` | Human Computer Interaction | **101** | Active |
-| `ITE6200` | Application Development and Emerging Technology | **727** | Active |
+| `ITE6200` | Application Development and Emerging Technology | **728** | Active |
 | `ITE6201` | Data Structures and Algorithm Analysis | **417** | Active |
 | `ITE6202` | ITE6202 | **556** | Active |
 | `ITE6208` | ITE6208 | **155** | Active |
-| `ITE6301` | Technopreneurship | **222** | Active |
+| `ITE6301` | Technopreneurship | **223** | Active |
 | `MATH6100` | Calculus 1 | **65** | Active |
 | `MATH6200` | MATH6200 | **286** | Active |
 | `MKTG6256` | MKTG6256 | **54** | Active |
@@ -164,7 +170,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `PHYED6102` | PHYED6102 | **63** | Active |
 | `PHYED6104` | PHYED6104 | **119** | Active |
 | `PHYED6105` | PHYED6105 | **365** | Active |
-| `PHYED6200` | PHYED6200 | **316** | Active |
+| `PHYED6200` | PHYED6200 | **319** | Active |
 
 Course databases are stored in [`data/`](data/) as structured JSON files named by subject code (e.g., `CS6301.json`).
 
