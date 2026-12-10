@@ -125,7 +125,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `COMP6103` | COMP6103 | **552** | Active |
 | `CS6200` | CS6200 | **17** | Active |
 | `CS6201` | CS6201 | **98** | Active |
-| `CS6203` | CS6203 | **185** | Active |
+| `CS6203` | CS6203 | **218** | Active |
 | `CS6204` | Computer Architecture and Organization | **189** | Active |
 | `CS6205` | Automata Theory and Formal Languages | **342** | Active |
 | `CS6206` | Principles of Operating Systems | **189** | Active |
