@@ -131,7 +131,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `CS6206` | Principles of Operating Systems | **189** | Active |
 | `CS6207` | CS6207 | **57** | Active |
 | `CS6209` | Software Engineering 1 | **223** | Active |
-| `CS6301` | Logic Design and Digital Computer Circuits | **379** | Active |
+| `CS6301` | Logic Design and Digital Computer Circuits | **419** | Active |
 | `CS6303` | CS6303 | **238** | Active |
 | `CS6304` | CS6304 | **147** | Active |
 | `CS6305` | CS6305 | **95** | Active |
