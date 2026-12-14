@@ -132,12 +132,16 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `CS6207` | CS6207 | **57** | Active |
 | `CS6209` | Software Engineering 1 | **223** | Active |
 | `CS6301` | Logic Design and Digital Computer Circuits | **419** | Active |
-| `CS6303` | CS6303 | **238** | Active |
+| `CS6303` | CS6303 | **268** | Active |
 | `CS6304` | CS6304 | **147** | Active |
 | `CS6305` | CS6305 | **95** | Active |
-| `CS6398` | CS6398 | **202** | Active |
+| `CS6398` | CS6398 | **304** | Active |
+| `ETHNS6101` | Euthenics 1 | **183** | Active |
 | `FILI6201` | FILI6201 | **150** | Active |
 | `FILI6301` | FILI6301 | **222** | Active |
+| `GE6101` | Readings in Philippine History | **190** | Active |
+| `GE6103` | Mathematics in the Modern World | **153** | Active |
+| `GE6106` | Science, Technology and Society | **154** | Active |
 | `GE6115` | Art Appreciation | **275** | Active |
 | `GE6116` | GE6116 | **409** | Active |
 | `GE6301` | Gender and Society | **0** | Answer sharing disabled (non-reviewable) |

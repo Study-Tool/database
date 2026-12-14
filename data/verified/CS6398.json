@@ -1,10 +1,88 @@
 {
   "subjectCode": "CS6398",
   "subjectName": "CS6398",
-  "updatedAt": "2026-12-09T04:52:44Z",
-  "totalQuestions": 200,
+  "updatedAt": "2026-12-14T05:07:02Z",
+  "totalQuestions": 286,
   "tier": "verified",
   "questions": [
+    {
+      "question": "\"Determining the field of research in which a researcher is keen to do the research work\" is one of the tips in selecting a research problem.",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "[#] Author(s) Initial(s). Surname(s), “Title of paper,” in Abbrev. Title of Conf. Proceedings, Place of Conference/Publication, (vol., no. if available), Year (only if not already stated in the title), pp. xxx–xxx is the basic format to reference a technical report.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "[#] Author(s) Initial(s). Surname(s), “Title of Report,” Publisher, Place of Publication City, (abbrev. US State or Country if the City is not 'well known'), Report number/Type (if available), Abbrev. Month. (Day if available), Year of Publication is the basic format to reference a lecture notes.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 8,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "[#] Producer(s) Initial(s). Surname(s), Title of the DVD, xth ed. [Type of medium]. Production City, (U.S. State or Country if the City is not \"well known\"): Production Company, Year of Production is the basic format to reference a book.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 9,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
     {
       "question": "[____] are published yearly and provide comprehensive reviews of the literature on specific topics. These topical reviews are writ-ten by specialists in the field.",
       "answer": "Annual reviews",
@@ -14,12 +92,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "[____] are used to support an argument showing the exact words and phrases of an author according to the original source",
@@ -30,12 +108,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "[____] research focuses on collecting information to help a researcher advance a specific ideological or political position or orientation that he or she believes will improve some part of our society.",
@@ -46,12 +124,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "_________________________________. It is purely qualitative in nature and we are focusing on the vision of others on the content of research.",
@@ -62,14 +140,30 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A [____] , in general, refers to some difficulty which a researcher experiences in the context of either a theoretical or practical situation and wants to obtain a solution for the same",
+      "answer": "research problem",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A [____] definition involves using other words to define a term. An operational definition ascribes meaning to a term according to specific operations used to measure it.",
@@ -80,12 +174,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A [____] is a self-report data collection instrument that is filled out by research participants.",
+      "answer": "questionnaire",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A [____] is a set of elements taken from a larger population according to certain rules.",
@@ -96,12 +206,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A [____] is a statement that reviews the major findings to each of the research questions or hypotheses.",
@@ -112,12 +222,65 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A [____] is simply the framework or plan for a study that is used as a guide in collecting and analyzing the data.",
+      "answer": "research design",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A category of sampling where it relies on probability theory and involves the use of any strategy in which samples are selected in a way that every element in the population has a known and nonzero chance of being selected.",
+      "answer": "Probability sampling",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A comprehensive listing of titles of all tables found in the body of the thesis with indication of the corresponding page numbers.",
+      "answer": "List of Tables",
+      "choices": [
+        "a. None of the choices",
+        "b. List of Figures",
+        "c. List of Abbreviations and Symbols",
+        "d. List of Tables"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 12,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A computer program that can be used to automate procedures in applications such as word-processing software.",
@@ -128,14 +291,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A document that argues the case for the importance of your idea, to encourage a publisher to contract you to develop your idea into a book.",
@@ -146,14 +309,33 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A focus group is a situation where a focus group moderator keeps a small and homogeneous group (of 6–12 people) focused on the discussion of a research topic or issue.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 9,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A graphical presentation of data that is good for presenting distributions for a single variable.",
@@ -164,12 +346,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A kind of research that focuses on answering real-world, practical questions to provide relatively immediate solutions.",
@@ -180,12 +362,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A method in data collection where the researcher collects or obtains “data” that were originally left behind or used for some purpose other than the new research study.",
@@ -195,19 +377,24 @@
         "b. Secondary data",
         "c. Focus groups",
         "d. Observation",
-        "e. Test"
+        "e. Test",
+        "a. Observation",
+        "b. Focus groups",
+        "c. Test",
+        "d. Interviews",
+        "e. Secondary data"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A method of data collection in which the researcher looks at what people do.",
@@ -218,12 +405,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A part of a research paper where a sequential listing of all major parts of a thesis with corresponding page numbers are found.",
@@ -246,12 +433,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A preliminary exploratory analysis in qualitative research consists of exploring the data to obtain a general sense of the data, memoing ideas, thinking about the organization of the data, and considering whether you need more data.",
@@ -265,12 +452,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A problem cannot be solved effectively unless a researcher possesses the intellect and insight to isolate and understand the specific factors giving rise to the difficulty",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A research problem is simply the framework or plan for a study that is used as a guide in collecting and analyzing the data.",
@@ -284,12 +490,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A research process which involves deciding on audiences, structuring the report in a format acceptable to these audiences, and then writing the report in a manner that is sensitive to all readers. It also involves assessing the quality of a study.",
@@ -306,12 +512,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A research report or [____] is an organized format of research work done.",
@@ -322,12 +528,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A sequential listing of all major parts of a thesis with corresponding page numbers.",
+      "answer": "Table of Contents",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A sequential listing of all major parts of a thesis with corresponding page numbers. Included in the table of contents are the titles of chapters, sections and subsections, bibliography and appendices",
@@ -338,14 +560,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A space character that prevents a line break being automatically inserted at its position.",
@@ -356,14 +578,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A specialist editor in the field of academic editing.",
@@ -374,14 +596,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A summary is a statement that reviews the major findings to each of the research questions or hypotheses.",
@@ -395,12 +617,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A symbol added to a letter that affects its pronunciation, such as the various accents in foreign words.",
@@ -411,14 +633,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A theoretical framework is a structure which the researcher believes can best explain the natural progression of the phenomenon to be studied.",
@@ -434,12 +656,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -481,14 +703,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A vague, disorganized, or error-filled introduction will create a positive impression.",
@@ -499,14 +721,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "A well-written introduction is important because, quite simply, you never get a second chance to make a good first impression.",
@@ -517,14 +739,30 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "A written format of a research work is known as [____] or research report",
+      "answer": "thesis",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Adjusting the spacing between (characters) in a piece of text to be printed.",
@@ -535,14 +773,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "After summarizing the literature, assemble the literature review, structuring it thematically or organizing it by important concepts. End the literature review with a summary of the major themes and suggest how your particular study further adds to the literature and addresses a gap in the themes.",
@@ -556,12 +794,33 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "After you have identified a general topic, you will need to make sure it is researchable. In other words, is it feasible to conduct research on this topic?",
+      "answer": "researchable",
+      "choices": [
+        "knowledge and skills",
+        "interest",
+        "researchable",
+        "significance"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "All of the following are characteristics of research, EXCEPT:",
@@ -572,14 +831,33 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "All sources of information, such as quotes or borrowed ideas, must be acknowledged in your writing.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "All the following are definitions of research, EXCEPT:",
@@ -590,14 +868,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "All the following are examples of longitudinal research, EXCEPT:",
@@ -608,14 +886,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "An [____] is the basic unit selected from the population.",
@@ -626,12 +904,117 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Basic format to reference a Ph.D. dissertation or a Master thesis",
+      "answer": "[#] Author(s) Initial(s). Surname(s), “Title of thesis or dissertation,” Type of thesis (Ph.D. dissertation or M.S. thesis), Abbrev. Dept., Abbrev. Univ., City of University, (U.S. State or Country if the City is not 'well known'), Year of Publication. Accessed on: Abbrev. Month. Day, Year. [Type of medium]. Available: site/path/file",
+      "choices": [
+        "a. [#] Author(s) Initial(s). Surname(s), “Title of thesis or dissertation,” Type of thesis (Ph.D. dissertation or M.S. thesis), Abbrev. Dept., Abbrev. Univ., City of University, (U.S. State or Country if the City is not 'well known'), Year of Publication. Accessed on: Abbrev. Month. Day, Year. [Type of medium]. Available: site/path/file",
+        "b. [#] Author(s) Initial(s). Surname(s), “Title of paper,” in Abbrev. Title of Conf. Proceedings, Place of Conference/Publication, (vol., no. if available), Year (only if not already stated in the title), pp. xxx–xxx.",
+        "c. [#] Author(s) Initial(s). Surname(s), “Title of paper,” in Abbrev. Name of Conf. Proceedings, Place of Conference/Publication, (vol., no. if available), Year (only if not stated in the title), pp. xxx–xxx. Accessed on: Month. Day, Year. [Online]. Available: site/path/file (doi:xxxxx or URL)",
+        "d. [#] Author(s) Initial(s). Surname(s), “Title of thesis,” B.S. thesis, Abbrev. Dept., Abbrev. Univ., City of Univ., (U.S. State or Country if the City is not 'well known''), Year of Publication."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Basic format to reference a print book",
+      "answer": "[#] Author(s) Initial(s). Surname(s), Title of the Book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx.",
+      "choices": [
+        "a. [#] Author(s) Initial(s). Surname(s), Title of the Book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx.",
+        "b. [#] Author(s) Initial(s). Surname(s), “Title of the article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month, Year.",
+        "c. [#] Chapter Author(s) Initial(s). Surname(s), \"Title of chapter in the book,\" in Title of the Published Book. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, ch. x [chapter number], or sec. x [section number], pp. xxx–xxx [page range].",
+        "d. [#] Author(s) Initial(s). Surname(s), Title of the E-book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx. Accessed on: Abbreviated Month Day, Year.​ [Online]. Available: site/path/file (doi:xxxxx, database or URL)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Basic format to reference a print journal article.",
+      "answer": "[#] Author(s) Initial(s). Surname(s), “Title of the article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month, Year.",
+      "choices": [
+        "a. [#] Author(s) Initial(s). Surname(s), “Title of the magazine article,” Abbrev. Title of Periodical (Magazine), vol. x, no. x, pp. xxx–xxx, Abbrev. Month. Year. Accessed on: Abbrev. Month. Day, Year. [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+        "b. [#] Author(s) Initial(s). Surname(s), “Title of the electronic article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month. Year. Accessed on: Abbrev. Month. Day, Year. [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+        "c. [#] Author(s) Initial(s). Surname(s), “Title of the article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month, Year.",
+        "d. [#] Author(s) Initial(s). Surname(s), “Title of the magazine article,” Abbrev. Title of Magazine (in italics), vol. x, no. x, pp. xxx–xxx, Abbrev. Month, Year."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 8,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Basic format to reference an electronic book",
+      "answer": "[#] Author(s) Initial(s). Surname(s), Title of the E-book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx. Accessed on: Abbreviated Month Day, Year.​ [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+      "choices": [
+        "a. [#] Chapter Author(s) Initial(s). Surname(s), \"Title of chapter in the book,\" in Title of the Published Book, xth ed., vol. x. Editor(s) Initial(s). Surname(s), Ed. or Eds. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, ch. x [chapter number], or sec. x [section number], pp. xxx–xxx [page range]. Accessed on: Month, Day, Year. [Online]. Available: site/path/file (doi:xxxx, database or URL)",
+        "b. [#] Chapter Author(s) Initial(s). Surname(s), \"Title of chapter in the book,\" in Title of the Published Book. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, ch.x [chapter number], or sec. x [section number], pp. xxx–xxx [page range]. Accessed on: Month, Day, Year. [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+        "c. [#] Author(s) Initial(s). Surname(s), Title of the Book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx.",
+        "d. [#] Author(s) Initial(s). Surname(s), Title of the E-book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx. Accessed on: Abbreviated Month Day, Year.​ [Online]. Available: site/path/file (doi:xxxxx, database or URL)"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Basic format to reference an electronic journal article",
+      "answer": "[#] Author(s) Initial(s). Surname(s), “Title of the electronic article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month. Year. Accessed on: Abbrev. Month. Day, Year. [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+      "choices": [
+        "a. [#] Author(s) Initial(s). Surname(s), “Title of the magazine article,” Abbrev. Title of Periodical (Magazine), vol. x, no. x, pp. xxx–xxx, Abbrev. Month. Year. Accessed on: Abbrev. Month. Day, Year. [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+        "b. [#] Author(s) Initial(s). Surname(s), “Title of the electronic article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month. Year. Accessed on: Abbrev. Month. Day, Year. [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
+        "c. [#] Author(s) Initial(s). Surname(s), “Title of the article,” Abbrev. Title of Journal, vol. x, no. x, pp. xxx–xxx, Abbrev. Month, Year.",
+        "d. [#] Author(s) Initial(s). Surname(s), “Title of the magazine article,” Abbrev. Title of Magazine (in italics), vol. x, no. x, pp. xxx–xxx, Abbrev. Month, Year."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 9,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Basic/ Fundamental /pure or Theoretical Research: Its utility is universal.",
@@ -642,14 +1025,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Capstone Editing’s guarantee to our clients that they will be satisfied with the quality of our work.",
@@ -660,14 +1043,33 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Classroom discussions, seminars and exchange of ideas with faculty members and fellow scholars and students will suggest many stimulating problems to be solved, close professional relationships, academic discussions and constructive academic climate are especially advantageous opportunities.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 12,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Closed-ended questions",
@@ -678,14 +1080,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Collecting data is the third step in the research process.",
@@ -699,12 +1101,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 12,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Collecting data means identifying and selecting individuals for a study, obtaining their permission to study them, and gathering information by asking people questions or observing their behaviors.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 12,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Conclusions are assertions based on the findings.",
@@ -718,12 +1139,33 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Consider the value, or worth of the project. To begin, does this topic align with your values system, sense of morality, or political orientation?",
+      "answer": "significance",
+      "choices": [
+        "knowledge and skills",
+        "interest",
+        "researchable",
+        "significance"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Consistent use of a grammatical form for equal clauses within a sentence or for items in a list.",
@@ -734,14 +1176,33 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Control or influence, or attempting to apply research to make certain outcomes occur is one of the purposes of research.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Data collection method entails using tests.",
@@ -752,14 +1213,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Data presentation is the process of organizing data into logical, sequential, and meaningful categories and classifications that is appropriate for study and interpretation.",
@@ -773,12 +1234,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Define terms that are absolutely necessary in the study and do so precisely by using wikipedia.",
@@ -794,12 +1255,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -844,12 +1305,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Determining the field of research in which a researcher is keen to do the research work is the first step in identifying a research problem.",
@@ -863,12 +1324,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Determining the participants of the study is one of the methods in data collection.",
@@ -882,12 +1343,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Discussions and implications should be mentioned in the summary of findings section.",
@@ -903,12 +1364,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Examples of this category are Experimental and Survey Research.",
@@ -919,14 +1380,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Experimental or Applied Research: Its utility is limited.",
@@ -937,14 +1398,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Exploration or attempting to learn about and generate ideas about phenomena is a/an _____.",
@@ -966,12 +1427,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "For format on the writing of references, research papers in IT, Computer Science, and Engineering must use the ______ citation and referencing style.",
@@ -982,14 +1443,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Future research directions are suggestions made by the researcher about additional studies that need to be conducted based on the results of the present research can be found in the [____] section of the research study.",
@@ -1000,12 +1461,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Future research directions are suggestions made by the researcher about additional studies that need to be conducted based on the results of the present research.",
@@ -1019,12 +1480,47 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Good research is [____] : It means that research is structured with specified steps to be taken in a specified sequence in accordance with the well defined set of rules",
+      "answer": "systematic",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Government documents are useful source of information. Government documents provide a massive amount of information that is published regularly.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Handbooks and encyclopedias provide an excellent place to begin your literature search. Handbooks and encyclopedias summarize major research contributions in specific areas.",
@@ -1038,12 +1534,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "IEEE in-text citations consist of numbers provided in [____] , which correspond to the appropriate sources in the reference list at the end of the paper.",
@@ -1054,12 +1550,33 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "IEEE in-text citations consist of roman numeral numbers provided in square brackets, which correspond to the appropriate sources in the reference list at the end of the paper.",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "If at first glance of a non-expert judge, the test seems to measure what it intends to measure",
@@ -1070,14 +1587,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "If the test contains all of the pertinent components of the variable it wants to measure",
@@ -1088,14 +1605,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "If you want to refer to the ideas or words of an author found in a source that you have not read yourself, but have read about it in another source (for example if you want to refer to William’s work found in Taylor’s), then it is alright not to locate the original source of this information (William’s) and not to cite the original source.",
@@ -1109,12 +1626,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "In IEEE citations, the references should be numbered and appear in the order of appearance in the text.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 7,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "In order for field research to be successful, the researcher must be _________________________.",
@@ -1125,14 +1661,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "In writing definition of terms section, complicated and lengthy definitions like those required in Science or Mathematics, should be placed in the Appendix.",
@@ -1146,12 +1682,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Included in the thesis abstract are the ff., EXCEPT:",
@@ -1162,14 +1698,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Initial preparation of the data for analysis in qualitative research requires [____] the vast amount of information, transferring it from spoken or written words to a typed file and making decisions about whether to analyze the data by hand or by computer.",
@@ -1180,12 +1716,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Interpretation in qualitative research means that the researcher steps back and forms some larger meaning about the phenomenon based on personal views, comparisons with past studies, or both.",
@@ -1199,12 +1735,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Introduction is composed of _______ paragraphs with three to five pages.",
@@ -1215,14 +1751,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Introduction provides a brief background or the ___ of the study.",
@@ -1233,14 +1769,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Is a questionnaire asked in a one-on one situation.",
@@ -1251,14 +1787,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Is a self-report data collection instrument.",
@@ -1269,14 +1805,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Is an activity of a sentient living being (e.g. humans), which senses and assimilates the knowledge of a phenomenon in its framework of previous knowledge and ideas.",
@@ -1287,14 +1823,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Is an in-depth, longitudinal examination of a single instance or event, called a case.",
@@ -1305,14 +1841,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "is as a works cited or reference list.",
@@ -1323,14 +1859,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Is used to prove causality.",
@@ -1341,14 +1877,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It addresses the questions “Who or what is in your study? Where are you getting your data or content?”",
@@ -1359,12 +1895,33 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It comprises defining and redefining problems ,formulating hypothesis or suggested solutions, collecting ,organizing and evaluating data, making deductions and reaching conclusions and at last careful testing the conclusions to determine whether they fit the formulated hypothesis",
+      "answer": "Research",
+      "choices": [
+        "a. Research",
+        "b. Conceptual Framework",
+        "c. Theoretical Framework",
+        "d. None of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 13,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It consists of identifying the major intent or objective for a study and narrowing it into specific research questions or hypotheses.",
@@ -1381,12 +1938,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It consists of specifying an issue to study, developing a justification for studying it, and suggesting the importance of the study for select audiences that will read the report.",
@@ -1396,7 +1953,35 @@
         "b. Reviewing the literature",
         "c. Specifying a purpose for research",
         "d. Identifying a research problem",
-        "e. Collecting data"
+        "e. Collecting data",
+        "Reviewing the literature",
+        "Specifying a purpose for research",
+        "Collecting data",
+        "Identifying a research problem"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Reviewing the literature"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 22,
+      "firstSeenAt": "2026-12-09T04:52:44Z",
+      "source": "Google Gemini AI",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
+      "lastEvidenceAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It contains the major focus of the study, the participants in the study, and the location or site of the inquiry",
+      "answer": "Specifying a purpose for research",
+      "choices": [
+        "Reviewing the literature",
+        "Specifying a purpose for research",
+        "Collecting data",
+        "Identifying a research problem"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
@@ -1404,11 +1989,11 @@
       "verified": true,
       "isAiSuggestion": false,
       "confirmations": 10,
-      "firstSeenAt": "2026-12-09T04:52:44Z",
-      "source": "Google Gemini AI",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It deals with unusual events. It may be qualitative as well as quantitative in nature depending upon the content.",
@@ -1419,14 +2004,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It describes the practical implications and applications of the findings. Examples include recommendations on improving media literacy and communication practice.",
@@ -1442,12 +2027,55 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It focuses on collecting information to help a researcher advance a specific ideological or political position that he or she believes will improve some part of our society.",
+      "answer": "Orientational research",
+      "choices": [
+        "a. Evaluation research",
+        "b. Orientational research",
+        "c. Applied research",
+        "d. Basic research",
+        "e. Action research"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It implies that research is related basically to one or more aspects of a real situation and deals with concrete data that provides a basis for external validity to research results.",
+      "answer": "Good research is empirical",
+      "choices": [
+        "a. Good research is replicable",
+        "b. Good research is systematic",
+        "c. Good research is empirical",
+        "d. Good research is logical"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It indicates the spread of the scores in a distribution.",
@@ -1466,12 +2094,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It involves drawing conclusions about the data; representing it in tables, figures, and pictures to summarize it; and explaining the conclusions in words to provide answers to your research questions.",
@@ -1488,12 +2116,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is a process of steps used to collect and analyze information to increase our understanding of a topic or issue",
@@ -1510,12 +2138,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 25,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is a statement that reviews the major findings to each of the research questions or hypotheses.",
@@ -1531,12 +2159,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is a unique alphanumeric string indicating a persistent link to its location on the Internet.",
@@ -1547,12 +2175,44 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is aimed at encouraging the development of a theory that would be useful to practitioners in the field.",
+      "answer": "Conceptual framework",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is also called purposive or judgment sampling and it is based on the premise that seeking out the best cases for the study produces the best data, and research results are a direct result of the cases sampled.",
+      "answer": "Purposeful sampling",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is an act of expressing an idea or a fact found in a source using different words.",
@@ -1563,12 +2223,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is based on existing theory/theories in the literature which has been tested and validated by other scholars.",
@@ -1578,19 +2238,21 @@
         "b. Theoretical Framework",
         "c. Conceptual Framework",
         "a. Theoretical Framework",
-        "b. None of the choices"
+        "b. None of the choices",
+        "Theoretical Framework",
+        "Conceptual Framework"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 31,
       "firstSeenAt": "2026-12-09T04:52:44Z",
-      "source": "Google Gemini AI",
+      "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is based on the concepts which are the main variables in a study.",
@@ -1606,7 +2268,9 @@
         "b. None of the choices",
         "c. Demonstrate the Concept’s Relevance to Real Life",
         "d. Demonstrate the Concept’s Prevalence",
-        "a. Theoretical Framework"
+        "a. Theoretical Framework",
+        "Theoretical Framework",
+        "Conceptual Framework"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1615,12 +2279,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
       "lastEvidenceAt": "2026-12-09T04:52:44Z",
       "conflictHistory": [
         {
@@ -1645,12 +2309,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 11,
+      "confirmations": 23,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is based on the premise that seeking out the best cases for the study produces the best data, and research results are a direct result of the cases sampled",
@@ -1666,12 +2330,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is both qualitative as well as quantitative in nature and deals with past events.",
@@ -1682,14 +2346,86 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is considered to be the more formal, systematic intensive process of carrying on the scientific method of analysis. It involves a more systematic structure of investigation, usually resulting in some sort of formal record of procedures and a report of results or conclusion",
+      "answer": "Research",
+      "choices": [
+        "a. None of the choices",
+        "b. Conceptual Framework",
+        "c. Theoretical Framework",
+        "d. Research"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 12,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is defined as a systematic effort to gain new knowledge",
+      "answer": "Research",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is the framework that shows logically how the research inquiry is to be undertaken.",
+      "answer": "Conceptual Framework",
+      "choices": [
+        "Theoretical Framework",
+        "Conceptual Framework"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is the most commonly used data collection instruments designed to measure personality, aptitude, achievement, and performance.",
+      "answer": "tests",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is the process of converting audiotape recordings or field notes into text data.",
@@ -1700,12 +2436,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is the process of drawing a sample from a population.",
@@ -1716,12 +2452,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is the process of organizing data into logical, sequential, and meaningful categories and classifications that is appropriate for study and interpretation.",
@@ -1732,12 +2468,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is the process of segmenting and labeling text to form descriptions and broad themes in the data.",
@@ -1748,12 +2484,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is the statistical computation used in order to reduce a great number of variables/factors.",
+      "answer": "factor analysis",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It is the summative statement of the researcher’s study and it provides closure to the research study",
@@ -1764,12 +2516,50 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is used to test independence of group membership. It is applicable find the independence between two (2) nominal variables.",
+      "answer": "Chi-Square test",
+      "choices": [
+        "a. T-Test",
+        "b. Chi-Square test",
+        "c. Pearson-Product moment",
+        "d. Analysis of Variance",
+        "e. None of the choices"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 1,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "review_screen",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It is used to test theories, to predict and control the situations within the context of a research inquiry.",
+      "answer": "Theoretical Framework",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "it may be defined as an explanation of data or facts in terms of quantity, quality, attributes, traits, patterns, rends, relationships among others so as to answer research questions which involves statistical techniques and procedures.",
@@ -1780,12 +2570,76 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It means attempting to describe the characteristics of a phenomenon",
+      "answer": "Description",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It means attempting to learn about and generate ideas about phenomena.",
+      "answer": "Exploration",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It means attempting to predict or forecast a phenomenon.",
+      "answer": "prediction",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It means attempting to show how and why a phenomenon operates as it does.",
+      "answer": "Explanation",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It means identifying and selecting individuals for a study, obtaining their permission to study them, and gathering information by asking people questions or observing their behaviors.",
@@ -1802,12 +2656,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It means locating summaries, books, journals, and indexed publications on a topic.",
@@ -1817,19 +2671,66 @@
         "b. Collecting data",
         "c. Identifying a research problem",
         "d. Specifying a purpose for research",
-        "e. Reviewing the literature"
+        "e. Reviewing the literature",
+        "Reviewing the literature",
+        "Specifying a purpose for research",
+        "Collecting data",
+        "Identifying a research problem"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Identifying a research problem"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 25,
+      "firstSeenAt": "2026-12-09T04:52:44Z",
+      "source": "Google Gemini AI",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
+      "lastEvidenceAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It means that research is structured with specified steps to be taken in a specified sequence in accordance with the well defined set of rules.",
+      "answer": "Good research is systematic",
+      "choices": [
+        "a. Good research is logical",
+        "b. Good research is replicable",
+        "c. Good research is systematic",
+        "d. Good research is empirical"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
-      "firstSeenAt": "2026-12-09T04:52:44Z",
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
       "source": "Google Gemini AI",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "It offers a focal point for approaching the unknown research in a specific field of inquiry.",
+      "answer": "Theoretical Framework",
+      "choices": [
+        "Theoretical Framework",
+        "Conceptual Framework"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It provides a general or broader set of ideas within which a study belongs.",
@@ -1840,19 +2741,21 @@
         "c. None of the choices",
         "a. Theoretical Framework",
         "b. None of the choices",
-        "c. Conceptual Framework"
+        "c. Conceptual Framework",
+        "Theoretical Framework",
+        "Conceptual Framework"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It provides closure to the entire project.",
@@ -1870,12 +2773,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It refers to some difficulty which a researcher experiences in the context of either a theoretical or practical situation and wants to obtain a solution for the same",
@@ -1886,12 +2789,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It refers to specific or narrower ideas a researcher utilizes in his/her study.",
@@ -1901,19 +2804,21 @@
         "b. Theoretical Framework",
         "c. Conceptual Framework",
         "a. Theoretical Framework",
-        "b. None of the choices"
+        "b. None of the choices",
+        "Theoretical Framework",
+        "Conceptual Framework"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 30,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "It relies on probability theory and involves the use of any strategy in which samples are selected in a way that every element in the population has a known and nonzero chance of being selected.",
@@ -1924,12 +2829,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "List of Abbreviations and Symbols are list of charts, graphs, maps and other illustrations used in the thesis.",
@@ -1940,14 +2845,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Measures of central tendency are summary numbers that represent a single value in a distribution of scores. The [____] is represents an average score.",
@@ -1958,12 +2863,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Mixed methods research (MMR) involves collecting and integrating quantitative and qualitative data in a single project and therefore may result in a more comprehensive understanding of the phenomenon under investigation.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 9,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "One of the importance of conceptual framework is that it accentuates the reasons why a research topic is worth studying, the assumptions of a researcher, the scholars s/he agrees with and disagrees with and how s/he conceptually grounds his/her approach",
@@ -1979,12 +2903,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "True",
@@ -2026,12 +2950,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "False",
@@ -2071,12 +2995,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "One of the sources in finding literature relevant to the topic is the [____] because most of the current information about a research topic is usually found in it.",
@@ -2087,12 +3011,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "One of the technique in writing the review of related literature is by using transition which means to provide a change from one sentence to another or from one section of the paragraph to another.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Open-ended questions",
@@ -2103,14 +3046,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Organization of data is critical in qualitative research because of the large amount of information gathered during a study.",
@@ -2124,12 +3067,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "pertains to articles and books written by authorities giving their opinions, experiences, theories or ideas.",
@@ -2140,14 +3083,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "pertains to published reports of actual research studies done previously.",
@@ -2158,14 +3101,52 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Purposeful sampling (also called purposive or judgment sampling) is based on the premise that seeking out the best cases for the study produces the best data, and research results are a direct result of the cases sampled",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 9,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Qualitative approaches to research value depth of meaning and people’s subjective experiences and their meaning-making processes.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Qualitative research is interpretive research, and you will need to make sense of the findings. Interpretation of finding may include: Personal reflections of the researcher about the meaning of the data and personal views compared or contrasted with the literature.",
@@ -2179,12 +3160,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Qualitative Research is used to quantify the problem by way of generating numerical data or data that can be transformed into usable statistics.",
@@ -2195,14 +3176,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Quantitative approaches to research center on achieving objectivity, control, and precise [____] .",
@@ -2213,12 +3194,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Quantitative Research. It is used to gain an understanding of underlying reasons, opinions, and motivations.",
@@ -2229,14 +3210,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Quantitative researchers first collect data and then prepare it for data analysis. This analysis initially consists of developing a general sense of the data, and then coding description and themes about the central phenomenon.",
@@ -2252,12 +3233,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Refers to how much it measures what it is designed to measure.",
@@ -2268,14 +3249,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "refers to the consistency of a measure",
@@ -2286,14 +3267,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Regression is used to determine the degree of how one variable affects another. It measures how strong or weak the relationship between two or more variables.",
@@ -2309,12 +3290,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Reporting research involves assessing the quality of a study.",
@@ -2330,12 +3311,53 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research adds to our knowledge",
+      "answer": "Importance of Research",
+      "choices": [
+        "Importance of Research",
+        "Characteristic of Research",
+        "Purpose of Research"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Purpose of Research"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research do not emphasize the development of generalizations, principles, or theories that will be helpful in predicting future occurrences.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research has its special significance in solving various operational and planning problems of business and industry.",
@@ -2349,12 +3371,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research instruments are the instruments used for gathering or collecting data including the tools used to measure the variables.",
@@ -2368,12 +3390,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research involves the quest for answers to unsolved problems.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 11,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research is ______________.",
@@ -2384,14 +3425,69 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research is an endeavor / attempt to discover, develop and verify [____] .",
+      "answer": "knowledge",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research is empirical",
+      "answer": "Characteristic of Research",
+      "choices": [
+        "Importance of Research",
+        "Characteristic of Research",
+        "Purpose of Research"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research is intended to contribute to a shortage of research on a topic, fill a gap in the literature, or offer an alternative view to existing research.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research is not considered to be the more formal, systematic intensive process of carrying on the scientific method of analysis. It involves a more systematic structure of investigation, usually resulting in some sort of formal record of procedures and a report of results or conclusion.",
@@ -2405,12 +3501,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research papers in Business, Accountancy, Education, Arts and Sciences must use the ______ citation and referencing style.",
@@ -2421,14 +3517,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research papers must be written in a [____] style, which is in the third person, not the first person.",
@@ -2439,12 +3535,34 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Research process consists of series of actions or steps necessary to effectively carry out research. Which of the following is not part of the research process?",
+      "answer": "Writing the introduction",
+      "choices": [
+        "a. Specifying a purpose for research",
+        "b. Writing the introduction",
+        "c. Identifying a research problem",
+        "d. Collecting data",
+        "e. Reviewing the literature"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research strategies should not be combined.",
@@ -2455,14 +3573,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Research strives to be objective and logical, applying every possible test to validate the procedures employed the data collected and the conclusions reached.",
@@ -2476,12 +3594,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "moodle_100_percent",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Sampling is the process of drawing a sample from a population and [____] is the specific method used to draw samples.”",
+      "answer": "sampling technique",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Scatterplots is good for presenting distributions for a single variable.",
@@ -2495,12 +3629,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Scope and Limitation section sets _________ of the study",
@@ -2511,14 +3645,35 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Select a general topic about which you are interested in learning more.",
+      "answer": "interest",
+      "choices": [
+        "knowledge and skills",
+        "interest",
+        "researchable",
+        "significance"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Select the following questions that will be answered if you have good introduction in your research. Select whichever applies.",
@@ -2529,14 +3684,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "showcases previous studies and publications relevant to the thesis.",
@@ -2547,14 +3702,33 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Social research may be defined as a scientific undertaking which by means of logical and systematized techniques aims to discover new facts or verify and test old facts , analyse their sequences , inter-relationships and casual explanation which were derived within an appropriate theoretical frame of reference , develop new scientific tools , concepts and theories which would facilitate reliable and valid study of human behavior.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "sources are best and purest; they are the closest from the point of origin",
@@ -2565,14 +3739,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "sources, are reports of a person who relates the testimony of an actual witness or participant.",
@@ -2583,14 +3757,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Tables should be numbered in sequence, using Roman numerals.",
@@ -2601,14 +3775,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The \"Review of related literature\" section will provide needed information for preparing the research report, because this research report requires that you not only set your study in the context of prior studies but also that you discuss the results in relation to other studies.",
@@ -2622,12 +3796,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The [____] defines the coverage or boundaries of the study in terms of the area or locality and subjects or population covered, the duration or period of the study and the research issues or concerns to which the investigation is focused",
@@ -2638,12 +3812,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The [____] framework is a framework based on an existing theory in a field of inquiry that is related and/or reflects the hypothesis of a study.",
@@ -2654,12 +3828,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The [____] is the subject or subject matter of a proposed study.",
@@ -2670,12 +3844,44 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The [____] of the study is an introductory paragraph that gives an overview of what the research is all about and creates an interest on the reader to know more about the research study.",
+      "answer": "background",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The [____] of the study is designed to give the readers a brief overview of how you plan to solve a problem.",
+      "answer": "objectives",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The [____] of the study should convey the main theme of the problem investigated and if possible one should give a clue about the method or type of research involved",
@@ -2686,12 +3892,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The [____] significance of the study shows how beneficial the study is to the community, school, students, and future researchers.",
+      "answer": "significance",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The [____] style does not allow for the use of secondary citations.",
@@ -2702,12 +3924,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The ______ sources are compiled from or based on secondary sources.",
@@ -2718,14 +3940,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The abstract should not be less than ________ words but not to exceed 500 words, and should be typed single-spaced.",
@@ -2736,14 +3958,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The basic format to reference an electronic book is [#] Author(s) Initial(s). Surname(s), Title of the E-book, xth ed. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, pp. xxx–xxx. Accessed on: Abbreviated Month Day, Year.​ [Online]. Available: site/path/file (doi:xxxxx, database or URL)",
@@ -2757,12 +3979,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The conclusions section is very important, because it is the summative statement of the researcher’s study.",
@@ -2776,12 +3998,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The dedication and/or [____] section of a research paper recognize persons and organizations who/which assisted the proponents in the completion of the thesis.",
+      "answer": "acknowledgement",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The definition of terms is a part of a research paper that contains the definition of selected key terms that were differently used in the study.",
@@ -2795,12 +4033,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The essential qualities of a researcher are ____________.",
@@ -2811,14 +4049,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The ff. are the contributors of the definition of research, Except.",
@@ -2829,14 +4067,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The following are characteristics of a research objectives except:",
@@ -2855,12 +4093,56 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The following are the techniques involve in defining a problem except:",
+      "answer": "Subject which is overdone should not be normally chosen, for it will be a difficult task to throw any new light in such a case.",
+      "choices": [
+        "a. The suitability of the time-period and the sources of data available must also be considered by the researcher in defining the problem.",
+        "b. Basic assumptions or postulates (if any) relating to the research problem should be clearly stated.",
+        "c. A straight forward statement of the value of the investigation (i.e., the criteria for the selection of the problem) should be provided.",
+        "d. Subject which is overdone should not be normally chosen, for it will be a difficult task to throw any new light in such a case.",
+        "e. The scope of the investigation or the limits within which the problem is to be studied must be mentioned explicitly in defining a research problem."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 12,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The following conditions implies the existence of a problem except:",
+      "answer": "Locating the irrelevant explanations which are not related to the problem.",
+      "choices": [
+        "a. There must be an individual or a group which has some difficulty or the problem.",
+        "b. There must be some objective(s) to be attained at. If one wants nothing, one cannot have a problem.",
+        "c. There must be some environment(s) to which the difficulty pertains.",
+        "d. There must be alternative means (or the courses of action) for obtaining the objective(s) one wishes to attain.",
+        "e. Locating the irrelevant explanations which are not related to the problem."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 11,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The following questions are to be answered in the methods section of a research paper except.",
@@ -2882,12 +4164,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The following statements are the importance of the methodology section except:",
@@ -2909,12 +4191,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The format to reference print book is[#] Chapter Author(s) Initial(s). Surname(s), \"Title of chapter in the book,\" in Title of the Published Book, xth ed., vol. x. Editor(s) Initial(s). Surname(s), Ed. or Eds. City of Publisher, (U.S. State or Country if the City is not ‘well known’): Publisher, Year of Publication, ch. x [chapter number], or sec. x [section number], pp. xxx–xxx [page range]. Accessed on: Month, Day, Year. [Online]. Available: site/path/file (doi:xxxx, database or URL)",
@@ -2928,12 +4210,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The goal of this statistical test is to end up with a smaller number of variables/factors that encompass all the original variables/factors.",
+      "answer": "factor analysis",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The hand analysis of qualitative data means that researchers read the data, mark it by hand, and divide it into parts.",
@@ -2947,12 +4245,52 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The IEEE style does not allow for the use of secondary citations.",
+      "answer": "a. True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "False"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The importance of the subject, the qualifications and the training of a researcher, the costs involved, the time factor are few other criteria that must also be considered in selecting a problem.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The introduction is the second chapter of the thesis and must include the objective/s and justification of the study as well as the limitations set by the proponent.",
@@ -2963,14 +4301,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The main aim of research is to find out the truth which is hidden and which has not been discovered as yet.",
@@ -2981,14 +4319,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The main body of a research paper consist of the following except:",
@@ -3009,12 +4347,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 9,
+      "confirmations": 21,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The major findings is presented on a one-on-one correspondence with the research problems.",
@@ -3028,12 +4366,33 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 3,
+      "confirmations": 15,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The methodology section of a research paper answers two main questions: How was the data collected or generated? And, how was it interpreted?",
+      "answer": "b. False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "True"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The Methods Chapter of the research paper allows the the reader to critically evaluate a study's overall reliability and validity.",
@@ -3047,12 +4406,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The observer is part of the scene being observed.",
@@ -3063,14 +4422,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The opening paragraph of your paper will provide your readers with their initial impressions about the:",
@@ -3081,14 +4440,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The preferred method of citing more than one source at a time is listing each citation number separately with a comma or dash between each citation.",
@@ -3102,12 +4461,33 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The preliminary section of a research paper include:",
+      "answer": "the title page.",
+      "choices": [
+        "a. the reference section",
+        "b. the introduction",
+        "c. the main body",
+        "d. the title page."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 12,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The purpose of research is to discover answers to questions through the application of scientific procedure.",
@@ -3121,12 +4501,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 13,
+      "confirmations": 25,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The purpose of the [____] section is to summarize the data that were collected and their statistical treatment.",
@@ -3137,12 +4517,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 14,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The purpose of the Result Chapter is to tell the reader what you found.",
@@ -3156,12 +4536,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The purpose statement contains the major focus of the study, the participants in the study, and the location or site of the inquiry.",
@@ -3175,12 +4555,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 15,
+      "confirmations": 27,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The quality of writing that allows it to sound natural, with a rhythm that is easy to read or listen to.",
@@ -3191,14 +4571,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The questionnaire should not be bulky, too long or too thick.",
@@ -3209,14 +4589,52 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The reference list should be arranged in the order of appearance of the in-text citations, not in an alphabetical order, beginning with [1], and continuing in an ascending numerical order, from the lowest number to the highest.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The researcher should not draw an analogy and insight in identifying a problem or employ his personal experience of the field in locating the problem. He may take help of supervisor or expert of the field.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The respondents are described as a small group or as a big group. Characteristics may include sex, age level, socio-economic status, marital status, level of intelligence, education, type of community (urban or rural, barrio or town), ethnic group, and other characteristics sought by the researcher to describe his respondents.",
@@ -3230,12 +4648,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The review of related literature section of the research paper contains the list of works cited, as well as works consulted but not cited in the construction of the research.",
@@ -3249,12 +4667,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The scope of the investigation or the limits within which the problem is to be studied must be mentioned explicitly in defining a research problem.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The space between lines of type.",
@@ -3265,14 +4702,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The statement of the problem is the ______ of the proposal/paper.",
@@ -3283,14 +4720,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The statement of the problem refers to some difficulty which a researcher experiences in the context of either a theoretical or practical situation and wants to obtain a solution for the same.",
@@ -3304,12 +4741,28 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The target [____] is the group of interest to the researcher, the group to which you would like the results of the study to be generalizable.",
+      "answer": "population",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "The test is compared to another, valid, test to see if it measures the same thing",
@@ -3320,14 +4773,33 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "The topic is the definition of the problem which delimits or pin points the task of a researcher.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 11,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Theoretical issues section describes the practical implications and applications of the findings. Examples include recommendations on improving media literacy and communication practice.",
@@ -3341,12 +4813,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "There are two main purposes of the results section: (a) to show the reader that you competently [____] the data, and (b) to tell the reader what you found.",
@@ -3357,12 +4829,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 1,
+      "confirmations": 13,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "These are statistics that describe one score relative to a group of scores.",
@@ -3378,12 +4850,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "These sections recognize persons and organizations who/which assisted the proponents in the completion of the thesis.",
@@ -3394,14 +4866,30 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "They are published yearly and provide comprehensive reviews of the literature on specific topics. These topical reviews are written by specialists in the field. They are excellent resources if your topic has been reviewed recently.",
+      "answer": "annual reviews",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This is a presentation of the thesis summary",
@@ -3412,14 +4900,52 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "This is a presentation of the thesis summary. The [____] includes the statement of the problem, objective/s of the study, methodology, major findings, significance and conclusions.",
+      "answer": "abstract",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "This is a sampling strategy in which every element in the study population has an equal chance of being selected.",
+      "answer": "Simple Random Sampling",
+      "choices": [
+        "a. Stratified Sampling",
+        "b. None of the choices",
+        "c. Systematic sampling",
+        "d. Cluster Sampling",
+        "e. Simple Random Sampling"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This is a sampling strategy in which the first element in the study population is selected randomly and then every kth element, after the first element, is selected.",
@@ -3435,12 +4961,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This is purely quantitative in nature and deals with future events.",
@@ -3451,14 +4977,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This means watching and recording behavior in its natural setting.",
@@ -3469,14 +4995,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This page bears the name of the proponent/s and title of the thesis, together with the signature of the adviser, college dean and members of the oral defense panel.",
@@ -3487,14 +5013,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This page contains the title of the research, name of proponents and a statement regarding the qualification for which the research is submitted.",
@@ -3505,14 +5031,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This part provides a brief background or the rationale of the study.",
@@ -3523,14 +5049,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "This section is optional. All abbreviations used in the thesis are listed for easy reference of the reader.",
@@ -3541,14 +5067,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "this section sets parameters of the study",
@@ -3559,14 +5085,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "this section summarizes what is to be achieved by the study.",
@@ -3577,14 +5103,99 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "This step in data gathering involves determining whether you will study individuals or entire organizations (e.g., schools) or some combination.",
+      "answer": "Determining the participants to study",
+      "choices": [
+        "a. Obtaining permissions needed from several individuals and organizations",
+        "b. None of the choices",
+        "c. Determining the participants to study",
+        "d. Collecting specific data",
+        "e. Locating and selecting instruments"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "This step in data gathering involves identifying the variables in your questions and hypotheses, finding definitions for these variables, and considering types of information that will help you assess these variables.",
+      "answer": "",
+      "choices": [
+        "a. None of the choices",
+        "b. Obtaining permissions needed from several individuals and organizations",
+        "c. Locating and selecting instruments",
+        "d. Collecting specific data",
+        "e. Determining the participants to study"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "None of the choices"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": false,
+      "isAiSuggestion": false,
+      "confirmations": 2,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "moodle_review_elimination",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
+      "lastEvidenceAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "To test hypotheses that are more complex than what the t-test can handle, ANOVA can be used.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 9,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Tracing relationship between explanations that may give an insight into the problem solution is one of the tasks in analyzing a problematic situation.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 13,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Prelim Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Use [____] between paragraphs in writing the review of related literature to provide connections between ideas.",
@@ -3595,12 +5206,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Used to assess the consistency of a measure from one time to another.",
@@ -3611,14 +5222,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Used to assess the consistency of results across items within a test.",
@@ -3629,14 +5240,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Used to assess the degree to which different raters/observers give consistent estimates of the same phenomenon.",
@@ -3647,14 +5258,30 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "Used to get average or central value (e.g. level, extent, status, etc.).",
+      "answer": "mean",
+      "choices": [],
+      "questionType": "shortanswer",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 6,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Review",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Used to predict, singly or in combination, from among the independent variables the dependent variables.",
@@ -3670,12 +5297,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "When interventions and social or educational programs aimed at improving various conditions are implemented, [____] research is often carried out to determine how well the programs work in real-world settings and to show how they might be improved",
@@ -3686,12 +5313,31 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
+    },
+    {
+      "question": "When writing a thesis or dissertation, it is often necessary to include extracts from journal articles, books, or research reports. These extracts are used to support your arguments and to help set the context for your research. It is not important for you to give credit to the author(s) of the work you have extracted.",
+      "answer": "False",
+      "choices": [
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 10,
+      "firstSeenAt": "2026-12-14T05:07:02Z",
+      "source": "Google Gemini AI",
+      "originType": "exam",
+      "originLabel": "Midterm Exam",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which of the following does not belong?",
@@ -3709,25 +5355,107 @@
         "a. must chart future directions on the same topic but use a different methodology",
         "b. explains the soundness of the methodology as it was implemented.",
         "c. discusses the implications of the methods, the units of analysis, sampling scheme, research instruments, and data gathering procedures on the resultant findings",
-        "d. describes the practical implications and applications of the findings."
+        "d. describes the practical implications and applications of the findings.",
+        "a. Make an outline",
+        "b. Organize your material in a funnel",
+        "c. Computer Databases",
+        "d. Be selective",
+        "e. Write the introduction",
+        "a. Use the active voice for direct impact and easy understanding.",
+        "b. Research papers must be written in a formal style, which is in the third person, not the first person.",
+        "c. Make the conclusions and contradictions found in the literature clear in the report.",
+        "d. Avoid highly descriptive writing style, not appropriate for a scholarly research.",
+        "e. Track down articles referenced in those books. Note: Older, bound issues of journals may be in different parts of the library than newerissues."
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Make the conclusions and contradictions found in the literature clear in the report."
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 2,
+      "confirmations": 9,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "review_screen",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z",
+      "lastVerifiedAt": "2026-12-14T05:07:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "describes the practical implications and applications of the findings.",
           "timestamp": "2026-12-09T04:52:44Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "timestamp": "2026-12-14T05:07:02Z"
+        },
+        {
+          "rejectedAnswer": "Computer Databases",
+          "reason": "AI suggestion cannot overwrite verified answer",
+          "timestamp": "2026-12-14T05:07:02Z"
         }
-      ]
+      ],
+      "lastEvidenceAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which of the following is not a characteristic of a research?",
@@ -3744,12 +5472,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 8,
+      "confirmations": 20,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which of the following is not a purpose of the \"Review of Related Literature\" section of a research study?",
@@ -3766,12 +5494,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 6,
+      "confirmations": 18,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which of the following is not a sampling technique?",
@@ -3788,12 +5516,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which of the following is not true about the \"Review of Related Literature\" section of a research paper?",
@@ -3810,12 +5538,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 4,
+      "confirmations": 16,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Review",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which of the following techniques that can be used to organize your Review of the Literature:",
@@ -3832,12 +5560,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 5,
+      "confirmations": 17,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "Google Gemini AI",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Which statementis true?",
@@ -3848,14 +5576,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Word ‘Research’ is comprises of two words = Re+Search. It means to ____________",
@@ -3866,14 +5594,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     },
     {
       "question": "Your own beliefs and feelings will never impact upon your research.",
@@ -3884,14 +5612,14 @@
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
-      "verified": false,
+      "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 14,
+      "confirmations": 26,
       "firstSeenAt": "2026-12-09T04:52:44Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-09T04:52:44Z"
+      "lastVerifiedAt": "2026-12-14T05:07:02Z"
     }
   ]
 }
