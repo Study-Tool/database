@@ -1,9 +1,9 @@
 # AMAES Study Database (Official Answer Archive)
 
-A source-available, noncommercial question bank and study archive powering the official **[AMAES Toolkit Browser Extension](https://github.com/Study-Tool/amaes)** (`semestral.amaes.com` & `semestralexam.amaes.com`). All question entries are validated against official assessment reviews, deduplicated, and maintained for self-paced study and practice.
+**AMAES Study Database** (`Study-Tool/database`) is the free ($0), source-available, noncommercial question archive and Cloudflare D1 sync repository powering the official **[AMAES Toolkit Browser Extension](https://github.com/Study-Tool/amaes)** (also known as **AMAES Moodle Toolkit** and **AMAOEd Toolkit**) for `semestral.amaes.com` and `semestralexam.amaes.com`. Install the extension at **[https://study-tool-amaes.pages.dev/](https://study-tool-amaes.pages.dev/)** or search archived subjects directly on the **[Answer Lookup Dashboard](https://study-tool-amaes.pages.dev/dashboard)**.
 
-> [!WARNING]
-> **Migration Notice:** The legacy Violentmonkey/Tampermonkey userscript (`Acads-Tools/amaes-toolkit`), Greasy Fork listing, `acads-tools.github.io`, and `amaestoolkit.pages.dev` are **discontinued and stale**. This repository (`Study-Tool/database`) and the **[Official Web Installer (`study-tool-amaes.pages.dev`)](https://study-tool-amaes.pages.dev/)** are the only actively updated sources.
+> [!NOTE]
+> **Active Extension Notice (Userscript Retired):** The legacy Violentmonkey/Tampermonkey userscript (`Acads-Tools/amaes-toolkit`), Greasy Fork listing, `acads-tools.github.io`, and `amaestoolkit.pages.dev` are retired and unmaintained. This repository (`Study-Tool/database`), the **[Official Web Installer](https://study-tool-amaes.pages.dev/)**, the **[Answer Lookup Dashboard](https://study-tool-amaes.pages.dev/dashboard)**, and **[Study-Tool/amaes](https://github.com/Study-Tool/amaes)** are the only actively updated sources.
 
 ---
 
@@ -11,13 +11,15 @@ A source-available, noncommercial question bank and study archive powering the o
 
 | Metric | Count / Status | Notes |
 | :--- | :--- | :--- |
-| **Active Subject Archives** | **33 Courses** | Primary structured JSON course databases in `data/` |
-| **Verified Questions** | **3,344 Questions** | 100% review-key confirmed ground truth |
-| **AMAUOED Study Guides** | **23 Snapshots** | Monthly refreshed study-guide source snapshots |
-| **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots |
+| **Active Subject Archives** | **54 Courses** | Primary structured JSON course databases in `data/` |
+| **Question Entries** | **13,309 Total Entries (11,435 Verified)** | `11,435` confirmed verified entries plus `1,874` unverified entries pending consensus |
+| **AMAUOED Study Guides** | **43 Snapshots** | Monthly refreshed study-guide source snapshots (`data/amauoed/`) |
+| **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots (`data/jennysonline/`) |
 | **Client Minimum Version** | **v0.1.0+ (Latest v0.1.9)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
 | **Serverless Relay** | `amaes-community-relay` | Cloudflare Worker + D1 SQL consensus engine |
-| **Web Portal** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) | Official fast web installer and status checker |
+| **Web Portal &amp; Dashboard** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) · [Answer Lookup](https://study-tool-amaes.pages.dev/dashboard) | Official web installer, relay health monitor, and subject question search |
+
+> The automated [`Course Archives`](#course-archives) table below reports each file's curated `totalQuestions` metadata field (for example, `419`/`445`/`223` in `CS6301`/`IT6200`/`ITE6301`), while `database/data/*.json` holds **13,309 total entries** (**11,435 verified**).
 
 ---
 
@@ -45,20 +47,12 @@ When students complete and review quiz attempts using the toolkit:
 
 ### Optional shared AI fallback
 
-The toolkit keeps a user's own Gemini key as the primary and fastest path. If
-the user leaves **shared AI help** enabled in the toolkit and the personal key
-is temporarily rate-limited, the relay may use a small project-managed pool.
-Shared requests are bounded per installation and globally, and the relay
-returns a clear capacity message instead of retrying indefinitely. This
-best-effort fallback is not a guarantee of availability.
+The toolkit uses the user's configured provider API key (**Google Gemini**, **Claude (Anthropic)**, **OpenAI**, or **OpenAI-Compatible**) as the primary path. When shared AI fallback is needed, requests route through `POST /ai` on the Cloudflare Worker relay ([`relay/README.md`](relay/README.md)):
 
-The current rollout does **not** upload or store user-provided Gemini keys.
-Project-managed pool keys must be configured as Cloudflare Worker secrets
-(`GEMINI_SHARED_KEY_1`, `GEMINI_SHARED_KEY_2`, and optionally
-`GEMINI_SHARED_KEY_3`). Never place keys in this repository, GitHub issues,
-workflow logs, browser storage, or database files. Dynamic user-key sharing
-requires encrypted persistent storage and explicit revocation controls and is
-not enabled by this lightweight rollout.
+- **Project-Managed Fallback Keys:** Optional Cloudflare Worker secrets (`GEMINI_SHARED_KEY_1`, `GEMINI_SHARED_KEY_2`, `GEMINI_SHARED_KEY_3`) handle initial community fallback requests under per-installation and global rate limits.
+- **Opt-In Encrypted 30-Minute-Idle Multi-Provider Contributor Pool:** Users who opt in via `POST /keys/register` (`consent: true`, authenticated via `X-AMAES-Owner-Token`) have their API keys encrypted at rest with `AES-GCM` (`GEMINI_KEY_ENCRYPTION_SECRET`) in **Cloudflare D1**. Keys enter the shared pool only after **30 minutes of owner inactivity**, are proxied server-side via `POST /ai` without ever exposing raw key material or owner metadata to borrowers, pause immediately when the owner resumes activity (`POST /keys/activity` or owner `POST /ai` requests), and are removed immediately via `POST /keys/revoke` or `POST /keys/delete`.
+
+Never place API keys or secrets in this repository, GitHub issues, workflow logs, or public database files.
 
 ---
 
@@ -221,18 +215,25 @@ If you want to host an independent question repository for your own university o
 ### 1. Fork the Database Repository
 Fork `Study-Tool/database` to your own GitHub organization or account. Questions can be added manually or automatically as structured JSON files inside `data/{SUBJECT_CODE}.json`.
 
-### 2. Configure the Cloudflare Worker Relay
-The relay in `relay/` accepts anonymous contribution reports from students and opens issue tickets for the merge engine:
+### 2. Configure the Cloudflare Worker Relay &amp; D1 Database
+The relay in [`relay/`](relay/) stores anonymous contribution submissions, anomaly reports, and encrypted contributor keys in **Cloudflare D1**:
 ```bash
 cd relay
 
-# Edit wrangler.toml to set your repo owner and repo name
+# Create the D1 database, apply migrations in ../migrations/, and update wrangler.toml
+npx wrangler d1 create amaes-community-relay
+npx wrangler d1 migrations apply amaes-community-relay --remote
+
+# Configure required secrets (EXPORT_SECRET, GEMINI_KEY_ENCRYPTION_SECRET)
+npx wrangler secret put EXPORT_SECRET
+npx wrangler secret put GEMINI_KEY_ENCRYPTION_SECRET
+
 # Deploy the worker to your Cloudflare account
 npx wrangler deploy
 ```
 
-### 3. Automated Consensus Engine
-Contributions submitted via the relay are processed by GitHub Actions running `scripts/merge_contributions.py`. Confirmed answers from official reviews are deduplicated and merged into `data/{SUBJECT_CODE}.json` automatically.
+### 3. Automated Daily D1 Sync &amp; Consensus Engine
+Scheduled daily via [`.github/workflows/daily-sync.yml`](.github/workflows/daily-sync.yml) (`RELAY_BASE_URL` repository variable + `EXPORT_SECRET` repository secret), `scripts/import-d1-export.mjs` pulls pending submissions from Cloudflare D1 via `GET /v1/export`, passes them through `scripts/merge_contributions.py` to deduplicate and merge confirmed answers into `data/{SUBJECT_CODE}.json`, updates the `Course Archives` table, and acknowledges exported rows via `POST /v1/export/ack` (`GET /v1/export?markExported=1` is also supported).
 
 ---
 
@@ -259,4 +260,4 @@ Licensed under **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`Required No
 
 ---
 
-**Links:** [AMAES Toolkit Repository](https://github.com/Study-Tool/amaes) • [Quick Install Site](https://study-tool-amaes.pages.dev/) • [Terms of Use](TERMS.md) • [Security Policy](SECURITY.md) • [Report an Issue](https://github.com/Study-Tool/database/issues)
+**Links:** [AMAES Toolkit Repository](https://github.com/Study-Tool/amaes) • [Quick Install Site](https://study-tool-amaes.pages.dev/) • [Answer Lookup Dashboard](https://study-tool-amaes.pages.dev/dashboard) • [Terms of Use](TERMS.md) • [Security Policy](SECURITY.md) • [Report an Issue](https://github.com/Study-Tool/database/issues)

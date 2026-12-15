@@ -2143,6 +2143,106 @@ async function handleRecentSubmissions(request, env, corsHeaders) {
   );
 }
 
+const CONTRIBUTION_DEDUPE_MEMORY_LIMIT = 2000;
+const contributionDedupeByDb = new WeakMap();
+
+function getContributionDedupeSet(db) {
+  if (!db || (typeof db !== "object" && typeof db !== "function")) return null;
+  let set = contributionDedupeByDb.get(db);
+  if (!set) {
+    set = new Set();
+    contributionDedupeByDb.set(db, set);
+  }
+  return set;
+}
+
+function rememberContributionId(db, contributionId) {
+  const set = getContributionDedupeSet(db);
+  if (!set || !contributionId) return;
+  if (set.has(contributionId)) {
+    set.delete(contributionId);
+  } else if (set.size >= CONTRIBUTION_DEDUPE_MEMORY_LIMIT) {
+    const oldest = set.values().next().value;
+    if (oldest !== undefined) set.delete(oldest);
+  }
+  set.add(contributionId);
+}
+
+function normalizeChoiceForContradiction(raw) {
+  if (raw === null || raw === undefined) return "";
+  let text = String(raw).trim().toLowerCase();
+  if (!text) return "";
+  text = text.replace(/^[a-z]\s*[.)]\s+/i, "");
+  text = text.replace(/[\u2010-\u2014\u2212]/g, "-");
+  text = text.replace(/\s+/g, " ").trim();
+  text = text.replace(/[.:?!;,]+$/, "").trim();
+  return text;
+}
+
+function splitBalancedCommaList(raw) {
+  const input = String(raw ?? "");
+  if (!input.trim()) return [];
+  const parts = [];
+  let parenDepth = 0;
+  let bracketDepth = 0;
+  let braceDepth = 0;
+  let start = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i];
+    if (ch === "(") parenDepth += 1;
+    else if (ch === ")") parenDepth = Math.max(0, parenDepth - 1);
+    else if (ch === "[") bracketDepth += 1;
+    else if (ch === "]") bracketDepth = Math.max(0, bracketDepth - 1);
+    else if (ch === "{") braceDepth += 1;
+    else if (ch === "}") braceDepth = Math.max(0, braceDepth - 1);
+    else if (ch === "," && parenDepth === 0 && bracketDepth === 0 && braceDepth === 0) {
+      parts.push(input.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(input.slice(start).trim());
+  return parts.filter(Boolean);
+}
+
+function hasWrongAnswerContradiction(q, ans) {
+  if (!ans) return false;
+  const wrongList = Array.isArray(q && q.wrongAnswers) ? q.wrongAnswers : [];
+  if (wrongList.length === 0) return false;
+
+  const wrongNormSet = new Set();
+  for (const w of wrongList) {
+    let wRaw = "";
+    if (typeof w === "string") {
+      wRaw = w;
+    } else if (w && typeof w === "object") {
+      wRaw = w.text || w.norm || "";
+    }
+    const wNorm = normalizeChoiceForContradiction(wRaw);
+    if (wNorm) wrongNormSet.add(wNorm);
+  }
+  if (wrongNormSet.size === 0) return false;
+
+  const fullAnsNorm = normalizeChoiceForContradiction(ans);
+  if (fullAnsNorm && wrongNormSet.has(fullAnsNorm)) {
+    return true;
+  }
+
+  const hasMultiAnswersArray = Array.isArray(q && q.answers) && q.answers.length > 1;
+  if (hasMultiAnswersArray || (q && q.isMultiChoice === true)) {
+    const components = hasMultiAnswersArray
+      ? q.answers
+      : splitBalancedCommaList(ans);
+    for (const part of components) {
+      const partNorm = normalizeChoiceForContradiction(part);
+      if (partNorm && wrongNormSet.has(partNorm)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -2465,10 +2565,7 @@ export default {
           q.evidenceType === "moodle_review_elimination" &&
           wrongList.length > 0 && wrongList.length <= 50;
         if (!ans && !isReviewElimination) return false;
-        const isWrong = Boolean(ans) && wrongList.some(w => {
-          const wText = typeof w === 'string' ? w.trim().toLowerCase() : String(w.text || '').trim().toLowerCase();
-          return wText && (wText === ans.toLowerCase() || ans.toLowerCase().includes(wText) || wText.includes(ans.toLowerCase()));
-        });
+        const isWrong = hasWrongAnswerContradiction(q, ans);
         return !isWrong;
       });
       if (validQuestions.length === 0) {
@@ -2483,6 +2580,49 @@ export default {
           status: 503,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
+      }
+
+      const rawContributionId = typeof payload.contributionId === "string" ? payload.contributionId.trim() : "";
+      const contributionId = rawContributionId && rawContributionId.length <= 128 ? rawContributionId : "";
+      if (contributionId) {
+        const seenSet = getContributionDedupeSet(env.DB);
+        if (seenSet && seenSet.has(contributionId)) {
+          return new Response(JSON.stringify({
+            success: true,
+            stored: "d1",
+            duplicate: true,
+            count: validQuestions.length,
+            subjectCode: subjectCode
+          }), {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
+
+        await env.DB.prepare(`CREATE TABLE IF NOT EXISTS community_submission_dedupe (
+          contribution_id TEXT PRIMARY KEY,
+          created_at INTEGER NOT NULL
+        )`).run();
+
+        const selectStmt = env.DB.prepare(
+          `SELECT contribution_id FROM community_submission_dedupe WHERE contribution_id = ? LIMIT 1`
+        ).bind(contributionId);
+        const existingDedupe = selectStmt && typeof selectStmt.first === "function"
+          ? await selectStmt.first()
+          : null;
+        if (existingDedupe && existingDedupe.contribution_id) {
+          rememberContributionId(env.DB, contributionId);
+          return new Response(JSON.stringify({
+            success: true,
+            stored: "d1",
+            duplicate: true,
+            count: validQuestions.length,
+            subjectCode: subjectCode
+          }), {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
       }
 
       const submissionPayload = {
@@ -2530,6 +2670,14 @@ export default {
         Date.now()
       ).run();
 
+      if (contributionId) {
+        await env.DB.prepare(
+          `INSERT OR IGNORE INTO community_submission_dedupe (contribution_id, created_at)
+           VALUES (?, ?)`
+        ).bind(contributionId, Date.now()).run();
+        rememberContributionId(env.DB, contributionId);
+      }
+
       return new Response(JSON.stringify({
         success: true,
         stored: "d1",
@@ -2564,6 +2712,9 @@ export default {
       await env.DB.prepare(
         "DELETE FROM community_submissions WHERE status = 'exported' AND exported_at IS NOT NULL AND exported_at < ?"
       ).bind(Date.now() - 7 * 24 * 60 * 60 * 1000).run();
+      await env.DB.prepare(
+        "DELETE FROM community_submission_dedupe WHERE created_at < ?"
+      ).bind(Date.now() - 30 * 24 * 60 * 60 * 1000).run();
     } catch (_) {
       // Scheduled cleanup is best-effort; no key material or request data is logged.
     }
