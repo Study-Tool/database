@@ -143,7 +143,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `GE6106` | Science, Technology and Society | **154** | Active |
 | `GE6115` | Art Appreciation | **275** | Active |
 | `GE6116` | GE6116 | **409** | Active |
-| `GE6301` | Gender and Society | **0** | Answer sharing disabled (non-reviewable) |
+| `GE6301` | Gender and Society | **18** | Active |
 | `HMS6301` | HMS6301 | **10** | Active |
 | `IT5262` | IT5262 | **399** | Active |
 | `IT6200` | IT6200 | **445** | Active |
@@ -167,11 +167,11 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `MATH6200` | MATH6200 | **286** | Active |
 | `MKTG6256` | MKTG6256 | **54** | Active |
 | `NSCI6100` | NSCI6100 | **214** | Active |
-| `NSTP6101` | National Service Training Program 1 | **256** | Active |
+| `NSTP6101` | National Service Training Program 1 | **294** | Active |
 | `NSTP6102` | National Service Training Program 2 | **229** | Active |
 | `OFAD6303A` | OFAD6303A | **22** | Active |
 | `PHYED6102` | PHYED6102 | **63** | Active |
-| `PHYED6104` | PHYED6104 | **119** | Active |
+| `PHYED6104` | PHYED6104 | **184** | Active |
 | `PHYED6105` | PHYED6105 | **365** | Active |
 | `PHYED6200` | PHYED6200 | **319** | Active |
 
