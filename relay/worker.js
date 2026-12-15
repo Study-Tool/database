@@ -2251,9 +2251,12 @@ export default {
     }
 
     if (request.method === "POST" && (path === "/admin/flags" || path === "/admin/killswitch" || path === "/admin/config")) {
+      const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
+      if (!adminKey) {
+        return jsonResponse({ error: "Admin endpoint is not configured" }, 503, corsHeaders);
+      }
       const authHeader = request.headers.get("Authorization") || "";
       const secret = authHeader.replace(/^Bearer\s+/i, '').trim();
-      const adminKey = env.ADMIN_KEY || env.ADMIN_SECRET || "amaes-admin-secret-2026";
       if (!secret || secret !== adminKey) {
         return jsonResponse({ error: "Unauthorized: Invalid admin secret" }, 401, corsHeaders);
       }

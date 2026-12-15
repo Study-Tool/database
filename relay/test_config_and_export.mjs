@@ -178,4 +178,25 @@ const ackData = await ackRes.json();
 assert.equal(ackData.ackedMaxId, 10);
 assert.equal(markedExported, true);
 
+// 1c. Verify /admin/* rejects unconfigured env (503) and rejects legacy default string (401)
+const unconfiguredAdminRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/admin/killswitch", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer amaes-admin-secret-2026",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ killSwitch: true })
+}), { ...env, ADMIN_KEY: "", ADMIN_SECRET: "" });
+assert.equal(unconfiguredAdminRes.status, 503);
+
+const legacyDefaultAdminRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/admin/killswitch", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer amaes-admin-secret-2026",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ killSwitch: true })
+}), env);
+assert.equal(legacyDefaultAdminRes.status, 401);
+
 console.log("Config indirection and D1 export relay tests PASSED");
