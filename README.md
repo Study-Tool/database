@@ -15,7 +15,7 @@
 | **Question Entries** | **13,309 Total Entries (11,435 Verified)** | `11,435` confirmed verified entries plus `1,874` unverified entries pending consensus |
 | **AMAUOED Study Guides** | **43 Snapshots** | Monthly refreshed study-guide source snapshots (`data/amauoed/`) |
 | **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots (`data/jennysonline/`) |
-| **Client Minimum Version** | **v0.1.0+ (Latest v0.1.9)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
+| **Client Minimum Version** | **v0.1.0+ (Latest v0.1.10)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
 | **Serverless Relay** | `amaes-community-relay` | Cloudflare Worker + D1 SQL consensus engine |
 | **Web Portal &amp; Dashboard** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) · [Answer Lookup](https://study-tool-amaes.pages.dev/dashboard) | Official web installer, relay health monitor, and subject question search |
 
@@ -25,7 +25,7 @@
 
 ## Client compatibility
 
-The current AMAES Toolkit policy allows extension version **0.1.0 or newer** (latest **0.1.9**).
+The current AMAES Toolkit policy allows extension version **0.1.0 or newer** (latest **0.1.10**).
 Older, missing, or invalid client versions (including the discontinued 1.x userscripts) are rejected by the relay with `426 Upgrade Required`.
 The authoritative configured minimum is [`relay/wrangler.toml`](relay/wrangler.toml).
 
