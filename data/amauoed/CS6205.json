@@ -1,8 +1,8 @@
 {
   "subjectCode": "CS6205",
   "subjectName": "Automata Theory and Formal Languages",
-  "updatedAt": "2026-12-06T16:00:50Z",
-  "totalQuestions": 129,
+  "updatedAt": "2026-12-14T05:07:00Z",
+  "totalQuestions": 131,
   "tier": "amauoed",
   "questions": [
     {
@@ -16,12 +16,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "__ is a finite set of symbols called the alphabet.",
@@ -34,12 +34,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "__ is the initial state from where any input is processed (q0 ∈ Q).",
@@ -52,12 +52,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "______ is used to derive a string using the production rules of a grammar.",
@@ -71,12 +71,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 58,
+      "confirmations": 67,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "alternateAnswers": [
         {
           "answer": "Production",
@@ -87,6 +87,70 @@
         {
           "rejectedAnswer": "Production",
           "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Production",
+          "timestamp": "2026-12-07T04:37:20Z"
         }
       ]
     },
@@ -108,12 +172,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A 2-Tape Turing Machine ___________________.",
@@ -133,12 +197,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A DFA is defined ____________________.",
@@ -158,12 +222,34 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
+    },
+    {
+      "question": "A DFA is represented by digraphs called.",
+      "answer": "State Diagram",
+      "choices": [
+        "State Diagram"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "final state",
+        "initial state",
+        "vertices"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 58,
+      "firstSeenAt": "2026-11-26T04:23:54Z",
+      "source": "amauoed",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A DPDA is a PDA in which",
@@ -176,12 +262,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A Finite Automaton with null moves (FA-ε) does transit not only after giving input from the alphabet set but also without any input symbol. This transition without input is called a",
@@ -190,16 +276,18 @@
         "Null Move"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "NFA-ε"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called.",
@@ -208,16 +296,19 @@
         "Alphabet"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "language",
+        "string"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A good regular expression of a person's name is ______________.",
@@ -237,12 +328,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A may or may not read an input symbol, but it has to read the top of the stack in every transition.",
@@ -255,12 +346,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A nested if-then statement is one of these:",
@@ -280,12 +371,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A PDA is already in its accept state if:",
@@ -305,12 +396,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A PDA machine configuration (p, w, y) can be ly represented as ____________",
@@ -323,12 +414,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A pushdown automata can be regarded as:",
@@ -348,12 +439,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A set has n elements, then the number of elements in its power set is?",
@@ -373,12 +464,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A set of strings of a's and b's of any length including the null string. So L= { ε, a, b, aa , ab , bb , ba, aaa.......}, the regular",
@@ -391,12 +482,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A set of strings of a's and b's of any length including the null string. So L= { ε, a, b, aa , ab , bb , ba, aaa.......}, the regular expression is.",
@@ -409,12 +500,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A string is accepted by a, iff the DFA/NDFA starting at the initial state ends in an after reading the string.",
@@ -427,16 +518,124 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "DFA/NDFA",
           "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "DFA/NDFA",
+          "timestamp": "2026-12-11T04:58:02Z"
         }
       ]
     },
@@ -456,7 +655,7 @@
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-07T04:37:20Z"
     },
     {
       "question": "A symbol X is reachable _________________________.",
@@ -476,12 +675,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A ⊂ B is read as ________________.",
@@ -501,12 +700,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "A' will contain how many elements from the original set A?",
@@ -526,12 +725,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "According to what concept is CFL a superset of RL?",
@@ -551,12 +750,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "All functions are relations",
@@ -572,12 +771,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "All relations are functions",
@@ -593,12 +792,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "All trees contain loops.",
@@ -614,12 +813,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "An algorithms to shampoo your hair.",
@@ -632,12 +831,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "An example string w of a language L characterized by equal number of As and Bs is _______________.",
@@ -657,12 +856,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "An indirect way of building a CFG is to _____________",
@@ -682,12 +881,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "An ε-NFA with a stack is also regarded as:",
@@ -707,12 +906,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Any production rule in the form A → B where A, B ∈ Non-terminal is called unit production.",
@@ -727,16 +926,244 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 48,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "True",
           "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "True",
+          "timestamp": "2026-12-11T04:58:02Z"
         }
       ]
     },
@@ -747,16 +1174,18 @@
         "predicates"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "Subject"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "challenged the mathematical community to find an infallible, mechanical method for constructing and checking truth of mathematical statements.",
@@ -769,12 +1198,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Checking whether there is a matching parenthesis in a computer code can be done by a ______________.",
@@ -794,12 +1223,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Circuits in graphs are always simple paths.",
@@ -815,12 +1244,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Computer science has roots in two fields :",
@@ -833,12 +1262,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Connected graphs have components.",
@@ -854,12 +1283,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Context Free Languages is closed under intersection.",
@@ -875,12 +1304,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Context-free grammars are more expressive than finite automata; if a language L is _____ by a finite automata then L can be _______ by a context-free grammar.",
@@ -894,12 +1323,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 58,
+      "confirmations": 67,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "alternateAnswers": [
         {
           "answer": "Accepted, Ignored",
@@ -910,6 +1339,70 @@
         {
           "rejectedAnswer": "Accepted, Ignored",
           "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "Accepted, Ignored",
+          "timestamp": "2026-12-07T04:37:20Z"
         }
       ]
     },
@@ -924,12 +1417,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Elimination of productions and symbols is called simplification of CFGs. Simplification essentially comprises of the following steps:",
@@ -942,12 +1435,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Empty string",
@@ -962,22 +1455,195 @@
         "S & A"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "N",
+        "P",
+        "S & A"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 57,
+      "confirmations": 66,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ε",
           "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "ε",
+          "timestamp": "2026-12-11T04:58:02Z"
         }
-      ]
+      ],
+      "lastEvidenceAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Finite Automata all regular languages and only regular languages.",
@@ -990,12 +1656,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "For a regular expression 'a', we can construct the following FA:",
@@ -1008,12 +1674,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "For bottom-up parsing, a PDA has the following four types of transitions:",
@@ -1026,12 +1692,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "For the given Regular expression, the minimum number of terminals required to derive its grammar (011+1)*(01)* is",
@@ -1044,12 +1710,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Given that the language L = {ε}, is L empty?",
@@ -1069,12 +1735,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Given the language L = {ε}, is L empty?",
@@ -1094,12 +1760,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Given the productions S → αXβ, X → a, ___________________.",
@@ -1119,12 +1785,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Having the initial state as a final state, give the deterministic finite state automaton that accepts the regular expression.",
@@ -1137,12 +1803,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "How many sets belong to the power set of A = {a,b,c,d}?",
@@ -1162,12 +1828,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Identify the modeling recognition of the word \"then\"",
@@ -1180,12 +1846,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If A = {0,2) and B = {1,3), then Cartesian product is?",
@@ -1205,12 +1871,30 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
+    },
+    {
+      "question": "If A = {3, 4, 6, 8} and",
+      "answer": "{ 4,6}",
+      "choices": [
+        "{ 4,6}"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 58,
+      "firstSeenAt": "2026-11-26T04:23:54Z",
+      "source": "amauoed",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If A = {5,6,7} and B = {7,8,9} then A U B is equal to:",
@@ -1230,12 +1914,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If A has m elements and B has n elements, then A x B has elements?",
@@ -1255,12 +1939,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If a problem can be shown that it belongs to the class of recursively enumerable languages then ______________________.",
@@ -1280,12 +1964,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If A →* ε, then we can say that:",
@@ -1305,12 +1989,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If L is recursively enumerable then ________________.",
@@ -1330,12 +2014,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If R = {(1,1),(2,3),(4,5)}, then domain of the function is?",
@@ -1355,12 +2039,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If R ={(1,1),(2,3),(4,5)}, then the Range of the function is?",
@@ -1380,12 +2064,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If we can successfully and correctly stimulate a TM with storage by two standard TMs, then ______________________.",
@@ -1405,12 +2089,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If we can successfully and ly stimulate a TM with storage by two standard TMs, then ______________________",
@@ -1423,12 +2107,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "If Σ2 is {00, 01, 10, 11}, then Σ =",
@@ -1448,12 +2132,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "In Allan M. Turing proposed the Turing machine as a model of \"any possible computation\".",
@@ -1466,12 +2150,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "In mathematical notation, the symbol → means...",
@@ -1491,12 +2175,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "In the Chomsky Hierarchy:",
@@ -1516,12 +2200,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "In words, H → C means…",
@@ -1541,12 +2225,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Is a set of final state/states of Q (F ⊆ Q).",
@@ -1559,12 +2243,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Is the transition function where δ: Q × Σ → Q.",
@@ -1577,12 +2261,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Is to be applied to show that certain languages are not regular. It should never be used to show a language is regular.",
@@ -1591,16 +2275,19 @@
         "Pumping Lemma"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "DFA complement",
+        "Arden's Theorem"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "IT generate recursively enumerable languages. The productions have no restrictions and phase structure grammar including all formal grammars.",
@@ -1613,12 +2300,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "JASON can generally be parsed by ______________.",
@@ -1638,12 +2325,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Let w = 100011, is w a member of a language of string with equal number of 0s and 1s?",
@@ -1663,12 +2350,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "NFA means:",
@@ -1688,12 +2375,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Noam Chomsky gave a mathematical model in _______ which is effective for writing computer languages.",
@@ -1706,12 +2393,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "NP-Hard problems are problems that are...",
@@ -1731,12 +2418,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Recursive : TM that always halt = ________________ : TM that may or may not halt",
@@ -1756,12 +2443,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Some graphs contain cycles.",
@@ -1777,12 +2464,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "T generate recursively enumerable languages. The productions have no restrictions and phase structure grammar including all formal grammars.",
@@ -1795,12 +2482,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The _____ of two sets A and B is the set containing those elements which are elements of A or elements of B.",
@@ -1813,12 +2500,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The algebraic law of regular expression described by φE = φ = Eφ is _______________.",
@@ -1838,12 +2525,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The basic model of a Turing machine consists of _______ and _______ , in which the finite control has finite set of states and the transition between the states.",
@@ -1856,12 +2543,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The body of a production in CFG is composed of:",
@@ -1881,12 +2568,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The cardinality of the union of two disjoint sets is less than the sum of the cardinality of the given sets.",
@@ -1902,12 +2589,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The CFG \"S → (S) | SS | ε\" accepts:",
@@ -1929,12 +2616,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 64,
+      "confirmations": 75,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The commutativity property of set operations states that the union of any set with same set is the set itself.",
@@ -1950,12 +2637,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The difference between DFA and NFA",
@@ -1975,12 +2662,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The difference between regular expressions and finite automata is _____________.",
@@ -2000,12 +2687,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The empty set is always a subset of any set.",
@@ -2021,12 +2708,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The intersection of sets A and B is expressed as _________________.",
@@ -2046,12 +2733,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The language L contains all strings over the alphabet {a,b} that begin with and end with",
@@ -2065,18 +2752,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T04:19:18Z",
-      "conflictHistory": [
-        {
-          "rejectedAnswer": "a,b",
-          "timestamp": "2026-12-06T16:00:19Z"
-        }
-      ]
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The PDA has infinite memory and access in _____ order and the finite automata has ____ memory.",
@@ -2089,12 +2770,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The power set of a given set does not contain the set itself.",
@@ -2110,12 +2791,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The relationship between recursive and recursively enumerable languages is ________________.",
@@ -2135,12 +2816,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The stack content",
@@ -2153,12 +2834,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The string \"0000111\" is accepted by _____________.",
@@ -2178,12 +2859,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The symbol used for the empty string is ____________.",
@@ -2203,12 +2884,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The theory of formal languages finds its applicability extensively in the fields of Computer Science. gave a mathematical model of grammar in which is effective for writing computer languages.",
@@ -2221,12 +2902,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The transition a Push down automaton makes it additionally dependent upon the _____.",
@@ -2239,12 +2920,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The union of sets A and B is expressed as?",
@@ -2264,12 +2945,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What are strings?",
@@ -2289,12 +2970,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What can be said about CFLs?",
@@ -2314,12 +2995,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What can be said about undecidable problems?",
@@ -2339,12 +3020,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What can not be said about CFLs?",
@@ -2364,12 +3045,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What cannot be said about automata theory?",
@@ -2389,12 +3070,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What concept did Alan Turing introduce?",
@@ -2414,12 +3095,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is a grammar?",
@@ -2439,12 +3120,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is a language?",
@@ -2464,12 +3145,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is a Universal TM?",
@@ -2489,12 +3170,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is an undecidable problem?",
@@ -2514,12 +3195,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is an ε-NFA?",
@@ -2539,12 +3220,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is automata theory?",
@@ -2564,12 +3245,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What is the final result after converting the following NFA-ε to NFA without Null move.",
@@ -2578,16 +3259,20 @@
         "What is the final result after converting the following NFA-ε to NFA without Null move."
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [],
-      "wrongAnswerEvidence": false,
+      "wrongAnswers": [
+        "[Image: [moodle-asset:105497/ndfa%20step%203.PNG]]",
+        "[Image: [moodle-asset:105498/ndfa%20step%202.PNG]]",
+        "[Image: [moodle-asset:84761/ndfa%20step%202.PNG]]"
+      ],
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "What kind of languages does a TM decide?",
@@ -2607,12 +3292,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Which among the following is the correct option for the given grammar? G->X111|G1,X->X0|00.",
@@ -2627,23 +3312,241 @@
         "b. {0ᵃ1ᵇ|a=1,b=5}",
         "d. {0ᵃ1ᵇ|a=2,b=3}",
         "c. {0ᵃ1ᵇ|a=1,b=5}",
-        "d. {0ᵃ1ᵇ|a=b}"
+        "d. {0ᵃ1ᵇ|a=b}",
+        "b. {0ᵃ1ᵇ|a=b}",
+        "c. {0ᵃ1ᵇ|a=2,b=3}",
+        "d. {0ᵃ1ᵇ|a=1,b=5}",
+        "a. {0ᵃ1ᵇ|a=2,b=3}",
+        "a. {0ᵃ1ᵇ|a=b}",
+        "b. More than one of the mentioned is correct"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 50,
+      "confirmations": 61,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
           "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-11-30T04:38:50Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-08T04:27:41Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-11T04:58:02Z"
+        },
+        {
+          "rejectedAnswer": "{0ᵃ1ᵇ|a=2,b=3}",
+          "timestamp": "2026-12-11T04:58:02Z"
         }
       ]
     },
@@ -2658,12 +3561,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Which of the following Set Operations produces the set that contains everything that is in Set A and in Set B?",
@@ -2683,12 +3586,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Which of the following statements are for a concept called inherent ambiguity in CFL?",
@@ -2701,12 +3604,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Which of the following statements is true about NPDA, DPDA, and RL?",
@@ -2726,12 +3629,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Which of the following ways can be done to simplify a CFG?",
@@ -2749,12 +3652,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "Which of the following will not be accepted by the following DFA?",
@@ -2764,21 +3667,58 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "abbbaabb"
+        "abbbaabb",
+        "abbbaa"
       ],
-      "wrongAnswerEvidence": false,
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 39,
+      "confirmations": 48,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z",
+      "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
           "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-06T04:19:18Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
+        },
+        {
+          "rejectedAnswer": "ababaabaa All the Strings are getting accepted except ‘ababaabaa’ as it is directed to dumping state. Dumping state also refers to the reject state of the automata.",
+          "timestamp": "2026-12-07T04:37:20Z"
         }
       ]
     },
@@ -2793,12 +3733,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "{Q, Σ, q0, F, δ, Q × Σ → Q} is…",
@@ -2818,12 +3758,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "|-* is the _____ closure of |-",
@@ -2836,12 +3776,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "“C if H” is also the same as saying _______.",
@@ -2861,12 +3801,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "“If H then ” is also the same as saying _______.",
@@ -2886,12 +3826,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "“Whenever H holds, C follows” can also be said as _______.",
@@ -2911,12 +3851,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 49,
+      "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
       "source": "amauoed",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-06T16:00:50Z"
+      "lastVerifiedAt": "2026-12-11T04:58:02Z"
     }
   ]
 }

@@ -1,33 +1,110 @@
 {
   "subjectCode": "IT6206",
   "subjectName": "Information Assurance and Security 2",
-  "updatedAt": "2026-12-06T14:10:10Z",
-  "totalQuestions": 1,
+  "updatedAt": "2026-12-14T05:07:01Z",
+  "totalQuestions": 4,
   "tier": "amauoed",
   "questions": [
     {
-      "question": "First Reason why investing in information security is significant",
-      "answer": "Rising cost of breaches",
+      "question": "Both individuals need to know what data is most critical to the organization so they can focus on placing the right ____________________ and monitoring controls on that data.",
+      "answer": "cyber risk management",
       "choices": [
-        "Rising cost of breaches"
+        "cyber risk management",
+        "physical access controls",
+        "data evaluation business",
+        "information security professional",
+        "fusion"
       ],
       "verified": true,
-      "confirmations": 154,
+      "confirmations": 100,
       "firstSeenAt": "2026-09-17T16:43:14Z",
-      "lastVerifiedAt": "2026-11-30T04:38:48Z",
+      "lastVerifiedAt": "2026-12-14T05:07:01Z",
       "source": "amauoed",
       "wrongAnswers": [
-        "Protect sensitive and confidential information.",
-        "breaches",
-        "Increasing regulatory requirements",
-        "Escalating financial consequences of cyberattacks"
+        "fusion"
       ],
+      "questionType": "multichoice",
       "isAiSuggestion": false,
-      "questionType": "shortanswer",
       "originType": "quiz",
-      "originLabel": "Quiz 1",
+      "originLabel": "Quiz 2",
       "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-11-30T04:38:48Z"
+      "lastEvidenceAt": "2026-12-04T04:38:09Z"
+    },
+    {
+      "question": "Cybersecurity professionals traditionally understand the technology, firewalls, and intrusion protection systems needed, but weren’t necessarily brought up in the ___________________.",
+      "answer": "data evaluation business",
+      "choices": [
+        "data evaluation business",
+        "physical access controls",
+        "information security professional",
+        "fusion",
+        "cyber risk management"
+      ],
+      "verified": true,
+      "confirmations": 100,
+      "firstSeenAt": "2026-09-17T16:43:14Z",
+      "lastVerifiedAt": "2026-12-14T05:07:01Z",
+      "source": "amauoed",
+      "wrongAnswers": [
+        "information security professional",
+        "physical access controls"
+      ],
+      "questionType": "multichoice",
+      "isAiSuggestion": false,
+      "wrongAnswerEvidence": true,
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastEvidenceAt": "2026-12-04T04:38:09Z"
+    },
+    {
+      "question": "In some scenarios, an __________________ would help a cybersecurity professional prioritize data protection — and then the cybersecurity professional would determine the best course of action for the data protection.",
+      "answer": "information security professional",
+      "choices": [
+        "information security professional",
+        "physical access controls",
+        "data evaluation business",
+        "fusion",
+        "cyber risk management"
+      ],
+      "verified": true,
+      "confirmations": 100,
+      "firstSeenAt": "2026-09-17T16:43:14Z",
+      "lastVerifiedAt": "2026-12-14T05:07:01Z",
+      "source": "amauoed",
+      "wrongAnswers": [
+        "data evaluation business"
+      ],
+      "questionType": "multichoice",
+      "isAiSuggestion": false,
+      "wrongAnswerEvidence": true,
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "lastEvidenceAt": "2026-12-04T04:38:09Z"
+    },
+    {
+      "question": "Over the last decade, we’ve seen a _________________ between cybersecurity and information security, as these previously siloed positions have come together.",
+      "answer": "fusion",
+      "choices": [
+        "fusion",
+        "physical access controls",
+        "data evaluation business",
+        "information security professional",
+        "cyber risk management"
+      ],
+      "verified": true,
+      "confirmations": 100,
+      "firstSeenAt": "2026-09-17T16:43:14Z",
+      "lastVerifiedAt": "2026-12-14T05:07:01Z",
+      "source": "amauoed",
+      "wrongAnswers": [
+        "cyber risk management"
+      ],
+      "questionType": "multichoice",
+      "isAiSuggestion": false,
+      "originType": "quiz",
+      "originLabel": "Quiz 2",
+      "wrongAnswerEvidence": true,
+      "lastEvidenceAt": "2026-12-04T04:38:09Z"
     }
   ]
 }

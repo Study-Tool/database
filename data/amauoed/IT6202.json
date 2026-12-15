@@ -1,10 +1,51 @@
 {
   "subjectCode": "IT6202",
   "subjectName": "Data Structures and Algorithms",
-  "updatedAt": "2026-12-06T14:10:10Z",
-  "totalQuestions": 51,
+  "updatedAt": "2026-12-12T04:50:09Z",
+  "totalQuestions": 53,
   "tier": "amauoed",
   "questions": [
+    {
+      "question": "A type of DML statement that is use to update existing rows in a table.",
+      "answer": "UPDATE",
+      "choices": [
+        "UPDATE",
+        "DELETE",
+        "INSERT",
+        "TRUNCATE",
+        "a. UPDATE",
+        "b. DELETE",
+        "c. TRUNCATE",
+        "d. INSERT",
+        "a. DELETE",
+        "b. INSERT",
+        "c. UPDATE",
+        "d. TRUNCATE",
+        "a. INSERT",
+        "b. UPDATE",
+        "d. DELETE",
+        "c. INSERT",
+        "b. TRUNCATE",
+        "a. TRUNCATE",
+        "c. DELETE",
+        "d. UPDATE"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "DELETE",
+        "INSERT",
+        "TRUNCATE"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 85,
+      "firstSeenAt": "2026-12-02T05:28:41Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
+    },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below Table 10 EMPLOYEESBased on the given SELECT statement below what would be the possible output? SELECT (LASTNAME||FIRSTNAME), JOB_IDFROM EMPLOYEESWHERE SUBSTR (JOB_ID,4)'REP';",
       "answer": "ABELELLEN SA_REPTALORJONATHAN SA_REPGRANTKIMBERLY SA_REPFAYPAT MK_REP",
@@ -16,12 +57,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT FIRSTNAME, SALARY, LPAD(SALARY * 0.10 + SALARY - 100, 8, ‘$') AS BONUSFROM EMPLOYEESWHERE DEPARTMENT_ID NOT IN (10, 110, 50AND SALARY=17000;",
@@ -41,12 +82,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT INITCAP(LASTNAME||','||FIRSTNAME) AS NAMEFROM EMPLOYEESWHERE JOB_ID LIKE '%PR%';",
@@ -62,12 +103,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT LOWER(LASTNAME||'with a salary of'||SALARY) as Record, LENGTH(LASTNAME) as LnameFROM EMPLOYEESWHERE MANAGER_ID IS NULLOR SALARY IS NULL;",
@@ -83,12 +124,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT TRIM(‘K' FROM LASTNAME)AS TRIM, LASTNAME, DEPARTMENT_ID, MANAGER_IDFROM EMPLOYEESWHERE DEPARTMENT_ID = 50AND MANAGER_ID = 100;",
@@ -108,12 +149,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT TRUNC(563.396,-2) FROM DUAL;",
@@ -133,12 +174,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the employees lastname concatenated to salary. Format the salary column to 6 character long right padded with ‘*' as special character for all employees whose manager_id is null or salary between 4000 and 6000 Rename the column as employees and their Salaries",
@@ -158,12 +199,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the employees lastname concatenated with firstname and with a ‘, (comma)' in between. A rename on the concatenated column as Complete Name. Note all values in Complete Name column should be in lowercase plus display the length of employees lastname for all employees whose lastname starts with letter M sort the lastname in its default order.",
@@ -183,12 +224,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the firstname concatenated to salary with additional column salary that provides a computation of salary * 2. Rename the column as Increase of all employees whose lastname ends with N.",
@@ -208,12 +249,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the lastname and salary of all employees whose department_id = 60 or job_id like ‘_T%'. Format the salary to be 15 character long, left padded with ‘$' as special character. Label the column Salary.",
@@ -233,12 +274,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order to display the salary leftpadded with 15 character long and ‘$' as special character and another column salary right padded with 10 character long with ‘@' as special character used of all employees in 201, 176 and 144.",
@@ -258,12 +299,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay a report that trim the letter ‘A' from lastname of all employees whose department_id between 60 and 90.",
@@ -283,12 +324,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay the firstname and length of firstname rename the column length of firstname as Number of Character of all employees whose salary is between 4400 and 8300",
@@ -308,12 +349,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay the Firstname concatenated to employees original salary plus concatenate again a new column salary that multiplies the original salary into three. Rename the column as Dream Salaries.Note sort the salary in descending order.",
@@ -333,12 +374,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order todisplay the firstname in capitalized format rename the column as pangalan whose job_id is equal to ‘SA_REP'.",
@@ -358,12 +399,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhat query should be used in order toget theSUBSTR function that returns the job_id = ‘REP'.",
@@ -383,12 +424,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that counts the number of ST_CLERK job_id? Rename the column as \"Total no. of ST_CLERK\".",
@@ -408,12 +449,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that display the Job_id and add the ff: function:Count the total number of job_id per distinct values; Compute for the summary of salary per job_id; and Compute for the average salary per job_id",
@@ -433,12 +474,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that display the maximum lastname concatenated to firstname and rename the column as \"Employees Name\", Job_id and apply the ff. functions:Count the Job_id; Apply where condition whose lastname ends with letter ‘N'; Group the job_id; and Apply having clause of employees having average salary that is greater than 10000.",
@@ -458,12 +499,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that display the Minimum firstname concatenated to lastname? Look for the maximum salary that is less than 10000 per department_id.",
@@ -483,12 +524,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the lowest salary rename as \"LOWEST SALARY\", maximum salary rename as \"HIGHEST SALARY\" and department_id concatenated to job_id?",
@@ -508,12 +549,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the maximum salary?",
@@ -533,12 +574,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the minimum lastname?",
@@ -558,12 +599,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct query that displays the MINIMUM salary of employees per job_id? Note job_id should be in lowercase.",
@@ -583,12 +624,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct report that display the smallest (minimum) Surname.. and apply the ff. functions:Get the average salary; Group the data per job_id; Get only job_id with a keyword \"REP\"; and Apply having clause, which the max salary per job_id is greater than 5000.",
@@ -608,12 +649,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown below.Table 1.0 EMPLOYEESWhich of the following is the correct that display distinct job_id and the the total number per distinct (unique) job_id.",
@@ -633,12 +674,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Choose the letter of the correct answer based on the table EMPLOYEES as shown belowTable 10 EMPLOYEESBased on the given SELECT statement below what would be the possible output?SELECT LASTNAME,SALARY, RPAD(SALARY,4,'@')FROM EMPLOYEESWHERE SALARY BETWEEN 4000 AND 9000LASTNAME LIKE ‘%S';",
@@ -651,12 +692,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Given the output below. Which of the following is the correct PL/SQL to be used",
@@ -675,17 +716,24 @@
         "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS = ‘AP’ AND ONHAND BETWEEN 8 AND 12;",
         "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS = ‘AP’ OR ONHAND BETWEEN 8 AND 12;",
         "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS = ‘AP’ OR DESCRIPTION LIKE ‘%ER’;",
-        "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS IN (‘HW’,’AP’);"
+        "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS IN (‘HW’,’AP’);",
+        "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS = ‘AP’ OR CLASS = ‘HW’;",
+        "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE DESCRIPTION LIKE ‘R%’;",
+        "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE DESCRIPTION LIKE ‘%L%’;",
+        "SELECT DESCRIPTION, ONHAND, CLASS FROM PARTS WHERE CLASS = ‘AP’ OR ONHAND >=8;",
+        "SELECT WAREHOUSE, CLASS FROM PARTS WHERE CLASS IN (‘AP’,’SG’,’HW’);",
+        "SELECT (PARTNUM|| ‘belong to’||DESCRIPTION) FROM PARTS WHERE CLASS = SG;",
+        "SELECT DESCRIPTION, PRICE *.5 +(PRICE-100) FROM PARTS WHERE PRICE <10000;"
       ],
-      "wrongAnswerEvidence": false,
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 22,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SELECT DESCRIPTION, PRICE *.5 +PRICE-100 FROM PARTS WHERE PRICE >10000;",
@@ -706,6 +754,26 @@
         {
           "rejectedAnswer": "SELECT DISTINCT WAREHOUSE, CLASS FROM PARTS;",
           "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SELECT DESCRIPTION, PRICE *.5 +PRICE-100 FROM PARTS WHERE PRICE >10000;",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SELECT DISTINCT WAREHOUSE, CLASS FROM PARTS;",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SELECT DESCRIPTION, PRICE *.5 +PRICE-100 FROM PARTS WHERE PRICE >10000;",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SELECT DESCRIPTION, PRICE *.5 +PRICE-100 FROM PARTS WHERE PRICE >10000;",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SELECT DESCRIPTION, PRICE *.5 +PRICE-100 FROM PARTS WHERE PRICE >10000;",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     },
@@ -743,16 +811,292 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 26,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Dr. E.F Codd",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Dr. E.F Codd",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     },
@@ -774,12 +1118,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE NAME LIKE ‘A%'AND POSITION = ‘SEC';",
@@ -799,12 +1143,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE ORG 'JPCS'OR POSITION = ‘SEC';",
@@ -824,12 +1168,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Refer to table 1.0 Using the SELECT statement below what would be the possible output:SELECT NAME, ORG, POSITIONFROM ORGCHARWHERE ORG 'JPCS'OR POSITION = ‘SEC'AND NAME LIKE ‘%N';",
@@ -849,12 +1193,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Refer to table 1.0, suppose that user insert the following values using the statement below what would be the possible output?INSERT INTO ORGCHART (ID, NAME)VALUES (11,'YAMBAO,JUN');",
@@ -874,12 +1218,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Refer to table 1.0, suppose that user insert the following values using the statement below what would be the possible output?INSERT INTO ORGCHART VALUES (11,'YAMBAO,JUN', NULL, NULL);",
@@ -899,12 +1243,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Refer to table 1.0, suppose that user update the table using the statement below what would be the possible output?UPDATE ORGCHARTSET ORG = ‘PCS'WHERE ORG IS NULL;",
@@ -924,12 +1268,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 54,
+      "confirmations": 75,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Suppose that a user uses the DELETE statement as shown below: what is/are the possible output. DELETE from STUDENT;",
@@ -965,12 +1309,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 20,
+      "confirmations": 24,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "alternateAnswers": [
         {
           "answer": "All rows are deleted but the table is still intact.",
@@ -1005,6 +1349,298 @@
         {
           "rejectedAnswer": "All rows are deleted but the table is still intact.",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "All rows are deleted but the table is still intact.",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     },
@@ -1041,12 +1677,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 23,
+      "confirmations": 33,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "alternateAnswers": [
         {
           "answer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
@@ -1089,6 +1725,198 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-04T04:38:08Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS ADD CITY CHAR(10);",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ],
       "lastEvidenceAt": "2026-12-05T04:24:36Z"
@@ -1128,12 +1956,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 24,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "alternateAnswers": [
         {
           "answer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
@@ -1176,6 +2004,226 @@
         {
           "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-04T04:38:08Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE STUDENTS MODIFY ADDRESS VARCHAR(20);",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ],
       "lastEvidenceAt": "2026-12-06T04:19:13Z"
@@ -1227,13 +2275,13 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 25,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
+      "lastEvidenceAt": "2026-12-08T04:27:40Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
@@ -1246,6 +2294,242 @@
         {
           "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL, ’ELENA’, NULL), INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL, ’ELENA’, NULL), INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL, ’ELENA’, NULL), INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENTS VALUES (10, NULL,’ELENA’,NULL);",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     },
@@ -1283,7 +2567,8 @@
         "b. INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
         "a. INSERT INTO STUDENTS VALUES (10,’ELENA’);",
         "c. INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
-        "d. INSERT INTO STUDENTS VALUES (10,’ELENA’);"
+        "d. INSERT INTO STUDENTS VALUES (10,’ELENA’);",
+        "c. INSERT INTO STUDENTS VALUES (USN_ID, FIRSTNAME) (10,’ELENA’);"
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
@@ -1294,12 +2579,12 @@
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "lastEvidenceAt": "2026-12-06T04:19:13Z",
       "conflictHistory": [
         {
@@ -1317,6 +2602,258 @@
         {
           "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-04T04:38:08Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME), VALUES(10, ’ELENA’), INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME), VALUES(10,’ELENA’), INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’)",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "INSERT INTO STUDENST(USN_ID, FIRSTNAME) VALUES(10,’ELENA’);",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     },
@@ -1349,23 +2886,129 @@
       "wrongAnswers": [
         "ALTER PARTSSET CUST_NAME = CHAR(6);",
         "ALTER TABLE PARTSSET CUST_NAME = CHAR(6);",
-        "ALTER PARTSADD CUST_NAME CHAR(6);"
+        "ALTER PARTSADD CUST_NAME CHAR(6);",
+        "ALTER TABLE PARTS SET CUST_NAME = CHAR(6);"
       ],
-      "wrongAnswerEvidence": false,
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 47,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "ALTER TABLE PARTS ADD CUST_NAME CHAR(6);",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
-      ]
+      ],
+      "lastEvidenceAt": "2026-12-07T04:37:26Z"
     },
     {
       "question": "Supposed that the user uses the ff SELECT statement: what will be the possible output.SELECT GRADE AS STUDENT MARK FROM GRADE_REPORT;",
@@ -1401,22 +3044,359 @@
         "Will display the column GRADE rename as STUDENT MARK",
         "Error because of the keyword AS",
         "Will display all rows and columns",
-        "Error because of the keyword AS."
+        "Error because of the keyword AS.",
+        "Will display all rows and columns."
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 36,
+      "confirmations": 49,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
-      "lastEvidenceAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
+      "lastEvidenceAt": "2026-12-07T04:37:26Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "Error because of missing “” mark.",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "Error because of missing “” mark.",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     },
@@ -1458,12 +3438,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 17,
+      "confirmations": 29,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
@@ -1472,6 +3452,454 @@
         {
           "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestral.amaes.com/2612/theme/image.php/boost/core/1782106702/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "[Image: egg - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/egg]",
+          "timestamp": "2026-12-08T04:27:40Z"
+        }
+      ]
+    },
+    {
+      "question": "This is use to find the numeric position of a named character starting at character position n.",
+      "answer": "INSTR",
+      "choices": [
+        "INSTR",
+        "Length",
+        "SUBSTR",
+        "Trim",
+        "a. SUBSTR",
+        "b. INSTR",
+        "c. Length",
+        "d. Trim",
+        "b. INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+        "a. INSTR",
+        "b. SUBSTR",
+        "c. Trim",
+        "d. Length",
+        "b. Length",
+        "c. INSTR",
+        "a. Length",
+        "b. Trim",
+        "d. SUBSTR",
+        "d. INSTR",
+        "a. Trim",
+        "c. SUBSTR"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Length",
+        "SUBSTR",
+        "Trim"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 92,
+      "firstSeenAt": "2026-12-02T05:28:41Z",
+      "source": "amauoed",
+      "originType": "quiz",
+      "originLabel": "Quiz 1",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "INSTR Web Study Guide (AMAUOED, Unconfirmed)",
+          "timestamp": "2026-12-05T04:24:36Z"
         }
       ]
     },
@@ -1505,23 +3933,405 @@
         "Keywords cannot be split across lines or abbreviated",
         "Clauses are usually placed on separate lines for readability and ease of editing",
         "Indents should be used to make code more readable",
-        "Keywords cannot be split across lines or abbreviated."
+        "Keywords cannot be split across lines or abbreviated.",
+        "Indents should be used to make code more readable."
       ],
       "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 16,
+      "confirmations": 28,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SQL statements are not case sensitive.",
           "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-02T05:28:41Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-03T05:37:12Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-06T04:19:13Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-07T04:37:26Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
+        },
+        {
+          "rejectedAnswer": "SQL statements are not case sensitive.",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
-      ]
+      ],
+      "lastEvidenceAt": "2026-12-08T04:27:40Z"
     },
     {
       "question": "Which of the following is the correct example inserting a new value to STUDENTS table that will only add new data to STUD_ID and LASTNAME? The stud_id is 10 and lastname is ‘CRUZ'",
@@ -1541,12 +4351,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Which of the following is the correct example of updating the COURSE to ‘N/A' of all students from STUDENTS table whose course IS NULL;",
@@ -1566,12 +4376,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Which of the following is the correct example of updating the LASTNAME to ‘REYES' of all students from STUDENTS table whose STUD_ID is equal to 01020564?",
@@ -1591,12 +4401,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Which of the following is the correct example updating all student COURSE to ‘BSIT' from STUDENTS table?",
@@ -1616,12 +4426,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Which of the following is the correct example updating the student LASTNAME TO ‘SANTOS' and course to ‘BSCS' whose STUD_ID is equal to 109?",
@@ -1641,12 +4451,12 @@
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 32,
+      "confirmations": 43,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z"
+      "lastVerifiedAt": "2026-12-12T04:50:09Z"
     },
     {
       "question": "Which of the following query is correct which will display the same output as shown below?",
@@ -1663,17 +4473,22 @@
         "SELECT COUNT(DISTINCT MANAGER_ID) AS NO OF MANAGER_ID FROM EMPLOYEES;",
         "SELECT COUNT(MANAGER_ID) AS \"NO OF MANAGER_ID\" FROM EMPLOYEES;",
         "SELECT MAX(FIRSTNAME), MANAGER_ID, COUNT(SALARY), AVG(SALARY) FROM EMPLOYEES GROUP BY MANAGER_ID WHERE SALARY BETWEEN 6000 AND 10000 HAVING MIN(SALARY) >= 5000;",
-        "SELECT MIN(LASTNAME||FIRSTNAME) AS NAME, DEPARTMENT_ID FROM EMPLOYEES GROUP BY DEPARTMENT_ID WHERE DEPARTMENT_ID IN(90,50) HAVING MIN(DEPARTMENT_ID)<=90;"
+        "SELECT MIN(LASTNAME||FIRSTNAME) AS NAME, DEPARTMENT_ID FROM EMPLOYEES GROUP BY DEPARTMENT_ID WHERE DEPARTMENT_ID IN(90,50) HAVING MIN(DEPARTMENT_ID)<=90;",
+        "SELECT MAX(FIRSTNAME), MANAGER_ID, COUNT(SALARY), AVG(SALARY) FROM EMPLOYEES WHERE SALARY BETWEEN 6000 AND 10000 GROUP BY MANAGER_ID HAVING (SALARY) >= 5000;",
+        "SELECT MAX(FIRSTNAME), MANAGER_ID, COUNT(SALARY), AVG(SALARY) FROM EMPLOYEES WHERE SALARY BETWEEN 6000 AND 10000 HAVING MIN(SALARY) >= 5000 GROUP BY MANAGER_ID;",
+        "SELECT MIN(LASTNAME||FIRSTNAME) AS NAME, DEPARTMENT_ID FROM EMPLOYEES WHERE DEPARTMENT_ID IN(90,50) GROUP BY DEPARTMENT_ID HAVING(DEPARTMENT_ID)<=90;",
+        "SELECT MIN(LASTNAME||FIRSTNAME) AS NAME, DEPARTMENT_ID FROM EMPLOYEES WHERE DEPARTMENT_ID IN(90,50) HAVING MIN(DEPARTMENT_ID)<=90;",
+        "SELECT MIN(LASTNAME),MAX(FIRSTNAME),SUM(SALARY),AVG(SALARY) FROM EMPLOYEES WHERE JOB_ID LIKE '%ST%';"
       ],
-      "wrongAnswerEvidence": false,
+      "wrongAnswerEvidence": true,
       "verified": true,
       "isAiSuggestion": false,
-      "confirmations": 27,
+      "confirmations": 37,
       "firstSeenAt": "2026-12-02T05:28:41Z",
       "source": "amauoed",
       "originType": "quiz",
       "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-06T04:19:13Z",
+      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "conflictHistory": [
         {
           "rejectedAnswer": "SELECT MAX(FIRSTNAME), MANAGER_ID, COUNT(SALARY), AVG(SALARY) FROM EMPLOYEES WHERE SALARY BETWEEN 10000 AND 6000 GROUP BY MANAGER_ID HAVING MIN(SALARY) >= 5000;",
@@ -1690,6 +4505,10 @@
         {
           "rejectedAnswer": "SELECT COUNT(DISTINCT MANAGER_ID) AS \"NO. OF MANAGER_ID\" FROM EMPLOYEES;",
           "timestamp": "2026-12-05T04:24:36Z"
+        },
+        {
+          "rejectedAnswer": "SELECT COUNT(*) FROM EMPLOYEES;",
+          "timestamp": "2026-12-08T04:27:40Z"
         }
       ]
     }
