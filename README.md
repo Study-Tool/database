@@ -252,10 +252,10 @@ Review the [Terms of Use](TERMS.md), [Security Policy](SECURITY.md), and [PolyFo
 
 ## License & Commercial Use
 
-Licensed under **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`Required Notice: Copyright (c) 2026 AcademicContributor`).
+Licensed under **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`Required Notice: Copyright (c) 2026 RealGoodStudent`).
 
 * **Allowed (Noncommercial):** You are free to use, study, fork, modify, and share this repository and dataset for personal, educational, or noncommercial purposes while keeping the license and copyright notices intact.
-* **Commercial Use / Monetization:** Commercial use, paid products, or monetization of this dataset or relay code is **not permitted without prior written permission**. To request commercial permission, open an issue on [GitHub Issues](https://github.com/Study-Tool/database/issues) or contact `academic-contributor@users.noreply.github.com`.
+* **Commercial Use / Monetization:** Commercial use, paid products, or monetization of this dataset or relay code is **not permitted without prior written permission**. To request commercial permission, contact `RealGoodStudent` by opening an issue on [GitHub Issues](https://github.com/Study-Tool/database/issues) (or referencing `357379015+RealGoodStudent@users.noreply.github.com`).
 
 ---
 

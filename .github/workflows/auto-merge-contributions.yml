@@ -125,13 +125,13 @@ jobs:
         if: steps.batch_step.outputs.has_merged == 'true'
         run: |
           set -e
-          git config user.name "AcademicContributor"
-          git config user.email "academic-contributor@users.noreply.github.com"
+          git config user.name "RealGoodStudent"
+          git config user.email "357379015+RealGoodStudent@users.noreply.github.com"
           git add data/ README.md
           if git diff --staged --quiet; then
             echo "No file changes to commit."
           else
-            GIT_COMMITTER_NAME="AcademicContributor" GIT_COMMITTER_EMAIL="academic-contributor@users.noreply.github.com" \
+            GIT_COMMITTER_NAME="RealGoodStudent" GIT_COMMITTER_EMAIL="357379015+RealGoodStudent@users.noreply.github.com" \
               git commit -m "chore(batch): merge daily community contributions [skip ci]"
             git pull --rebase origin main
             git push origin main

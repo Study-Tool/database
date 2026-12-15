@@ -91,13 +91,13 @@ All automated commits and changes across the repositories strictly adhere to the
 
 | Attribute | Mandatory Value |
 | :--- | :--- |
-| **Git Author Name** | `AcademicContributor` |
-| **Git Author Email** | `academic-contributor@users.noreply.github.com` |
-| **Committer Name** | `AcademicContributor` |
-| **Committer Email** | `academic-contributor@users.noreply.github.com` |
+| **Git Author Name** | `RealGoodStudent` |
+| **Git Author Email** | `357379015+RealGoodStudent@users.noreply.github.com` |
+| **Committer Name** | `RealGoodStudent` |
+| **Committer Email** | `357379015+RealGoodStudent@users.noreply.github.com` |
 
 - **Local Git Hooks**: Enforced by an executable `.git/hooks/pre-commit` hook that blocks any commit where `user.name` or `user.email` deviates from the above identity.
-- **Workflow Automation**: GitHub Actions explicitly configures `git config user.name "AcademicContributor"` and `git config user.email "academic-contributor@users.noreply.github.com"`.
+- **Workflow Automation**: GitHub Actions explicitly configures `git config user.name "RealGoodStudent"` and `git config user.email "357379015+RealGoodStudent@users.noreply.github.com"`.
 - **Zero Personal Linkage**: No personal usernames, emails, or personal accounts are ever attached to commits, issues, or releases.
 
 ---
