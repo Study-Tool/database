@@ -1,6 +1,9 @@
-# AMAES Study Database
+# AMAES Study Database (Official Answer Archive)
 
-A source-available, noncommercial question bank and study archive powering the [AMAES Toolkit](https://github.com/Study-Tool/amaes). All question entries are validated against official assessment reviews, deduplicated, and maintained for self-paced study and practice.
+A source-available, noncommercial question bank and study archive powering the official **[AMAES Toolkit Browser Extension](https://github.com/Study-Tool/amaes)** (`semestral.amaes.com` & `semestralexam.amaes.com`). All question entries are validated against official assessment reviews, deduplicated, and maintained for self-paced study and practice.
+
+> [!WARNING]
+> **Migration Notice:** The legacy Violentmonkey/Tampermonkey userscript (`Acads-Tools/amaes-toolkit`), Greasy Fork listing, `acads-tools.github.io`, and `amaestoolkit.pages.dev` are **discontinued and stale**. This repository (`Study-Tool/database`) and the **[Official Web Installer (`study-tool-amaes.pages.dev`)](https://study-tool-amaes.pages.dev/)** are the only actively updated sources.
 
 ---
 
@@ -12,7 +15,7 @@ A source-available, noncommercial question bank and study archive powering the [
 | **Verified Questions** | **3,344 Questions** | 100% review-key confirmed ground truth |
 | **AMAUOED Study Guides** | **23 Snapshots** | Monthly refreshed study-guide source snapshots |
 | **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots |
-| **Client Minimum Version** | **v1.7.5+** | Gateway enforced via Cloudflare Serverless Relay |
+| **Client Minimum Version** | **v0.1.0+ (Latest v0.1.9)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
 | **Serverless Relay** | `amaes-community-relay` | Cloudflare Worker + D1 SQL consensus engine |
 | **Web Portal** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) | Official fast web installer and status checker |
 
@@ -20,13 +23,9 @@ A source-available, noncommercial question bank and study archive powering the [
 
 ## Client compatibility
 
-The current AMAES Toolkit policy allows client version **1.7.5 or newer**.
-Older, missing, or invalid client versions are blocked by the userscript before
-the toolkit starts and rejected by the relay with `426 Upgrade Required`.
-The authoritative configured minimum is
-[`relay/wrangler.toml`](relay/wrangler.toml); keep the policy documented in
-[`amaes/CLIENT-COMPATIBILITY.md`](https://github.com/Study-Tool/amaes/blob/main/CLIENT-COMPATIBILITY.md)
-aligned with it.
+The current AMAES Toolkit policy allows extension version **0.1.0 or newer** (latest **0.1.9**).
+Older, missing, or invalid client versions (including the discontinued 1.x userscripts) are rejected by the relay with `426 Upgrade Required`.
+The authoritative configured minimum is [`relay/wrangler.toml`](relay/wrangler.toml).
 
 ---
 
@@ -234,6 +233,15 @@ Use this repository and database only where permitted by your institution, instr
 The repository data and scripts are provided **“as is” and “as available,”** without warranties or guarantees of any kind, including accuracy, availability, security, fitness for a particular purpose, or non-infringement. The developer and contributors are not responsible for lost data, service interruptions, account actions, academic outcomes, disciplinary action, legal claims, or other direct, indirect, incidental, or consequential losses arising from use or misuse.
 
 Review the [Terms of Use](TERMS.md), [Security Policy](SECURITY.md), and [PolyForm Noncommercial 1.0.0](LICENSE) before using or contributing to this project.
+
+---
+
+## License & Commercial Use
+
+Licensed under **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`Required Notice: Copyright (c) 2026 AcademicContributor`).
+
+* **Allowed (Noncommercial):** You are free to use, study, fork, modify, and share this repository and dataset for personal, educational, or noncommercial purposes while keeping the license and copyright notices intact.
+* **Commercial Use / Monetization:** Commercial use, paid products, or monetization of this dataset or relay code is **not permitted without prior written permission**. To request commercial permission, open an issue on [GitHub Issues](https://github.com/Study-Tool/database/issues) or contact `academic-contributor@users.noreply.github.com`.
 
 ---
 
