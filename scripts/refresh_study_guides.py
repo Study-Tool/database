@@ -322,6 +322,8 @@ def crawl_jenny(course: dict) -> tuple[str, list[dict]] | None:
 def load_courses(subject_code: str | None = None) -> list[dict]:
     courses = []
     for path in sorted(COURSE_DIR.glob("*.json")):
+        if path.name == "manifest.json":
+            continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):

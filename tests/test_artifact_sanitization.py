@@ -353,7 +353,7 @@ class RepoWideArtifactIntegrityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data_dir = Path(__file__).resolve().parents[1] / "data"
-        cls.root_files = sorted(p for p in cls.data_dir.glob("*.json"))
+        cls.root_files = sorted(p for p in cls.data_dir.glob("*.json") if p.name != "manifest.json")
         cls.community_dir = cls.data_dir / "community"
         cls.verified_dir = cls.data_dir / "verified"
         cls.amauoed_dir = cls.data_dir / "amauoed"

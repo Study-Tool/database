@@ -778,59 +778,22 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
     }
 
 def update_readme_table(data_dir: str = "data"):
-    """Update README.md table with live question counts."""
+    """Regenerate canonical data/manifest.json and update README.md table."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
     repo_root = os.path.dirname(script_dir)
     canonical_data_dir = os.path.join(repo_root, "data")
     if os.path.abspath(data_dir) != canonical_data_dir:
         return
-    readme_path = os.path.join(repo_root, "README.md")
-    if not os.path.exists(readme_path):
-        return
 
-    stats = []
-    if os.path.exists(data_dir):
-        for fname in sorted(os.listdir(data_dir)):
-            if fname.endswith(".json"):
-                fpath = os.path.join(data_dir, fname)
-                try:
-                    with open(fpath, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        code = data.get("subjectCode", fname.replace(".json", "")).strip().upper()
-                        title = data.get("subjectName")
-                        if not title or str(title).strip().upper() == code:
-                            title = get_known_course_name(code)
-                        count = data.get("totalQuestions", len(data.get("questions", [])))
-                        status = "Answer sharing disabled (non-reviewable)" if data.get("answerSharingDisabled") else "Active"
-                        stats.append((code, title, count, status))
-                except Exception:
-                    pass
+    from pathlib import Path
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    import generate_manifest
 
-    table_rows = [
-        "<details>",
-        "<summary><b>View active subject archives (Click to expand)</b></summary>",
-        "<br>",
-        "",
-        "| Subject Code | Course Title | Verified Questions | Status |",
-        "| :--- | :--- | :---: | :--- |"
-    ]
-    for code, title, count, status in stats:
-        table_rows.append(f"| `{code}` | {title} | **{count}** | {status} |")
-    table_rows.append("")
-    table_rows.append("Course databases are stored in [`data/`](data/) as structured JSON files named by subject code (e.g., `CS6301.json`).")
-    table_rows.append("")
-    table_rows.append("</details>")
-
-    table_content = "\n".join(table_rows)
-
-    with open(readme_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    pattern = r'(## (?:Course Archives|Available Course Databases)\s*\n\n)([\s\S]*?)(\n\n---|\n\n##|$)'
-    if re.search(pattern, content):
-        new_content = re.sub(pattern, f"\\1{table_content}\\3", content)
-        with open(readme_path, "w", encoding="utf-8") as f:
-            f.write(new_content)
+    manifest, _ = generate_manifest.build_manifest(Path(canonical_data_dir), fix_totals=False)
+    manifest_path = Path(canonical_data_dir) / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    generate_manifest.update_readme(Path(repo_root), manifest)
 
 def main():
     if len(sys.argv) > 1 and os.path.exists(sys.argv[1]):

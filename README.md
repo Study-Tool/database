@@ -12,14 +12,14 @@
 | Metric | Count / Status | Notes |
 | :--- | :--- | :--- |
 | **Active Subject Archives** | **54 Courses** | Primary structured JSON course databases in `data/` |
-| **Question Entries** | **13,309 Total Entries (11,435 Verified)** | `11,435` confirmed verified entries plus `1,874` unverified entries pending consensus |
+| **Question Entries** | **11,431 Verified Answers (12,951 Total Entries)** | Canonical deduplicated answer-bearing counts from `data/manifest.json` (1,520 study-guide entries; 13,309 raw entries across `data/*.json`) |
 | **AMAUOED Study Guides** | **43 Snapshots** | Monthly refreshed study-guide source snapshots (`data/amauoed/`) |
 | **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots (`data/jennysonline/`) |
 | **Client Minimum Version** | **v0.1.0+ (Latest v0.1.10)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
 | **Serverless Relay** | `amaes-community-relay` | Cloudflare Worker + D1 SQL consensus engine |
 | **Web Portal &amp; Dashboard** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) · [Answer Lookup](https://study-tool-amaes.pages.dev/dashboard) | Official web installer, relay health monitor, and subject question search |
 
-> The automated [`Course Archives`](#course-archives) table below reports each file's curated `totalQuestions` metadata field (for example, `419`/`445`/`223` in `CS6301`/`IT6200`/`ITE6301`), while `database/data/*.json` holds **13,309 total entries** (**11,435 verified**).
+> The automated [`Course Archives`](#course-archives) table below reports canonical deduplicated counts from [`data/manifest.json`](data/manifest.json): **11,431 verified answers** and **12,951 total answer-bearing entries** across **54 courses** (13,309 raw records in `data/*.json`).
 
 ---
 
@@ -112,64 +112,64 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 <summary><b>View active subject archives (Click to expand)</b></summary>
 <br>
 
-| Subject Code | Course Title | Verified Questions | Status |
-| :--- | :--- | :---: | :--- |
-| `BAMM6301` | BAMM6301 | **59** | Active |
-| `COMP6103` | COMP6103 | **552** | Active |
-| `CS6200` | CS6200 | **17** | Active |
-| `CS6201` | CS6201 | **98** | Active |
-| `CS6203` | CS6203 | **218** | Active |
-| `CS6204` | Computer Architecture and Organization | **189** | Active |
-| `CS6205` | Automata Theory and Formal Languages | **342** | Active |
-| `CS6206` | Principles of Operating Systems | **189** | Active |
-| `CS6207` | CS6207 | **57** | Active |
-| `CS6209` | Software Engineering 1 | **223** | Active |
-| `CS6301` | Logic Design and Digital Computer Circuits | **419** | Active |
-| `CS6303` | CS6303 | **268** | Active |
-| `CS6304` | CS6304 | **147** | Active |
-| `CS6305` | CS6305 | **95** | Active |
-| `CS6398` | CS6398 | **304** | Active |
-| `ETHNS6101` | Euthenics 1 | **183** | Active |
-| `FILI6201` | FILI6201 | **150** | Active |
-| `FILI6301` | FILI6301 | **222** | Active |
-| `GE6101` | Readings in Philippine History | **190** | Active |
-| `GE6103` | Mathematics in the Modern World | **153** | Active |
-| `GE6106` | Science, Technology and Society | **154** | Active |
-| `GE6115` | Art Appreciation | **275** | Active |
-| `GE6116` | GE6116 | **409** | Active |
-| `GE6301` | Gender and Society | **18** | Active |
-| `HMS6301` | HMS6301 | **10** | Active |
-| `IT5262` | IT5262 | **399** | Active |
-| `IT6200` | IT6200 | **445** | Active |
-| `IT6201B` | Data Structures and Algorithm Analysis | **534** | Active |
-| `IT6202` | Data Structures and Algorithms | **301** | Active |
-| `IT6205A` | Information Assurance and Security 1 | **432** | Active |
-| `IT6206` | Information Assurance and Security 2 | **151** | Active |
-| `IT6208` | System Integration and Architecture 1 | **159** | Active |
-| `IT6209` | Introduction to Multimedia | **551** | Active |
-| `IT6224B` | Data Communications and Networking 3 | **556** | Active |
-| `IT6310` | Network Security | **223** | Active |
-| `IT6314` | IT6314 | **239** | Active |
-| `IT6322A` | Mobile Application Development | **100** | Active |
-| `IT6323A` | Human Computer Interaction | **101** | Active |
-| `ITE6200` | Application Development and Emerging Technology | **728** | Active |
-| `ITE6201` | Data Structures and Algorithm Analysis | **417** | Active |
-| `ITE6202` | ITE6202 | **556** | Active |
-| `ITE6208` | ITE6208 | **155** | Active |
-| `ITE6301` | Technopreneurship | **223** | Active |
-| `MATH6100` | Calculus 1 | **65** | Active |
-| `MATH6200` | MATH6200 | **286** | Active |
-| `MKTG6256` | MKTG6256 | **54** | Active |
-| `NSCI6100` | NSCI6100 | **214** | Active |
-| `NSTP6101` | National Service Training Program 1 | **294** | Active |
-| `NSTP6102` | National Service Training Program 2 | **229** | Active |
-| `OFAD6303A` | OFAD6303A | **22** | Active |
-| `PHYED6102` | PHYED6102 | **63** | Active |
-| `PHYED6104` | PHYED6104 | **184** | Active |
-| `PHYED6105` | PHYED6105 | **365** | Active |
-| `PHYED6200` | PHYED6200 | **319** | Active |
+| Subject Code | Course Title | Verified Answers | Total Entries | Status |
+| :--- | :--- | :---: | :---: | :--- |
+| `BAMM6301` | International Business and Trade | **59** | 59 | Active |
+| `COMP6103` | Current Trends and Issues in Computing | **535** | 536 | Active |
+| `CS6200` | Human-Computer Interaction | **17** | 17 | Active |
+| `CS6201` | Discrete Structures 2 | **0** | 98 | Active |
+| `CS6203` | Object-Oriented Programming | **215** | 215 | Active |
+| `CS6204` | Computer Architecture and Organization | **184** | 184 | Active |
+| `CS6205` | Automata Theory and Formal Languages | **322** | 322 | Active |
+| `CS6206` | Principles of Operating Systems | **189** | 189 | Active |
+| `CS6207` | Programming Languages | **56** | 56 | Active |
+| `CS6209` | Software Engineering 1 | **220** | 220 | Active |
+| `CS6301` | Logic Design and Digital Computer Circuits | **374** | 375 | Active |
+| `CS6303` | Load Testing | **262** | 267 | Active |
+| `CS6304` | Modeling and Simulation | **145** | 146 | Active |
+| `CS6305` | CS Practicum | **94** | 94 | Active |
+| `CS6398` | CS Design Project 1 | **285** | 293 | Active |
+| `ETHNS6101` | Euthenics 1 | **47** | 174 | Active |
+| `FILI6201` | Kritikal na Pagbasa, Pagsulat at Pagsasalita | **149** | 149 | Active |
+| `FILI6301` | Pagsasaling Pampanitikan | **211** | 211 | Active |
+| `GE6101` | Readings in Philippine History | **109** | 186 | Active |
+| `GE6103` | Mathematics in the Modern World | **137** | 137 | Active |
+| `GE6106` | Science, Technology and Society | **95** | 139 | Active |
+| `GE6115` | Art Appreciation | **154** | 271 | Active |
+| `GE6116` | Science, Technology and Society | **202** | 405 | Active |
+| `GE6301` | Gender and Society | **18** | 18 | Active |
+| `HMS6301` | Hotel and Restaurant Business | **10** | 10 | Active |
+| `IT5262` | Information Assurance and Security | **0** | 399 | Active |
+| `IT6200` | Introduction to Human-Computer Interaction | **444** | 444 | Active |
+| `IT6201B` | Data Structures and Algorithm Analysis | **533** | 533 | Active |
+| `IT6202` | Data Structures and Algorithms | **295** | 295 | Active |
+| `IT6205A` | Information Assurance and Security 1 | **430** | 430 | Active |
+| `IT6206` | Information Assurance and Security 2 | **135** | 135 | Active |
+| `IT6208` | System Integration and Architecture 1 | **159** | 159 | Active |
+| `IT6209` | Introduction to Multimedia | **551** | 551 | Active |
+| `IT6224B` | Data Communications and Networking 3 | **552** | 552 | Active |
+| `IT6310` | Network Security | **216** | 216 | Active |
+| `IT6314` | Web Application Development 1 | **210** | 210 | Active |
+| `IT6322A` | Mobile Application Development | **100** | 100 | Active |
+| `IT6323A` | Human Computer Interaction | **101** | 101 | Active |
+| `ITE6200` | Application Development and Emerging Technology | **710** | 710 | Active |
+| `ITE6201` | Data Structures and Algorithm Analysis | **417** | 417 | Active |
+| `ITE6202` | Social and Professional Issues | **555** | 555 | Active |
+| `ITE6208` | Systems Integration and Architecture | **0** | 155 | Active |
+| `ITE6301` | Technopreneurship | **223** | 223 | Active |
+| `MATH6100` | Calculus 1 | **57** | 57 | Active |
+| `MATH6200` | Data Analysis | **274** | 281 | Active |
+| `MKTG6256` | Pricing Strategy | **49** | 49 | Active |
+| `NSCI6100` | Calculus-Based Physics 1 | **206** | 207 | Active |
+| `NSTP6101` | National Service Training Program 1 | **129** | 278 | Active |
+| `NSTP6102` | National Service Training Program 2 | **217** | 229 | Active |
+| `OFAD6303A` | Events Management | **22** | 22 | Active |
+| `PHYED6102` | Rhythmic Activities | **47** | 47 | Active |
+| `PHYED6104` | Team Sports | **50** | 165 | Active |
+| `PHYED6105` | Physical Fitness and Wellness | **358** | 358 | Active |
+| `PHYED6200` | Team Sports | **302** | 302 | Active |
 
-Course databases are stored in [`data/`](data/) as structured JSON files named by subject code (e.g., `CS6301.json`).
+Course databases are stored in [`data/`](data/) as structured JSON files named by subject code (e.g., `CS6301.json`), indexed by [`data/manifest.json`](data/manifest.json).
 
 </details>
 

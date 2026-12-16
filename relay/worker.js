@@ -1906,7 +1906,7 @@ async function handlePublicConfig(env, corsHeaders) {
     headers: {
       ...corsHeaders,
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=60"
+      "Cache-Control": "no-cache, must-revalidate"
     }
   });
 }
