@@ -1,0 +1,4307 @@
+{
+  "subjectCode": "IT6201",
+  "subjectName": "Data Communications and Networking 1 (Cisco Packet Tracer)",
+  "updatedAt": "2026-12-17T13:39:14Z",
+  "refreshedAt": "2026-12-17T13:39:14Z",
+  "tier": "study_guide",
+  "sourceName": "AMAUOED",
+  "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it",
+  "sourceFormat": "AMAUOED course answer cards",
+  "verified": false,
+  "totalQuestions": 292,
+  "questions": [
+    {
+      "question": "A ___ address is defined as a reserved address that routes packets back to the host",
+      "answer": "loopback",
+      "choices": [
+        "loopback"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A ___ network is able to expand to accept new devices and applications without affecting performance.",
+      "answer": "scalable",
+      "choices": [
+        "scalable"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A bus topology is connected via a single cable only.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A client is downloading a large file from a server using FTP. Many of the segments are lost during transit. What will most likely happen?",
+      "answer": "The FTP client responds to the server with a smaller window size in the TCP header.",
+      "choices": [
+        "The FTP client responds to the server with a smaller window size in the TCP header."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A collision fragment, also known as a ___ frame, is a frame of fewer than 64 bytes in length.",
+      "answer": "runt",
+      "choices": [
+        "runt"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A company is contemplating whether to use a client/server or a peer-to-peer network. What are three characteristics of a peer-to-peer network? (Choose three.)",
+      "answer": "· lacks centralized administration · less cost to implement · easy to create",
+      "choices": [
+        "· lacks centralized administration · less cost to implement · easy to create"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A data center has recently updated a physical server to host multiple operating systems on a single CPU. The data center can now provide each customer with a separate web server without having to allocate an actual discrete server for each customer. What is the network trend that is being implemented by the data center in this situation?",
+      "answer": "virtualization",
+      "choices": [
+        "virtualization"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A LAN can span a small room with limited amount of computers",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A MAN can span across cities and smaller than a WAN.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A network administer has forgotten the argument of an IOS command. How would the administrator get help from the IOS CLI to complete the command correctly?",
+      "answer": "Type the command and then press the? key",
+      "choices": [
+        "Type the command and then press the? key"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A network administrator is using Packet Tracer to mock up a network that includes IoT devices. What can the administrator do from the Physical tab of any IoT device?",
+      "answer": "Turn the device on or off.",
+      "choices": [
+        "Turn the device on or off."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "A network administrator needs to keep the user ID, password, and session contents private when establishing remote CLI connectivity with a switch to manage it. Which access method should be chosen?",
+      "answer": "SSH",
+      "choices": [
+        "SSH"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A network administrator notices that the default gateway devices sends an ICMP Redirect message to the workstation when the workstation tries to connect to file server on another network. What is the purpose for this ICMP message?",
+      "answer": "To notify the workstation, that another router on the same network, is the better defaultgateway to reach the remote server",
+      "choices": [
+        "To notify the workstation, that another router on the same network, is the better defaultgateway to reach the remote server"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A network connection between two or more LAN over a potentially large geographic distance.",
+      "answer": "WAN",
+      "choices": [
+        "LAN",
+        "MAN",
+        "WAN",
+        "Topologies"
+      ],
+      "wrongAnswers": [
+        "LAN",
+        "MAN",
+        "Topologies"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A router has a valid operating system and a configuration file stored in NVRAM. The configuration file contains an enable secret password but no console password. When the router boots up, which mode will display?",
+      "answer": "user EXEC mode",
+      "choices": [
+        "user EXEC mode"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A router is considered as a layer-2 device.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A special address used to send data to all hosts in the network is called the network address",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A technician can create _____ PDUs in Packet Tracer to forward HTTP packets to test a web server",
+      "answer": "complex",
+      "choices": [
+        "complex"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "A technician configures a switch with these commands: SwitchA(config)# interface vlan 1 SwitchA(config-if)#ip address 192.168.1.1 255.255.255.0 SwitchA(config-if)# no shutdown What is the technician configuring?",
+      "answer": "SVI",
+      "choices": [
+        "SVI"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A technician is trying to use the tablet to control the IoT device Digital Lamp. However, the device is not displayed on the home gateway. What is the problem?",
+      "answer": "The digital lamp is not registered to the home gateway.",
+      "choices": [
+        "The digital lamp is not registered to the home gateway."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "A technician is trying to use the tablet to control the IoT device Digital Lamp. The technician tries to login to the registration server with username admin2 and password admin2. However, the access is not successful. What are two problems? (Choose two.)",
+      "answer": "· The registration service on the server is off · The digital lamp is using the wrong credential to connect to the registration server",
+      "choices": [
+        "· The registration service on the server is off · The digital lamp is using the wrong credential to connect to the registration server"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "A technician selected the GUI interface on a wireless router and added a DNS address of 208.67.220.220. The technician then immediately exited the GUI interface. What will occur as a result of this configuration?",
+      "answer": "Because the technician forgot to save the configuration, the DNS server address will not be sent to connected devices.",
+      "choices": [
+        "Because the technician forgot to save the configuration, the DNS server address will not be sent to connected devices."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "A user is unable to access the company server from a computer. On issuing the ipconfig command, the user finds that the IP address of the computer is displayed as 169.254.0.2. What type of address is this?",
+      "answer": "experimental",
+      "choices": [
+        "experimental"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A user who is unable to connect to the file server contacts the help desk. The helpdesk technician asks the user to ping the IP address of the default gateway that is configured on the workstation. What is the purpose for this command?",
+      "answer": "to test if the workstation can communicate on the network",
+      "choices": [
+        "to test if the workstation can communicate on the network"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "A web client is sending a request for a webpage to a web server. From the perspective of the client, what is the correct order of the protocol stack that is used to prepare the request for transmission?",
+      "answer": "HTTP, TCP, IP, Ethernet",
+      "choices": [
+        "HTTP, TCP, IP, Ethernet"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "An ___ is a private connection of LANs and WANs that belongs to an organization, and is designed to be accessible only by the members and employees of the organization, or others with authorization",
+      "answer": "intranet",
+      "choices": [
+        "intranet"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "An administrator has just changed the IP address of an interface on an IOS device. What else must be done in order to apply those changes to the device?",
+      "answer": "Nothing must be done. Changes to the configuration on an IOS device take effect as soon as the command is typed correctly and the Enter key has been pressed.",
+      "choices": [
+        "Nothing must be done. Changes to the configuration on an IOS device take effect as soon as the command is typed correctly and the Enter key has been pressed."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "An administrator measured the transfer of usable data across a 100 Mb/s physical channel over a given period of time and obtained 60 Mb/s. Which kind of measurement did the administrator obtain",
+      "answer": "latency",
+      "choices": [
+        "latency"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "An employee at a branch office is creating a quote for a customer. In order to do this, the employee needs to access confidential pricing information from internal servers at the Head Office. What type of network would the employee access?",
+      "answer": "an intranet",
+      "choices": [
+        "an intranet"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "An IP address has two parts, the Network Number and the Host Number.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Application layer is the 6th layer in the Open Systems Interconnection (OSI) model",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "At which layers of the OSI model does Ethernet function? (Choose two.)",
+      "answer": "· Physical · Data link",
+      "choices": [
+        "· Physical · Data link"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Circuit Switchinga method which pre-allocates dedicated network bandwidth specifically for each communication session, each having a constant bit rate and latency between nodes.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Data Conversion is the conversion of information or data into a usable format",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Decryption is the process of encoding message or information in such a way that only authorized parties can access it.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "During a routine inspection, a technician discovered that software that was installed on a computer was secretly collecting data about websites that were visited by users of the computer. Which type of threat is affecting this computer",
+      "answer": "spyware",
+      "choices": [
+        "spyware"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "During the boot process, in what memory location will the router bootstrap program look for the IOS image if a TFTP server is not used?",
+      "answer": "flash",
+      "choices": [
+        "flash"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "During troubleshooting procedures, from which location will most Cisco routers load a limited IOS",
+      "answer": "ROM",
+      "choices": [
+        "ROM"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Encryption is used to compress the message and using its source coding, or bit-rate reduction which involves encoding information using fewer bits than the original representation.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Enterprise Router are the more sophisticated type of router.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "For which three reasons was a packet switched connectionless data communications technology used when developing the Internet (Choose three.)",
+      "answer": "· it can rapidly adapt to the failure of network devices and communication links · Data packets can travel through the network using multiple different paths · Network devices dynamically decide on the best available path to forward each packet.",
+      "choices": [
+        "· it can rapidly adapt to the failure of network devices and communication links · Data packets can travel through the network using multiple different paths · Network devices dynamically decide on the best available path to forward each packet."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "FTP can be Passive Mode only.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "FTP is a standard network protocol used for the transfer of computer files from a server to a client using the Client-server model on a computer network.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "FTP stands for File transfer protocol",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "hich term describes the state of a network when the demand on the network resources exceeds the available capacity?",
+      "answer": "congestion",
+      "choices": [
+        "congestion"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "How does the network layer use the MTU value?",
+      "answer": "The MTU is passed to the network layer by the data link layer",
+      "choices": [
+        "The MTU is passed to the network layer by the data link layer"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "How is the Cisco IOS generally accessed and navigated?",
+      "answer": "Through the CLI using a terminal emulator",
+      "choices": [
+        "Through the CLI using a terminal emulator"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "How will a Packet Tracer environment be affected if a heater is added to a container named Branch Office and turned on?",
+      "answer": "The temperature inside Branch Office will increase along with any child containers that exist within Branch Office.",
+      "choices": [
+        "The temperature inside Branch Office will increase along with any child containers that exist within Branch Office."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "HTTP stands for Hyper Text Transfer protocol",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In a server client model, the client requests Information from the server",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In a subnet mask, 255 represents the network while 0 represents the host",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In Computer Network, it is not possible that the information to be congested within a network.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In data link layer frames, which of among the following is not included?",
+      "answer": "Data flow control",
+      "choices": [
+        "Source and Destination addresses",
+        "Data flow control",
+        "Data length",
+        "Start Signal"
+      ],
+      "wrongAnswers": [
+        "Source and Destination addresses",
+        "Data length",
+        "Start Signal"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In fiber optic meda, the signals are represented as patterns of ­",
+      "answer": "light",
+      "choices": [
+        "light"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In Host IP address, it cannot be all 0's",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In the OSI Model, the physical layer provides services to exchange the individual pieces of data over the network between identified network devices.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In the OSI model, the presentation layer provides proper common data format that is sent across Application Layer services.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In the TCP/IP Model, this layer controls the hardware devices and media that make up the network.",
+      "answer": "Network Access Layer",
+      "choices": [
+        "Transport Layer",
+        "Internet Layer",
+        "Application Layer",
+        "Network Access Layer"
+      ],
+      "wrongAnswers": [
+        "Transport Layer",
+        "Internet Layer",
+        "Application Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In the TCP/IP model, this supports communication between diverse devices across diverse networks",
+      "answer": "Transport Layer",
+      "choices": [
+        "Transport Layer",
+        "Application Layer",
+        "Network Access Layer",
+        "Internet Layer"
+      ],
+      "wrongAnswers": [
+        "Application Layer",
+        "Network Access Layer",
+        "Internet Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In which scenario would the use of a WISP be recommended",
+      "answer": "a farm in rural area without wired broadband access",
+      "choices": [
+        "a farm in rural area without wired broadband access"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "In which scenario would the use of a WISP be recommended?",
+      "answer": "a farm in a rural area without wired broadband access",
+      "choices": [
+        "a farm in a rural area without wired broadband access"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Internet Protocol version 6 (IPv6) is the most recent version of IP address.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "IP address is written in binary",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "IP addresses are written in 0s and 1s.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "IP stands for Intermission protocol.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "It is a collection of computing devices that are connected in various ways in order to communicate using electronic means.",
+      "answer": "Computer Networks",
+      "choices": [
+        "Computer Networks",
+        "Hub",
+        "Router",
+        "End-devices"
+      ],
+      "wrongAnswers": [
+        "Hub",
+        "Router",
+        "End-devices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "It is a Common protocol that governs interaction between web server and a web client.",
+      "answer": "HTTP",
+      "choices": [
+        "HTTP",
+        "IP",
+        "TCP",
+        "Multiple Protocols"
+      ],
+      "wrongAnswers": [
+        "IP",
+        "TCP",
+        "Multiple Protocols"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "It is the first layer of the OSI Model.",
+      "answer": "Physical Layer",
+      "choices": [
+        "Data Link Layer",
+        "MAC",
+        "Physical Layer",
+        "Logical Link Control Layer"
+      ],
+      "wrongAnswers": [
+        "Data Link Layer",
+        "MAC",
+        "Logical Link Control Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "It provides information and services, like e-mail or web pages, to other hosts on the network.",
+      "answer": "Servers",
+      "choices": [
+        "Client-Server Model",
+        "Servers",
+        "Network Topologies",
+        "Network Protocols"
+      ],
+      "wrongAnswers": [
+        "Client-Server Model",
+        "Network Topologies",
+        "Network Protocols"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "It refers to the sublayer that identify who is allowed to access the media at any one time Application Layer",
+      "answer": "MAC",
+      "choices": [
+        "Ethernet",
+        "MAC",
+        "USB",
+        "Logical Link"
+      ],
+      "wrongAnswers": [
+        "Ethernet",
+        "USB",
+        "Logical Link"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "LAN stands for Local Area Network.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Layer 2 of the TCP/IP Model is the Internet Layer.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "MAN stands for Many Area Networks",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Message forwarding is one of the functions of Network Layer.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Multiplexing is the combination of different signals for transmission utilizing single medium, or transmission path which provide multiple endpoints on a single node",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "On Ethernet networks, the hexadecimal address FF-FF-FF-FF-FF-FF represent the___ MAC address",
+      "answer": "broadcast",
+      "choices": [
+        "broadcast"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "One of the services of Transport layer is the Flow control wherein Nodes are transmitted from one point to another, it should be properly managed to prevent a fast transmission of data from sending it more data that can be supported by the receiving data buffer causing a buffer overrun.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "OSI Model stands for Open Systems Interconnect",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Packet mode communication may be implemented with or without intermediate forwarding nodes like packet switches.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Packet switching is the transit of logically addressed network packets from one network interface to another.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Presentation Layer is responsible for Data Encryption/Decryption.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Presentation Layer is the 7th layer of the OSI model",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Protocol model provides a common reference for maintaining consistency within all types of network protocols and services.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Protocols are rules that govern communications. It is made-up of a group of related protocols that are necessary to communicate via electronic means.",
+      "answer": "Protocol",
+      "choices": [
+        "HTTP",
+        "IP",
+        "Network Protocols",
+        "Protocol"
+      ],
+      "wrongAnswers": [
+        "HTTP",
+        "IP",
+        "Network Protocols"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Public Encryption Key is an encryption method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "RDP stands for Reliable Data Protocol under Transport layer.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Refer to the exhibit. How do you display the interface number where the cable is attached to a device?",
+      "answer": "Hover the mouse cursor over the cable.",
+      "choices": [
+        "Hover the mouse cursor over the cable."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Refer to the exhibit. How do you display the popup window to show the additional device information?",
+      "answer": "Hover the cursor over the device icon.",
+      "choices": [
+        "Hover the cursor over the device icon."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Refer to the exhibit. Match each numbered Packet Tracer menu icon with a description. (Not all options are used.)",
+      "answer": "Refer to the exhibit. Match each numbered Packet Tracer menu icon with a description. (Not all options are used.)",
+      "choices": [
+        "Refer to the exhibit. Match each numbered Packet Tracer menu icon with a description. (Not all options are used.)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Refer to the exhibit. The above icon is in the lower right hand corner of the Packet Tracer screen. What might the person using Packet Tracer be doing?",
+      "answer": "testing connectivity by using simple or complex PDUs",
+      "choices": [
+        "testing connectivity by using simple or complex PDUs"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Refer to the exhibit. What description matches the function of the Packet Tracer devices shown?",
+      "answer": "IoT devices",
+      "choices": [
+        "IoT devices"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Refer to the exhibit. What does the shaded area represent?",
+      "answer": "It defines the wireless signal coverage.",
+      "choices": [
+        "It defines the wireless signal coverage."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Router can be considered as routers.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Routers and USBs are considered as network hardware devices.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Server provides data for a client.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Standards provide flexibility for manufacturers to create devices that comply with unique requirements",
+      "answer": "Products from different manufacturers can interoperate successfully",
+      "choices": [
+        "Products from different manufacturers can interoperate successfully"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Subnet Mask used to define the Network portion and the Host portion",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Subnetting is the process of borrowing bits from the HOST bits, in order to divide the larger network into small subnets.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "TCP is used in HTTP web browsing and email transfer.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "TCP stands for Transmission Center Protocol.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "TCP/IP stands for?",
+      "answer": "Transmission Control Protocol/Internet Protocol",
+      "choices": [
+        "Transfer Control Protocol/Integrated Protocol",
+        "Transfer Control Protocol/Internet Protocol",
+        "Transmission Control Protocol/Internet Protocol",
+        "Transmission Control Protocol/Integrated Protocol"
+      ],
+      "wrongAnswers": [
+        "Transfer Control Protocol/Integrated Protocol",
+        "Transfer Control Protocol/Internet Protocol",
+        "Transmission Control Protocol/Integrated Protocol"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The 8-bit binary value for 41 is",
+      "answer": "00101001",
+      "choices": [
+        "00101001"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The address by which we refer to the network is called broadcast address",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The addresses assigned to the end devices in the network is called the host address",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The Application layer is the topmost layer of the OSI Model.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The default username and password for the Home Gateway is",
+      "answer": "admin",
+      "choices": [
+        "admin"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "The Ethernet ___ sublayer is responsible for communicating directly with the physical layer.",
+      "answer": "MAC",
+      "choices": [
+        "MAC"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The farther you are from the central office when utilizing a DSL connection, the ___ connection speed",
+      "answer": "slower",
+      "choices": [
+        "slower"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The internet is an example of LAN.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The last host address on the 10.15.25.0/24 network is",
+      "answer": "10.15.25.254",
+      "choices": [
+        "10.15.25.254"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The message received by the host usually contains multiple protocols, plus the actual data, which the Application Header (HTTP) may or may not exist.",
+      "answer": "Multiple Protocols",
+      "choices": [
+        "TCP",
+        "HTTP",
+        "Multiple Protocols",
+        "IP"
+      ],
+      "wrongAnswers": [
+        "TCP",
+        "HTTP",
+        "IP"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The Network Layer is responsible for packet switching including routing.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The Network Layer provides services to exchange the individual pieces of data over the network between identified end devices.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The OSI Model has 7 layers",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The presentation layer can handle Character and String Conversion.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The presentation layer can handle Data Compression and Graphics Handling.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The relationship between clients and servers is known as the _____.",
+      "answer": "Client-Server Model",
+      "choices": [
+        "Network Protocols",
+        "Client-Server Model",
+        "Network Topologies",
+        "Servers"
+      ],
+      "wrongAnswers": [
+        "Network Protocols",
+        "Network Topologies",
+        "Servers"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The router is a networking device that forwards data packets between computer networks.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The shortest compressed format of the IPv6 address 2001: 0DB8:0000:1470:0000:0000:0000:0200 is",
+      "answer": "2001:DB8:0:1470::200",
+      "choices": [
+        "2001:DB8:0:1470::200"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The subnet mask has 32 bits of Contiguous set of 1's followed by a contiguous set of 0's",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The TCIP/IP Model is mapped to the OSI Model.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The TCP/IP application layer effectively consists of which three OSI layers?",
+      "answer": "Application, presentation, session",
+      "choices": [
+        "Application, presentation, session"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The TCP/IP is also known as the DOD Model.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The TCP/IP Model has 7 layers.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The transport layer is responsible for receiving the information from the application process on the devices.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The Transport Layer provides a protocol for host-to-host connection.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "The Transport Layeris a method of dividing the architectural protocols in the Internet Protocol Suite and Open System Interconnection",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "These are the computing device that interconnects which has an IP address that is unique for every computing device such as laptops, personal computers, printers, workstations, smart phones, IP Cameras, etc.",
+      "answer": "End-devices",
+      "choices": [
+        "Network Interface cards",
+        "Network Routers",
+        "End-devices",
+        "Intermediary Devices"
+      ],
+      "wrongAnswers": [
+        "Network Interface cards",
+        "Network Routers",
+        "Intermediary Devices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "These describe processes such as the format or structure of the message, the process by which networking devices share information about pathways with other networks.",
+      "answer": "Network Protocols",
+      "choices": [
+        "HTTP",
+        "Network Protocols",
+        "IP",
+        "Protocol"
+      ],
+      "wrongAnswers": [
+        "HTTP",
+        "IP",
+        "Protocol"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This interconnects a number of LANs using a high-capacity backbone technology, such as fiber-optical links, and provides up-link services to WANs and the Internet.",
+      "answer": "MAN",
+      "choices": [
+        "MAN",
+        "LAN",
+        "WAN",
+        "Topologies"
+      ],
+      "wrongAnswers": [
+        "LAN",
+        "WAN",
+        "Topologies"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is a device connecting multiple computers together and makes them perform the functions as a single unit.",
+      "answer": "Hub",
+      "choices": [
+        "Switches",
+        "Router",
+        "NIC",
+        "Hub"
+      ],
+      "wrongAnswers": [
+        "Switches",
+        "Router",
+        "NIC"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is a model that breaks down network function. This is the most popular type of internetwork reference model. Consist of seven layers.",
+      "answer": "OSI Model",
+      "choices": [
+        "Reference Model",
+        "OSI Model",
+        "TCP/IP Model",
+        "Protocol Model"
+      ],
+      "wrongAnswers": [
+        "Reference Model",
+        "TCP/IP Model",
+        "Protocol Model"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is a network topology in which every computer and network device is connected to single cable.",
+      "answer": "Bus",
+      "choices": [
+        "Bus",
+        "Ring",
+        "Star",
+        "Mesh"
+      ],
+      "wrongAnswers": [
+        "Ring",
+        "Star",
+        "Mesh"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is a topology that forms a ring as each computer is connected to another computer, with the last one connected to the first.",
+      "answer": "Ring",
+      "choices": [
+        "Bus",
+        "Mesh",
+        "Star",
+        "Ring"
+      ],
+      "wrongAnswers": [
+        "Bus",
+        "Mesh",
+        "Star"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is a type of topology all the computers are connected to a single hub through a cable.",
+      "answer": "Star",
+      "choices": [
+        "Mesh",
+        "Ring",
+        "Bus",
+        "Star"
+      ],
+      "wrongAnswers": [
+        "Mesh",
+        "Ring",
+        "Bus"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is an individual network that usually spans a single geographical area, providing services and applications to people within a common organizational structure, such as a single business, campus or region.",
+      "answer": "LAN",
+      "choices": [
+        "Topologies",
+        "MAN",
+        "WAN",
+        "LAN"
+      ],
+      "wrongAnswers": [
+        "Topologies",
+        "MAN",
+        "WAN"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is Layer 1 of the TCP/IP model.",
+      "answer": "Network Access Layer",
+      "choices": [
+        "Transport Layer",
+        "Network Access Layer",
+        "Application Layer",
+        "Internet Layer"
+      ],
+      "wrongAnswers": [
+        "Transport Layer",
+        "Application Layer",
+        "Internet Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is Layer 3 of the TCP/IP Model",
+      "answer": "Transport Layer",
+      "choices": [
+        "Internet Layer",
+        "Application Layer",
+        "Network Access Layer",
+        "Transport Layer"
+      ],
+      "wrongAnswers": [
+        "Internet Layer",
+        "Application Layer",
+        "Network Access Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is Layer 6 of the OSI Model.",
+      "answer": "Presentation Layer",
+      "choices": [
+        "Physical Layer",
+        "Application Layer",
+        "Session Layer",
+        "Presentation Layer"
+      ],
+      "wrongAnswers": [
+        "Physical Layer",
+        "Application Layer",
+        "Session Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is the layer 7 of the OSI Model.",
+      "answer": "Application Layer",
+      "choices": [
+        "Physical Layer",
+        "Session Layer",
+        "Application Layer",
+        "Presentation Layer"
+      ],
+      "wrongAnswers": [
+        "Physical Layer",
+        "Session Layer",
+        "Presentation Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is the topmost layer of the OSI Model.",
+      "answer": "Application Layer",
+      "choices": [
+        "Application Layer",
+        "Session Layer",
+        "Physical Layer",
+        "Presentation Layer"
+      ],
+      "wrongAnswers": [
+        "Session Layer",
+        "Physical Layer",
+        "Presentation Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This is the uppermost sublayer which manages the data flow control, acknowledgement and error notification.",
+      "answer": "Logical Link Control Layer",
+      "choices": [
+        "Physical Layer",
+        "MAC",
+        "Logical Link Control Layer",
+        "Data Link Layer"
+      ],
+      "wrongAnswers": [
+        "Physical Layer",
+        "MAC",
+        "Data Link Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This layer in the OSI model describes the mechanical, electrical, functional, and procedural means to activate, maintain, and deactivate physical connections for bit transmission and to and from a network device.",
+      "answer": "Physical Layer",
+      "choices": [
+        "Session Layer",
+        "Application Layer",
+        "Presentation Layer",
+        "Physical Layer"
+      ],
+      "wrongAnswers": [
+        "Session Layer",
+        "Application Layer",
+        "Presentation Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This layer in the OSI model provides proper common data format that is sent across Application Layer services.",
+      "answer": "Presentation Layer",
+      "choices": [
+        "Presentation Layer",
+        "Session Layer",
+        "Application Layer",
+        "Physical Layer"
+      ],
+      "wrongAnswers": [
+        "Session Layer",
+        "Application Layer",
+        "Physical Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This layer is concerned with the encoding, decoding and logical organization of data bits.",
+      "answer": "Data Link Layer",
+      "choices": [
+        "MAC",
+        "Data Link Layer",
+        "Logical Link Control Layer",
+        "Physical Layer"
+      ],
+      "wrongAnswers": [
+        "MAC",
+        "Logical Link Control Layer",
+        "Physical Layer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This model is also known as the DOD (Department of Defense) Model. This is the protocol that is used in the internet.",
+      "answer": "TCP/IP Model",
+      "choices": [
+        "Protocol Model",
+        "TCP/IP Model",
+        "OSI Model",
+        "Reference Model"
+      ],
+      "wrongAnswers": [
+        "Protocol Model",
+        "OSI Model",
+        "Reference Model"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This model provides a common reference for maintaining consistency within all types of network protocols and services.",
+      "answer": "Reference Model",
+      "choices": [
+        "TCP/IP Model",
+        "Protocol Model",
+        "OSI Model",
+        "Reference Model"
+      ],
+      "wrongAnswers": [
+        "TCP/IP Model",
+        "Protocol Model",
+        "OSI Model"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This network type is much smaller than WAN and can span between cities.",
+      "answer": "MAN",
+      "choices": [
+        "WAN",
+        "LAN",
+        "MAN",
+        "Topologies"
+      ],
+      "wrongAnswers": [
+        "WAN",
+        "LAN",
+        "Topologies"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "This provides a model that is closely equivalent to the structure of a certain protocol.",
+      "answer": "Protocol Model",
+      "choices": [
+        "Protocol Model",
+        "Reference Model",
+        "TCP/IP Model",
+        "OSI Model"
+      ],
+      "wrongAnswers": [
+        "Reference Model",
+        "TCP/IP Model",
+        "OSI Model"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "To save time, IOS commands may be partially entered and then completed by typing which key or key combination?",
+      "answer": "Tab",
+      "choices": [
+        "Tab"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Transport Layer is identified as the 5th layer in OSI.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "WAN stands for Wide Area Network.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are the differences between the registration server and the home gateway? (Choose three.)",
+      "answer": "· There is no remote login for the home gateway · You need to create a username and password on the registration server · You can login remotely via a web browser if you use the registration server",
+      "choices": [
+        "· There is no remote login for the home gateway · You need to create a username and password on the registration server · You can login remotely via a web browser if you use the registration server"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "What are the parts of an IPv4 address? (Choose two.)",
+      "answer": "· Network · Host",
+      "choices": [
+        "· Network · Host"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are the primary functions associated with data encapsulation at the Ethernet MAC sublayer? (Choose three.)",
+      "answer": "· Error detection · Frame delimiting · Addressing",
+      "choices": [
+        "· Error detection · Frame delimiting · Addressing"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are the primary purposes of the transport layer? (Choose three.)",
+      "answer": "· Identifying the proper application for each communication stream · Segmenting data for and reassembling segmented data into streams of application data at the destination · Tracking the individual communication between applications on the source and destination hosts",
+      "choices": [
+        "· Identifying the proper application for each communication stream · Segmenting data for and reassembling segmented data into streams of application data at the destination · Tracking the individual communication between applications on the source and destination hosts"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are the primary requirements of information security? (Choose three.)",
+      "answer": "Confidentiality Integrity Availability",
+      "choices": [
+        "Confidentiality Integrity Availability"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are two benefits of collaboration and video-on-demand applications? (Choose two.)",
+      "answer": "· providing better social media opportunities · providing a richer e-learning environment",
+      "choices": [
+        "· providing better social media opportunities · providing a richer e-learning environment"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are two functions of end devices on a network? (Choose two.)",
+      "answer": "· They are the interface between humans and the communication network. · They originate the data that flows through the network.",
+      "choices": [
+        "· They are the interface between humans and the communication network. · They originate the data that flows through the network."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What are two functions that are provided by the network layer? (Choose two.)",
+      "answer": "· directing data packets to destination hosts on other networks · providing end devices with a unique network identifier",
+      "choices": [
+        "· directing data packets to destination hosts on other networks · providing end devices with a unique network identifier"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What command will display a list of keywords available for viewing the status of an IOS switch?",
+      "answer": "Switch# show?",
+      "choices": [
+        "Switch# show?"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What command will prevent all unencrypted passwords from displaying in plain text in a configuration file?",
+      "answer": "(config) # service password-encryption",
+      "choices": [
+        "(config) # service password-encryption"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What does UDP do when receiving messages that are more than one datagram in length?",
+      "answer": "UDP reassembles that data in the order it was received and passes it to the application.",
+      "choices": [
+        "UDP reassembles that data in the order it was received and passes it to the application."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What happens if part of an FTP message is not delivered to the destination?",
+      "answer": "The part of the FTP message that was lost is re-sent",
+      "choices": [
+        "The part of the FTP message that was lost is re-sent"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What happens to frames that are too long or too short for the channel used?",
+      "answer": "They are dropped.",
+      "choices": [
+        "They are dropped."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What happens when a data collision occurs on an Ethernet bus?",
+      "answer": "All devices stop transmitting and try again later.",
+      "choices": [
+        "All devices stop transmitting and try again later."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What happens when two devices on the same subnet are communicating?",
+      "answer": "The host portion of the IP addresses will be different",
+      "choices": [
+        "The host portion of the IP addresses will be different"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a characteristic of a contention-based access method?",
+      "answer": "It is as nondeterministic method",
+      "choices": [
+        "It is as nondeterministic method"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a characteristic of a WAN hub-and-spoke topology?",
+      "answer": "The branch sites are connected to a central site through point-point links",
+      "choices": [
+        "The branch sites are connected to a central site through point-point links"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a characteristic of UDP? What range of ports can either be used by TCP or UDP to identify the requested service on the destination device or as a client source port?",
+      "answer": "1024 to 49151",
+      "choices": [
+        "1024 to 49151"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a converged network?",
+      "answer": "A network where voice, video, and data move over the same infrastructure",
+      "choices": [
+        "A network where voice, video, and data move over the same infrastructure"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a fault-tolerant network?",
+      "answer": "A network that can reroute traffic in case of device failure",
+      "choices": [
+        "A network that can reroute traffic in case of device failure"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a group of web pages that groups of individuals can edit and view together called?",
+      "answer": "Wiki",
+      "choices": [
+        "Wiki"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a network infrastructure that provides access to other networks over a wide geographic area?",
+      "answer": "WAN",
+      "choices": [
+        "LAN",
+        "WAN"
+      ],
+      "wrongAnswers": [
+        "LAN"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is a wiki?",
+      "answer": "a web page that groups of people can edit and review",
+      "choices": [
+        "a web page that groups of people can edit and review"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is an advantage of UDP over TCP?",
+      "answer": "UDP communication requires less overhead",
+      "choices": [
+        "UDP communication requires less overhead"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is an advantage of using standards to develop and implement protocols?",
+      "answer": "Products from different manufacturers can interoperate successfully",
+      "choices": [
+        "Products from different manufacturers can interoperate successfully"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is an advantage that UDP has over TCP?",
+      "answer": "Low overhead",
+      "choices": [
+        "Low overhead"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is and advantage of using standards to develop and implement protocols?",
+      "answer": "Products from different manufacturers can interoperate successfully",
+      "choices": [
+        "Products from different manufacturers can interoperate successfully"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is assigned by the transport layer to identify an application or service?",
+      "answer": "Port",
+      "choices": [
+        "Port"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is encrypted with the enable secret command?",
+      "answer": "the privileged executive mode password",
+      "choices": [
+        "the privileged executive mode password"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is initially entered at the CLI of the Cisco IOS when typing a command sequence?",
+      "answer": "Command",
+      "choices": [
+        "Command"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the Cisco IOS?",
+      "answer": "The operating system for the Cisco network device",
+      "choices": [
+        "The operating system for the Cisco network device"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the command netstat –r used for?",
+      "answer": "to display the host routing table",
+      "choices": [
+        "to display the host routing table"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the function of the kernel of an operating software?",
+      "answer": "The kernel provisions hardware resources to meet software requirements.",
+      "choices": [
+        "The kernel provisions hardware resources to meet software requirements."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the minimum and maximum Ethernet frame size as defined by IEEE 802.3?",
+      "answer": "64 bytes – 1518 bytes",
+      "choices": [
+        "64 bytes – 1518 bytes"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the name given to a one-to-many message delivery option?",
+      "answer": "Multicast",
+      "choices": [
+        "Multicast"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the name given to the Ethernet MAC sublayer PDU?",
+      "answer": "Frame",
+      "choices": [
+        "Frame"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the primary defense against unauthorized remote access to network devices?",
+      "answer": "Configuring a VTY password",
+      "choices": [
+        "Configuring a VTY password"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the purpose of protocols in data communications?",
+      "answer": "providing the rules required for a specific type of communication to occur",
+      "choices": [
+        "providing the rules required for a specific type of communication to occur"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the purpose of the physical link control field in a data link layer header?",
+      "answer": "to establish the media link",
+      "choices": [
+        "to establish the media link"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the purpose of using a source port number in a TCP communication?",
+      "answer": "to keep track of multiple conversations between devices",
+      "choices": [
+        "to keep track of multiple conversations between devices"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is the transport layer PDU?",
+      "answer": "Segment",
+      "choices": [
+        "Segment"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What is true about the Ethernet MAC address? (Choose three.)",
+      "answer": "· The first 6 hexadecimal digits of a MAC address represent the OUI. · The vendor is responsible for assigning the last 24 bits of the MAC address. · The MAC address is also known as a burned-in address.",
+      "choices": [
+        "· The first 6 hexadecimal digits of a MAC address represent the OUI. · The vendor is responsible for assigning the last 24 bits of the MAC address. · The MAC address is also known as a burned-in address."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What method can be used by two computers to ensure that packets are not dropped because too much data is being sent too quickly?",
+      "answer": "flow control",
+      "choices": [
+        "flow control"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What must be done to activate the Registration Server?",
+      "answer": "Under the Services tab you need to turn on the IoT Registration Server.",
+      "choices": [
+        "Under the Services tab you need to turn on the IoT Registration Server."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "What name is given to a group of interrelated protocols necessary to perform a communication function?",
+      "answer": "Protocol suite",
+      "choices": [
+        "Protocol suite"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What organization is responsible for the overall management and development of Internet standards?",
+      "answer": "IAB",
+      "choices": [
+        "IAB"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What process is used to place one message inside another message for transfer from the source to the destination?",
+      "answer": "encapsulation",
+      "choices": [
+        "encapsulation"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What three functions are defined by network protocols to allow communication between known source and destination IP addresses? (Choose three.)",
+      "answer": "· message size · data encoding · delivery options",
+      "choices": [
+        "· message size · data encoding · delivery options"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What three programming languages are available within Packet Tracer to program a thing? (Choose three.)",
+      "answer": "· JavaScript · Python · Visual Blockly",
+      "choices": [
+        "· JavaScript · Python · Visual Blockly"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "What three protocols do email users and servers use to process email? (Choose three.)",
+      "answer": "· SMTP · POP3 · IMAP4",
+      "choices": [
+        "· SMTP · POP3 · IMAP4"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What two criteria are used to help select a network medium from various network media? (Choose two.)",
+      "answer": "· the distance the selected medium can successfully carry a signal · the environment where the selected medium is to be installed",
+      "choices": [
+        "· the distance the selected medium can successfully carry a signal · the environment where the selected medium is to be installed"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What two methods can be used to access and modify an existing program that is running on an IoT device in Cisco Packet Tracer? (Choose two.)",
+      "answer": "· Click on the device then select the Programming tab · Go to the registration server and login. Then select the Editor tab",
+      "choices": [
+        "· Click on the device then select the Programming tab · Go to the registration server and login. Then select the Editor tab"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "What type of address is 01-00-5E-0A-00-02?",
+      "answer": "an address that reaches a specific group of hosts",
+      "choices": [
+        "an address that reaches a specific group of hosts"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What type of communication will send a message to all devices on a local area network?",
+      "answer": "broadcast",
+      "choices": [
+        "broadcast"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What type of connection to a Cisco IOS switch is used to make the initial configuration?",
+      "answer": "Console port",
+      "choices": [
+        "Console port"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What type of delivery uses data link layer addresses?",
+      "answer": "local delivery",
+      "choices": [
+        "local delivery"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What type of information would be found on a logical topology diagram?",
+      "answer": "IP addressing scheme",
+      "choices": [
+        "IP addressing scheme"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What type of protocol describes communication over a data link and the physical transmission of data on the network media?",
+      "answer": "Network access protocol",
+      "choices": [
+        "Network access protocol"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "What will a network administrator use to modify a configuration on a Cisco router?",
+      "answer": "IOS",
+      "choices": [
+        "IOS"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "When a client connects to an HTTP server by the use of a randomly generated source port number, what destination port number will the HTTP server use when building a response?",
+      "answer": "the original source port number that was randomly generated by the client",
+      "choices": [
+        "the original source port number that was randomly generated by the client"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "When is a wired connection preffered to a wireless connection by an end-user device?",
+      "answer": "when the end-user device will run an application that requires a dedicated connection to the network",
+      "choices": [
+        "when the end-user device will run an application that requires a dedicated connection to the network"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "When the command “Switch(config)# hostname EaSt2+56” is entered in a Cisco IOS device using the CLI, what will be returned in the CLI?",
+      "answer": "EaSt-2+56(config)#",
+      "choices": [
+        "EaSt-2+56(config)#"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "When transporting data from real-time applications, such as streaming audio and video, which field in the IPv6 header can be used to inform the routers and switches to maintain the same path for the packets in the same conversation?",
+      "answer": "Flow Label",
+      "choices": [
+        "Flow Label"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Where in Packet Tracer can you create a new building or wiring closet?",
+      "answer": "physical workspace",
+      "choices": [
+        "physical workspace"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Where is the configuration used during startup on Cisco IOS devices located?",
+      "answer": "Startup config",
+      "choices": [
+        "Startup config"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which action is performed by a client when establishing communication with a server via the use of UDP at the transport layer?",
+      "answer": "The client sends a synchronization segment to begin the session",
+      "choices": [
+        "The client sends a synchronization segment to begin the session"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which address is a multicast MAC address?",
+      "answer": "01-00-5E-00-00-C8",
+      "choices": [
+        "01-00-5E-00-00-C8"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which address is used as a destination address on a broadcast Ethernet frame?",
+      "answer": "FF-FF-FF-FF-FF-FF",
+      "choices": [
+        "FF-FF-FF-FF-FF-FF"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which among the following discuss about Layer 2 addresses?",
+      "answer": "All of the above",
+      "choices": [
+        "All of the above",
+        "It is unique on the local network and represents the address of the end device on the physical media",
+        "It is concerned with the transmission of messages on a single local network",
+        "Includes the host physical address"
+      ],
+      "wrongAnswers": [
+        "It is unique on the local network and represents the address of the end device on the physical media",
+        "It is concerned with the transmission of messages on a single local network",
+        "Includes the host physical address"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which among the following sentences is CORRECT about Physical Layer?",
+      "answer": "Physical Layer is assigned with the most of the network's physical connections",
+      "choices": [
+        "Physical Layer protocols encodes and decodes the data bits",
+        "The Physical Layer transmit the messages on a single local network",
+        "Physical Layer is assigned with the most of the network's physical connections",
+        "Physical Layer's sub layer is the MAC"
+      ],
+      "wrongAnswers": [
+        "Physical Layer protocols encodes and decodes the data bits",
+        "The Physical Layer transmit the messages on a single local network",
+        "Physical Layer's sub layer is the MAC"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which application layer protocol allows users on one network to reliably transfer files to and from a host on another network?",
+      "answer": "FTP",
+      "choices": [
+        "FTP"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which application use UDP as the transport layer protocol?",
+      "answer": "SMTP",
+      "choices": [
+        "SMTP"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which area of the network would a college IT staff most likely have to redesign as a direct result of many students bringing their own tablets and smartphones to school to access school",
+      "answer": "wireless LAN",
+      "choices": [
+        "wireless LAN"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which command or key combination allows a user to return to the previous level in the command hierarchy?",
+      "answer": "exit",
+      "choices": [
+        "exit"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which destination address is used in an ARP request frame?",
+      "answer": "FFFF.FFFF.FFFF",
+      "choices": [
+        "FFFF.FFFF.FFFF"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which device acts as gateway to allow hosts to send traffic to remote IP networks?",
+      "answer": "local router",
+      "choices": [
+        "local router"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which device performs the function of determining the path that messages should take through internet works?",
+      "answer": "a router",
+      "choices": [
+        "a router"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which devices would be considered end devices on a network? (Choose four.)",
+      "answer": "· IP phone · Tablet computer · Server · Printer",
+      "choices": [
+        "· IP phone · Tablet computer · Server · Printer"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which entities are involve in a temporary communication that is established by the transport layer?",
+      "answer": "applications",
+      "choices": [
+        "applications"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which entities are involved in a temporary communication that is established by the transport",
+      "answer": "applications",
+      "choices": [
+        "applications"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which feature on a Cisco router permits the forwarding of traffic for which there is no specific route?",
+      "answer": "gateway of last resort",
+      "choices": [
+        "gateway of last resort"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which field in an Ethernet frame is used for error detection?",
+      "answer": "Frame Check Sequence",
+      "choices": [
+        "Frame Check Sequence"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which interface command must be entered in a Layer 3 switch before IPv4 address can be assigned to the interface?",
+      "answer": "no switchport",
+      "choices": [
+        "no switchport"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which is a function of the Logical Link Control (LLC) sublayer?",
+      "answer": "to identify which network layer protocol is being used",
+      "choices": [
+        "to identify which network layer protocol is being used"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which logical address is used for delivery of data to a remote network?",
+      "answer": "destination IP address",
+      "choices": [
+        "destination IP address"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which message delivery option is used when all devices need to receive the same message simultaneously?",
+      "answer": "broadcast",
+      "choices": [
+        "broadcast"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which message timing factor impacts how much information can be sent and the speed at which it can be delivered",
+      "answer": "Flow control",
+      "choices": [
+        "Flow control"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which number or set of numbers represents a socket?",
+      "answer": "192.168.1.1:80",
+      "choices": [
+        "192.168.1.1:80"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following are business-class Internet connection technologies normally supplied by a service provider? (Choose two.)",
+      "answer": "Leased lines Metro Ethernet",
+      "choices": [
+        "Leased lines Metro Ethernet"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following are disadvantages of peer-to-peer networking? (Choose two.)",
+      "answer": "Scalability No centralized administration",
+      "choices": [
+        "Scalability No centralized administration"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following are examples of proprietary protocols? (Choose two.)",
+      "answer": "Novell NetWare AppleTalk",
+      "choices": [
+        "Novell NetWare AppleTalk"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following elements do both human and computer communication systems have in common? (Choose three.)",
+      "answer": "· Channel · Source · Receiver",
+      "choices": [
+        "· Channel · Source · Receiver"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following is a protocol used in physical layer?",
+      "answer": "All of the above",
+      "choices": [
+        "Infrared Data Association",
+        "Ethernet",
+        "All of the above",
+        "USB"
+      ],
+      "wrongAnswers": [
+        "Infrared Data Association",
+        "Ethernet",
+        "USB"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following is not a service of Physical Later?",
+      "answer": "It is concerned with the transmission of messages on a single local network",
+      "choices": [
+        "It converts a signal from one form to another so that it can be physically transmitted over a communication channel",
+        "It is concerned with the transmission of messages on a single local network",
+        "Line coding that shows data how transmission is done by hardware devices that are converted for digital transmissions"
+      ],
+      "wrongAnswers": [
+        "It converts a signal from one form to another so that it can be physically transmitted over a communication channel",
+        "Line coding that shows data how transmission is done by hardware devices that are converted for digital transmissions"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following is NOT an application that uses a Network?",
+      "answer": "Stand-alone application",
+      "choices": [
+        "Games",
+        "Databases",
+        "Stand-alone application",
+        "FTP"
+      ],
+      "wrongAnswers": [
+        "Games",
+        "Databases",
+        "FTP"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following OSI model layers have the same functionality as the network access layer in the TCP/IP model? (Choose two.)",
+      "answer": "Data link Physical",
+      "choices": [
+        "Data link Physical"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following statement is CORRECT?",
+      "answer": "The physical layer converts a signal from one form to another so that it can be physically transmitted over a communication channel and the data layer is concerned with the transmission of messages on a single local network",
+      "choices": [
+        "Both Physical and Data layer determines the frame synchronizations",
+        "Both Physical and Data layer uses protocol to describe the mechanical, electrical, functional and procedural means to activate, maintain and deactivate physical connections for a bit",
+        "The physical layer is concerned with bit by bit delivery and Data layer is concerned with signal equalization",
+        "The physical layer converts a signal from one form to another so that it can be physically transmitted over a communication channel and the data layer is concerned with the transmission of messages on a single local network"
+      ],
+      "wrongAnswers": [
+        "Both Physical and Data layer determines the frame synchronizations",
+        "Both Physical and Data layer uses protocol to describe the mechanical, electrical, functional and procedural means to activate, maintain and deactivate physical connections for a bit",
+        "The physical layer is concerned with bit by bit delivery and Data layer is concerned with signal equalization"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following statement is INCORRECT?",
+      "answer": "The TCP/IP and OSI Model have the same number of layers",
+      "choices": [
+        "The TCIP/IP Model is mapped to the OSI Model",
+        "OSI lost out to TCP/IP as the protocol suite of the Internet",
+        "The TCP/IP and OSI Model have the same number of layers",
+        "TCP/IP is the protocol used today but OSI Model is often used to describe network communication"
+      ],
+      "wrongAnswers": [
+        "The TCIP/IP Model is mapped to the OSI Model",
+        "OSI lost out to TCP/IP as the protocol suite of the Internet",
+        "TCP/IP is the protocol used today but OSI Model is often used to describe network communication"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which of the following TCP/IP protocols exist at the transport layer of the TCP/IP reference model? (Choose two.)",
+      "answer": "· UDP · TCP",
+      "choices": [
+        "· UDP · TCP"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which organization develops the 802 family of standard for wired and wireless LANs and MANs?",
+      "answer": "IEEE",
+      "choices": [
+        "IEEE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which organization is responsible for developing communications standards for Voice over IP (VoIP) devices?",
+      "answer": "The Telecommunications Industry Association (TIA)",
+      "choices": [
+        "The Telecommunications Industry Association (TIA)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which organization is responsible for the standard that defines Media Access Control for wired Ethernet?",
+      "answer": "IEEE",
+      "choices": [
+        "IEEE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which OSI reference model layer is responsible for common representation of the data transferred between application layer services?",
+      "answer": "Presentation",
+      "choices": [
+        "Presentation"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which PDU is processed when a host computer is de-encapsulating a message at the transport layer of the TCP/IP model?",
+      "answer": "segment",
+      "choices": [
+        "segment"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which procedure is used to access a Cisco 2960 switch when performing an initial configuration in a secure environment?",
+      "answer": "Use the console port to locally access the switch from a serial or USB interface of the PC.",
+      "choices": [
+        "Use the console port to locally access the switch from a serial or USB interface of the PC."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which standard specifies the Ethernet MAC sublayer functionality in a computer NIC?",
+      "answer": "IEEE 802.3",
+      "choices": [
+        "IEEE 802.3"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which statement accurately describes public IP addresses?",
+      "answer": "Public IP addresses must be unique across the entire Internet",
+      "choices": [
+        "Public IP addresses must be unique across the entire Internet"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which statement describes a characteristic of the frame header fields of the data link layer?",
+      "answer": "They vary depending on protocols",
+      "choices": [
+        "They vary depending on protocols"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which statement describes a feature of an IOS host name configuration?",
+      "answer": "It does not allow spaces",
+      "choices": [
+        "It does not allow spaces"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which statement describes a network that supports QoS?",
+      "answer": "The network provides predictable levels of service to different types of traffic",
+      "choices": [
+        "The network provides predictable levels of service to different types of traffic"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which statement is correct about network protocols?",
+      "answer": "They define how messages are exchanged between the sources and the destination",
+      "choices": [
+        "They define how messages are exchanged between the sources and the destination"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which statement is true about an interface that is configured with the IPv6 address command?",
+      "answer": "A link-local IPv6 address is automatically",
+      "choices": [
+        "A link-local IPv6 address is automatically"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which TCP header field specifies the number of bytes that can be accepted before an acknowledgement is required?",
+      "answer": "Window size",
+      "choices": [
+        "Window size"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which TCP/IP model layer is responsible for providing the best path through the network?",
+      "answer": "Internet",
+      "choices": [
+        "Internet"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which technology would be best to provide a home user with a highspeed, always-on Internet connection?",
+      "answer": "DSL",
+      "choices": [
+        "DSL"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which term defines the processing capabilities of a switch by rating how much data can be processed per second?",
+      "answer": "forwarding rate",
+      "choices": [
+        "forwarding rate"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which three fields are used in a UDP segment header? (Choose three.)",
+      "answer": "· Source Port · Checksum · Length",
+      "choices": [
+        "· Source Port · Checksum · Length"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two components are added to the PDU at the network access layer? (Choose two.)",
+      "answer": "· frame header · Trailer",
+      "choices": [
+        "· frame header · Trailer"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two connection options provide an always-on, high-bandwidth Internet connection to computers in a home office? (Choose two.",
+      "answer": "· Cable · DSL",
+      "choices": [
+        "· Cable · DSL"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two devices are used to connect IoT devices to a home network?",
+      "answer": "registration server home gateway",
+      "choices": [
+        "registration server home gateway"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Which two engineering organizations define open standards and protocols that apply to the data link layer?",
+      "answer": "International Telecommunication Union (ITU)",
+      "choices": [
+        "International Telecommunication Union (ITU)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two factors influence the method that is used for media access control? (Choose two.)",
+      "answer": "· how connection between nodes appears to the data link layer · how nodes share the media",
+      "choices": [
+        "· how connection between nodes appears to the data link layer · how nodes share the media"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two files are loaded into RAM by the router when it boots? (Choose two.)",
+      "answer": "· startup configuration · IOS image",
+      "choices": [
+        "· startup configuration · IOS image"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two functions or operations are performed by the MAC sublayer? (Choose two.)",
+      "answer": "· it adds a header and trailer to form an OSI Layer 2 PDU · It is responsible for Media Access Control",
+      "choices": [
+        "· it adds a header and trailer to form an OSI Layer 2 PDU · It is responsible for Media Access Control"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two Internet connection options do not require that physical cables be run to the building? (Choose two.)",
+      "answer": "· Cellular · satellite",
+      "choices": [
+        "· Cellular · satellite"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two message timing mechanisms are used in data communication? (Choose two.)",
+      "answer": "· response timeout · flow control",
+      "choices": [
+        "· response timeout · flow control"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two statement describe broadcast transmissions on a wired network? (Choose two.)",
+      "answer": "· Directed broadcasts are intended for all hosts on a local or remote network · Limited broadcasts are only intended for the hosts on a local network",
+      "choices": [
+        "· Directed broadcasts are intended for all hosts on a local or remote network · Limited broadcasts are only intended for the hosts on a local network"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two statements are true of the deterministic access method?(Choose two.)",
+      "answer": "· The throughput is predictable · Devices take turns transmitting",
+      "choices": [
+        "· The throughput is predictable · Devices take turns transmitting"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two statements are true regarding the user EXEC mode? (Choose two.)",
+      "answer": "· Only some aspects of the router configuration can be viewed · This is the default mode on an unconfigured router when first powered up.",
+      "choices": [
+        "· Only some aspects of the router configuration can be viewed · This is the default mode on an unconfigured router when first powered up."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two statements describe intermediary devices? (Choose two.)",
+      "answer": "· Intermediary devices direct the path of the data. · Intermediary devices connect individual hosts to the network.",
+      "choices": [
+        "· Intermediary devices direct the path of the data. · Intermediary devices connect individual hosts to the network."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which two steps must be followed in order to view a working graph or chart of environmental changes? (Choose two.)",
+      "answer": "· Be in View Mode · Select an environment element",
+      "choices": [
+        "· Be in View Mode · Select an environment element"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Which type of IPv6 address is not routable and used for communication on a single subnet?",
+      "answer": "link-local address",
+      "choices": [
+        "link-local address"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which type of network design combines voice, video, and data on the same communication channel?",
+      "answer": "a converged network",
+      "choices": [
+        "a converged network"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which type of traffic must receive the highest priority from QoS?",
+      "answer": "VoIP",
+      "choices": [
+        "VoIP"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Which value, that is contained in an IPv4 header field, is decremented by each router that receives a packet?",
+      "answer": "Time-to-Live",
+      "choices": [
+        "Time-to-Live"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Why would a network administrator use the CLI of the Cisco IOS?",
+      "answer": "to add a password to a Cisco network device",
+      "choices": [
+        "to add a password to a Cisco network device"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Why would a technician enter the command copy startup-config running config?",
+      "answer": "to copy an existing configuration into RAM",
+      "choices": [
+        "to copy an existing configuration into RAM"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Within a production network, what is the purpose of configuring a switch with a default gateway address?",
+      "answer": "The default gateway address is used to forward packets originating from the switch to remote networks",
+      "choices": [
+        "The default gateway address is used to forward packets originating from the switch to remote networks"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    },
+    {
+      "question": "Within the Keyframe Graph workspace, what must be done to add a keyframe event to the environment? (Choose three.)",
+      "answer": "· Select the environment element. · Double click on the environment element line. · Move the point on the line to a different value",
+      "choices": [
+        "· Select the environment element. · Double click on the environment element line. · Move the point on the line to a different value"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+    },
+    {
+      "question": "Your organization is issued the IPv6 prefix of 2001:0000:130F::/48 by your service provider. With this prefix, how many bits are available for your organization to create subnetworks?",
+      "answer": "128",
+      "choices": [
+        "128"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
+    }
+  ],
+  "sourceUrls": [
+    "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it",
+    "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
+  ]
+}

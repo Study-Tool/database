@@ -1,0 +1,976 @@
+{
+  "subjectCode": "IT6301",
+  "subjectName": "System Administration and Maintenance",
+  "updatedAt": "2026-12-17T13:25:32Z",
+  "refreshedAt": "2026-12-17T13:25:32Z",
+  "tier": "study_guide",
+  "sourceName": "AMAUOED",
+  "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it",
+  "sourceFormat": "AMAUOED course answer cards",
+  "verified": false,
+  "totalQuestions": 74,
+  "questions": [
+    {
+      "question": "A character string that enables a user to have full or limited access to a system or to a set of data.",
+      "answer": "password",
+      "choices": [
+        "password"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A classification of ICs [chips] based on their size as expressed by the number of circuits or logic gates they contain.",
+      "answer": "small scale integration",
+      "choices": [
+        "small scale integration"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A computer program that creates a single load module from two or more independently translated object modules or load modules by resolving cross references among the modules and, possibly, by relocating elements.",
+      "answer": "Linkage editor",
+      "choices": [
+        "Linkage editor"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A diagram of a software system or module, consisting of a rectangle on the left listing inputs, a rectangle in the center listing processing steps, a rectangle on the right listing outputs, and arrows connecting inputs to processing steps and processing steps to outputs.",
+      "answer": "Input process output chart",
+      "choices": [
+        "Input process output chart"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A document reporting on any event that occurs during testing that requires further investigation. See: failure analysis.",
+      "answer": "test incident report",
+      "choices": [
+        "test incident report"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A high priority interrupt that cannot be disabled by another interrupt.",
+      "answer": "Non-maskable interrupt",
+      "choices": [
+        "Non-maskable interrupt"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A language used to express computer programs. See: computer language, high-level language, low-level language.",
+      "answer": "programming language",
+      "choices": [
+        "programming language"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A language used to identify a sequence of jobs, describe their requirements to an operating system, and control their execution.",
+      "answer": "Job control language",
+      "choices": [
+        "Job control language"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A manual testing technique in which program documents [specifications (requirements, design), source code or user's manuals] are examined in a very formal and disciplined manner to discover errors, violations of standards and other problems.",
+      "answer": "inspection",
+      "choices": [
+        "inspection"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A mathematical entity whose value, namely, the value of the dependent variable, depends in a specified manner on the values of one or more independent variables, with not more than one value of the dependent variable corresponding to each permissible combination of values from the respective ranges of the independent variables.",
+      "answer": "function",
+      "choices": [
+        "function"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A measure of how closely the mean value in a series of replicate measurements approaches the true value.",
+      "answer": "Bias",
+      "choices": [
+        "Bias"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A measure of the reliability of a computer system, equal to average operating time of equipment between failures, as calculated on a statistical basis from the known failure rates of various components of the system.",
+      "answer": "Mean time between failures",
+      "choices": [
+        "Mean time between failures"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A non-moving storage device utilizing one of a number of types of electronic circuitry to store information",
+      "answer": "Main memory",
+      "choices": [
+        "Main memory"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A person who maintains web server services (such as Apache or IIS) that allow for internal or extern al access to web sites.",
+      "answer": "web administrator",
+      "choices": [
+        "web administrator"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A process or meeting during which a work product or set of work products, is presented to project personnel, managers, users, customers, or other interested parties for comment or approval.",
+      "answer": "review",
+      "choices": [
+        "review"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A programming language which requires little knowledge of the target computer, can be translated into several different machine languages, allows symbolic naming of operations and addresses, provides features designed to facilitate expression of data structures and program logic, and usually results in several machine instructions for each program statement.",
+      "answer": "High level language",
+      "choices": [
+        "High level language"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A relational database programming system incorporating the SQL programming language.",
+      "answer": "Oracle",
+      "choices": [
+        "Oracle"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A requirement that specifies an external item with which a system or system component must interact, or sets forth constraints on formats, timing, or other factors caused by such an interaction.",
+      "answer": "Interface requirement",
+      "choices": [
+        "Interface requirement"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A review conducted to evaluate preliminary test results for one or more configuration items; to verify that the test procedures for each configuration item are complete, comply with test plans and descriptions, and satisfy test requirements; and to verify that a project is prepared to proceed to formal testing of the configuration items",
+      "answer": "test readiness review",
+      "choices": [
+        "test readiness review"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A sequence of instructions that may be performed in the execution of a computer program.",
+      "answer": "Path",
+      "choices": [
+        "Path"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A sequence of program statements that can never be executed. Infeasible",
+      "answer": "path",
+      "choices": [
+        "path"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A software V&V task to determine the extent of V&V analysis and testing that must be repeated when changes are made to any previously examined software products.",
+      "answer": "regression analysis and testing",
+      "choices": [
+        "regression analysis and testing"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A source code instruction that is replaced by a predefined sequence of source instructions, usually in the same language as the rest of the program and usually during assembly or compilation.",
+      "answer": "Macroinstruction",
+      "choices": [
+        "Macroinstruction"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A standard interface for hard disks which provides for building most of the controller circuitry into the disk drive to save space.",
+      "answer": "Integrated drive electronics",
+      "choices": [
+        "Integrated drive electronics"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A technology for writing programs that are made up of self-sufficient modules that contain all of the information needed to manipulate a given data structure.",
+      "answer": "Object oriented programming",
+      "choices": [
+        "Object oriented programming"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A test case identification technique which produces enough test cases such that each decision has a true and a false outcome at least once.",
+      "answer": "Branch analysis",
+      "choices": [
+        "Branch analysis"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A variable that is set to a prescribed state, often \"true\" or \"false\", based on the results of a process or the occurrence of a specified condition.",
+      "answer": "Flag",
+      "choices": [
+        "Flag"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "A_____ administrator is a specialist in computer an d network security, including the administration of security devices such as firewalls, as well as consulting on general security measures.",
+      "answer": "security",
+      "choices": [
+        "security"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Activities such as adjusting, cleaning, modifying, overhauling equipment to assure performance in accordance with requirements.",
+      "answer": "Maintenance",
+      "choices": [
+        "Maintenance"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An acronym for Beginners All-purpose Symbolic Instruction Code, a high-level programming language intended to facilitate learning to program in an interactive environment",
+      "answer": "BASIC",
+      "choices": [
+        "BASIC"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An arrangement of nodes and interconnecting branches.",
+      "answer": "Network",
+      "choices": [
+        "Network"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An assessment of the consequence of the worst credible mishap that could be caused by a specific hazard.",
+      "answer": "Hazard severity",
+      "choices": [
+        "Hazard severity"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An automatic device that uses feedback to govern the physical position of an element.",
+      "answer": "servomechanism",
+      "choices": [
+        "servomechanism"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An Electronic Industries Association (EIA) standard for connecting electronic equipment.",
+      "answer": "RS-232-C",
+      "choices": [
+        "RS-232-C"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An inherent, possibly accidental, trait, quality, or property of software; e.g., functionality, performance, attributes, design constraints, number of states, lines or branches.",
+      "answer": "software characteristic",
+      "choices": [
+        "software characteristic"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An instruction which causes program execution to jump to a new point in the program sequence, rather than execute the next instruction.",
+      "answer": "Branch",
+      "choices": [
+        "Branch"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An object-oriented high-level programming language",
+      "answer": "C++",
+      "choices": [
+        "C++"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "An organization involved in the generation and promulgation of standards. IEEE standards represent the formalization of current norms of professional practice through the process of obtaining the consensus of concerned, practicing professionals in the given field.",
+      "answer": "Institute of Electrical and Electronic Engineers",
+      "choices": [
+        "Institute of Electrical and Electronic Engineers"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "cathode ray tube CRT",
+      "answer": "CRT",
+      "choices": [
+        "CRT"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Chips which can be called read/write memory, since the data stored in them may be read or new data may be written into any memory address on these chips.",
+      "answer": "random access memory",
+      "choices": [
+        "random access memory"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Communications systems that use optical fibers for transmission",
+      "answer": "Fiber optics",
+      "choices": [
+        "Fiber optics"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "complex instruction set computer CISC",
+      "answer": "CISC",
+      "choices": [
+        "CISC"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Computer instructions and definitions expressed in a form [binary code] that can be recognized by the CPU of a computer. All source code, regardless of the language in which it was programmed, is eventually converted to machine code.",
+      "answer": "Machine code",
+      "choices": [
+        "Machine code"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Data for which space is allocated but for which no value currently exists.",
+      "answer": "Null data",
+      "choices": [
+        "Null data"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "distribution is a member of the family of Unix-like operating systems built on top of the Linux kern el.",
+      "answer": "Linux",
+      "choices": [
+        "Linux"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Documentation of changes made to the system.",
+      "answer": "record of change",
+      "choices": [
+        "record of change"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Ensuring continuous adequate performance of sensing, measurement, and actuating equipment with regard to specified accuracy and precision requirements.",
+      "answer": "Calibration",
+      "choices": [
+        "Calibration"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Establishing confidence through appropriate testing that the finished product produced by a specified process meets all release requirements for functionality and safety.",
+      "answer": "qualification, product performance",
+      "choices": [
+        "qualification, product performance"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Execution of programs serially with no interactive processing. Contrast with real time processing",
+      "answer": "Batch processing",
+      "choices": [
+        "Batch processing"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "High frequency electromagnetic waves that emanate from electronic devices such as chips and other electronic devices.",
+      "answer": "radio frequency interference",
+      "choices": [
+        "radio frequency interference"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "In image processing and pattern recognition, the smallest element of a digital image that can be assigned a gray level.",
+      "answer": "pixel",
+      "choices": [
+        "pixel"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "is the administrator of a mail server",
+      "answer": "postmaster",
+      "choices": [
+        "postmaster"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "It is a person employed to maintain and operate a computer system and/or network.",
+      "answer": "system administrator",
+      "choices": [
+        "system administrator"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "It is a person maintains a database system, and is responsible for the integrity of the data and the efficiency and performance of the system.",
+      "answer": "database administrator",
+      "choices": [
+        "database administrator"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "It is a series of graphical interface operating systems developed, marketed, and sold by Microsoft.",
+      "answer": "Microsoft windows",
+      "choices": [
+        "Microsoft windows"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "operator performs routine maintenance and upkeep , such as changing backup tapes or replacing failed drives in a RAID.",
+      "answer": "computer",
+      "choices": [
+        "computer"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Period of time beginning when a software product is conceived and ending when the product is no longer available for use.",
+      "answer": "software life cycle",
+      "choices": [
+        "software life cycle"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Pertaining to an actual configuration of software code resulting from a software development project.",
+      "answer": "As built",
+      "choices": [
+        "As built"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Pertaining to the principles of mathematical logic developed by George Boole, a nineteenth century mathematician.",
+      "answer": "boolean",
+      "choices": [
+        "boolean"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Pertaining to the simultaneity of two or more processes.",
+      "answer": "Parallel",
+      "choices": [
+        "Parallel"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Relative to software changes, this means validating the change itself, assessing the nature of the change to determine potential ripple effects, and performing the necessary regression testing",
+      "answer": "revalidation",
+      "choices": [
+        "revalidation"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "Test data based on input values that are likely to require special handling by the program",
+      "answer": "special test data",
+      "choices": [
+        "special test data"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "The complete set of instructions recognized by a given computer or provided by a given programming language.",
+      "answer": "Instruction set",
+      "choices": [
+        "Instruction set"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "The number of records in a block.",
+      "answer": "Blocking factor",
+      "choices": [
+        "Blocking factor"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "The period of time in the software life cycle during which a software product is employed in its operational environment, monitored for satisfactory performance, and modified as necessary to correct problems or to respond to changing requirements.",
+      "answer": "Operation and maintenance phase",
+      "choices": [
+        "Operation and maintenance phase"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "The planned systematic activities necessary to ensure that a component, module, or system conforms to established technical requirements.",
+      "answer": "quality assurance",
+      "choices": [
+        "quality assurance"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "The process of determining the achieved level of reliability for an existing system or system component.",
+      "answer": "reliability assessment",
+      "choices": [
+        "reliability assessment"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "The time interval between the instant at which a CPU's instruction control unit initiates a call for data and the instant at which the actual transfer of the data starts.",
+      "answer": "Latency",
+      "choices": [
+        "Latency"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "This computer became a significant OS market share category starting with Apple's iOS-based iPad in 2010",
+      "answer": "tablets",
+      "choices": [
+        "tablets"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "This is a computer operating system based on the Debi an Linux distribution and distributed as free and op en source software, using its own desktop environment",
+      "answer": "ubuntu",
+      "choices": [
+        "ubuntu"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "This is a computer with a high level of performance as compared to a general-purpose computer.",
+      "answer": "supercomputer",
+      "choices": [
+        "supercomputer"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "This person maintains network infrastructure such as switches and routers, and diagnoses problems with these or with the behavior of network-attached computers",
+      "answer": "network administrator",
+      "choices": [
+        "network administrator"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "This staff responds to individual users' difficulties with co technical support computer systems, provide instructions and sometimes training, and diagnose and solve common problems.",
+      "answer": "technical support",
+      "choices": [
+        "technical support"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    },
+    {
+      "question": "This system was first announced on 16 August 1993 by Ian Mur dock",
+      "answer": "Debian",
+      "choices": [
+        "Debian"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/system-administration-and-maintenance-6301-it"
+    }
+  ]
+}

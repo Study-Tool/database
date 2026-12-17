@@ -1,9 +1,14 @@
 {
   "subjectCode": "CS6201",
-  "subjectName": "CS6201",
-  "updatedAt": "2026-12-06T14:10:10Z",
-  "totalQuestions": 98,
-  "tier": "amauoed",
+  "subjectName": "Discrete Structures 2",
+  "updatedAt": "2026-12-17T13:09:21Z",
+  "refreshedAt": "2026-12-17T13:09:21Z",
+  "tier": "study_guide",
+  "sourceName": "AMAUOED",
+  "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs",
+  "sourceFormat": "AMAUOED course answer cards",
+  "verified": false,
+  "totalQuestions": 106,
   "questions": [
     {
       "question": "\"A simple graph with 15 vertices with each having a degree of 5 can exist.\" This statement is ________.",
@@ -12,19 +17,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A binary tree of depth \"d\" is an almost complete binary tree if. A. Each leaf in the tree is either at level \"d\" or at level \"d- 1\" B. For any node \"n\" in the tree with a right descendant at level \"d\" all the left descendants of \"n\" that are leaves, are also at level \"d\"",
@@ -35,21 +35,16 @@
         "Both A and B",
         "B only"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "neither A nor B",
         "A only",
         "B only"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A class consists of 12 women and 10 men. How many ways are there to form a committee of size six if the committee has equal numbers of women and men?",
@@ -60,21 +55,36 @@
         "C(12,3) · C(10,3)",
         "C(22,6) - C(12,6) - C(10,6)"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "C(22,6)",
         "C(12,3) + C(10,3)",
         "C(22,6) - C(12,6) - C(10,6)"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "A data structure wherein data items are traverse in a single run",
+      "answer": "Linear",
+      "choices": [
+        "Tree",
+        "Non-Linear",
+        "Graph",
+        "Linear"
+      ],
+      "wrongAnswers": [
+        "Tree",
+        "Non-Linear",
+        "Graph"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A data structure wherein the data have to be stored and retrieved in reverse order",
@@ -85,21 +95,16 @@
         "Queue",
         "Tree"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "List",
         "Queue",
         "Tree"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A Finite State Automaton can have more than one initial state.",
@@ -108,19 +113,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A full binary tree with 2n+1 nodes contain",
@@ -131,21 +131,16 @@
         "n-1 non leaf nodes",
         "n leaf nodes"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "n-1 leaf nodes",
         "n-1 non leaf nodes",
         "n leaf nodes"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A node is _____________",
@@ -156,21 +151,16 @@
         "The tail",
         "A link"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The header",
         "The tail",
         "A link"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A queue is a FIFO list",
@@ -179,19 +169,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A terminal node in a binary tree is called _______________.",
@@ -203,22 +188,17 @@
         "Child",
         "Bark"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Root",
         "Branch",
         "Child",
         "Bark"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "A train is an example of _____ data structure",
@@ -229,21 +209,16 @@
         "Stack",
         "None of the choices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Queue",
         "Stack",
         "None of the choices"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "ADT means",
@@ -254,21 +229,16 @@
         "Array Data Type",
         "Abstract Data Type"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Algorithm Data Type",
         "Abstract Dynamic Traversing",
         "Array Data Type"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "After creation, the size of an array can grow or increase",
@@ -277,19 +247,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "An experiment consists of casting a pair of dice and observing the number that falls uppermost on each die. We may represent each outcome of the experiment by an ordered pair of numbers, the first representing the number that appears uppermost on the first die and the second representing the number that appears uppermost on the second die. Consider the sample space Determine the event that the number falling uppermost on one die is a 4 and the number falling uppermost on the other die is less than 4.",
@@ -299,20 +264,15 @@
         "{(1, 4), (2, 4), (3, 4), (4, 3), (4, 2), (4, 1)}",
         "{(2, 3), (2, 4), (6, 5), (2, 6), (3, 2), (4, 2), (5, 1), (6, 2)}"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "{(4, 5), (4, 6), (5, 2), (6, 4)}",
         "{(2, 3), (2, 4), (6, 5), (2, 6), (3, 2), (4, 2), (5, 1), (6, 2)}"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "An experiment consists of casting a pair of dice and observing the number that falls uppermost on each die. We may represent each outcome of the experiment by an ordered pair of numbers, the first representing the number that appears uppermost on the first die and the second representing the number that appears uppermost on the second die. Consider the sample space Determine the event that the sum of the numbers falling uppermost is greater than or equal to 7.",
@@ -322,20 +282,15 @@
         "{(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)}",
         "{(1, 6), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6), (4, 3), (4, 5), (4, 6), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)}"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "{(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)}",
         "{(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)}"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Array is a common example of a linear structure",
@@ -344,19 +299,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Assume that you have an ordinary deck of 52 playing cards. How many possible 7-card poker hands are there that contain at least one face card (J, Q, K)?",
@@ -367,21 +317,16 @@
         "C(12,1) · C(40,6)",
         "C(52,7) - C(40,7)"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "C(12,3) · C(40,4)",
         "C(4,1) · C(4,1) · C(4,1) · C(40,4)",
         "C(12,1) · C(40,6)"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Binary tree is similar to an array in data structure",
@@ -390,19 +335,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Consider the following finite automaton A over Σ = {a,b,c}:Which of the following statements about A is/are correct?",
@@ -413,21 +353,16 @@
         "bacabca ∈ L(A)",
         "The automaton A is a Deterministic Finite Automaton (DFA)"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "ɛ ∈ L(A)",
         "bacabca ∈ L(A)",
         "The automaton A is a Deterministic Finite Automaton (DFA)"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Consider the statement \"If the product of two integers is even, then their sum is also even.\" Which of the following assertions is correct?",
@@ -438,21 +373,16 @@
         "The statement is false as you can find a counterexample",
         "The statement is true and can be proven easily using either direct proof"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The statement is true and can be proven easily using either direct proof or proof by contradiction",
         "The statement is true and can be proven easily using either direct proof or proof by contraposition",
         "The statement is true and can be proven easily using either direct proof"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Consider the statement, \"If n is divisible by 30 then n is divisible by 2 and by 3 and by 5.\" Which of the following statements is equivalent to this statement?",
@@ -463,21 +393,16 @@
         "If n is divisible by 2 and divisible by 3 and divisible by 5 then n is divisible by 30",
         "If n is not divisible by 30 then n is divisible by 2 or divisible by 3 or divisible by 5"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "If n is not divisible by 30 then n is not divisible by 2 or not divisible by 3 or not divisible by 5",
         "If n is divisible by 2 and divisible by 3 and divisible by 5 then n is divisible by 30",
         "If n is not divisible by 30 then n is divisible by 2 or divisible by 3 or divisible by 5"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Data structure is defined as a specialized format for _______ and ______ data",
@@ -488,21 +413,16 @@
         "organizing, storing",
         "searching, processing"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "inserting, deleting",
         "processing, sorting",
         "searching, processing"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Describe the process of removing an element at the tail of a singly linked list",
@@ -513,21 +433,16 @@
         "Element at the tail of the singly linked list cannot be removed or deleted",
         "None of the choices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Removing an element at the tail of the singly list is very fast",
         "Element at the tail of the singly linked list cannot be removed or deleted",
         "None of the choices"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Doubly linked list doubles the size of a singly linked list",
@@ -536,19 +451,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Every tree with at least two nodes has at least two nodes of what degree?",
@@ -560,22 +470,17 @@
         "0",
         "1"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "3",
         "No correct answer",
         "2",
         "0"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Finite automata requires minimum _______ number of stacks.",
@@ -587,22 +492,17 @@
         "3",
         "2"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "No correct answer",
         "1",
         "3",
         "2"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Head and tail are the only important components of a Linked List",
@@ -611,19 +511,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How many bit strings of length four do not have two consecutive 1s?",
@@ -634,21 +529,36 @@
         "16",
         "0"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "4",
         "16",
         "0"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "How many different choices of winners can you have if the draw is limited to first year and second year students and you only have one grand prize? Note: Given that the population of the school is as follows: 1st year = 100 students, 2nd year = 98 students, 3rd year = 102 students, 4th year = 50 students.",
+      "answer": "198",
+      "choices": [
+        "98",
+        "100",
+        "100 x 98",
+        "198"
+      ],
+      "wrongAnswers": [
+        "98",
+        "100",
+        "100 x 98"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How many different license plates are available if the license plate pattern consists of four letters that cannot be repeated and followed by three digits that can be repeated? (Assume that all letters are uppercase and the digits are 0, 1, ... 9)",
@@ -659,21 +569,16 @@
         "C(26,3) · 103",
         "263 · 103"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "C(26,3) · C(10,3)",
         "C(26,3) · 103",
         "263 · 103"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How many different passwords are possible if each password consists of six characters where each character is either an uppercase letter, a lowercase letter, or a digit, and at least one digit must be included in the password? (Note: There are 26 letters and 10 digits)",
@@ -684,21 +589,37 @@
         "62 - 366",
         "62 - 106"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "62 - 266",
         "62 - 366",
         "62 - 106"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "How many edges does a tree with V vertices have?",
+      "answer": "V - 1",
+      "choices": [
+        "V - 1",
+        "infinite",
+        "V2",
+        "V + 1",
+        "V"
+      ],
+      "wrongAnswers": [
+        "infinite",
+        "V2",
+        "V"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How many nodes in a tree have no ancestors?",
@@ -709,21 +630,16 @@
         "3",
         "1"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "2",
         "0",
         "3"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How many nonisomorphic simple graphs are there with five vertices and three edges?",
@@ -734,21 +650,16 @@
         "1",
         "3"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "2",
         "1",
         "3"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How many terms does the binomial expansion of (2x+3)99 has?",
@@ -759,21 +670,16 @@
         "101",
         "infinite"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "99",
         "101",
         "infinite"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "How may isomorphic graphs are there for a graph with n number vertices?",
@@ -784,21 +690,16 @@
         "(n - 1)! number of vertices",
         "n! number of vertices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "(n + 1)! number of vertices",
         "(2n - 1)! number of vertices",
         "(n - 1)! number of vertices"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "If two finite states machine M and N are isomorphic, thenA. M can be transformed to N, merely re-labelling its statesB. M can be transformed to N, merely re-labelling its edgesWhich is true?",
@@ -809,21 +710,16 @@
         "Both A and B",
         "B only"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Neither A nor B",
         "Both A and B",
         "B only"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "If you give a proof by mathematical induction of the statement that 2n &ge= n2, for all integers n ≥ 4, the basis step requires you to prove that which of the following is true?",
@@ -835,22 +731,17 @@
         "24 ≥ 42",
         "21 ≥ 12"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "20 ≥ 02",
         "22 ≥ 22",
         "23 ≥ 32",
         "21 ≥ 12"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Implementation of ADT requires",
@@ -861,21 +752,16 @@
         "choosing a data representation",
         "choosing a suitable algorithm and data representation"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "choosing a suitable algorithm",
         "None of the choices",
         "choosing a suitable algorithm and data representation"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "In a survey of 900 likely voters, the following question was asked: Do you support using cameras to identify red-light runners? The results of the survey follow: AnswerStrongly supportSomewhatsupportSomewhat opposeStronglyOpposeDon't knowRespondents4102129516419 What is the probability that a person in the survey selected at random favors using cameras to identify red-light runners?",
@@ -886,21 +772,16 @@
         "031",
         "064"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "059",
         "031",
         "064"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "In examining the algorithm of multiplying two numbers and displaying the output, what is the next step after declaring the 3 integers a,b,c",
@@ -911,21 +792,16 @@
         "check if the numbers are positive numbers",
         "check which of the two numbers is higher"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "compute the product of a and b",
         "check if the numbers are positive numbers",
         "check which of the two numbers is higher"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "In order to get the contents of a binary search tree in ascending order, one has to traverse it in.",
@@ -936,21 +812,16 @@
         "in-order",
         "not possible"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "post-order",
         "pre-order",
         "not possible"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "It is a collection of items stored at adjacent memory location",
@@ -961,21 +832,16 @@
         "Array",
         "Stack"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Hash Table",
         "Queue",
         "Stack"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "It is impossible for a valid argument to have a true premise and",
@@ -986,21 +852,16 @@
         "a true conclusion",
         "a negated conclusion"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "a conditional conclusion",
         "a true conclusion",
         "a negated conclusion"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Let p and q be propositions. does not imply is:",
@@ -1009,19 +870,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Let P be the statement \"you can make n cents postage using 3-cent and 5-cent stamps.\" Suppose you want to use the Principle of Mathematical Induction to show that P is true for all n ≥ 8.You begin by proving P(8), which is true because 8 cents postage can be made with one 3-cent stamp and one 5-cent stamp.Which of the following will show that the implication P(k) -> P(k+1) in the inductive step is true for all k ≥ 8?",
@@ -1033,22 +889,17 @@
         "Take all stamps that are used to make k cents postage and add a 5-cent stamp",
         "Take all stamps that are used to make k cents postage, remove three 3-cent postage and replace with two 5-cent stamp"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Take all stamps that are used to make k cents postage, remove a 5-cent postage and replace with a 3-cent stamp",
         "Take all stamps that are used to make k cents postage and add a 3-cent stamp",
         "Take all stamps that are used to make k cents postage and add a 5-cent stamp",
         "Take all stamps that are used to make k cents postage, remove three 3-cent postage and replace with two 5-cent stamp"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Logic is a system based on __________.",
@@ -1059,21 +910,16 @@
         "truth tables",
         "propositions"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "truth values",
         "statements",
         "truth tables"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Nodes in a linked list are also called elements",
@@ -1082,19 +928,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "One light bulb is selected at random from a lot of 110 light bulbs, of which 2% are defective. What is the probability that the light bulb selected is defective?",
@@ -1105,21 +946,16 @@
         "The probability is 002",
         "The probability is 004"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The probability is 003",
         "The probability is 001",
         "The probability is 004"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Order and sorting of array and linked list follows the same process",
@@ -1128,19 +964,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Size of a liked list can be zero",
@@ -1149,19 +980,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Stack applies the Last In First Out process",
@@ -1170,19 +996,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Storage capacity of an array is static",
@@ -1191,19 +1012,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Suppose inflation decreases the value of money by 3% per year? Which formula describes an = the value (in dollars) of $1000 after n years?",
@@ -1214,21 +1030,16 @@
         "an = 1000 (003)n",
         "an = n (097)n 1000"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "an = -003 · 1000",
         "an = 1000 (003)n",
         "an = n (097)n 1000"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Suppose that P is the statement \"n + 1 = n + 2\". What is wrong with the following proof that the statement P is true for all non negative integers n?You assume that P(k) is true for some positive integer k, that is, that k+1 = k+2. Then you add 1 to both sides of this equation to obtain k+2 = k+3; therefore P(k+1) is true. By the principle of mathematical induction P is true for all non-negative integers n.",
@@ -1239,21 +1050,16 @@
         "The proof is incorrect because there is no basis step",
         "The proof is incorrect because the statement used in the inductive hypothesis is incorrect"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The proof is incorrect because you cannot add one to both sides of the equation in the inductive step",
         "There is nothing wrong with this proof",
         "The proof is incorrect because the statement used in the inductive hypothesis is incorrect"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Suppose you are hired by a company at an initial salary of $30,000. At the end of each year you receive a 3% raise, plus an addition of $1000 on your base salary. Let an equal your salary at the end of n years with the company. Find a recurrence relation for an.",
@@ -1264,21 +1070,16 @@
         "none of the given",
         "an = 103(an-1 + 1000)"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "an = (1000 + 003)an-1",
         "none of the given",
         "an = 103(an-1 + 1000)"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Suppose you want to prove that every product of integers of the form k(k+1)(k+2) is divisible by 6. If you want to prove this by cases, which of the following is a set of cases you would use?",
@@ -1289,21 +1090,36 @@
         "k = 3n, k ≠ 3n",
         "k is prime, k is not prime"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "the product ends in 3, the product ends in 6, the product ends in 9",
         "k = 3n, k ≠ 3n",
         "k is prime, k is not prime"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "Suppose you want to use the principle of mathematical induction to prove that 1 + 2 + 22 + 23 + 23 + ... + 2n = + 2n+1 - 1 for all non-negative integers n. Which of theses is the correct statement P(k) in the inductive step?",
+      "answer": "1 + 2 + 22 + 23 + 24 + + 2k = 2k+1 - 1",
+      "choices": [
+        "1 + 2 + 22 + 23 + 24 + + 2k + 2k+1",
+        "2k+1 - 1",
+        "2k = + 2k+1 - 1",
+        "1 + 2 + 22 + 23 + 24 + + 2k = 2k+1 - 1"
+      ],
+      "wrongAnswers": [
+        "1 + 2 + 22 + 23 + 24 + + 2k + 2k+1",
+        "2k+1 - 1",
+        "2k = + 2k+1 - 1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Suppose you want to use the principle of mathematical induction to prove that 1 + 2 + 22 + 23 + 23 + ... + 2n = + 2n+1 - 1 for all positive integers n. Which of these is the correct implication p(k) -> P(k+1) to be used in the inductive step?",
@@ -1314,21 +1130,16 @@
         "2k -> 2k+1 - 1",
         "1 + 2 + 22 + 23 + + 2k = 2k+1 - 1 -> 1 + 2 + 22 + 23 + + 2k + 2k+1 = 2k+2 - 1"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "1 + 2 + 22 + 23 + + 2k = 2k+1 - 1 -> 1 + 2 + 22 + 23 + 24 + + 2k + 2k+1 - 1",
         "1 + 2 + 22 + 23 + + 2k = 2k+1 - 1 -> 1 + 2 + 22 + 23 + + 2k + 2k+1 = 2k+1 - 1 + 2k+1",
         "2k -> 2k+1 - 1"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Suppose you wish to prove this statement \"If n is an integer, then n ≤ n3.\" Which of the following is correct?",
@@ -1339,21 +1150,16 @@
         "The given statement is false because a counterexample can be found",
         "The given statement is true and can be proven easily using mathematical induction"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The given statement is true and can be proven easily using a direct proof",
         "The given statement is true and can be proven easily using contradiction",
         "The given statement is true and can be proven easily using mathematical induction"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The basic limitation of finite automata is that",
@@ -1365,22 +1171,17 @@
         "It sometimes fails to recognize regular grammar",
         "It sometimes recognize grammar that are not regular"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "All of the mentioned",
         "It cannot process strings of length greater than 5",
         "It sometimes fails to recognize regular grammar",
         "It sometimes recognize grammar that are not regular"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The first node of a linked list is called head",
@@ -1389,19 +1190,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "False"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The first node of a linked list is referred to as _____________",
@@ -1412,21 +1208,16 @@
         "head",
         "pointer"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "main node",
         "base pointer",
         "pointer"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The first step to insert an element at the tail of a linked list is to increase the size of the linked list",
@@ -1435,19 +1226,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The following breakdown of a total of 18,686 transportation fatalities that occured in 2007 was obtained from records compiled by the U.S. Department of Transportation (DOT).Mode of Transportation Car Train Bicycle PlaneNumber of Fatalities 16,525842698538 What is the probability that a victim randomly selected from this list of transportation fatalities for 2007 died in a train or a plane accident? Round answer to two decimal places.",
@@ -1458,21 +1244,16 @@
         "011",
         "007"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "005",
         "008",
         "011"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The method of accessing the element in a linked list is _______",
@@ -1483,21 +1264,16 @@
         "Random access",
         "Direct access"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "By specifying the index element",
         "Random access",
         "Direct access"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The next node in the sequence of a linked list is called _____________",
@@ -1508,21 +1284,16 @@
         "Node's successor",
         "Index"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Link",
         "Pointer",
         "Index"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The number of cars entering a tunnel leading to an airport in a major city over a period of 200 peak hours was observed and the following data were obtained: Cars, xFrequency of Occurrence152040654515Find the empirical probability distribution for this experiment.",
@@ -1533,21 +1304,16 @@
         "Cars, x Frequency of Occurrence 0077 0102 0198 0323 0225 0075",
         "Cars, x Frequency of Occurrence 0077 0098 0202 0323 0227 0073"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Cars, x Frequency of Occurrence 0075 0225 0325 02 01 0075",
         "Cars, x Frequency of Occurrence 0077 0102 0198 0323 0225 0075",
         "Cars, x Frequency of Occurrence 0077 0098 0202 0323 0227 0073"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The number of different directed trees with 3 nodes is",
@@ -1558,21 +1324,36 @@
         "3",
         "5"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "2",
         "4",
         "5"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "The number of leaf nodes in a complete binary tree of depth d is",
+      "answer": "2d",
+      "choices": [
+        "2d-1+1",
+        "2d",
+        "2d+1+1",
+        "2d+1"
+      ],
+      "wrongAnswers": [
+        "2d-1+1",
+        "2d+1+1",
+        "2d+1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The preorder and post order traversal of a Binary Tree generates the same output. The tree can have maximum",
@@ -1583,21 +1364,16 @@
         "One node",
         "Three nodes"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Two nodes",
         "Any number of nodes",
         "Three nodes"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The results of a time study conducted by the production manager of Ace Novelty are shown in the accompanying table, where the number of space action-figures produced each quarter hour during an 8-hour workday has been tabulated. Find the empirical probability distribution associated with this experiment. Figures Produced (in dozens)Frequency of Occurrence304310326336348356362",
@@ -1608,21 +1384,16 @@
         "Figures Frequency of Produced Occurrence(in dozens)30 0125131 0000132 0187433 0187434 02535 0187536 00625",
         "Figures Frequency of Produced Occurrence(in dozens)30 012531 032 0187533 0187534 02535 0187536 00625"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Figures Frequency of Produced Occurrence(in dozens)30 0062531 0187532 02533 0187534 0187535 036 0125",
         "Figures Frequency of Produced Occurrence(in dozens)30 0125131 032 0187633 0187434 0249935 0187536 00625",
         "Figures Frequency of Produced Occurrence(in dozens)30 0125131 0000132 0187433 0187434 02535 0187536 00625"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The size need to be specific during declaration",
@@ -1633,21 +1404,16 @@
         "The statement describes an array",
         "The statement does not apply to array and linked list"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The statement applies to both array and linked list",
         "The statement describes a linked list",
         "The statement does not apply to array and linked list"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "The size of a singly linked list is always fixed but the size can grow dynamically",
@@ -1656,19 +1422,14 @@
         "True",
         "False"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "True"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "This is a statement that is always false.",
@@ -1679,21 +1440,36 @@
         "conjunction",
         "contradiction"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "tautology",
         "implication",
         "conjunction"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "Two finite state machines are said to be equivalent if they",
+      "answer": "have same number of states and edges",
+      "choices": [
+        "have same number of edges",
+        "have same number of states and edges",
+        "recognize same set of tokens",
+        "have same number of states"
+      ],
+      "wrongAnswers": [
+        "have same number of edges",
+        "recognize same set of tokens",
+        "have same number of states"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "What is the 8th term in the binomial expansion of (2x+y)16?",
@@ -1704,21 +1480,16 @@
         "5,857,280 x9 y7",
         "5,857,280 x16 y16"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "5,857,280 x7 y9",
         "5,857,280 x8 y8",
         "5,857,280 x16 y16"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "What is the coefficient of aby98 in the binomial expansion of (ab+y)99?",
@@ -1729,21 +1500,16 @@
         "100",
         "4,851"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "98",
         "100",
         "4,851"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "What is the coefficient of x101 y99 in the expansion of (2x-3y)200?",
@@ -1754,21 +1520,16 @@
         "C(200,99) (2)101 (-3)99",
         "C(200,99) (2)99 (-3)101"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "C(200,101) (2)101 (-3)99",
         "C(200,101) (2)99 (-3)101",
         "C(200,99) (2)99 (-3)101"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "What is the maximum possible number of nodes in a binary tree at level 6",
@@ -1779,21 +1540,16 @@
         "64",
         "128"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "32",
         "16",
         "128"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "What is the negation of a tautology?",
@@ -1804,21 +1560,16 @@
         "Implication",
         "Binary Negation"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Unary Negation",
         "Implication",
         "Binary Negation"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "What is the probability of arriving at a traffic light when it is red if the red signal is flashed for 30 sec, the yellow signal for 5 sec, and the green signal for 40 sec?",
@@ -1829,21 +1580,16 @@
         "The probability is 045",
         "The probability is 035"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "The probability is 050",
         "The probability is 045",
         "The probability is 035"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "When inorder traversing a tree resulted e a c k f h d b g; the preorder traversal would return.",
@@ -1854,21 +1600,16 @@
         "eafkhdcbg",
         "faekcdbhg"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "abcdefghk",
         "eafkhdcbg",
         "faekcdbhg"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which concept considers the arrangement of objects / elements in a set?",
@@ -1879,21 +1620,16 @@
         "counting theory",
         "combination"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "pigeonhole",
         "counting theory",
         "combination"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which is not an invariant when determining if graphs are isomorphic?",
@@ -1904,21 +1640,36 @@
         "same number of edges",
         "same number of vertices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "same degree of vertices",
         "same number of edges",
         "same number of vertices"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "Which logical operator represents the statement \"if and only if\"?",
+      "answer": "biconditional",
+      "choices": [
+        "biconditional",
+        "conditional",
+        "implication",
+        "conjunction"
+      ],
+      "wrongAnswers": [
+        "conditional",
+        "implication",
+        "conjunction"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of is a formula for the sequence 3, 6, 12, 24, 48, ...? Assume that the first term in the sequence is called a0?",
@@ -1930,22 +1681,17 @@
         "none of the given",
         "an = 2an-1"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "an = 3(n+1)",
         "an = 3n + 3",
         "an = 3 · 2n-1",
         "an = 2an-1"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following applies Last In Last Out?",
@@ -1956,21 +1702,16 @@
         "Linked List",
         "Queue"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Stack",
         "Linked List",
         "Queue"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following describes a Stack data structure?",
@@ -1981,21 +1722,16 @@
         "All of the choices",
         "A Stack in an ordered list"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "A Stack is a Last In First Out",
         "Stack uses the push() and pop() function",
         "A Stack in an ordered list"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following describes an algorithm?",
@@ -2006,21 +1742,16 @@
         "executed in a way to get a required output",
         "algorithm is software that used to compute complex numbers"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "algorithm can be a programming language",
         "algorithm is used to store data",
         "algorithm is software that used to compute complex numbers"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following does not describes a linked list?",
@@ -2031,21 +1762,16 @@
         "A linked list can be sorted",
         "A linked list can be unsorted"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "A linked list can contain any data type",
         "A linked list can be sorted",
         "A linked list can be unsorted"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following does NOT describes non-linear data structure?",
@@ -2056,21 +1782,16 @@
         "Each item is attached with many other items",
         "Implementation is difficult"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Tree is an example of a non-linear data structure",
         "Each item is attached with many other items",
         "Implementation is difficult"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following graphs is not a characteristics of isomorphic graphs?",
@@ -2081,21 +1802,16 @@
         "Graphs with different adjacency matrices",
         "Graphs with the same adjacency matrices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Graphs with the same number of vertices",
         "Graphs with the same number of edges",
         "Graphs with the same adjacency matrices"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is a linear data structure?",
@@ -2106,21 +1822,16 @@
         "None of the choices",
         "Binary Tree"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Graph",
         "None of the choices",
         "Binary Tree"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is a recurrence relation for the sequence that begins 3, 6, 9, 12, 15, ...?",
@@ -2131,21 +1842,16 @@
         "an = an-1 + 3n",
         "an = 3n"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "an = 3an-1",
         "an = an-1 + 3n",
         "an = 3n"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is an example of data structure?",
@@ -2156,21 +1862,16 @@
         "Stack of plates",
         "all of the choices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Collection of books",
         "Computer memory allocation",
         "Stack of plates"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is NOT a characteristic of a data type?",
@@ -2181,21 +1882,16 @@
         "set of functions",
         "set of operations"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "set of values",
         "set of representation",
         "set of operations"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is not a component of a data structure?",
@@ -2206,21 +1902,16 @@
         "Algorithm",
         "Storage Structures"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Operations",
         "Algorithm",
         "Storage Structures"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is not a recurrence relation?",
@@ -2231,21 +1922,16 @@
         "simple and compound interest computations",
         "geometric sequence"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "fibonacci sequence",
         "simple and compound interest computations",
         "geometric sequence"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following is not the part of ADT description?",
@@ -2256,21 +1942,36 @@
         "None of the choices",
         "All of the choices"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Operations",
         "Data",
         "All of the choices"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
+    },
+    {
+      "question": "Which of the following programming language is NOT used to implement a data structure?",
+      "answer": "None of the choices",
+      "choices": [
+        "C",
+        "None of the choices",
+        "Python",
+        "Ruby"
+      ],
+      "wrongAnswers": [
+        "C",
+        "Python",
+        "Ruby"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following statement is correct?",
@@ -2281,21 +1982,16 @@
         "Stack applies the LIFO",
         "Queue applies the LIFO"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "Stack applies the FIFO",
         "Queue applies the FILO",
         "Queue applies the LIFO"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the following statements about binary trees is NOT true?",
@@ -2307,22 +2003,17 @@
         "Every node has at most two children",
         "Every non-empty tree has exactly one root node"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "No correct answer",
         "Every non-root node has exactly one parent",
         "Every node has at most two children",
         "Every non-empty tree has exactly one root node"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which of the proposition is is:",
@@ -2333,21 +2024,16 @@
         "Logically equivalent to",
         "A tautology"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "all of the given",
         "A contradiction",
         "A tautology"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "Which rule states that if (k + 1) or more objects are placed into k boxes, then there is at least one box containing two or more of the objects?",
@@ -2358,21 +2044,16 @@
         "pigeonhole principle",
         "inclusion-exclusion"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "product rule",
         "sum rule",
         "inclusion-exclusion"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     },
     {
       "question": "You have 12 balls, numbered 1 through 12, which you want to place into 4 boxes, numbered 1 through 4. If boxes can remain empty, in how many ways can the 12 balls be disturbed among the 4 boxes?",
@@ -2383,21 +2064,16 @@
         "124",
         "412"
       ],
-      "questionType": "multichoice",
       "wrongAnswers": [
         "C(12,4)",
         "12! · 4!",
         "124"
       ],
-      "wrongAnswerEvidence": false,
       "verified": false,
-      "isAiSuggestion": false,
       "confirmations": 1,
-      "firstSeenAt": "2026-11-28T04:17:52Z",
       "source": "amauoed",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-11-28T04:17:52Z"
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/cs/discrete-structures-2-6201-cs"
     }
   ]
 }

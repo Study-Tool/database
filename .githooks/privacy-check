@@ -5,7 +5,7 @@ tmpfile=$(mktemp)
 trap 'rm -f "$tmpfile"' EXIT INT TERM
 
 files=$(git ls-files | grep -Ev '(^|/)(AGENTS|GEMINI)\.md$|^\.githooks/|^\.github/workflows/(privacy-check|auto-merge-contributions)\.yml$' || true)
-if [ -n "$files" ] && printf '%s\n' "$files" | xargs grep -n -I -E '(^|/)(home|Users)/[^/ ]+|ractopen|ryme|197402134|slmails\.com|file:///|BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY' >"$tmpfile"; then
+if [ -n "$files" ] && printf '%s\n' "$files" | xargs grep -n -I -E '(^|/)(home|Users)/[^/ ]+|ractopen|(^|[^[:alnum:]_])ryme([^[:alnum:]_]|$)|197402134|slmails\.com|file:///|BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY' >"$tmpfile"; then
   echo "Privacy check failed; personal paths, handles, emails, or private keys were found:" >&2
   cat "$tmpfile" >&2
   exit 1

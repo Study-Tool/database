@@ -1,0 +1,4511 @@
+{
+  "subjectCode": "MATH6330",
+  "subjectName": "Numerical Methods",
+  "updatedAt": "2026-12-17T13:29:07Z",
+  "refreshedAt": "2026-12-17T13:29:07Z",
+  "tier": "study_guide",
+  "sourceName": "AMAUOED",
+  "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math",
+  "sourceFormat": "AMAUOED course answer cards",
+  "verified": false,
+  "totalQuestions": 255,
+  "questions": [
+    {
+      "question": "A column vector is denoted by a boldface lowercase letter and expressed as",
+      "answer": "n x 1 matrix",
+      "choices": [
+        "1 x n matrix",
+        "n x 1 matrix",
+        "no correct answer",
+        "m x n matrix"
+      ],
+      "wrongAnswers": [
+        "1 x n matrix",
+        "no correct answer",
+        "m x n matrix"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A continuous function's integral is approximated using either the trapezoidal or Simpson's rule by translating the function into discrete form",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A cubic polynomial can interpolate three points",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A diagonal matrix could be an identity matrix if the diagonals have a value of",
+      "answer": "1",
+      "choices": [
+        "any non-zero",
+        "1",
+        "no correct answer",
+        "0"
+      ],
+      "wrongAnswers": [
+        "any non-zero",
+        "no correct answer",
+        "0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A Hermitian matrix (or self-adjoint matrix) is a complex square matrix that is equal to its own conjugate transpose and can be decomposed using Cholesky’s method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A mathematical model that will compute the following limit as will readily give _____________ answer.",
+      "answer": "indeterminate",
+      "choices": [
+        "0",
+        "infinite",
+        "indeterminate",
+        "finite"
+      ],
+      "wrongAnswers": [
+        "0",
+        "infinite",
+        "finite"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A matrix decomposition method that has an upper triangular matrix and an orthogonal matrix is referred to as the QR",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A matrix is symmetric/ Hermitian positive definite matrix if",
+      "answer": "the resulting triangular factors are the transpose of each other",
+      "choices": [
+        "No correct answer",
+        "the resulting triangular factors are equal to each other",
+        "the resulting triangular factors are the negative value of each other",
+        "the resulting triangular factors are the transpose of each other"
+      ],
+      "wrongAnswers": [
+        "No correct answer",
+        "the resulting triangular factors are equal to each other",
+        "the resulting triangular factors are the negative value of each other"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A matrix which is denoted by a boldface lowercase letter and expressed as 1 x n matrix is",
+      "answer": "column vector",
+      "choices": [
+        "no correct answer",
+        "column vector",
+        "row vector",
+        "not a matrix"
+      ],
+      "wrongAnswers": [
+        "no correct answer",
+        "row vector",
+        "not a matrix"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A root finding method also known as the Tangent method is",
+      "answer": "Newton's method",
+      "choices": [
+        "Newton's method",
+        "Open method",
+        "Secant Method",
+        "Bisection method"
+      ],
+      "wrongAnswers": [
+        "Open method",
+        "Secant Method",
+        "Bisection method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A root finding method which requires the function to be differentiable",
+      "answer": "Newton-Raphson iteration",
+      "choices": [
+        "Newton-Raphson iteration",
+        "Bisection",
+        "False position",
+        "Secant Method"
+      ],
+      "wrongAnswers": [
+        "Bisection",
+        "False position",
+        "Secant Method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A row vector is denoted by a boldface lowercase letter and expressed as a",
+      "answer": "1 x n matrix",
+      "choices": [
+        "1 x n matrix",
+        "m x n matrix",
+        "n x 1 matrix",
+        "no correct answer"
+      ],
+      "wrongAnswers": [
+        "m x n matrix",
+        "n x 1 matrix",
+        "no correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "A square matrix is said to be diagonally dominant if for every row of the matrix, the magnitude of the diagonal entry in a row is less than or equal to the sum of the magnitudes of all the other (non-diagonal) entries in that row.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Algorithms should have explicitly defined set of inputs and outputs",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Also called trapezoidal rule It approximates the area under a curve by atrapezoidwith horizontal base and sloped top (connecting the endpointsx1andx2)",
+      "answer": "2-point closed Newton-Cotes formula",
+      "choices": [
+        "2-point closed Newton-Cotes formula",
+        "Newton-Raphson",
+        "Gauss-Seidel",
+        "Gauss-Jordan"
+      ],
+      "wrongAnswers": [
+        "Newton-Raphson",
+        "Gauss-Seidel",
+        "Gauss-Jordan"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Among the many applications of matrices are used in statistics, economics, physics, and engineering.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "An additional benefit of the power method is that the corresponding eigenvector is obtained as a by-product of the method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "An algorithm design technique is a general approach to solving problems algorithmically that is applicable to a variety of problems from different areas of computing",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "An integral expressed as the difference between the values of the integral at specified upper and lower limits of the independent variable",
+      "answer": "definite integral",
+      "choices": [
+        "indefinite integral",
+        "improper integral",
+        "proper integral",
+        "definite integral"
+      ],
+      "wrongAnswers": [
+        "indefinite integral",
+        "improper integral",
+        "proper integral"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Another condition that must be satisfied is that the diagonal elements are all nonzero for the Gauss-Seidel method to be used:",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Another method called midpoint rule is an open type method numerical integration",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Approximating calculations which involve infinite value, most often used in series notations and in calculus doesn't introduce errors.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Best-case is the maximum number of steps taken on any instance of size of a variable",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "By applying the power method to the matrix inverse of [A], the power method will ________on the largest value of 1/λ in other words, the smallest value of λ",
+      "answer": "converge",
+      "choices": [
+        "no correct answer",
+        "diverge",
+        "converge",
+        "fail"
+      ],
+      "wrongAnswers": [
+        "no correct answer",
+        "diverge",
+        "fail"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Cholesky’s Method is based on the fact that a symmetric matrix can be decomposed into triangular factors are the transpose of each other.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Choosing an initial guess which gives near f(x) = 0 is considered a good guess",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Compute for the determinant of the 2 x 2 matrix defined as",
+      "answer": "D = 0875",
+      "choices": [
+        "D = 125",
+        "D = 0875",
+        "No correct answer",
+        "D = - 0675"
+      ],
+      "wrongAnswers": [
+        "D = 125",
+        "No correct answer",
+        "D = - 0675"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Creating a mathematical model that will compute the following limit as will produce a result of",
+      "answer": "1",
+      "choices": [
+        "0",
+        "1",
+        "indeterminate",
+        "infinite"
+      ],
+      "wrongAnswers": [
+        "0",
+        "indeterminate",
+        "infinite"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Direct method for finding the eigenvalues is recommended since the calculation of zeros of a polynomial is numerically challenging if not unstable.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Each component of the new iterates in Gauss-Seidel method depends upon all previously computed components, the updates cannot be done simultaneously.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Eigenvalues are used in the analysis of linear transformation such as scaling.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Find the missing value to satisfy that y = 1/24x +2y +2z = 8x + 4y - 2z = ?3x +y - z = 4",
+      "answer": "2",
+      "choices": [
+        "4",
+        "05",
+        "3",
+        "2"
+      ],
+      "wrongAnswers": [
+        "4",
+        "05",
+        "3"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "First order differences is equivalent f[x0,x1] when i = 0",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For a two segment trapezoidal rule, it will use the points similar to the ones used by Simpson's 1/3 rule",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For an interval of 0 to 1, a subinterval with a size of 02 will give n = 5 described as 5 segment Trapezoidal rule",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For both the Trapezoidal and Simpson's 1/3 rule , using more strips will give better approximation of the curve",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For is the iteration may terminate if the difference between f (x) is already zero.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For practical reasons, the absolute error is usually more meaningful than the relative error.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the function , its first derivative is f’(x) is",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the function f(x) = ex-2 the next approximated value of the root when x0 = -1 and x1 = 1 is x2 = 0.98626.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the function f(x) = ex-2 the value of f(x2) when x0 = -1 and x1 = 1 is f(x) = -0.5248",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the function f(x) =its first derivative is f’(x) is The first derivative of the function is f’(x) =",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the given systems of linear equations, with initial values x1 =0; x2 =0; x3 = 0. The next iterative value of x1 using Gauss-Seidel Method is 1.3333.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the given systems of linear equations, with initial values x1 =0; x2 =0; x3 = 0. The next iterative value of x2 using Gauss-Seidel Method is 1.5.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "For the given systems of linear equations, with initial values x1 =0; x2 =0; x3 = 0. The next iterative value of x3 using Gauss-Seidel Method is 0.5278.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "From the two data points (1,4) and (3, 7), and (4,10) using Lagrange polynomial method, the polynomial is Li(x) = 05x2-05x +2",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "From the two data points(2,5) and (6, 11), using Lagrange polynomial method, the polynomial is Li(x) = 15x +2",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Gauss-Jordan method consists of guessing a value and then using a systematic method to obtain a refined estimate of the root.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Gaussian elimination has no specific row operations Various ways can be employed but may come up with the same answer",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Given a matrix A , its QR -decomposition is an upper triangular matrix and an orthogonal matrix. An orthogonal matrix is a matrix whose transpose is equivalent to its inverse.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Given the function f(x) = 075 + 11x, an exact value can be given instantly by Trapezoidal rule",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Horner’s method which is a method for finding roots of a polynomial equation f(x) =0 is almost similar to Newton’s method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "How much error would be observed for the integral of f(x) = sin2x + 5 for an interval of [0,1] if n = 1 or if n = 2?",
+      "answer": "almost negligible",
+      "choices": [
+        "approximately 05",
+        "approximately 1",
+        "greater than 1",
+        "almost negligible"
+      ],
+      "wrongAnswers": [
+        "approximately 05",
+        "approximately 1",
+        "greater than 1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If A is a 3 x 3 matrix and B is a 3x2 matrix , the statement “ A – B is not possible” is",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If a matrix has its entire diagonal elements are positive, then the real parts of its eigenvalues are negative.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If A−1 (if it exists) the eigenvalues of A−1 is 1/5, 1/4 and 1/2 if matrix A has eigenvalues 5, 4 and 2",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If A−1 (if it exists) the eigenvalues of A−1 is 1/5, ¼ and ½ if matrix A has eigenvalues 5, 4 and 2.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If matrix A gives the largest eigenvalue, it suggests that if A -1 exists, the smallest eigenvalue can be obtained through inverse power method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If matrix A is invertible such that A−1 = L−TL−1 then matrix A can be decomposed using Cholesky’s method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If matrix is A is positive definite then a11 > 0.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If QT is the transpose of Q then QT Q = I or the identity matrix.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the determinant of the matrix is zero, it is impossible to check the solutions of the variables using",
+      "answer": "Cramer's Rule",
+      "choices": [
+        "Gaussian Elimination method",
+        "Neither \"Cramer's Rule\" nor \"Gaussian Elimination method\" is correct",
+        "Cramer's Rule",
+        "Both \"Cramer's Rule\" and \"Gaussian Elimination method\" are correct"
+      ],
+      "wrongAnswers": [
+        "Gaussian Elimination method",
+        "Neither \"Cramer's Rule\" nor \"Gaussian Elimination method\" is correct",
+        "Both \"Cramer's Rule\" and \"Gaussian Elimination method\" are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the eigenvalues are repeated roots λ1 = λ2 = λ3, then the characteristic polynomial is of",
+      "answer": "3rd degree polynomial",
+      "choices": [
+        "2nd degree polynomial",
+        "3rd degree polynomial",
+        "is an n-1 polynomial",
+        "no correct answer"
+      ],
+      "wrongAnswers": [
+        "2nd degree polynomial",
+        "is an n-1 polynomial",
+        "no correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the function, f(x) = cos3x was approximated by the polynomial, P(15) = -02, the amount of error approximately 005",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the interval of the function is given as 0 to pi, for n = 6 segments, each node or segments will be",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the magnitude of the diagonals is greater than the sum of the non-diagonals in the same row, then the matrix is not diagonally dominant.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the main determinant is zero the system of linear equations is",
+      "answer": "Both \"inconsistent\" and \"has infinite many solutions\" are correct",
+      "choices": [
+        "Both \"inconsistent\" and \"has infinite many solutions\" are correct",
+        "Has infinite many solutions",
+        "Inconsistent",
+        "Neither \"inconsistent\" nor \"has infinite many solutions\" is correct"
+      ],
+      "wrongAnswers": [
+        "Has infinite many solutions",
+        "Inconsistent",
+        "Neither \"inconsistent\" nor \"has infinite many solutions\" is correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the number of segments, n= 20 Compute for the stepsize, h if the interval is from 0 to 1",
+      "answer": "h = 005",
+      "choices": [
+        "h = 05",
+        "h = 005",
+        "h = 020",
+        "h = 002"
+      ],
+      "wrongAnswers": [
+        "h = 05",
+        "h = 020",
+        "h = 002"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If the tridiagonal coefficient matrix is diagonally dominant, then procedure Tri",
+      "answer": "will encounter zero divisors",
+      "choices": [
+        "no correct answer",
+        "will diverge",
+        "will encounter zero divisors",
+        "will not encounter zero divisors"
+      ],
+      "wrongAnswers": [
+        "no correct answer",
+        "will diverge",
+        "will not encounter zero divisors"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If there is a randomized algorithm that solves a decision problem in time t and outputs the correct answer with probability 05, then there is a randomized algorithm for the problem that runs in time Θ(t) and outputs the correct answer with probability at least 099",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If x2 is the approximated root in Secant method, it follows that; the value of f(x2) must be equal to 0.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "If you need to evaluate a definite integral involving a function whose anti derivative cannot be found, it is easier to resort to this approximation technique",
+      "answer": "Trapezoidal method",
+      "choices": [
+        "Direct Method",
+        "Cholesky's Method",
+        "Power Method",
+        "Trapezoidal method"
+      ],
+      "wrongAnswers": [
+        "Direct Method",
+        "Cholesky's Method",
+        "Power Method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In creating a computer algorithm one important factor that should be considered is that the user would be prompted the values that are needed in solving.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In differentiation using numerical methods, one of the steps is interpolating the function by a polynomial p at suitable points",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In employing Gauss-Seidel method, the most recent values should be used to substitute with the formula of finding x1, x2 and x3, respectively.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In floating point addition, where the exponent of the smaller number must match that of the larger number making 3.141516 x 101 and 2.125 x 102 expressed in 3 digit precision as 0.314 x 102 and 2.13 x 102",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In general, an n × n matrix will have a characteristic polynomial of degree of n+ 1, and its roots are the eigenvalues of A",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In general, an n × n matrix will have a characteristic polynomial of degree of n+ 1, and its roots are the eigenvalues of A.",
+      "answer": "n degree",
+      "choices": [
+        "n+1 degree",
+        "n x n degree",
+        "n-1 degree",
+        "n degree"
+      ],
+      "wrongAnswers": [
+        "n+1 degree",
+        "n x n degree",
+        "n-1 degree"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In giving initial values of x0 and x1, both of them should preferably be close to the solution.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In mathematical modeling, a physical system is translated into mathematical expressions in order to be implemented in computers.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In matrix multiplication if the number of columns of the 1st matrix is equal to the number of rows of the 2nd one,",
+      "answer": "matrix multiplication may proceed",
+      "choices": [
+        "matrix multiplication may proceed",
+        "matrix multiplication cannot be performed",
+        "swap matrices before proceeding",
+        "No correct answer"
+      ],
+      "wrongAnswers": [
+        "matrix multiplication cannot be performed",
+        "swap matrices before proceeding",
+        "No correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In matrix multiplication, a matrix of n x k by k x m size the resulting matrix would have a dimension of",
+      "answer": "n x m",
+      "choices": [
+        "k x k",
+        "n x k",
+        "m x k",
+        "n x m"
+      ],
+      "wrongAnswers": [
+        "k x k",
+        "n x k",
+        "m x k"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In most cases, __________ is suitable to linear behaving functions and that polynomial interpolation is suitable to non-linear behaving function",
+      "answer": "linear interpolation",
+      "choices": [
+        "direct methods",
+        "iterative methods",
+        "linear interpolation",
+        "non-linear interpolation"
+      ],
+      "wrongAnswers": [
+        "direct methods",
+        "iterative methods",
+        "non-linear interpolation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In Newton-Cotes integration methods, the nodes are uniformly distributed in [a, b] with x0 = a, xn = band the spacing h = (b - a) / n",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In numerical differentiation, using a very small step size may increase the approximation error",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In numerical integration, when both the end points of the interval of integration are used as nodes in the methods, the methods are called closed type methods",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In performing Gauss-Jordan method, although there is no specific procedure to perform this, it is more convenient to",
+      "answer": "Eliminate all elements below and above at once",
+      "choices": [
+        "No correct answer",
+        "Eliminate the right hand side of the equation one by one",
+        "Eliminate all elements below and above at once",
+        "Eliminate the diagonals one at a time"
+      ],
+      "wrongAnswers": [
+        "No correct answer",
+        "Eliminate the right hand side of the equation one by one",
+        "Eliminate the diagonals one at a time"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In root finding algorithms, the requirement of initial values",
+      "answer": "may have one or two initial values",
+      "choices": [
+        "may have one or two initial values",
+        "no correct answer",
+        "should have two initial values",
+        "should have one initial value"
+      ],
+      "wrongAnswers": [
+        "no correct answer",
+        "should have two initial values",
+        "should have one initial value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In solving systems of linear equations using Gaussian elimination method, if the coefficient of the first variable in the first linear equation is zero and the rest are non-zero:",
+      "answer": "Swap the linear equations first to proceed",
+      "choices": [
+        "It is not an issue in Gaussian elimination method just like the Cramer's rule",
+        "Gaussian elimination is not possible",
+        "Swap the linear equations first to proceed",
+        "No correct answer"
+      ],
+      "wrongAnswers": [
+        "It is not an issue in Gaussian elimination method just like the Cramer's rule",
+        "Gaussian elimination is not possible",
+        "No correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the analysis of algorithm, this is maximum number of steps taken on any instance of size a",
+      "answer": "worst-case",
+      "choices": [
+        "amortized",
+        "average-case",
+        "best-case",
+        "worst-case"
+      ],
+      "wrongAnswers": [
+        "amortized",
+        "average-case",
+        "best-case"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the analysis of algorithm, this is minimum number of steps taken on any instance of size a",
+      "answer": "best-case",
+      "choices": [
+        "average-case",
+        "worst-case",
+        "amortized",
+        "best-case"
+      ],
+      "wrongAnswers": [
+        "average-case",
+        "worst-case",
+        "amortized"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the analysis of algorithm, this is the number of steps taken on any instance of size a",
+      "answer": "average-case",
+      "choices": [
+        "average-case",
+        "worst-case",
+        "best-case",
+        "amortized"
+      ],
+      "wrongAnswers": [
+        "worst-case",
+        "best-case",
+        "amortized"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the analysis of algorithm, this refers to the number of steps to be taken in an algorithm",
+      "answer": "Time complexity",
+      "choices": [
+        "Time complexity",
+        "Step complexity",
+        "Process Complexity",
+        "Space complexity"
+      ],
+      "wrongAnswers": [
+        "Step complexity",
+        "Process Complexity",
+        "Space complexity"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the analysis of algorithm, this refers to the volume of memory",
+      "answer": "Space complexity",
+      "choices": [
+        "Time complexity",
+        "Step complexity",
+        "Process Complexity",
+        "Space complexity"
+      ],
+      "wrongAnswers": [
+        "Time complexity",
+        "Step complexity",
+        "Process Complexity"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the case of the tridiagonal system strict diagonal dominance means simply that (with a0 = an = 0)",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the factorization A = LU the matrix L is lower triangular and the matrix U is upper triangular, it is called Crout factorization when",
+      "answer": "L is unit lower triangular",
+      "choices": [
+        "Diagond is dominant",
+        "L is unit lower triangular",
+        "No answer correct",
+        "U is unit upper triangular"
+      ],
+      "wrongAnswers": [
+        "Diagond is dominant",
+        "No answer correct",
+        "U is unit upper triangular"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In the factorization A = LU the matrix L is lower triangular and the matrix U is upper triangular, it is called Doolittle factorization when",
+      "answer": "U is unit upper triangular",
+      "choices": [
+        "No correct answer",
+        "U is unit upper triangular",
+        "L is unit lower triangular",
+        "Diagonal is dominant"
+      ],
+      "wrongAnswers": [
+        "No correct answer",
+        "L is unit lower triangular",
+        "Diagonal is dominant"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In using Gauss-Jordan method if a matrix has at least one zero row with non-zero right hand side, the solution",
+      "answer": "Doesn't exist",
+      "choices": [
+        "No correct answer",
+        "Doesn't exist",
+        "Is Zero",
+        "Is infinite"
+      ],
+      "wrongAnswers": [
+        "No correct answer",
+        "Is Zero",
+        "Is infinite"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In using Gaussian elimination method, the system of linear equations is transformed into upper triangular form where the values in the upper part of the diagonal are 0s",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In using smaller integration interval for multiple segments, Trapezoidal method can reduce the approximation error better than Simpson's 1/3 rule",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "In what method can all of the eigenvalues of a matrix are found simultaneously?",
+      "answer": "QR method",
+      "choices": [
+        "Inverse power method",
+        "Direct method",
+        "QR method",
+        "Power method"
+      ],
+      "wrongAnswers": [
+        "Inverse power method",
+        "Direct method",
+        "Power method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Interpreting the results graphically is one advantages of using software systems in numerical methods.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Inverse of a matrix is possible for",
+      "answer": "Square matrix",
+      "choices": [
+        "Any matrix",
+        "No correct answer",
+        "Square matrix",
+        "Banded matrix"
+      ],
+      "wrongAnswers": [
+        "Any matrix",
+        "No correct answer",
+        "Banded matrix"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is a feature which is essential to a system design especially when dealing with changes in computation",
+      "answer": "adaptability",
+      "choices": [
+        "accuracy",
+        "adaptability",
+        "simplicity",
+        "robustness"
+      ],
+      "wrongAnswers": [
+        "accuracy",
+        "simplicity",
+        "robustness"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is a process for estimating values that lie between known data points",
+      "answer": "Interpolation",
+      "choices": [
+        "Interconnection",
+        "Approximation",
+        "Interpolation",
+        "Convolution"
+      ],
+      "wrongAnswers": [
+        "Interconnection",
+        "Approximation",
+        "Convolution"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is an extension of the Trapezoidal rule This time, it uses three points that would touch the curve of the original function",
+      "answer": "Simpson's 1/3 rule",
+      "choices": [
+        "RK4",
+        "Heun's method",
+        "Ralston's formula",
+        "Simpson's 1/3 rule"
+      ],
+      "wrongAnswers": [
+        "RK4",
+        "Heun's method",
+        "Ralston's formula"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is an iterative approach that can be employed to determine the largest or dominant eigenvalue It has the additional benefit that the corresponding eigenvector is obtained as a by-product of the method",
+      "answer": "Power method",
+      "choices": [
+        "Inverse power method",
+        "Direct method",
+        "QR method",
+        "Power method"
+      ],
+      "wrongAnswers": [
+        "Inverse power method",
+        "Direct method",
+        "QR method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is determined using the expression f(x) = 0",
+      "answer": "root",
+      "choices": [
+        "root",
+        "integral",
+        "no correct answer",
+        "derivative"
+      ],
+      "wrongAnswers": [
+        "integral",
+        "no correct answer",
+        "derivative"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is impossible to find the complex roots of a polynomial function, using Newton’s Method” is:",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is possible to approximate a function by using values outside the data points which is known as the linear interpolation",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It is the approximate computation of integral usingnumericaltechniques",
+      "answer": "numerical integration",
+      "choices": [
+        "indefinite integral",
+        "numerical integration",
+        "definite integral",
+        "numerical differentiation"
+      ],
+      "wrongAnswers": [
+        "indefinite integral",
+        "definite integral",
+        "numerical differentiation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "It iterative technique for solving a square system of n linear equations with unknown x, where Ax=b",
+      "answer": "Gauss Seidel method",
+      "choices": [
+        "Gauss Seidel method",
+        "Cramer's rule",
+        "Gaussian Elimination method",
+        "No correct answer"
+      ],
+      "wrongAnswers": [
+        "Cramer's rule",
+        "Gaussian Elimination method",
+        "No correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Just like the Gaussian elimination method, the Gauss-Jordan method involves forward and backward substitution",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Just like the Newton-Raphson method, the initial guesses affect the convergence of the Secant method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "LU decomposition can be viewed as the matrix form of Gaussian elimination",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Matrix has repeated eigenvalues",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Matrix multiplication may proceed if the number of columns of the 1st matrix is equal to the number of rows of the 2nd one.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Methods that uses a single initial value or two initial values that do not necessarily brackets the root where Newton’s method is categorized are called",
+      "answer": "Open method",
+      "choices": [
+        "Open method",
+        "Non-bracketing method",
+        "Closed method",
+        "Iterative method"
+      ],
+      "wrongAnswers": [
+        "Non-bracketing method",
+        "Closed method",
+        "Iterative method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Newton's Method is ideal to function which isDifferentiable also known as a \"smooth\" functionTranscendental or that which cannot be expressed in finite number of termsContaining multiple roots",
+      "answer": "Both of \"Differentiable also known as a “smooth” function\" and \"Transcendental or that which cannot be expressed in finite number of terms\" are correct",
+      "choices": [
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Containing multiple roots\" are correct",
+        "\"Differentiable also known as a “smooth” function\" is correct",
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Transcendental or that which cannot be expressed in finite number of terms\" are correct",
+        "All of the answers correct"
+      ],
+      "wrongAnswers": [
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Containing multiple roots\" are correct",
+        "\"Differentiable also known as a “smooth” function\" is correct",
+        "All of the answers correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Newton’s method also known as the Newton-Raphson iteration is that, suppose at point xi of the function, there is a tangent at that point. This point is assumed to be:",
+      "answer": "the root of the function",
+      "choices": [
+        "the derivative of the function",
+        "the lower limit of the interval",
+        "the root of the function",
+        "the upper limit of the interval"
+      ],
+      "wrongAnswers": [
+        "the derivative of the function",
+        "the lower limit of the interval",
+        "the upper limit of the interval"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Newton’s method and secant method has almost the same concept and are both fast.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Newton’s method is based on a truncated version of the Taylor series keeping only the first order terms.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Newton’s Method is ideal to function which is Differentiable also known as a “smooth” function Transcendental or that which cannot be expressed in finite number of terms. Containing multiple roots",
+      "answer": "All of the answers correct",
+      "choices": [
+        "All of the answers correct",
+        "\"Differentiable also known as a “smooth” function\" is correct",
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Transcendental or that which cannot be expressed in finite number of terms\" are correct",
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Containing multiple roots\" are correct"
+      ],
+      "wrongAnswers": [
+        "\"Differentiable also known as a “smooth” function\" is correct",
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Transcendental or that which cannot be expressed in finite number of terms\" are correct",
+        "Both of \"Differentiable also known as a “smooth” function\" and \"Containing multiple roots\" are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Newton’s method is powerful in giving multiple roots of any differentiable function.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Numerical integrations such as Trapezoidal and Simpson's 1/3 rule should have intervals that are uniform",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Numerical methods give more accurate results than analytic methods.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "One of the advantages of Newton’s method is that its converges fast even if the initial guess was poorly chosen",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "One of the advantages of secant method over the Newton’s Method is the use of derivatives.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "One of the advantages of using mathematical modeling is the ability to predict an output given a certain input.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "One of the disadvantages of this method is that it can jump to a value away from the rooth if the slope is small",
+      "answer": "Secant Method",
+      "choices": [
+        "Bisection",
+        "False position",
+        "Secant Method",
+        "Newton-Raphson iteration"
+      ],
+      "wrongAnswers": [
+        "Bisection",
+        "False position",
+        "Newton-Raphson iteration"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Only four points are needed in constructing a fourth order Newton Divided Difference polynomial,",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Perform floating point addition of 3.1 x 10 -1 and 12.25 x 10 1. If only 3 significant figures are allowed for mantissa, determine the percent accuracy of the result.",
+      "answer": "9972 %",
+      "choices": [
+        "9972 %",
+        "9901 %",
+        "9988 %",
+        "8972 %"
+      ],
+      "wrongAnswers": [
+        "9901 %",
+        "9988 %",
+        "8972 %"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Positive definite matrix can be efficiently solved using Cholesky decomposition.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Power method is an iterative approach that can be employed to determine the largest or dominant eigenvalue",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Rate of growth of errors are needed to be identified, especially when dealing with iterative methods as this might affect the solution in general.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Rearranging rows are prohibited when evaluating the matrix if it is diagonally dominant.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Reducing the equidistant points improves the approximation of the function, f(x) by the polynomial, P",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Roots of transcendental functions are easily approximated using Newton's method provided that f'(x) ≠ 0",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Roots of transcendental functions are easily approximated using Newton’s method provided that f’(x) ≠ 0.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Secant method is categorized as bracketing method because it uses two points of the secant as initial values.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Secant method is nearly as fast as the Newton-Raphson method and ensures convergence rather than the latter.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Secant method is usually the best option if the function doesn’t have an exact formula but just a pair of x and y values.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Secant method replaces the tangent in Newton’s method to the slope of the function using two initial guesses.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Sequential algorithm is an algorithm which can be executed a piece at a time on many different processing devices, and then combined together again at the end to get the correct result",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Simpson's 1/3 rule is an example of an open type numerical integration method",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Simpson's 1/3 rule is an extension of the Trapezoidal rule This time, it uses _______ that would touch the curve of the original function",
+      "answer": "three points",
+      "choices": [
+        "two points",
+        "two to three points",
+        "three points",
+        "four points"
+      ],
+      "wrongAnswers": [
+        "two points",
+        "two to three points",
+        "four points"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Simpson's 1/3 rule uses a second degree polynomial formed by the two points of the original function",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Simpson's rule is a numerical method that approximates the value of a definite integral by using third degree polynomials",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Since Cramer's rule employ determinants, a system of linear equations with 3 unknowns even with 3 equations cannot be used if the constants are non-zero",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Since matrices are used to represent properties of images, it follows that transformation of images may use eigenvalues and eigenvectors to do that.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Some elementary functions simply do not have antiderivatives that are_______________ where Trapezoidal and Simpson's 1/3 rule can be more useful",
+      "answer": "elementary functions",
+      "choices": [
+        "positive definite",
+        "rational",
+        "constants",
+        "elementary functions"
+      ],
+      "wrongAnswers": [
+        "positive definite",
+        "rational",
+        "constants"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Suppose a computing machine can only display up to 4 decimal places. Assuming that the true value of π is 3.14159265359. Using an approximate value of πa = 3.1416 Calculate the absolute error and the relative error.",
+      "answer": "ɛa = 7346410 x 10-7, %ɛ = 2 3384 x 10 -6",
+      "choices": [
+        "ɛa = 7346410 x 10-7, %ɛ = 2 3384 x 10 -6",
+        "ɛa = 728754 x 10-7, %ɛ = 22264 x 10 -6",
+        "ɛa = 74132 x 10-7, %ɛ = 28243 x 10 -6",
+        "ɛa = 71126 x 10-7, %ɛ = 28124 x 10 -6"
+      ],
+      "wrongAnswers": [
+        "ɛa = 728754 x 10-7, %ɛ = 22264 x 10 -6",
+        "ɛa = 74132 x 10-7, %ɛ = 28243 x 10 -6",
+        "ɛa = 71126 x 10-7, %ɛ = 28124 x 10 -6"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Suppose we do not know that the true value of the root of f(x) = x3 -1 is 1. How many iterations will be used to get the true value suppose the initial value of x = 0?",
+      "answer": "1",
+      "choices": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "wrongAnswers": [
+        "2",
+        "4",
+        "3"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The absolute error of the function f(x) = e x when the the true value of f(x) = 2.718281828 compared to the approximated value of using the first five terms of the Maclaurin Series center at when x = 1, c =0 is _____.",
+      "answer": "995 x10-3",
+      "choices": [
+        "883 x10-3",
+        "995 x10-3",
+        "667 x10-3",
+        "335 x10-3"
+      ],
+      "wrongAnswers": [
+        "883 x10-3",
+        "667 x10-3",
+        "335 x10-3"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The absolute value of the ratio of is x0 = 0 is 8",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The advantage of quadratic formula over the Newton's method is that",
+      "answer": "both \"it can get complex root\" and \"it can get multiple root\" are correct",
+      "choices": [
+        "it can get multiple root",
+        "both \"it can get complex root\" and \"it can get multiple root\" are correct",
+        "it can get complex root",
+        "neither \"it can get complex root\" nor \"it can get multiple root\" are correct"
+      ],
+      "wrongAnswers": [
+        "it can get multiple root",
+        "it can get complex root",
+        "neither \"it can get complex root\" nor \"it can get multiple root\" are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The approximate value of f(x) = e x using the first five terms of the Maclaurin Series center at when x = 1, c =0 is",
+      "answer": "2708",
+      "choices": [
+        "2708",
+        "2525",
+        "2803",
+        "2656"
+      ],
+      "wrongAnswers": [
+        "2525",
+        "2803",
+        "2656"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The approximated root using the secant method lies within the two initial points which is used to project the secant line.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The Average case occurs in linear search algorithm when item is the last element in the array",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The characteristic polynomial formed from the matrix is given as: -λ3+3λ2-4λ+4",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The characteristic polynomial formed from the matrixis given as: -λ3+3λ2-4λ+4",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The characteristic polynomial involves the calculation of zeros. These values of the roots are the eigenvalues.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The Cholesky factorization for the sample matrix given above is:",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The coefficient a0 is also equal to f(x0) in the Newton's interpolating polynomial",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The coefficients of the Newton's interpolating polynomial can also be expressed in terms of divided difference",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The column vector of the constant replaces the column of the unknown to find the determinant of the variable in question and divide it to the determinant of the coefficient matrix",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The commutative property also exist in matrices.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The complexity of sorting algorithm measures the running time as a function of the number n of items to be sorter",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The degree of the polynomial for the 10 sample values or data points is equal to 10",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The determinant of an identity matrix is equal to",
+      "answer": "1",
+      "choices": [
+        "0",
+        "1",
+        "Infinite",
+        "-1"
+      ],
+      "wrongAnswers": [
+        "0",
+        "Infinite"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The determinant of the given matrix is D = |-5|.",
+      "answer": "No correct answer",
+      "choices": [
+        "No correct answer",
+        "5",
+        "4",
+        "2"
+      ],
+      "wrongAnswers": [
+        "5",
+        "4",
+        "2"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The determinant of the given matrix is equal to |D| = 27.",
+      "answer": "No correct answer",
+      "choices": [
+        "No correct answer",
+        "5",
+        "4",
+        "2"
+      ],
+      "wrongAnswers": [
+        "5",
+        "4",
+        "2"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The eigenvalues of A = are λ = 0 and λ = -3.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The eigenvalues of A = have no rational values because of the zero element in the matrix.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The eigenvalues that corresponds to the characteristic polynomial are λ2-4λ+3 are λ = 1 and λ = -3",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The eigenvalues that corresponds to the characteristic polynomial are λ2-4λ+3 are λ = 1 and λ = -3.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The eigenvectors of A = and are the same.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The elements of both the coefficient matrix and determinant are the same, and so is their the mathematical concept.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The essential features of a physical system or process in mathematical terms should be carried out in the formulation of a mathematical model.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The factorization in Cholesky’s Method can be generated efficiently by recurrence relations.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The function f(x) = x3 -5 with initial guesses x0 and x1 would converge.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The given matrix above is a symmetric matrix.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The goal in using Newton's method is the When choosing an initial value, a good guess is :A value which when substituted to the function will give a near zero valueA value with f '(x) ≠ 0Always starting with 0",
+      "answer": "\"A value which when substituted to the function will give a near zero value\" and \"A value with f '(x) ≠ 0\" are correct",
+      "choices": [
+        "\"A value which when substituted to the function will give a near zero value\" and \"A value with f '(x) ≠ 0\" are correct",
+        "All of the answers correct",
+        "\"A value which when substituted to the function will give a near zero value\" is correct",
+        "\"A value which when substituted to the function will give a near zero value\" and \"Always starting with 0\" are correct"
+      ],
+      "wrongAnswers": [
+        "All of the answers correct",
+        "\"A value which when substituted to the function will give a near zero value\" is correct",
+        "\"A value which when substituted to the function will give a near zero value\" and \"Always starting with 0\" are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The goal in using Newton’s method is the When choosing an initial value, a good guess is : A value which when substituted to the function will give a near zero value A value with f ’(x) ≠ 0 Always starting with 0",
+      "answer": "All of the answers correct",
+      "choices": [
+        "\"A value which when substituted to the function will give a near zero value\" and \"Always starting with 0\" are correct",
+        "All of the answers correct",
+        "\"A value which when substituted to the function will give a near zero value\" is correct",
+        "\"A value which when substituted to the function will give a near zero value\" and \"A value with f ’(x) ≠ 0\" are correct"
+      ],
+      "wrongAnswers": [
+        "\"A value which when substituted to the function will give a near zero value\" and \"Always starting with 0\" are correct",
+        "\"A value which when substituted to the function will give a near zero value\" is correct",
+        "\"A value which when substituted to the function will give a near zero value\" and \"A value with f ’(x) ≠ 0\" are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The higher the degree of the resulting polynomial from Lagrange interpolating polynomial implies that",
+      "answer": "more data points are used in the interpolation",
+      "choices": [
+        "fewer data points are used in the interpolation",
+        "the lesser the oscillation it will exhibit between the data points",
+        "more data points are used in the interpolation",
+        "may be a good predictor of the function between point"
+      ],
+      "wrongAnswers": [
+        "fewer data points are used in the interpolation",
+        "the lesser the oscillation it will exhibit between the data points",
+        "may be a good predictor of the function between point"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The inverse of A which is a 3 x 2 matrix is A -1 = 2 x 3 matrix.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The iteration in Secant method may terminate if the difference between two successive approximations equal to zero.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The iteration may terminate if the difference between approximated values of x is already zero.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The Lagrange interpolating polynomial is thepolynomial P(x)of degree ________ that passes through thenpoints",
+      "answer": "< (n-1)",
+      "choices": [
+        "< n",
+        "< (n-1)",
+        "n+1",
+        "n > 1"
+      ],
+      "wrongAnswers": [
+        "< n"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The largest eigenvalue of A−1 is the smallest eigenvalue of A in magnitude.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The linear interpolant obtained from the Lagrange interpolating polynomial is of ________degree",
+      "answer": "1",
+      "choices": [
+        "3",
+        "n-1 degree",
+        "2",
+        "1"
+      ],
+      "wrongAnswers": [
+        "3",
+        "n-1 degree",
+        "2"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The matrix defined as is an upper triangular matrix",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The matrix shown below is a",
+      "answer": "4 x 4 upper triangular matrix",
+      "choices": [
+        "4 x 4 lower triangular matrix",
+        "3 x 3 lower triangular matrix",
+        "4 x 4 upper triangular matrix",
+        "3 x 3 upper triangular matrix"
+      ],
+      "wrongAnswers": [
+        "4 x 4 lower triangular matrix",
+        "3 x 3 lower triangular matrix",
+        "3 x 3 upper triangular matrix"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The part where the derivative of the Newton-Raphson was replaced by the slope of the secant line in Secant method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The relative error is ______________ when the exact value is given by e = 2.718281828 and the approximate value is e a = 2.701.",
+      "answer": "635763 x 10-3",
+      "choices": [
+        "365763 x 10-3",
+        "565763 x 10-3",
+        "755763 x 10-3",
+        "635763 x 10-3"
+      ],
+      "wrongAnswers": [
+        "365763 x 10-3",
+        "565763 x 10-3",
+        "755763 x 10-3"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The relative error is related to the approximate value rather than to the exact value because the true value may not be known.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The same algorithm can be represented in several different ways",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The secant method can fail to find a root of a nonlinear function that has a small slope near the root assures the presence of the root.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The secant method is almost similar to the concept of False-position in the bracketing methods as it uses two initial approximations however secant doesn’t bother with the bracketing.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The Secant method is convergent for the function f(x) = 3x4 – x -3 whose initial values are present between x0 = 0 and x1 = -1",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The Secant method is convergent for the function f(x) = 3x4 – x -3 whose initial values are present between x0 = 2 and x1 = 4",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The slope of the secant line has nothing to do with the convergence of the Secant method.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The tangent line is projected to approximate the root of the function where it crosses the",
+      "answer": "origin",
+      "choices": [
+        "origin",
+        "x axis",
+        "y axis",
+        "function at its lowest point"
+      ],
+      "wrongAnswers": [
+        "x axis",
+        "y axis",
+        "function at its lowest point"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The tri method is specially used for",
+      "answer": "banded matrix",
+      "choices": [
+        "all of the answers correct",
+        "banded matrix",
+        "triangular matrix",
+        "square matrix"
+      ],
+      "wrongAnswers": [
+        "all of the answers correct",
+        "triangular matrix",
+        "square matrix"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The value of Dy is -7/ 5 for the matrix given-x-y+z=-22x+y=-3x+2z=1",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The value of is",
+      "answer": "a negative value",
+      "choices": [
+        "a positive value",
+        "has an absolute value of less than 1",
+        "zero",
+        "a negative value"
+      ],
+      "wrongAnswers": [
+        "a positive value",
+        "has an absolute value of less than 1",
+        "zero"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "The value of the determinant is D= 5 for the matrix given-x-y+z=-22x+y=-3x+2z=1",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Thealgorithm of the Trapezoidalrule is described by>>h=(b-a)/n>>x=a sum=f(x)>>for i=1:n-1>>x=x+h>>sum=sum+2*f(x)>> end>>sum=sum+f(b)>>(b-a)*sum/(2*n)",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "TheNewton polynomialis sometimes called the NDDP which stands for",
+      "answer": "Newton's divided differenceinterpolating polynomial",
+      "choices": [
+        "Newton's divided differenceinterpolating polynomial",
+        "Newton's defined derivative polynomial",
+        "Newton's discrete/difference polynomial",
+        "Newton's derivative/difference polynomial"
+      ],
+      "wrongAnswers": [
+        "Newton's defined derivative polynomial",
+        "Newton's discrete/difference polynomial",
+        "Newton's derivative/difference polynomial"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "There exists a minimization problem such that (i) assuming P = NP, there is no polynomial-time 1-approximation algorithm for the problem; and (ii) for any constant ǫ > 0, there is a polynomial-time (1 + ǫ)-approximation algorithm for the problem",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "This is an informal and human readable description of an algorithm leaving many granular details of it",
+      "answer": "Pseudocode",
+      "choices": [
+        "Process",
+        "Pseudocode",
+        "Algorithm",
+        "Instruction"
+      ],
+      "wrongAnswers": [
+        "Process",
+        "Algorithm",
+        "Instruction"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "This is defined as the high level descriptions of instruction which is intended for human reading",
+      "answer": "Pseudocode",
+      "choices": [
+        "Pseudocode",
+        "Algorithm",
+        "Instruction",
+        "Process"
+      ],
+      "wrongAnswers": [
+        "Algorithm",
+        "Instruction",
+        "Process"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "This method involves creating an identity matrix at the end stage of the procedure",
+      "answer": "Gauss- Jordan method",
+      "choices": [
+        "Cramer's Rule",
+        "Gauss-Seidel method",
+        "Gauss- Jordan method",
+        "Gaussian elimination method"
+      ],
+      "wrongAnswers": [
+        "Cramer's Rule",
+        "Gauss-Seidel method",
+        "Gaussian elimination method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "To measure the efficiency of the algorithm, the space and time efficiency are the important factors",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Trapezoidal rule is a numerical method that approximates the value of a definite integral by using first degree polynomial",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Triangular matrices have their eigenvalues on the diagonal of the matrix therefore the eigenvalues of A are the diagonal elements.",
+      "answer": "their eigenvalues on the diagonal of the matrix",
+      "choices": [
+        "No correct answer",
+        "their eigenvalues on the first column of the matrix",
+        "their eigenvalues on the bottom of the matrix",
+        "their eigenvalues on the diagonal of the matrix"
+      ],
+      "wrongAnswers": [
+        "No correct answer",
+        "their eigenvalues on the first column of the matrix",
+        "their eigenvalues on the bottom of the matrix"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Triangular matrix is a square matrix in which all of the elements on one side of the main diagonal are zero The remaining elements should have",
+      "answer": "may be zero or not",
+      "choices": [
+        "same as the diagonals",
+        "may be zero or not",
+        "no correct answer",
+        "a non-zero value"
+      ],
+      "wrongAnswers": [
+        "same as the diagonals",
+        "no correct answer",
+        "a non-zero value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Lagrange interpolation, with data given below compute for f(15)x0 = 0 f(x0) = 2x1 = 3 f(x1) = 7the solution is f(15) = 45",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Lagrange interpolation, with data given below compute for f(15)x0 = 0 f(x0) = 2x1 = 3 f(x1) = 7x2 = 5 f(x2) = 9the solution is f(15) = 48",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Newton's interpolation, with data given below compute for f(15)x0 = 0 f(x0) = 2x1 = 3 f(x1) = 7x2 = 5 f(x2) = 9The solution of Y(15)=48",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Newton's interpolation, with data given below to compute for f(15)x0 = 0 f(x0) = 2x1 = 3 f(x1) = 7x2 = 5 f(x2) = 9The first order from x0 = 0 to x1 = 3 has a value of 48 which is similar to Lagrange",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Newton's interpolation, with data given below to compute for f(15)x0 = 0 f(x0) = 2x1 = 3 f(x1) = 7x2 = 5 f(x2) = 9The first order from x0 = 3 to x1 = 5 has a value of 1",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Newton's interpolation, with data given below to compute for f(15)x0 = 0 f(x0) = 2x1 = 3 f(x1) = 7x2 = 5 f(x2) = 9The second ordervalue is 1/3",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using Secant method, what is the value of the next approximated root x2 if x0 = -3 and x1 = 1 for the function f(x) = x3+ 4x+8",
+      "answer": "02727",
+      "choices": [
+        "-07096",
+        "-06736",
+        "02727",
+        "-04961"
+      ],
+      "wrongAnswers": [
+        "-07096",
+        "-06736",
+        "-04961"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Using the Maclaurin series expansion of cos(x) , when x = will give an approximate value of 0.6073 using the first two terms only.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "What is the effect of using multiple segment trapezoidal rules to an exponential function?",
+      "answer": "as n increases, the error decreases",
+      "choices": [
+        "an n increases, the error also increases",
+        "as n decreases, the error decreases",
+        "as n increases, the error decreases",
+        "using multiple n segment has no significant in Trapezoidal rule"
+      ],
+      "wrongAnswers": [
+        "an n increases, the error also increases",
+        "as n decreases, the error decreases",
+        "using multiple n segment has no significant in Trapezoidal rule"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "What is the next approximated root for the function f(x) = ex + sin(x) when x0 = 0?",
+      "answer": "Invalid initial value",
+      "choices": [
+        "Invalid initial value",
+        "05",
+        "-05",
+        "1"
+      ],
+      "wrongAnswers": [
+        "05",
+        "-05",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "What is the next approximated root for the function f(x) = x + cos(x) when x0 = 0?",
+      "answer": "0",
+      "choices": [
+        "0",
+        "-07391",
+        "-1",
+        "1"
+      ],
+      "wrongAnswers": [
+        "-07391",
+        "-1",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "What is the suppose the interval is from [05, 25] and n = 4?",
+      "answer": "05",
+      "choices": [
+        "0125",
+        "1",
+        "05",
+        "075"
+      ],
+      "wrongAnswers": [
+        "0125",
+        "1",
+        "075"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "What is the value of the inverse of a matrix if the determinant of the main matrix is zero?",
+      "answer": "doesn't exist",
+      "choices": [
+        "no correct answer",
+        "doesn't exist",
+        "zero",
+        "infinite"
+      ],
+      "wrongAnswers": [
+        "no correct answer",
+        "zero",
+        "infinite"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "When it comes to computer implementation, secant method may have an advantage over the Newton-Raphson since the latter only evaluates the function and not its derivative.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "When it comes to computer implementation, secant method may have disadvantage over the Newton-Raphson since Secant method depends on the previous approximation making it slower than the Newton Raphson",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "When the exact value is π = 3.14159265359 and the relative error is given as 0.001, the approximate value is ____________.",
+      "answer": "3141906813",
+      "choices": [
+        "3141606813",
+        "3141706813",
+        "3141890681",
+        "3141906813"
+      ],
+      "wrongAnswers": [
+        "3141606813",
+        "3141706813",
+        "3141890681"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which among the following cases would give a different step size?",
+      "answer": "a = 0; b = 6; n = 12",
+      "choices": [
+        "a = 0; b = 1; n = 5",
+        "a = 0; b = 2; n = 10",
+        "a = 0; b = 6; n = 12",
+        "a = 1; b = 5; n = 20"
+      ],
+      "wrongAnswers": [
+        "a = 0; b = 1; n = 5",
+        "a = 0; b = 2; n = 10",
+        "a = 1; b = 5; n = 20"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which among the given set of values provides the least approximation error in employing trapezoidal rule?",
+      "answer": "f(x) = sin 35x; n =20",
+      "choices": [
+        "f(x) = 2 sin 21x; n = 5",
+        "f(x) = sin 35x; n =20",
+        "f(x) = 2cos 35x; n = 10",
+        "f(x) = cos 21x; n = 15"
+      ],
+      "wrongAnswers": [
+        "f(x) = 2 sin 21x; n = 5",
+        "f(x) = 2cos 35x; n = 10",
+        "f(x) = cos 21x; n = 15"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which among the given set of values will produce the closest value(for a = 0 and b = 4)?",
+      "answer": "f(x) = sin 35x; h =05",
+      "choices": [
+        "f(x) = cos 21x; h = 15",
+        "f(x) = 2 sin 21x; h = 20",
+        "f(x) = sin 35x; h =05",
+        "f(x) = 2cos 35x; h = 10"
+      ],
+      "wrongAnswers": [
+        "f(x) = cos 21x; h = 15",
+        "f(x) = 2 sin 21x; h = 20",
+        "f(x) = 2cos 35x; h = 10"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which initial value can get the next approximated value of the root equal to 1 if f(x) = ex",
+      "answer": "0",
+      "choices": [
+        "no correct answer",
+        "-1",
+        "1",
+        "0"
+      ],
+      "wrongAnswers": [
+        "no correct answer",
+        "-1",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which is true about the error when approximating the integral of the linear function f(x) = 3x for an interval of [0,1]?",
+      "answer": "The error is equal to zero using Simpson's 1/3 rule compared to Trapezoidal rule",
+      "choices": [
+        "The error in Trapezoidal rule is half of that in Simpson's rule",
+        "The error is larger using Simpson's 1/3 rule compared to Trapezoidal rule",
+        "The error is smaller using Simpson's 1/3 rule compared to Trapezoidal rule",
+        "The error is equal to zero using Simpson's 1/3 rule compared to Trapezoidal rule"
+      ],
+      "wrongAnswers": [
+        "The error in Trapezoidal rule is half of that in Simpson's rule",
+        "The error is larger using Simpson's 1/3 rule compared to Trapezoidal rule",
+        "The error is smaller using Simpson's 1/3 rule compared to Trapezoidal rule"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following correctly describes an algorithm?",
+      "answer": "All of these",
+      "choices": [
+        "Algorithm is being used to determine the most practical kinds of solution to solve a problem",
+        "All of these",
+        "It is an efficient method that can be expressed within finite amount of time and space",
+        "An algorithm is a set of steps of operations to solve a problem performing calculation, data processing, and automated reasoning tasks"
+      ],
+      "wrongAnswers": [
+        "Algorithm is being used to determine the most practical kinds of solution to solve a problem",
+        "It is an efficient method that can be expressed within finite amount of time and space",
+        "An algorithm is a set of steps of operations to solve a problem performing calculation, data processing, and automated reasoning tasks"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is considered an open method?",
+      "answer": "Secant method",
+      "choices": [
+        "Gauss-Seidel",
+        "Secant method",
+        "Cholesky's factorization",
+        "No correct answer"
+      ],
+      "wrongAnswers": [
+        "Gauss-Seidel",
+        "Cholesky's factorization",
+        "No correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is not true in finding the determinant of a matrix?",
+      "answer": "The operation between the matrices also takes an alternate sign of negative first then positive",
+      "choices": [
+        "It doesn’t work with non-square matrix",
+        "Coefficients from systems of linear equations may form a matrix and could be used for finding the determinant",
+        "The operation between the matrices also takes an alternate sign of negative first then positive",
+        "No correct answer"
+      ],
+      "wrongAnswers": [
+        "It doesn’t work with non-square matrix",
+        "Coefficients from systems of linear equations may form a matrix and could be used for finding the determinant",
+        "No correct answer"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is the best application of approximating an integral of a function numerically?",
+      "answer": "a function whose anti derivative cannot be found",
+      "choices": [
+        "an elementary function",
+        "a function whose anti derivative cannot be found",
+        "a polynomial function",
+        "an exponential function"
+      ],
+      "wrongAnswers": [
+        "an elementary function",
+        "a polynomial function",
+        "an exponential function"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is the best initial guess for the function f(x) = e x – sin x",
+      "answer": "1",
+      "choices": [
+        "Π",
+        "1",
+        "05",
+        "0"
+      ],
+      "wrongAnswers": [
+        "Π",
+        "05",
+        "0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is the first step in solving computational problems?",
+      "answer": "Problem definition",
+      "choices": [
+        "Designing an Algorithm",
+        "Development of a model",
+        "Specification of an Algorithm",
+        "Problem definition"
+      ],
+      "wrongAnswers": [
+        "Designing an Algorithm",
+        "Development of a model",
+        "Specification of an Algorithm"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is true about A - B?",
+      "answer": "Subtraction of matrices is not possible",
+      "choices": [
+        "Subtraction of matrices is not possible",
+        "The resulting matrix A - B is a 3 x 2 matrix",
+        "A - B is the same as B - A",
+        "All of the answers correct"
+      ],
+      "wrongAnswers": [
+        "The resulting matrix A - B is a 3 x 2 matrix",
+        "A - B is the same as B - A",
+        "All of the answers correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is true about A x B?",
+      "answer": "Matrix multiplication is not possible",
+      "choices": [
+        "The resulting matrix, A x B is a 2 x 4 matrix",
+        "All of the answers correct",
+        "A x B is the same as B x A",
+        "Matrix multiplication is not possible"
+      ],
+      "wrongAnswers": [
+        "The resulting matrix, A x B is a 2 x 4 matrix",
+        "All of the answers correct",
+        "A x B is the same as B x A"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is true about the determinant of A and B when",
+      "answer": "Both \"the determinant of A is the inverse sign of B\" and \"the absolute value of the determinant is 1\" are correct",
+      "choices": [
+        "The absolute value of the determinant is 1",
+        "Neither \"the determinant of A is the inverse sign of B\" nor \"the absolute value of the determinant is 1\" is correct",
+        "The determinant of A is the inverse sign of B",
+        "Both \"the determinant of A is the inverse sign of B\" and \"the absolute value of the determinant is 1\" are correct"
+      ],
+      "wrongAnswers": [
+        "The absolute value of the determinant is 1",
+        "Neither \"the determinant of A is the inverse sign of B\" nor \"the absolute value of the determinant is 1\" is correct",
+        "The determinant of A is the inverse sign of B"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is true about the determinant of A when",
+      "answer": "Both \"the determinant is negative\" and \"the absolute value of the determinant is 1\" are correct",
+      "choices": [
+        "The absolute value of the determinant is 1",
+        "Both \"the determinant is negative\" and \"the absolute value of the determinant is 1\" are correct",
+        "Neither\"the determinant is negative\" nor \"the absolute value of the determinant is 1\" is correct",
+        "The determinant is negative"
+      ],
+      "wrongAnswers": [
+        "The absolute value of the determinant is 1",
+        "Neither\"the determinant is negative\" nor \"the absolute value of the determinant is 1\" is correct",
+        "The determinant is negative"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is true about the similarities of Cramer's rule and Gauss-Jordan Method?",
+      "answer": "Both Cramer's rule and Gauss- Jordan method use augmented matrix",
+      "choices": [
+        "Both Cramer's rule and Gauss- Jordan need non-zero valued element",
+        "All of the answers correct",
+        "Both Cramer's rule and Gauss- Jordan method use augmented matrix",
+        "Both Cramer's rule and Gauss- Jordan method only work for m ≠n matrices"
+      ],
+      "wrongAnswers": [
+        "Both Cramer's rule and Gauss- Jordan need non-zero valued element",
+        "All of the answers correct",
+        "Both Cramer's rule and Gauss- Jordan method only work for m ≠n matrices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following is true about the systems of linear equation?x + 6y + 3 = 0x + 2y + 4 = 84x + y + z = 4",
+      "answer": "the solution will converge",
+      "choices": [
+        "using Gauss- Seidel method cannot be applied",
+        "it will not converge",
+        "there are infinite solutions",
+        "the solution will converge"
+      ],
+      "wrongAnswers": [
+        "using Gauss- Seidel method cannot be applied",
+        "it will not converge",
+        "there are infinite solutions"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following statements about algorithm is INCORRECT?",
+      "answer": "Algorithms can run for infinitely",
+      "choices": [
+        "Algorithms are well-ordered with unambiguous operations",
+        "Algorithms should have explicitly defined set of inputs and outputs",
+        "Algorithms can run for infinitely",
+        "Algorithms must have a unique name"
+      ],
+      "wrongAnswers": [
+        "Algorithms are well-ordered with unambiguous operations",
+        "Algorithms should have explicitly defined set of inputs and outputs",
+        "Algorithms must have a unique name"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "Which of the following statements is true for the function f(x) = -e x + sin x, when 0 is used as an initial value:",
+      "answer": "Newton’s method cannot be used",
+      "choices": [
+        "Newton’s method cannot be used",
+        "Newton’s method is convergent",
+        "Newton’s method is divergent",
+        "Newton’s method can be used since the function is “smooth”"
+      ],
+      "wrongAnswers": [
+        "Newton’s method is convergent",
+        "Newton’s method is divergent",
+        "Newton’s method can be used since the function is “smooth”"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "While using two sets of points (x0,y0) and (x1,y1) a straight line is formed and could use the slope equation which follows that the first derivative can be approximated using the given values",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "With the Lagrange form, it is ___________ to pass from one interpolation polynomial to another of degree one greater",
+      "answer": "inconvenient",
+      "choices": [
+        "inconvenient",
+        "impossible",
+        "easier",
+        "faster"
+      ],
+      "wrongAnswers": [
+        "impossible",
+        "easier",
+        "faster"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    },
+    {
+      "question": "∏ is a symbol used in Lagrange Interpolating polynomial which designates",
+      "answer": "“a product of”",
+      "choices": [
+        "pi",
+        "“the inverse of”",
+        "“a product of”",
+        "“the sum of”"
+      ],
+      "wrongAnswers": [
+        "pi",
+        "“the inverse of”",
+        "“the sum of”"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/math/numerical-methods-6330-math"
+    }
+  ]
+}

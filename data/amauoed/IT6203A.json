@@ -1,0 +1,1821 @@
+{
+  "subjectCode": "IT6203A",
+  "subjectName": "Advanced Database Management Systems",
+  "updatedAt": "2026-12-17T13:23:52Z",
+  "refreshedAt": "2026-12-17T13:23:52Z",
+  "tier": "study_guide",
+  "sourceName": "AMAUOED",
+  "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it",
+  "sourceFormat": "AMAUOED course answer cards",
+  "verified": false,
+  "totalQuestions": 139,
+  "questions": [
+    {
+      "question": "a database ______ is the smallest unit of storage in Oracle.",
+      "answer": "block",
+      "choices": [
+        "block"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "A default installation of the Oracle database using the Oracle Universal Installer with a seed database, or using the Database Creation Assistant, will automatically create a password file.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "A distinct advantage to using ARCHIVELOG mode is that you can perform online backups (also known as hot backups), while the database is available to users.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Access Paths Analyze the impact of creating new indexes, materialized views, and partitioning.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "After the capture operation is complete, the captured information must be preprocessed by transforming the captured data into replay files that can be easily replayed on the target system",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "At which level does ASM perform mirroring?",
+      "answer": "At the database object level",
+      "choices": [
+        "At the database object level"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Backing up the control file for a database running in ARCHIVELOG mode produces the same end result as the method you use in NOARCHIVELOG mode.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backout options: CASCADE Back out all transactions and their dependent transactions.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backout options: NOCASCADE Back out only the specified transaction, if possible.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backout options: NOCASCADE_FORCE Back out the specified transactions, ignoring dependent transactions.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backout options: NONCONFLICT_ONLY Back out changes to nonconflicting rows of the specified transaction only",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backup is the default type of incremental backup that backs up all changed blocks since the last level 0 or level 1 incremental backup",
+      "answer": "differential",
+      "choices": [
+        "differential"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backup of a database involves reading a set of database rows and writing them to a file",
+      "answer": "logical",
+      "choices": [
+        "logical"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backups back up all changed blocks since the last level 0 incremental backup",
+      "answer": "cumulative incremental",
+      "choices": [
+        "cumulative incremental"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "backups involve copying the files that constitute the database. These backups are also referred to as file system backups because they involve using operating system file backup commands.",
+      "answer": "physical",
+      "choices": [
+        "physical"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Before running the first replay, you must perform some prerequisite checks: Ensure that the target system has access to the replay directory",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Before running the first replay, you must perform some prerequisite checks:Remap connection strings to the replay system from the production system.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Before running the first replay, you must perform some prerequisite checks:Remap references to other production systems via database links, external .tables, directory objects, URLs, and E-mail notifications.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Choose the four best commands from the following list that you would use to enable ARCHIVELOG mode, and put them in the correct order: 1. STARUP MOUNT 2. SHUTDOWN ABORT 3. ALTER DATABASE ARCHIVELOG; 4. STARTUP FORCE 5. ALTER DATABASE ENABLE ARCHIVELOG; 6. ALTER SYSTEM SWITCH LOGFILE; 7. SHUTDOWN NORMAL 8. ALTER DATABASE OPEN; 9. SHUTDOWN IMMEDIATE",
+      "answer": "9, 1, 3, 8",
+      "choices": [
+        "9, 1, 3, 8"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "contains two major subcaches: the library cache and the data dictionary cache.",
+      "answer": "shared pool",
+      "choices": [
+        "shared pool"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "DUPLICATE command: NOFILENAMECHECK Don’t check for duplicate filenames between the source and destination databases.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "DUPLICATE command: OPEN RESTRICTED When the destination database is ready, open it immediately with the RESTRICTED SESSION option.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "DUPLICATE command: SKIP READONLY Exclude read-only tablespaces from the copy operation.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "DUPLICATE command: SKIP TABLESPACE Exclude specific tablespaces, except for SYSTEM and UNDO.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "holds the most recent changes to the data blocks in the datafiles.",
+      "answer": "redo log buffer",
+      "choices": [
+        "redo log buffer"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Identify the correct statement regarding duplicate databases created with RMAN.",
+      "answer": "RMAN copies the database from the target to the duplicate database and both can have the same name.",
+      "choices": [
+        "RMAN copies the database from the target to the duplicate database and both can have the same name."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Identify the correct statement regarding TSPITR terminology.",
+      "answer": "The recovery set is the group of datafiles containing the tablespace(s) to be recovered.",
+      "choices": [
+        "The recovery set is the group of datafiles containing the tablespace(s) to be recovered."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Identify the data dictionary view you can use to check for object dependencies between tablespaces.",
+      "answer": "TS_PITR_CHECK",
+      "choices": [
+        "TS_PITR_CHECK"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Identify the true statement about Automatic Memory Management (AMM).",
+      "answer": "MEMORY_MAX_TARGET enables AMM, and it is a dynamic parameter.",
+      "choices": [
+        "MEMORY_MAX_TARGET enables AMM, and it is a dynamic parameter."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Identify the true statement about Flashback Data Archives.",
+      "answer": "If you do not specify a RETENTION clause for a Flashback Data Archive, you must specify it when assigning a table to the Flashback Data Archive.",
+      "choices": [
+        "If you do not specify a RETENTION clause for a Flashback Data Archive, you must specify it when assigning a table to the Flashback Data Archive."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Identify the true statement regarding incremental and differential backups.",
+      "answer": "A differential backup is the default type of incremental backup and backs up all changed blocks since the last level 0 or level 1 incremental backup.",
+      "choices": [
+        "A differential backup is the default type of incremental backup and backs up all changed blocks since the last level 0 or level 1 incremental backup."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If a user connection is dropped or a user process otherwise fails, ______ does the cleanup work",
+      "answer": "PMON",
+      "choices": [
+        "PMON"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If you are interested in recovering only a small set of logically isolated tables to a previous point in time, you may be able to perform recovery using Oracle’s Flashback Table features.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If you are recovering one or more tablespaces or the entire database from backups that have different passwords, you can conveniently specify all the passwords at once with _______",
+      "answer": "set decryption",
+      "choices": [
+        "set decryption"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If you do not use a recovery catalog, what data dictionary or dynamic performance views must you query to retrieve RMAN backup information?",
+      "answer": "The V$ views on each target such as V$BACKUP_SET and V$DATAFILE_COPY",
+      "choices": [
+        "The V$ views on each target such as V$BACKUP_SET and V$DATAFILE_COPY"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If you lose all of the tempfiles from your temporary tablespace, what is the most likely result noticed by your users?",
+      "answer": "The users can’t use ORDER BY or GROUP BY in their queries.",
+      "choices": [
+        "The users can’t use ORDER BY or GROUP BY in their queries."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If you specify the initialization parameter DB_RECOVERY_FILE_DEST, what other initialization parameter must be set?",
+      "answer": "DB_RECOVERY_FILE_DEST_SIZE",
+      "choices": [
+        "DB_RECOVERY_FILE_DEST_SIZE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "If you want to use two-way mirroring (normal redundancy) for a new disk group, how many failure groups do you need?",
+      "answer": "Two failure groups.",
+      "choices": [
+        "Two failure groups."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "In the case of a system crash or instance failure, due to a power outage or CPU failure, the ______, performs crash recovery by applying the entries in the online redo log files to the datafiles.",
+      "answer": "system monitor",
+      "choices": [
+        "system monitor"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "is a block of executable code designed to perform a specific task",
+      "answer": "background process",
+      "choices": [
+        "background process"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "is a group of extents that form a database object that Oracle treats as a unit, such as a table or index.",
+      "answer": "segment",
+      "choices": [
+        "segment"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "is an optional area of the SGA. It is used for transactions that interact with more than one database, message buffers for processes performing parallel queries, and RMAN parallel backup and restore operations.",
+      "answer": "large pool",
+      "choices": [
+        "large pool"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Is in charge of redo log buffer management. It is one of the most active processes in an instance with heavy DML activity.",
+      "answer": "LGWR",
+      "choices": [
+        "LGWR"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "is used by the Oracle JVM (Java Virtual Machine) for all Java code and data within a user session.",
+      "answer": "java pool",
+      "choices": [
+        "java pool"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "It refers to one of the log file status in V$LOG described as the log group has not been used yet.",
+      "answer": "unused",
+      "choices": [
+        "unused"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "It refers to one of the log file status in V$LOG described as the log group is not needed for instance recovery, may be in use for media recovery, and may or may not be archived",
+      "answer": "Inactive",
+      "choices": [
+        "Inactive"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "It refers to one of the log file status in V$LOG described as The log is being cleared by ALTER DATABASE CLEAR LOGFILE. After being cleared, the status changes to UNUSED.",
+      "answer": "clearing",
+      "choices": [
+        "clearing"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "key tuning parameters for the BACKUP command: _________ The maximum number of input files that a channel can have open at a given time.",
+      "answer": "Maxopenfiles",
+      "choices": [
+        "Maxopenfiles"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "key tuning parameters for the BACKUP command: ____________ The maximum number of files per backupset.",
+      "answer": "filesperset",
+      "choices": [
+        "filesperset"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "key tuning parameters for the BACKUP command: ______________ The maximum size of a backup piece per channel.",
+      "answer": "MAXPIECESIZE",
+      "choices": [
+        "MAXPIECESIZE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Other datafiles required to recover the tablespace(s), such as the datafiles for the SYSTEM, UNDO, and TEMP tablespaces",
+      "answer": "auxiliary set",
+      "choices": [
+        "auxiliary set"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Performance tuning is the final step in a four-step process: planning, implementing, and monitoring must precede it.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Place the following commands in the correct order for restoring a control file from an RMAN autobackup: 1. RECOVER DATABASE 2. ALTER DATABASE OPEN RESETLOGS 3. STARTUP NOMOUNT 4. ALTER DATABASE MOUNT 5. RESTORE CONTROLFILE FROM AUTOBACKUP",
+      "answer": "3, 5, 4, 1, 2",
+      "choices": [
+        "3, 5, 4, 1, 2"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Question text The SGA is a group of memory structures for an Oracle instance that are shared by the users of the database instance",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Recorded client request contains the information: Bind values",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Recorded client request contains the information: SQL text",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Recorded client request contains the information: Transaction information",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Recovery falls into one of two general categories: complete and incomplete.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "RMAN makes it easy to make a full copy or a subset of a target database.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "SCN-based incomplete recovery works well if your applications save the SCN at critical points in a process flow, or the alert or trace logs indicate a serious error as of a particular SCN.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "SQL Profiling Collect auxiliary statistics on a SQL statement along with partial execution statistics and store them in a SQL Profile.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Statistics Analysis Check for stale or missing statistics, and recommend refreshing or creating them",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Structure Analysis Restructure the SQL statements to see if better execution plans are generated",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The _____ is an area of memory allocating dynamic sections of itself, privately for one set of connection processes.",
+      "answer": "PGA",
+      "choices": [
+        "PGA"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The _______is the next level of logical grouping in the database",
+      "answer": "extent",
+      "choices": [
+        "extent"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The database buffer cache holds blocks of data from disk that have been recently read to satisfy a SELECT statement or that contain modified blocks that have been changed or added from a Data Manipulation Language (DML) statement.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The four steps to create a set of recommendations are as follows: 1. Create a task 2. Define the workload 3. Generate the recommendations 4. Review and implement the recommendations",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The group of datafiles containing the tablespace(s) to be recovered",
+      "answer": "recovery set",
+      "choices": [
+        "recovery set"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The net service name of your target database is DW and the net service name of your recovery catalog database is RCAT. The environment variable ORACLE_SID has a value of RCAT. Which of the following sets of commands will successfully create a recovery catalog?",
+      "answer": "connect catalog rman/rmanpass create catalog;",
+      "choices": [
+        "connect catalog rman/rmanpass create catalog;"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The phrase “closed databaserecovery” is somewhat of a misnomer if you consider that the database instance may still be available when one or more datafiles become unavailable.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The point in time or SCN to which the tablespace will be recovered.",
+      "answer": "target time",
+      "choices": [
+        "target time"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The RMAN SWITCH command is equivalent to what SQL command?",
+      "answer": "ALTER SYSTEM RENAME FILE",
+      "choices": [
+        "ALTER SYSTEM RENAME FILE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The SQL Tuning Advisor analyzes one or more SQL statements sequentially, examining statistics, and potentially recommends creating a SQL profile, new indexes, materialized views, or a revised SQL statement.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The SQL Tuning Advisor performs all but which of the following analyses?",
+      "answer": "Changes to materialized views",
+      "choices": [
+        "Changes to materialized views"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The three possible states of a log file group are INACTIVE, ACTIVE, and CURRENT.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "The types of user-managed backup you can perform are dependent on whether your database is running in ARCHIVELOG mode.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "To create a duplicate database, put the following steps in the correct order: 1. Start the auxiliary instance as NOMOUNT. 2. Allocate auxiliary channels if necessary. 3. Run the RMAN DUPLICATE command. 4. Create a password file for the auxiliary instance. 5. Ensure network connectivity to the auxiliary instance. 6. Open the auxiliary instance. 7. Start the source database in MOUNT or OPEN mode. 8. Create an initialization parameter file for the auxiliary instance. 9. Create backups or copy existing backups and archived log files to a common location accessible by the auxiliary instance.",
+      "answer": "4, 5, 8, 1, 7, 9, 2, 3, 6",
+      "choices": [
+        "4, 5, 8, 1, 7, 9, 2, 3, 6"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "To enable password encryption for a specific backup, use the ______ command",
+      "answer": "set encryption",
+      "choices": [
+        "set encryption"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "To use guaranteed restore points, you must also enable these prerequisites: The COMPATIBLE initialization parameter must be 10.2 or higher.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "To use guaranteed restore points, you must also enable these prerequisites: You must have a flash recovery area configured.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "To use guaranteed restore points, you must also enable these prerequisites: You must have archived redo log files available starting from the time of the first guaranteed restore point.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "To use guaranteed restore points, you must also enable these prerequisites:The database must be running in ARCHIVELOG mode.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Under what circumstances would you use the RMAN command UPGRADE CATALOG?",
+      "answer": "When you are using a version of the recovery catalog that is older than that required by the RMAN target database client.",
+      "choices": [
+        "When you are using a version of the recovery catalog that is older than that required by the RMAN target database client."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Using Database Replay consists of four main steps: 1. Workload capture 2. Workload preprocessing 3. Workload replay 4. Analysis and reporting",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What are the default characteristics of an ASM file created with no options?",
+      "answer": "The ASM object is striped but not mirrored.",
+      "choices": [
+        "The ASM object is striped but not mirrored."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What happens to the rows in FLASHBACK_TRANSACTION_QUERY when part of the transaction is no longer available in the undo tablespace?",
+      "answer": "The OPERATION column contains the value UNKNOWN.",
+      "choices": [
+        "The OPERATION column contains the value UNKNOWN."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What happens to the state of an ASM instance when a connected RDBMS instance fails?",
+      "answer": "There is no effect on the ASM instance.",
+      "choices": [
+        "There is no effect on the ASM instance."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the difference between a critical and a noncritical datafile in a recovery scenario?",
+      "answer": "To recover a critical datafile, the database must be in MOUNT mode. To recover a noncritical datafile, the database can be open.",
+      "choices": [
+        "To recover a critical datafile, the database must be in MOUNT mode. To recover a noncritical datafile, the database can be open."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the difference between a full backup and a whole database backup?",
+      "answer": "A full backup consists of a backup of one or more datafiles or tablespaces, whereas a whole database backup contains all datafiles, for all tablespaces plus the control file.",
+      "choices": [
+        "A full backup consists of a backup of one or more datafiles or tablespaces, whereas a whole database backup contains all datafiles, for all tablespaces plus the control file."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the difference between an RMAN local script and an RMAN global script?",
+      "answer": "A local script is available only for a single target database.",
+      "choices": [
+        "A local script is available only for a single target database."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the difference between coarse striping and fine striping for files in a disk group?",
+      "answer": "Coarse striping spreads files in units of 1MB each across all disks, and fine striping spreads files in units of 128KB.",
+      "choices": [
+        "Coarse striping spreads files in units of 1MB each across all disks, and fine striping spreads files in units of 128KB."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the difference between the V$LOG and V$LOGFILE views?",
+      "answer": "V$LOG contains the status of the online redo log groups and V$LOGFILE contains the status of individual redo log group members.",
+      "choices": [
+        "V$LOG contains the status of the online redo log groups and V$LOGFILE contains the status of individual redo log group members."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the maximum number of database writer processes (DBWn) in an Oracle database instance?",
+      "answer": "20",
+      "choices": [
+        "20"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What is the value for INSTANCE_TYPE in the init.ora file or SPFILE for an ASM instance?",
+      "answer": "ASM",
+      "choices": [
+        "ASM"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "What method does RMAN use to enable fast incremental backup?",
+      "answer": "It uses a block change tracking file.",
+      "choices": [
+        "It uses a block change tracking file."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "When restoring a database to a new host, what is the first command you should run as part of the restoration process?",
+      "answer": "SET DBID",
+      "choices": [
+        "SET DBID"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "When using the VERSIONS BETWEEN clause for Flashback Version Query, what can’t you use to restrict the number of rows returned by the query?",
+      "answer": "A guaranteed restore point",
+      "choices": [
+        "A guaranteed restore point"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "When you run the RMAN RESTORE CONTROLFILE command, where does RMAN put the previous version of the control file?",
+      "answer": "To all locations defined by the CONTROL_FILES initialization parameter unless overridden with the TO ‘>filename",
+      "choices": [
+        "To all locations defined by the CONTROL_FILES initialization parameter unless overridden with the TO ‘>filename"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "When you want to create a duplexed backupset, what is the maximum number of copies of each backup piece you can create with one BACKUP command?",
+      "answer": "A maximum of four.",
+      "choices": [
+        "A maximum of four."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "When you want to restore backup, either to the same database or to a different database, you must specify the decryption password with ________",
+      "answer": "set decryption",
+      "choices": [
+        "set decryption"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which is the best method for recovering a tempfile?",
+      "answer": "Add another tempfile to the TEMP tablespace and drop the corrupted or missing tempfile while the database is running.",
+      "choices": [
+        "Add another tempfile to the TEMP tablespace and drop the corrupted or missing tempfile while the database is running."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following are not RMAN standalone commands?",
+      "answer": "ALLOCATE CHANNEL",
+      "choices": [
+        "ALLOCATE CHANNEL"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following background processes exist in both an ASM instance and an RDBMS instance, and also support ASM disk groups?",
+      "answer": "RBAL",
+      "choices": [
+        "RBAL"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following clauses is not valid for the RMAN DUPLICATE command?",
+      "answer": "SKIP OFFLINE",
+      "choices": [
+        "SKIP OFFLINE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following columns is not in the data dictionary view FLASHBACK_TRANSACTION_QUERY?",
+      "answer": "ORA_ROWSCN",
+      "choices": [
+        "ORA_ROWSCN"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following commands does not back up the current control file?",
+      "answer": "SQL< ALTER SYSTEM BACKUP CURRENT CONTROLFILE;",
+      "choices": [
+        "SQL< ALTER SYSTEM BACKUP CURRENT CONTROLFILE;"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following CREATE RESTORE POINT commands will preserve the restore point past the time specified by the initialization parameter CONTROL_FILE_RECORD_KEEP_TIME?",
+      "answer": "CREATE RESTORE POINT SAVE_IT_NOW PRESERVE",
+      "choices": [
+        "CREATE RESTORE POINT SAVE_IT_NOW PRESERVE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following data dictionary views contains a list of the tables using a Flashback Data Archive?",
+      "answer": "DBA_FLASHBACK_ARCHIVE_TABLES",
+      "choices": [
+        "DBA_FLASHBACK_ARCHIVE_TABLES"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following does not occur when you register a target database with the recovery catalog database using the REGISTER DATABASE command?",
+      "answer": "Information about manual tablespace backups is registered in the recovery catalog.",
+      "choices": [
+        "Information about manual tablespace backups is registered in the recovery catalog."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following initialization parameters control Automatic Shared Memory Management (ASSM)?",
+      "answer": "SGA_TARGET",
+      "choices": [
+        "SGA_TARGET"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following initialization parameters is not required to configure Flashback Database operations?",
+      "answer": "UNDO_RETENTION",
+      "choices": [
+        "UNDO_RETENTION"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following initialization parameters is not valid?",
+      "answer": "LOG_ARCHIVE_DEST = ‘SERVICE=RMTDB99’",
+      "choices": [
+        "LOG_ARCHIVE_DEST = ‘SERVICE=RMTDB99’"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following is not a valid status for an online redo log group?",
+      "answer": "INVALID",
+      "choices": [
+        "INVALID"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following is the default substitution variable for the FORMAT clause of the BACKUP command?",
+      "answer": "%t",
+      "choices": [
+        "%t"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following methods can you use to retrieve the current System Change Number (SCN)?",
+      "answer": "Query the CURRENT_SCN column of the V$DATABASE view.",
+      "choices": [
+        "Query the CURRENT_SCN column of the V$DATABASE view."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following parameters are required for an ASM instance?",
+      "answer": "INSTANCE_TYPE",
+      "choices": [
+        "INSTANCE_TYPE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following procedures will run a SQL Access Advisor job against a single SQL statement?",
+      "answer": "DBMS_ADVISOR.QUICK_TUNE",
+      "choices": [
+        "DBMS_ADVISOR.QUICK_TUNE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following procedures will run a SQL Tuning Advisor job against a SQL Tuning Set?",
+      "answer": "DBMS_SQLTUNE.EXECUTE_TUNING_TASK",
+      "choices": [
+        "DBMS_SQLTUNE.EXECUTE_TUNING_TASK"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following roles should you grant to the recovery catalog owner?",
+      "answer": "RECOVERY_CATALOG_OWNER",
+      "choices": [
+        "RECOVERY_CATALOG_OWNER"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following statement is not true regarding database backups?",
+      "answer": "As of Oracle Database 11g, RMAN supports only online backups.",
+      "choices": [
+        "As of Oracle Database 11g, RMAN supports only online backups."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which of the following two dynamic performance views can you use to identify the relationship between Oracle server sessions and RMAN channels?",
+      "answer": "V$PROCESS and V$SESSION",
+      "choices": [
+        "V$PROCESS and V$SESSION"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which tablespaces contain critical datafiles that must be recovered when the database is offline?",
+      "answer": "SYSTEM and UNDO",
+      "choices": [
+        "SYSTEM and UNDO"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Which two dynamic performance views can you use to identify files that need to be backed up, regardless of whether you are in ARCHIVELOG mode or NOARCHIVELOG mode?",
+      "answer": "V$DATAFILE and V$CONTROLFILE",
+      "choices": [
+        "V$DATAFILE and V$CONTROLFILE"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "writes new or changed data blocks (known as dirty blocks) in the buffer cache to the datafiles.",
+      "answer": "database w riter",
+      "choices": [
+        "database w riter"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You can use DELETE_REPLAY_INFO to delete a report in the replay directory.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You can use two different methods to authenticate a database administrator: operating system (OS) authentication or password file authentication.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You can use V$BACKUP_ASYNC_IO to monitor asynchronous RMAN I/O. What column or columns do you use to determine which file is the bottleneck during a backup?",
+      "answer": "A large value for LONG_WAITS / IO_COUNT",
+      "choices": [
+        "A large value for LONG_WAITS / IO_COUNT"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You have configured backup optimization for your database using CONFIGURE BACKUP OPTIMIZATION ON. For which of the following commands will RMAN not skip a backup if the files are identical?",
+      "answer": "BACKUP TABLESPACE USERS;",
+      "choices": [
+        "BACKUP TABLESPACE USERS;"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You have created a virtual private catalog to separate your RMAN administration duties among several DBAs for 20 different databases. Which role must you grant to each virtual catalog owner to allow the person to access existing registered databases?",
+      "answer": "RECOVERY_CATALOG_OWNER",
+      "choices": [
+        "RECOVERY_CATALOG_OWNER"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You have just received a pager alert indicating that the flash recovery area is below 3 percent free space. Which view and column can you query for a possible corrective action for this space condition?",
+      "answer": "DBA_OUTSTANDING_ALERTS, SUGGESTED_ACTION",
+      "choices": [
+        "DBA_OUTSTANDING_ALERTS, SUGGESTED_ACTION"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You have lost all online control files. Specify the correct order for the following tasks: · Restore the control file from backup or run CREATE CONTROLFILE. · Start database recovery and specify the keywords BACKUP CONTROLFILE. · Start up the database in MOUNT mode. · Open the database with RESETLOGS. · Shut down the database.",
+      "answer": "5, 1, 3, 2, 4",
+      "choices": [
+        "5, 1, 3, 2, 4"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You have lost the most recent archived redo log files from the recovery catalog database as well as the tablespace containing the RMAN catalog. You can do an incomplete restore of the recovery catalog database to a point in time after the target databases were registered with the recovery catalog. What commands can you use to resynchronize the target database’s metadata and backup information with the recovery catalog database?",
+      "answer": "Use the RESYNC CATALOG command to update the recovery catalog with the latest records from the target database’s control file and the CATALOG START WITH command to record any additional backups that are no longer in the target database’s control file.",
+      "choices": [
+        "Use the RESYNC CATALOG command to update the recovery catalog with the latest records from the target database’s control file and the CATALOG START WITH command to record any additional backups that are no longer in the target database’s control file."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You run the following command to create a whole database backup: RMAN< backup as copy database spfile plus archivelog delete input; What does the DELETE INPUT clause do?",
+      "answer": "After the backup completes, RMAN deletes the archived log files from the flash recovery area and any other archived log file destinations.",
+      "choices": [
+        "After the backup completes, RMAN deletes the archived log files from the flash recovery area and any other archived log file destinations."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You set the initialization parameter BACKUP_TAPE_IO_SLAVES to TRUE. What effect does this have on the type of I/O that the server processes perform for RMAN if you are using tape?",
+      "answer": "Tape I/O is automatically asynchronous.",
+      "choices": [
+        "Tape I/O is automatically asynchronous."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You want to remap your database links so that they do not reference production database objects. Within which Database Replay step do you perform the remapping?",
+      "answer": "During the workload replay step",
+      "choices": [
+        "During the workload replay step"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You want to switch from AMM to ASMM. What is the correct statement you need to run?",
+      "answer": "alter system set memory_max_target = 0;",
+      "choices": [
+        "alter system set memory_max_target = 0;"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "You will perform complete closed database recovery. Put the following steps in the correct order. 1. Open the database to users. 2. Identify files needed for recovery. 3. Start up the database in MOUNT mode. 4. Bring the datafiles online. 5. Apply archived and online redo log files to roll forward. 6. Oracle applies undo to roll back uncommitted changes. 7. Restore recovery-related files containing committed and uncommitted transactions",
+      "answer": "2, 7, 4, 3, 5, 1, 6",
+      "choices": [
+        "2, 7, 4, 3, 5, 1, 6"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Your database is running in NOARCHIVELOG mode, and you perform occasional incremental level 1 backups in MOUNT mode. To what point in time can you recover the database if you lose a datafile for the USERS tablespace?",
+      "answer": "You can recover the entire database up to the point in time of the last incremental level 1 backup",
+      "choices": [
+        "You can recover the entire database up to the point in time of the last incremental level 1 backup"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    },
+    {
+      "question": "Your server’s physical memory is 8GB and no other applications or Oracle instances are running on the server. For a new Oracle instance running a decision support system, what is a good starting point for setting PGA_AGGREGATE_TARGET?",
+      "answer": "3.2GB",
+      "choices": [
+        "3.2GB"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/it/advanced-database-management-systems-6203a-it"
+    }
+  ]
+}

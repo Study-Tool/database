@@ -1,0 +1,2763 @@
+{
+  "subjectCode": "ITE6104",
+  "subjectName": "Computer Programming 2",
+  "updatedAt": "2026-12-17T13:27:17Z",
+  "refreshedAt": "2026-12-17T13:27:17Z",
+  "tier": "study_guide",
+  "sourceName": "AMAUOED",
+  "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite",
+  "sourceFormat": "AMAUOED course answer cards",
+  "verified": false,
+  "totalQuestions": 144,
+  "questions": [
+    {
+      "question": "__________ is implemented in at least two classes with inheritance relationship.",
+      "answer": "Overriding",
+      "choices": [
+        "Inheritance",
+        "None of the options",
+        "Overriding",
+        "Polymorphism",
+        "Overloading"
+      ],
+      "wrongAnswers": [
+        "Inheritance",
+        "None of the options",
+        "Polymorphism",
+        "Overloading"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Can we directly compile codes from NetBeans?",
+      "answer": "Yes, because we can call Java compiler from NetBeans",
+      "choices": [
+        "It depends, if there is a compiler embedded in NetBeans",
+        "No, we can only write codes in NetBeans",
+        "Yes, because we can call Java compiler from NetBeans",
+        "Both A and C are correct"
+      ],
+      "wrongAnswers": [
+        "It depends, if there is a compiler embedded in NetBeans",
+        "No, we can only write codes in NetBeans",
+        "Both A and C are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Can we directly compile codes from notepad?",
+      "answer": "No, We can only write codes in Notepad",
+      "choices": [
+        "Yes, Because we can call Java compiler from notepad",
+        "It depends, if there is a compiler embedded in Notepad",
+        "Both A and C are correct",
+        "No, We can only write codes in Notepad"
+      ],
+      "wrongAnswers": [
+        "Yes, Because we can call Java compiler from notepad",
+        "It depends, if there is a compiler embedded in Notepad",
+        "Both A and C are correct"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Declare a two-dimensional integer array named values of size 6 columns and 4 rows.",
+      "answer": "int[ ][ ] values=new int[4][6];",
+      "choices": [
+        "int[ ][ ] values=new int[4][6];",
+        "int[ 6][4 ] values=new int;",
+        "int values=new int[6][4];",
+        "int[ ][ ] values=new int[6][4];",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "int[ 6][4 ] values=new int;",
+        "int values=new int[6][4];",
+        "int[ ][ ] values=new int[6][4];",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Declare and initialize a double data type array named numbers with the following values: 23.35, 34.45, 56.77.",
+      "answer": "double[ ] numbers={2335, 3445, 5677};",
+      "choices": [
+        "double[ ] numbers={2335, 3445, 5677};",
+        "double[ ] numbers={\"2335, 3445, 5677\"};",
+        "None of the choices",
+        "double[3] numbers={2335, 3445, 5677};",
+        "Double[ ] number={2335, 3445, 5677};"
+      ],
+      "wrongAnswers": [
+        "None of the choices",
+        "double[3] numbers={2335, 3445, 5677};",
+        "Double[ ] number={2335, 3445, 5677};"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "From the array int[] intArray = { 1, 2, 3, 5, 6, 7 };, what is the value of intArray[2]?",
+      "answer": "3",
+      "choices": [
+        "3"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "From the array int[] intArray = { 1, 2, 3, 5, 6, 7 };, what is the value of intArray[3]?",
+      "answer": "5",
+      "choices": [
+        "5"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "How many elements could be assigned to an array location with 5 columns and 3 rows?",
+      "answer": "15",
+      "choices": [
+        "5",
+        "15",
+        "8",
+        "3",
+        "None of the choices"
+      ],
+      "wrongAnswers": [
+        "5",
+        "8",
+        "3",
+        "None of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "It is a template for creating an object?",
+      "answer": "Class",
+      "choices": [
+        "None of the above",
+        "Object Oriented",
+        "Method",
+        "Class",
+        "Encapsulation"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Object Oriented",
+        "Method",
+        "Encapsulation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "It is the ability of an object to have many forms?",
+      "answer": "Polymorphism",
+      "choices": [
+        "Abstraction",
+        "Polymorphism",
+        "Inheritance",
+        "Interface",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "Abstraction",
+        "Inheritance",
+        "Interface",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "It is the method of hiding certain elements of the implementation of a certain class?",
+      "answer": "Encapsulation",
+      "choices": [
+        "Encapsulation",
+        "Class",
+        "Object",
+        "None of the above",
+        "Object Oriented"
+      ],
+      "wrongAnswers": [
+        "Class",
+        "Object",
+        "None of the above",
+        "Object Oriented"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "It is used to access the instance variables shadowed by the parameters.",
+      "answer": "this",
+      "choices": [
+        "this"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "It used to read values from class variables?",
+      "answer": "Accessor",
+      "choices": [
+        "Accessor"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "JVM is responsible for",
+      "answer": "Interpreting bytecode",
+      "choices": [
+        "Generating bytecode",
+        "None of the Above",
+        "Compiling source code",
+        "Interpreting bytecode",
+        "Reading bytecode"
+      ],
+      "wrongAnswers": [
+        "Generating bytecode",
+        "None of the Above",
+        "Compiling source code",
+        "Reading bytecode"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question. What will be the result if you execute this expression x=true ? 1 : 0;?",
+      "answer": "1",
+      "choices": [
+        "1",
+        "0",
+        "false",
+        "true",
+        "none of the above"
+      ],
+      "wrongAnswers": [
+        "0",
+        "false",
+        "true",
+        "none of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.What will be the value of x after you execute this statement int z=0; for(int x=0; x<10; x++) for(int y=0; y<x; y++) z*=(x*y);?",
+      "answer": "None of the above",
+      "choices": [
+        "236",
+        "128",
+        "512",
+        "None of the above",
+        "1"
+      ],
+      "wrongAnswers": [
+        "236",
+        "128",
+        "512",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which is not a decision control structure?",
+      "answer": "None of the above",
+      "choices": [
+        "switch",
+        "if else-if else",
+        "if else",
+        "None of the above",
+        "if"
+      ],
+      "wrongAnswers": [
+        "switch",
+        "if else-if else",
+        "if else",
+        "if"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which is not a repetition control structure?",
+      "answer": "loop",
+      "choices": [
+        "loop",
+        "None of the above",
+        "do-while",
+        "for",
+        "while"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "do-while",
+        "for",
+        "while"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which of the following a valid Java identifier?",
+      "answer": "id_1",
+      "choices": [
+        "$id",
+        "id",
+        "id_1",
+        "all of the above",
+        "_id"
+      ],
+      "wrongAnswers": [
+        "$id",
+        "id",
+        "all of the above",
+        "_id"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which of the following has the correct form for an if statement?",
+      "answer": "if (boolean_expression)",
+      "choices": [
+        "none of the above",
+        "if boolean_expression",
+        "if { boolean_expression }",
+        "boolean_expression",
+        "if (boolean_expression)"
+      ],
+      "wrongAnswers": [
+        "none of the above",
+        "boolean_expression"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which of the following is not a Java Literal?",
+      "answer": "None of the above",
+      "choices": [
+        "Boolean value",
+        "Integer value",
+        "None of the above",
+        "Float value",
+        "Character value"
+      ],
+      "wrongAnswers": [
+        "Boolean value",
+        "Integer value",
+        "Float value",
+        "Character value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which of the following is not a primitive data type?",
+      "answer": "String",
+      "choices": [
+        "none of the above",
+        "int",
+        "byte",
+        "String",
+        "double"
+      ],
+      "wrongAnswers": [
+        "none of the above",
+        "int",
+        "byte",
+        "double"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Multiple-Choice. Please select the best answer for the question.Which statement will check if x is less than y?",
+      "answer": "if (x<y);",
+      "choices": [
+        "if (x>y)?:",
+        "if (x<=y)",
+        "if (x<y);",
+        "none of the above",
+        "if (x>y)"
+      ],
+      "wrongAnswers": [
+        "none of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Since Java uses a virtual machine, what does that mean about the versatility of Java?",
+      "answer": "It can run most anywhere without modification",
+      "choices": [
+        "None of the Above",
+        "It can run most anywhere without modification",
+        "Code Security",
+        "It is used almost exclusively on Intel platforms",
+        "It will run on Windows, Linux, Unix, but not Apple"
+      ],
+      "wrongAnswers": [
+        "None of the Above",
+        "Code Security",
+        "It is used almost exclusively on Intel platforms",
+        "It will run on Windows, Linux, Unix, but not Apple"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "The __________ keyword allocates memory for the array being declared.",
+      "answer": "new",
+      "choices": [
+        "new",
+        "array",
+        "int",
+        "intArray",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "array",
+        "int",
+        "intArray",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "The feature of Java which makes it possible to execute several tasks simultaneously.",
+      "answer": "Multithreaded",
+      "choices": [
+        "Multithreaded"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "The Java feature, \"write once, run anywhere\", is termed as",
+      "answer": "Platform independent",
+      "choices": [
+        "Object Oriented",
+        "None of the Above",
+        "Platform independent",
+        "High Performance",
+        "Robust"
+      ],
+      "wrongAnswers": [
+        "Object Oriented",
+        "None of the Above",
+        "High Performance",
+        "Robust"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "The length of an array is established when the array is created at __________.",
+      "answer": "runtime",
+      "choices": [
+        "None of the above",
+        "runtime",
+        "initialization",
+        "compile time",
+        "declaration"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "initialization",
+        "compile time",
+        "declaration"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.byte, short, int, and for are one of Java's Primitive data types.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.float is one of Java's Primitive data types",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.for, while and do-while is part of Java's Repetition Control Structures",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java is a simple, object-oriented, portable and robust computer language.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java is architecture neutral",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java is secured",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java SE is a Java Platform",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Java's control structures are branching, decision, and multithreaded.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Portable is one of Java's control structures",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "True or False. Please select the best answer for the question.Repetition is one of Java's control structures",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Use the __________ statement when traversing through arrays.",
+      "answer": "for loop",
+      "choices": [
+        "whilewhile loop",
+        "switch",
+        "do-while loop",
+        "for loop",
+        "none of the choices"
+      ],
+      "wrongAnswers": [
+        "whilewhile loop",
+        "switch",
+        "do-while loop",
+        "none of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What did java generates after compiling the java source code?",
+      "answer": "Byte Code",
+      "choices": [
+        "Byte Code"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What do you call a blueprint of an object?",
+      "answer": "Class",
+      "choices": [
+        "Object",
+        "None of the above",
+        "Class",
+        "Constructor",
+        "Method"
+      ],
+      "wrongAnswers": [
+        "Object",
+        "None of the above",
+        "Constructor",
+        "Method"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What do you call a class that inherits a class?",
+      "answer": "Subclass",
+      "choices": [
+        "Parent class",
+        "Class",
+        "Superclass",
+        "Subclass",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "Parent class",
+        "Class",
+        "Superclass",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What do you call a variable that belong to the whole class?",
+      "answer": "Class Variable",
+      "choices": [
+        "None of the above",
+        "Class Variable",
+        "Class Method",
+        "Static Variable",
+        "Object Variable"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Class Method",
+        "Static Variable",
+        "Object Variable"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What does Java generate after compiling the java source code?",
+      "answer": "Byte Code",
+      "choices": [
+        "Class Code",
+        "Image file",
+        "Executable file",
+        "None of the Above",
+        "Byte Code"
+      ],
+      "wrongAnswers": [
+        "Class Code",
+        "Image file",
+        "Executable file",
+        "None of the Above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is floating-point literal?",
+      "answer": "All of the above",
+      "choices": [
+        "Can be express in scientific notation",
+        "All of the above",
+        "An integer literal with decimal point",
+        "By default it is double type",
+        "It could be double or float value"
+      ],
+      "wrongAnswers": [
+        "Can be express in scientific notation",
+        "An integer literal with decimal point",
+        "By default it is double type",
+        "It could be double or float value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the correct statement to compile Java program in command line?",
+      "answer": "javac HelloWorldjava",
+      "choices": [
+        "javac HelloWorld",
+        "java HelloWorldjava",
+        "javac HelloWorldjava",
+        "java HelloWorld"
+      ],
+      "wrongAnswers": [
+        "javac HelloWorld",
+        "java HelloWorldjava",
+        "java HelloWorld"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the correct statement to run Java program in command line?",
+      "answer": "java HelloWorld",
+      "choices": [
+        "None of the Above",
+        "java HelloWorld",
+        "javac HelloWorldjava",
+        "java HelloWorldjava",
+        "javac HelloWorld"
+      ],
+      "wrongAnswers": [
+        "None of the Above",
+        "javac HelloWorldjava",
+        "java HelloWorldjava",
+        "javac HelloWorld"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the correct statement to set javac path in command line?",
+      "answer": "path=C:\\Program Files\\Java\\jdk160_23\\bin",
+      "choices": [
+        "None of the Above",
+        "set path=C:\\Program Files\\Java",
+        "All of the above",
+        "javac",
+        "set path",
+        "C:\\Program Files\\Java\\jdk160_23\\bin",
+        "path=C:\\Program Files\\Java\\jdk160_23\\bin"
+      ],
+      "wrongAnswers": [
+        "None of the Above",
+        "set path=C:\\Program Files\\Java",
+        "All of the above",
+        "javac",
+        "set path",
+        "C:\\Program Files\\Java\\jdk160_23\\bin"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the extension name of a Java Source code?",
+      "answer": "java",
+      "choices": [
+        "j",
+        "None of the Above",
+        "java",
+        "class",
+        "javac"
+      ],
+      "wrongAnswers": [
+        "j",
+        "None of the Above",
+        "class",
+        "javac"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the index number of the last element of an array with 20 elements?",
+      "answer": "19",
+      "choices": [
+        "19"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the index number of the last element of an array with 30 elements?",
+      "answer": "29",
+      "choices": [
+        "29"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the input for Java Compiler?",
+      "answer": "Source Code",
+      "choices": [
+        "Code",
+        "Byte Code",
+        "Native Code",
+        "Source Code",
+        "None of the Above"
+      ],
+      "wrongAnswers": [
+        "Code",
+        "Byte Code",
+        "Native Code",
+        "None of the Above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the length of the array: int[] intArray = { 1, 2, 3, 5, 6, 7 };",
+      "answer": "6",
+      "choices": [
+        "6"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the maximum index of the array: int[] intArray = { 1, 2, 3, 5, 6, 7 };",
+      "answer": "5",
+      "choices": [
+        "5"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the name of this method: int test(){return 1;} ?",
+      "answer": "test",
+      "choices": [
+        "7",
+        "None of the choices",
+        "int",
+        "6",
+        "test"
+      ],
+      "wrongAnswers": [
+        "7",
+        "None of the choices",
+        "int",
+        "6"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: int[] intArray = new int[10]; for(int x = 0; x <intArray.length; x++) {System.out.print(intArray[x]);}",
+      "answer": "0000000000",
+      "choices": [
+        "0000000000"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: int[] intArray = new int[10];for(int x = 0; x<intArray.length; x++){System.out.print(intArray[x]);}",
+      "answer": "0000000000",
+      "choices": [
+        "0000000000",
+        "012356789",
+        "The given code is not valid",
+        "1235678910",
+        "none of the choices"
+      ],
+      "wrongAnswers": [
+        "012356789",
+        "The given code is not valid",
+        "1235678910",
+        "none of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: int[] intArray = { 1, 2, 3, 5, 6, 7 }; for(int x = intArray.length-1; x>=0; x--){System.out.print(intArray[x]);}",
+      "answer": "765321",
+      "choices": [
+        "765321",
+        "12356",
+        "123567",
+        "The given code is not valid",
+        "none of the choices"
+      ],
+      "wrongAnswers": [
+        "12356",
+        "123567",
+        "The given code is not valid",
+        "none of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test(\"11\");test(\"1\");} void test(String x){System.out.print(x + x);}",
+      "answer": "111111",
+      "choices": [
+        "222",
+        "111111",
+        "6",
+        "None of the choices"
+      ],
+      "wrongAnswers": [
+        "222",
+        "6",
+        "None of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test();test();} void test(){System.out.print(\"1\");}",
+      "answer": "11",
+      "choices": [
+        "2",
+        "11",
+        "3",
+        "1",
+        "None of the choices"
+      ],
+      "wrongAnswers": [
+        "2",
+        "3",
+        "1",
+        "None of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test();test();} void test(){System.out.print(“1”);}",
+      "answer": "11",
+      "choices": [
+        "11"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test(1.0); test(1);} void test(double x){ System.out.print(x); } void test(int x){ System.out.print(x);}",
+      "answer": "1.01",
+      "choices": [
+        "1.01"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below: void main(){test(“11”);test(“1”);} void test(String x){System.out.print(x + x);}",
+      "answer": "111111",
+      "choices": [
+        "111111"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the output of the code snippet below:void main(){test(1.0);test(1);}void test(double x){System.out.print(x); }void test(int x){System.out.print(x);}",
+      "answer": "101",
+      "choices": [
+        "1010",
+        "None of the choices",
+        "11",
+        "10",
+        "101"
+      ],
+      "wrongAnswers": [
+        "1010",
+        "None of the choices",
+        "11",
+        "10"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the result if we execute this: \"a\" instanceof String; ?",
+      "answer": "true",
+      "choices": [
+        "The code is not valid",
+        "false",
+        "true",
+        "“a”",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "The code is not valid",
+        "false",
+        "“a”",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the result if we execute this: \"a\".equals(\"a\");?",
+      "answer": "true",
+      "choices": [
+        "false",
+        "“a”",
+        "true",
+        "None of the above",
+        "The code is not valid"
+      ],
+      "wrongAnswers": [
+        "false",
+        "“a”",
+        "None of the above",
+        "The code is not valid"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the result if we execute this: “a” instanceof String; ?",
+      "answer": "true",
+      "choices": [
+        "true"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the result if we execute this: “a”.equals(“a”);?",
+      "answer": "true",
+      "choices": [
+        "true"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the return type of this method: int test(){return 1;} ?",
+      "answer": "int",
+      "choices": [
+        "test()",
+        "1",
+        "None of the above",
+        "void",
+        "int"
+      ],
+      "wrongAnswers": [
+        "test()",
+        "1",
+        "None of the above",
+        "void"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the return value of this method: int test(){return 1;} ?",
+      "answer": "1",
+      "choices": [
+        "test",
+        "All of the choices",
+        "int",
+        "return 1",
+        "1"
+      ],
+      "wrongAnswers": [
+        "test",
+        "All of the choices",
+        "int",
+        "return 1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What is the return value of this method: public void sum(){int x=1;} ?",
+      "answer": "void",
+      "choices": [
+        "1",
+        "sum",
+        "none of the choices",
+        "void",
+        "x"
+      ],
+      "wrongAnswers": [
+        "1",
+        "sum",
+        "none of the choices",
+        "x"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What keyword is used to perform class inheritance?",
+      "answer": "extends",
+      "choices": [
+        "extends",
+        "derives",
+        "inherits",
+        "implements",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "derives",
+        "inherits",
+        "implements",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What type of value does the nextLine() returns?",
+      "answer": "String",
+      "choices": [
+        "None of the above",
+        "Line",
+        "double",
+        "String",
+        "long"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Line",
+        "double",
+        "long"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What was the initial name for the Java programming language?",
+      "answer": "Oak",
+      "choices": [
+        "Oak"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the output if you execute this code: int a[] = new int[1]; System.out.println(a[1]);",
+      "answer": "It will produce an exception.",
+      "choices": [
+        "It will produce an exception."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the output if you execute this code? do{System.out.println(\"Hello World!\");}while(false);",
+      "answer": "print \"Hello World\"",
+      "choices": [
+        "print \"Hello World\""
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the output if you execute this code? do{System.out.println(\"Hello World!\");}while(true);",
+      "answer": "print \"Hello World\" infinitely",
+      "choices": [
+        "print \"Hello World\" infinitely"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "what will be the output if you execute this code? int x=1; switch(x){ case 1: System.out.print(“1”); case 2: System.out.print(“1”); case 3: System.out.print(“1”); default: System.out.print(“1”); }",
+      "answer": "display 1111",
+      "choices": [
+        "display 1111"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "what will be the output if you execute this code? int x=2; switch(x){ case 1: System.out.print(“1”); case 2: System.out.print(“1”); case 3: System.out.print(“1”); default: System.out.print(“1”); }",
+      "answer": "display 111",
+      "choices": [
+        "display 111"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the output if you execute this code?do{System.out.println(\"Hello World!\");}while(false);",
+      "answer": "print \"Hello World\"",
+      "choices": [
+        "None of the above",
+        "Do nothing",
+        "The code will not run because of syntax error",
+        "print \"Hello World\"",
+        "print \"Hello World\" infinitely"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Do nothing",
+        "The code will not run because of syntax error",
+        "print \"Hello World\" infinitely"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the output if you execute this code?do{System.out.println(\"Hello World!\");}while(true);",
+      "answer": "print \"Hello World\" infinitely",
+      "choices": [
+        "None of the above",
+        "The code will not run because of syntax error",
+        "Do nothing",
+        "print \"Hello World\" infinitely",
+        "print \"Hello World\""
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "The code will not run because of syntax error",
+        "Do nothing",
+        "print \"Hello World\""
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "what will be the output if you execute this code?int x=1;switch(x){case 1: System.out.print(\"1\");case 2: System.out.print(\"1\");case 3: System.out.print(\"1\");default: System.out.print(\"1\");}",
+      "answer": "display 1111",
+      "choices": [
+        "None of the above}",
+        "display 1234",
+        "display nothing",
+        "display 1111",
+        "display 1"
+      ],
+      "wrongAnswers": [
+        "None of the above}",
+        "display 1234",
+        "display nothing",
+        "display 1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x after executing this code for(int x=0; x<=10; x++) {} is run?",
+      "answer": "11",
+      "choices": [
+        "11"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x after executing this code for(int x=0; x<=11; x++) {} is run?",
+      "answer": "12",
+      "choices": [
+        "12"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x after executing this codefor(int x=0; x<=10; x++) {} is run?",
+      "answer": "11",
+      "choices": [
+        "none of the above",
+        "11",
+        "10",
+        "1",
+        "0"
+      ],
+      "wrongAnswers": [
+        "none of the above",
+        "10",
+        "1",
+        "0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x after you execute this statement int z=0; for(int x=0; x",
+      "answer": "None of these",
+      "choices": [
+        "None of these"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x after you execute this statement int z=0; for(int x=0; x<10; x++) for(int y=0; y<x; y++) z*=(x*y);",
+      "answer": "None of the Choice",
+      "choices": [
+        "None of the Choice"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x after you execute this statementint z=0; for(int x=0; x<10; x++) for(int y=0; y<x; y++) z*=(x*y);",
+      "answer": "None of the above",
+      "choices": [
+        "128",
+        "None of the above",
+        "236",
+        "512",
+        "1"
+      ],
+      "wrongAnswers": [
+        "128",
+        "236",
+        "512",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will be the value of x if we execute this: String s = \"25\"; int x = Integer.parseInt(s); ?",
+      "answer": "int 25",
+      "choices": [
+        "int 25",
+        "String 25",
+        "The code is not valid",
+        "0",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "String 25",
+        "The code is not valid",
+        "0",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will happen if we compile the statement below? ~System.out.println(“Hello World!”)",
+      "answer": "There will be a syntax error after compilation.",
+      "choices": [
+        "There will be a syntax error after compilation."
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will happen if we compile the statement below?~System.out.println(\"Hello World!\")",
+      "answer": "There will be a syntax error after compilation",
+      "choices": [
+        "There will be a syntax error after compilation",
+        "There will be a logical error after compilation",
+        "There will be a runtime error after compilation",
+        "None of the Above",
+        "There will be no error after compilation"
+      ],
+      "wrongAnswers": [
+        "There will be a logical error after compilation",
+        "There will be a runtime error after compilation",
+        "None of the Above",
+        "There will be no error after compilation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will happen if you use JOptionPane. showInputDialog statement in your program?",
+      "answer": "The program will display an input dialog box that allows the user to input text and returns String value",
+      "choices": [
+        "The program will display an input dialog box that allows the user to input text and returns String value",
+        "The program will display message dialog box",
+        "None of the above",
+        "The program will display message dialog box returns String value",
+        "The program will display an input dialog box that allows the user to input text and returns the correct type value"
+      ],
+      "wrongAnswers": [
+        "The program will display message dialog box",
+        "None of the above",
+        "The program will display message dialog box returns String value",
+        "The program will display an input dialog box that allows the user to input text and returns the correct type value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "What will happen if you use JOptionPane.showMessageDialog statement in your program?",
+      "answer": "The program will display message dialog box",
+      "choices": [
+        "The program will display an input dialog box that allows the user to input text and returns String value",
+        "The program will display message dialog box",
+        "None of the above",
+        "The program will display message dialog box returns String value",
+        "The program will display an input dialog box that allows the user to input text and returns the correct type value"
+      ],
+      "wrongAnswers": [
+        "The program will display an input dialog box that allows the user to input text and returns String value",
+        "None of the above",
+        "The program will display message dialog box returns String value",
+        "The program will display an input dialog box that allows the user to input text and returns the correct type value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "When was the officially released of Java?",
+      "answer": "1995",
+      "choices": [
+        "1991",
+        "None of the Above",
+        "1995",
+        "1992",
+        "1996"
+      ],
+      "wrongAnswers": [
+        "1991",
+        "None of the Above",
+        "1992",
+        "1996"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which is not a decision control structure?",
+      "answer": "None of the above",
+      "choices": [
+        "if else",
+        "if",
+        "if else-if else",
+        "switch",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "if else",
+        "if",
+        "if else-if else",
+        "switch"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which is not a repetition control structure?",
+      "answer": "switch",
+      "choices": [
+        "None of the choices",
+        "switch",
+        "do while",
+        "for",
+        "while"
+      ],
+      "wrongAnswers": [
+        "None of the choices",
+        "do while",
+        "for",
+        "while"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following a valid Java identifier?",
+      "answer": "all of the above",
+      "choices": [
+        "all of the above",
+        "id",
+        "id_1",
+        "$id",
+        "_id"
+      ],
+      "wrongAnswers": [
+        "id",
+        "id_1",
+        "$id",
+        "_id"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following array declarations is correct?",
+      "answer": "double[ ] grades;grades = new double[2];",
+      "choices": [
+        "double[ ] grades;grades = new double[2];",
+        "double[10] money=double[ ];",
+        "byte[ ] b=byte[ 20];",
+        "Integer i[ ]=new Integer;",
+        "String names[20]=new String;"
+      ],
+      "wrongAnswers": [
+        "double[10] money=double[ ];",
+        "byte[ ] b=byte[ 20];",
+        "Integer i[ ]=new Integer;",
+        "String names[20]=new String;"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following class declaration is not allowed to be inherited?",
+      "answer": "public final class Person {}",
+      "choices": [
+        "public abstract class Person {}",
+        "None of the above",
+        "public class Person {}",
+        "class Person{}",
+        "public final class Person {}"
+      ],
+      "wrongAnswers": [
+        "public abstract class Person {}",
+        "None of the above",
+        "public class Person {}",
+        "class Person{}"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following class declaration is not allowed to be instantiated?",
+      "answer": "public abstract class Person {}",
+      "choices": [
+        "public abstract class Person {}",
+        "class Person{}",
+        "public class Person {}",
+        "None of the above",
+        "public final class Person {}"
+      ],
+      "wrongAnswers": [
+        "class Person{}",
+        "public class Person {}",
+        "None of the above",
+        "public final class Person {}"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following correctly accesses the sixth element stored in an array of 10 elements?",
+      "answer": "stringArray[5];",
+      "choices": [
+        "stringArray[5];"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following creates an instance of a class?",
+      "answer": "All of the choices",
+      "choices": [
+        "Test t = new Test();",
+        "All of the choices",
+        "String str = new String();",
+        "Object obj = new Object();"
+      ],
+      "wrongAnswers": [
+        "Test t = new Test();",
+        "String str = new String();",
+        "Object obj = new Object();"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following declares an array of int named intArray?",
+      "answer": "All of these",
+      "choices": [
+        "All of these"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following does not return numeric value?",
+      "answer": "None of these",
+      "choices": [
+        "None of these"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following has the correct form for an if statement?",
+      "answer": "if (boolean_expression)",
+      "choices": [
+        "if boolean_expression",
+        "boolean_expression",
+        "if (boolean_expression)",
+        "none of the above"
+      ],
+      "wrongAnswers": [
+        "boolean_expression",
+        "none of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a correct declaration of an array?",
+      "answer": "EmployeeRecord[ ][ ] er=new EmployeeRecord[10][10];",
+      "choices": [
+        "Double[ ] dbl= new Double(5);",
+        "StudentRecord sr=new StudentRecord[100];",
+        "PaySlip[ ] ps=new ps;",
+        "None of the choices",
+        "EmployeeRecord[ ][ ] er=new EmployeeRecord[10][10];"
+      ],
+      "wrongAnswers": [
+        "Double[ ] dbl= new Double(5);",
+        "StudentRecord sr=new StudentRecord[100];",
+        "PaySlip[ ] ps=new ps;",
+        "None of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a jump statement in java?",
+      "answer": "break",
+      "choices": [
+        "break",
+        "jump",
+        "continue",
+        "else",
+        "default"
+      ],
+      "wrongAnswers": [
+        "jump",
+        "continue",
+        "else",
+        "default"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid editor for java source code?",
+      "answer": "All of the choices",
+      "choices": [
+        "All of the choices"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid identifier?",
+      "answer": "name",
+      "choices": [
+        "true",
+        "static",
+        "name",
+        "None of the above",
+        "public"
+      ],
+      "wrongAnswers": [
+        "true",
+        "static",
+        "None of the above",
+        "public"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid method name:",
+      "answer": "compute",
+      "choices": [
+        "compute",
+        "final",
+        "int",
+        "compute grade",
+        "none of the choices"
+      ],
+      "wrongAnswers": [
+        "final",
+        "int",
+        "compute grade",
+        "none of the choices"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid multidimensional array?",
+      "answer": "All of these",
+      "choices": [
+        "All of these"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid nexDouble() return value?",
+      "answer": "All of the above",
+      "choices": [
+        "31416",
+        "double value",
+        "floating-point literal",
+        "120",
+        "All of the above"
+      ],
+      "wrongAnswers": [
+        "31416",
+        "double value",
+        "floating-point literal",
+        "120"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid nextByte() return value?",
+      "answer": "3",
+      "choices": [
+        "3",
+        "short value",
+        "None of the above",
+        "128",
+        "int value"
+      ],
+      "wrongAnswers": [
+        "short value",
+        "None of the above",
+        "128",
+        "int value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid nextInt() return value?",
+      "answer": "1010",
+      "choices": [
+        "1010",
+        "long value",
+        "floating-point literal",
+        "None of the above",
+        "31416"
+      ],
+      "wrongAnswers": [
+        "long value",
+        "floating-point literal",
+        "None of the above",
+        "31416"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid statement to accept int input? Let us assume that we have declared scan as Scanner.",
+      "answer": "None of the above",
+      "choices": [
+        "int num = scannextLong();",
+        "short num = scannextInt();",
+        "short num = scannextShort();",
+        "int num = scangetInt();",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "int num = scannextLong();",
+        "short num = scannextInt();",
+        "short num = scannextShort();",
+        "int num = scangetInt();"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is a valid statement to accept String input?",
+      "answer": "String str = JOptionPaneshowInputDialog(\"\");",
+      "choices": [
+        "String num = scannextText();",
+        "None of the above",
+        "string str = scannextShort();",
+        "String str = JOptionPaneshowInputDialog(\"\");",
+        "String str = scannextString();"
+      ],
+      "wrongAnswers": [
+        "String num = scannextText();",
+        "None of the above",
+        "string str = scannextShort();",
+        "String str = scannextString();"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not a Java comment?",
+      "answer": "Declaration Comments",
+      "choices": [
+        "None of the above",
+        "Multi-Line Comments",
+        "Single Line Comments",
+        "Declaration Comments",
+        "Documentation Comments"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Multi-Line Comments",
+        "Single Line Comments",
+        "Documentation Comments"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not a java keyword?",
+      "answer": "name",
+      "choices": [
+        "goto",
+        "else",
+        "if",
+        "None of the above",
+        "name"
+      ],
+      "wrongAnswers": [
+        "goto",
+        "else",
+        "if",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not a primitive data type?",
+      "answer": "String",
+      "choices": [
+        "byte",
+        "short",
+        "none of the above",
+        "long",
+        "String"
+      ],
+      "wrongAnswers": [
+        "byte",
+        "short",
+        "none of the above",
+        "long"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not a valid Float value?",
+      "answer": "none of the above",
+      "choices": [
+        "12345678910F",
+        "123",
+        "12345E+3",
+        "none of the above",
+        "34028235E+38F"
+      ],
+      "wrongAnswers": [
+        "12345678910F",
+        "123",
+        "12345E+3",
+        "34028235E+38F"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not a valid variable declaration in Java?",
+      "answer": "float x = 20D;",
+      "choices": [
+        "int x = 1;",
+        "int x;",
+        "float x = 20D;",
+        "short x;",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "int x = 1;",
+        "int x;",
+        "short x;",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not an escape sequence?",
+      "answer": "none of the above",
+      "choices": [
+        "\\t",
+        "\\b",
+        "none of the above",
+        "\\f"
+      ],
+      "wrongAnswers": [
+        "\\t",
+        "\\b",
+        "\\f"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not Java Literal?",
+      "answer": "None of the above",
+      "choices": [
+        "Character value",
+        "Boolean value",
+        "None of the above",
+        "Integer value",
+        "Float value"
+      ],
+      "wrongAnswers": [
+        "Character value",
+        "Boolean value",
+        "Integer value",
+        "Float value"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is not the feature of java?",
+      "answer": "Static",
+      "choices": [
+        "Static"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is the correct syntax to define a method?",
+      "answer": "package ;",
+      "choices": [
+        "package ;"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is the correct way to call the constructor of the parent class?",
+      "answer": "super()",
+      "choices": [
+        "thiscall()",
+        "super()",
+        "supercall()",
+        "this()"
+      ],
+      "wrongAnswers": [
+        "thiscall()",
+        "supercall()",
+        "this()"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is the correct way to define an interface?",
+      "answer": "public interface [InterfaceName] {}",
+      "choices": [
+        "public interface [InterfaceName] {}",
+        "public [InterfaceName] {}",
+        "interface: [InterfaceName]",
+        "public class interface [InterfaceName] {}"
+      ],
+      "wrongAnswers": [
+        "public [InterfaceName] {}",
+        "interface: [InterfaceName]",
+        "public class interface [InterfaceName] {}"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is the correct way to use an interface?",
+      "answer": "public class Person implements [InterfaceName] {}",
+      "choices": [
+        "public class Person use [InterfaceName] {}",
+        "public class Person extends [InterfaceName] {}",
+        "public class Person implements [InterfaceName] {}",
+        "None of the above",
+        "public class Person apply [InterfaceName] {}"
+      ],
+      "wrongAnswers": [
+        "public class Person use [InterfaceName] {}",
+        "public class Person extends [InterfaceName] {}",
+        "None of the above",
+        "public class Person apply [InterfaceName] {}"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is true about constructor?",
+      "answer": "All of the choices",
+      "choices": [
+        "All of the choices"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is true about Interface?",
+      "answer": "All of the above",
+      "choices": [
+        "All of the above",
+        "It defines a standard and public way of specifying the behavior of classes",
+        "It is use to model multiple inheritance which allows a class to have more than one superclass",
+        "It is a special kind of block containing method signatures only",
+        "It defines the signatures of a set of methods without the body"
+      ],
+      "wrongAnswers": [
+        "It defines a standard and public way of specifying the behavior of classes",
+        "It is use to model multiple inheritance which allows a class to have more than one superclass",
+        "It is a special kind of block containing method signatures only",
+        "It defines the signatures of a set of methods without the body"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is true about Runtime errors:",
+      "answer": "Runtime errors occur during run-time",
+      "choices": [
+        "Runtime errors occur after compilation",
+        "Runtime errors occur during run-time",
+        "Runtime errors occur when there is a design flaw in your program",
+        "All of the above",
+        "None of the Above"
+      ],
+      "wrongAnswers": [
+        "Runtime errors occur after compilation",
+        "Runtime errors occur when there is a design flaw in your program",
+        "All of the above",
+        "None of the Above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following is true about syntax errors:",
+      "answer": "All of the above",
+      "choices": [
+        "Incorrect capitalization leads to syntax error",
+        "Syntax errors are usually typing errors",
+        "All of the above",
+        "You will have syntax errors if you misspell the Java command",
+        "None of the Above"
+      ],
+      "wrongAnswers": [
+        "Incorrect capitalization leads to syntax error",
+        "Syntax errors are usually typing errors",
+        "You will have syntax errors if you misspell the Java command",
+        "None of the Above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following method is allowed to be overriden?",
+      "answer": "public final void setName(){}",
+      "choices": [
+        "public final void setName(){}"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following method reads input from the user and return String value?",
+      "answer": "nextLine()",
+      "choices": [
+        "nextLine()",
+        "nextString()",
+        "All of the above",
+        "nextText()",
+        "nextValue()"
+      ],
+      "wrongAnswers": [
+        "nextString()",
+        "All of the above",
+        "nextText()",
+        "nextValue()"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following methods is allowed to be overriden?",
+      "answer": "public void setName(){}",
+      "choices": [
+        "public no_override void setName(){}",
+        "public void setName(){}",
+        "public final void setName(){}",
+        "public static void setName(){}",
+        "None of the above"
+      ],
+      "wrongAnswers": [
+        "public no_override void setName(){}",
+        "public final void setName(){}",
+        "public static void setName(){}",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following scenarios where an exception may occur?",
+      "answer": "All of the choices",
+      "choices": [
+        "All of the choices"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following show casting object?",
+      "answer": "All of the choices",
+      "choices": [
+        "(className) object;",
+        "Employee emp = new Employee(); VicePresident veep = new VicePresident(); veep = (VicePresident)emp;",
+        "SuperClass sc = new SuperClass(); SubClass sbc = new SubClass(); sbc = (SubClass) sc;",
+        "All of the choices"
+      ],
+      "wrongAnswers": [
+        "(className) object;",
+        "Employee emp = new Employee(); VicePresident veep = new VicePresident(); veep = (VicePresident)emp;",
+        "SuperClass sc = new SuperClass(); SubClass sbc = new SubClass(); sbc = (SubClass) sc;"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following shows a valid Overloading method?",
+      "answer": "void test(char x, int y){} void test(int x, char y){}",
+      "choices": [
+        "none of the choices",
+        "void test(int x){} void test(int y){}",
+        "All of the choices",
+        "void test(char x, int y){} void test(int x, char y){}",
+        "void test(){} void test(){}"
+      ],
+      "wrongAnswers": [
+        "none of the choices",
+        "void test(int x){} void test(int y){}",
+        "All of the choices",
+        "void test(){} void test(){}"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following shows Overloading method?",
+      "answer": "void test(int x){} void test(double x){}",
+      "choices": [
+        "void test(int x){} void test(double x){}",
+        "None of the above",
+        "void test(){} void test(){}",
+        "All of the above",
+        "void test(int x){} void test(int y){}"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "void test(){} void test(){}",
+        "All of the above",
+        "void test(int x){} void test(int y){}"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following we are not allowed to write java source code?",
+      "answer": "None of the Above",
+      "choices": [
+        "Notepad",
+        "eclipse",
+        "BlueJ",
+        "None of the Above",
+        "NetBeans"
+      ],
+      "wrongAnswers": [
+        "Notepad",
+        "eclipse",
+        "BlueJ",
+        "NetBeans"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which of the following will do implicit cast?",
+      "answer": "short x=1; int y = x;",
+      "choices": [
+        "None of the above",
+        "String x = “0”; int y = x;",
+        "All of the above",
+        "short x=1; int y = x;",
+        "Object obj = new Object();"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "String x = “0”; int y = x;",
+        "All of the above",
+        "Object obj = new Object();"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which statement will check if x is equal to y?",
+      "answer": "none of the above",
+      "choices": [
+        "if (x>y)",
+        "if (x<>y)",
+        "none of the above",
+        "if (y>y)",
+        "if (x!<y)"
+      ],
+      "wrongAnswers": [
+        "if (x>y)",
+        "if (x<>y)",
+        "if (y>y)",
+        "if (x!<y)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Which statement will check if x is less than y?",
+      "answer": "if (x<y);",
+      "choices": [
+        "if (x<y);",
+        "if (x>y)",
+        "if (x>y)?:",
+        "none of the above",
+        "if (x<>y)"
+      ],
+      "wrongAnswers": [
+        "none of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    },
+    {
+      "question": "Why do we need to set the path for javac in command line?",
+      "answer": "To make javac available or accessible in command line",
+      "choices": [
+        "To resolve runtime error",
+        "It is part of the compilation process",
+        "None of the Above",
+        "To make javac available or accessible in command line",
+        "To resolve syntax error"
+      ],
+      "wrongAnswers": [
+        "To resolve runtime error",
+        "It is part of the compilation process",
+        "None of the Above",
+        "To resolve syntax error"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "amauoed",
+      "evidenceType": "study_guide_candidate",
+      "sourceUrl": "https://amauoed.com/courses/ite/computer-programming-2-6104-ite"
+    }
+  ]
+}
