@@ -14,7 +14,7 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
    - `EXPORT_SECRET`: shared secret used by `GET /v1/export`, `POST /v1/export/ack`, `GET /v1/triage/export`, and `POST /v1/triage/ack`
    - `ADMIN_KEY`: bearer secret for `POST /admin/flags`, `/admin/killswitch`, and `/admin/config`
    - `GEMINI_KEY_ENCRYPTION_SECRET`: server-side secret used to derive the AES-GCM key for encrypted contributor keys
-   - Optional shared fallback / proxy keys: `GEMINI_SHARED_KEY_1..3`, `TYPESAFE_API_KEY`
+   - Optional shared fallback keys: `GEMINI_SHARED_KEY_1..3`
 4. Deploy the worker from `database/relay/`:
    ```sh
    wrangler deploy
@@ -32,6 +32,7 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `0003_d1_submissions_and_reports.sql` | Creates `community_submissions`, `anomaly_reports`, and `bug_reports`. |
 | `0004_multiprovider_contributor_keys.sql` | Adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`. |
 | `0005_consolidate_runtime_tables.sql` | Consolidates all remaining runtime tables (`telemetry_events` + `created_at` index, `feature_flags`, `remote_config_overrides`, `course_reviewability_reports`, `study_guide_refresh_requests`, `community_submission_dedupe`, `reported_unknown_signatures`, `reported_quiz_anomalies`, and `triage_cursors`) so `worker.js` does not run hot-path DDL on live requests. |
+| `0006_contributor_pool_selection_index.sql` | Adds `idx_contributor_keys_community_pool` and `idx_contributor_keys_owner_active` for D1 pool selection and per-owner active key cap checks. |
 
 ---
 
@@ -68,7 +69,7 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `POST` | `/unknown-question` (alias `/telemetry/unknown-question`) | Public | Records default-on anonymous sanitized unknown Moodle question signatures (client opt-out via `amaes_telemetry_opt_in = "false"`) into `reported_unknown_signatures`. |
 | `POST` | `/telemetry/anomaly` (alias `/anomaly`) | Public | Persists safety-critical `VERIFIED_ANSWER_FAILED` / anomaly reports into `anomaly_reports` and `reported_quiz_anomalies`. |
 | `POST` | `/report-bug` (alias `/bug-report`) | Public | Persists user-submitted diagnostic bug reports (including `questionsSummary` and `settings`) into `bug_reports`. |
-| `POST` | `/study-guides/refresh` | `X-AMAES-Installation` | Validates course code against `PUBLIC_DATABASE_RAW_URL` and queues a deduplicated refresh request in `study_guide_refresh_requests`. |
+| `POST` | `/study-guides/refresh` | `X-AMAES-Installation` | Validates course code against `PUBLIC_DATABASE_RAW_URL` (`data/` and `data/amauoed/`) or `AMAUOED_CATALOG_URL` (`https://amauoed.com/courses`), and queues a deduplicated refresh request in `study_guide_refresh_requests`. |
 | `POST` | `/course-reviewability/report` | `X-AMAES-Installation` | Records a restricted-review report (`reviewPermitted: false`) keyed by hashed installation ID and `subjectCode`. |
 | `GET` | `/course-reviewability` | Public | Returns 90-day restriction report count and whether answer sharing is disabled for `?subjectCode=CODE`. |
 | `POST` | `/transfer/create` | `X-AMAES-Installation` | Stores client-encrypted (`AES-GCM`) setup transfer `{ lookupHash, iv, ciphertext }` in `account_transfers` (rate-limited). |
@@ -79,7 +80,6 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | Method | Route (and Aliases) | Auth | Description |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/ai` | Version header + Owner or Installation | Unified AI inference proxy (owner private/contributor mode or 30m-idle community fallback pool). |
-| `POST` | `/ai/jev` (alias `/jev`) | Public | Proxies Jev inference via `TYPESAFE_API_KEY` or Workers `AI` binding. |
 | `POST` | `/keys/register` | `X-AMAES-Owner-Token` | Validates and encrypts (`AES-GCM`) an opt-in contributor API key in `contributor_gemini_keys`. |
 | `POST` | `/keys/activity` | `X-AMAES-Owner-Token` | Updates `last_activity_at` and optional `paused` state, immediately excluding active owners from community borrowing. |
 | `POST` | `/keys/revoke` | `X-AMAES-Owner-Token` | Immediately revokes a contributor key (`revoked_at = now`). |
@@ -93,17 +93,16 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | Variable / Secret | Kind | Description |
 | :--- | :--- | :--- |
 | `DB` | D1 Binding | Primary Cloudflare D1 database binding (`amaes-community-relay`). |
-| `AI` | Workers AI Binding | Optional Cloudflare Workers AI binding used as Jev fallback when `TYPESAFE_API_KEY` is unset. |
 | `EXPORT_SECRET` | Secret | Shared bearer / `X-AMAES-Export-Secret` secret for `/v1/export*` and `/v1/triage/*`. |
 | `ADMIN_KEY` (alias `ADMIN_SECRET`) | Secret | Bearer token protecting `/admin/flags`, `/admin/killswitch`, and `/admin/config`. |
 | `GEMINI_KEY_ENCRYPTION_SECRET` (alias `CONTRIBUTOR_KEY_ENCRYPTION_SECRET`) | Secret | Server-side secret used to derive the `AES-GCM` encryption key for `contributor_gemini_keys`. |
 | `GEMINI_SHARED_KEY_1..3` | Secrets | Optional server-owned Gemini keys tried first in community `/ai` fallback mode. |
-| `TYPESAFE_API_KEY` | Secret | Optional API key for `https://api.typesafe.ai/v1/systemone` on `POST /ai/jev`. |
 | `GEMINI_SHARED_MODEL` | Var | Default Gemini model (`gemini-2.0-flash` if unset). |
 | `OPENAI_COMPATIBLE_DEFAULT_MODEL` | Var | Default model hint for `openai_compatible` contributor requests when omitted. |
-| `PUBLIC_DATABASE_RAW_URL` | Var | Base raw URL used by `POST /study-guides/refresh` to verify that a requested `subjectCode` exists in `data/`. |
+| `PUBLIC_DATABASE_RAW_URL` | Var | Base raw URL used by `POST /study-guides/refresh` to verify that a requested `subjectCode` exists in `data/` or `data/amauoed/`. |
+| `AMAUOED_CATALOG_URL` | Var | Optional override for the AMAUOED catalog URL (`https://amauoed.com/courses` default) checked when a requested course is not yet in `data/`. |
 | `MIN_CLIENT_VERSION` | Var | Minimum allowed client version (`0.1.0` default; `426` returned when `REQUIRE_CLIENT_VERSION = "true"`). |
-| `LATEST_CLIENT_VERSION` | Var | Latest published extension version (`0.1.10` in `wrangler.toml`). |
+| `LATEST_CLIENT_VERSION` | Var | Latest published extension version (`0.1.11` in `wrangler.toml`). |
 | `REQUIRE_CLIENT_VERSION` | Var | Set to `"true"` to enforce `MIN_CLIENT_VERSION` on `POST /` and `POST /ai`. |
 | `KILL_SWITCH` | Var | Set to `"true"` or `"1"` to enable the global kill switch flag. |
 | `DISABLED_FEATURES` | Var | Comma-separated list or JSON object disabling specific feature flags (`autoQuiz`, `aiSolver`, `autoMarker`, `cloudSync`, `highlighter`). |
@@ -142,7 +141,7 @@ The relay exposes `POST /ai` for unified shared-AI routing and opt-in encrypted 
 
 ### Contributor key lifecycle and 30-minute inactivity window
 
-Apply all D1 migrations (`0001` through `0005`, where `0004_multiprovider_contributor_keys.sql` adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`). The relay never logs, returns, or forwards raw keys or `owner_hash` except in the upstream provider authentication header for the active request.
+Apply all D1 migrations (`0001` through `0006`, where `0004_multiprovider_contributor_keys.sql` adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`, and `0006_contributor_pool_selection_index.sql` adds `idx_contributor_keys_community_pool` and `idx_contributor_keys_owner_active`). The relay never logs, returns, or forwards raw keys or `owner_hash` except in the upstream provider authentication header for the active request.
 
 Registration requires:
 - `consent: true` as explicit opt-in;
@@ -171,7 +170,8 @@ Key sharing behavior:
 ### Unified `POST /ai` routing
 
 - When `mode` is `"private"` or `"contributor"`: requires `keyId` and `X-AMAES-Owner-Token`, updates owner activity immediately, and proxies the request to the registered provider.
-- When `mode` is omitted or `"community"`: requires `X-AMAES-Installation`, enforces per-installation and global burst limits, tries configured `GEMINI_SHARED_KEY_1..3` first (for `gemini` or unspecified provider), and seamlessly falls back to the 30-minute-idle D1 contributor pool across all supported providers ordered by `in_flight_count ASC, last_activity_at ASC`.
-- Up to 3 eligible non-quarantined contributor keys are tried on transient `429`/`5xx` responses; `cooldown_until` is persisted in D1 on `429`/`5xx`, and `401`/`403` auth failures persist a long cooldown and auto-revoke the dead key.
+- When `mode` is omitted or `"community"`: requires `X-AMAES-Installation`, enforces per-installation and global burst limits, tries configured `GEMINI_SHARED_KEY_1..3` first (for `gemini` or unspecified provider), and seamlessly falls back to the 30-minute-idle D1 contributor pool across all supported providers, filtering minute- and daily-exhausted keys in SQL and ordering by effective daily count, `in_flight_count ASC, last_activity_at ASC`.
+- `POST /keys/register` validates `modelHint` per provider, strips leading `models/` on `gemini` hints, and enforces per-IP rate limits, per-owner rate limits, and a cap of `5` active keys per owner.
+- Up to 3 eligible non-quarantined contributor keys are tried on transient `429`/`5xx` responses; `cooldown_until` is persisted in D1 on `429`/`5xx`, and `401`/`403` (as well as Gemini `400` invalid/blocked/expired key errors) persist a long cooldown and auto-revoke the dead key. `404` model errors retry default provider fallbacks without revoking keys, and `MAX_TOKENS`/`SAFETY`/`RECITATION` empty-text finish reasons never quarantine or cool down keys.
 - Each key allows `1` concurrent `in_flight_count` reservation, released atomically in `try/finally`.
 - Responses return only `{ success: true, text, provider, modelUsed }` with zero key or owner metadata.

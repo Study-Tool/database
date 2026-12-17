@@ -118,6 +118,16 @@ const env = {
             return { meta: { changes: 0 } };
           },
           async first() {
+            if (normalized.startsWith("SELECT COUNT(*) AS active_count FROM contributor_gemini_keys WHERE owner_hash = ? AND revoked_at IS NULL")) {
+              const [ownerHash] = params;
+              let activeCount = 0;
+              for (const row of keyRows.values()) {
+                if (row.owner_hash === ownerHash && row.revoked_at === null) {
+                  activeCount += 1;
+                }
+              }
+              return { active_count: activeCount };
+            }
             if (normalized.startsWith("SELECT window_started_at")) {
               const row = ownerUsageRows.get(params[0]);
               return row ? { ...row } : null;
@@ -126,7 +136,24 @@ const env = {
           },
           async all() {
             if (normalized.startsWith("SELECT * FROM contributor_gemini_keys WHERE mode IN ('contributor', 'community')")) {
-              const [nowIso, cutoffIso, maxInFlight] = params;
+              const hasProvider = normalized.includes("COALESCE(provider, 'gemini') = ?");
+              const [
+                nowIso,
+                cutoffIso,
+                maxInFlight,
+                minuteCutoffIso,
+                maxRpm,
+                dayCutoffIso,
+                communityDailyLimit,
+                contributorDailyLimit,
+                ...rest
+              ] = params;
+              const requestedProvider = hasProvider ? rest[0] : "";
+              const orderDayCutoffIso = hasProvider ? rest[1] : rest[0];
+              const effectiveDaily = (r) =>
+                (!r.daily_window_started_at || r.daily_window_started_at <= orderDayCutoffIso)
+                  ? 0
+                  : Number(r.daily_community_count || 0);
               return {
                 results: Array.from(keyRows.values())
                   .filter(r =>
@@ -135,8 +162,17 @@ const env = {
                     Number(r.paused_by_owner || 0) === 0 &&
                     (r.cooldown_until === null || r.cooldown_until <= nowIso) &&
                     r.last_activity_at <= cutoffIso &&
-                    r.in_flight_count < maxInFlight
+                    r.in_flight_count < maxInFlight &&
+                    (!r.key_window_started_at || r.key_window_started_at <= minuteCutoffIso || r.key_window_count < maxRpm) &&
+                    (Number(r.daily_community_count || 0) === 0 || !r.daily_window_started_at || r.daily_window_started_at <= dayCutoffIso || r.daily_community_count < (r.mode === "community" ? communityDailyLimit : contributorDailyLimit)) &&
+                    (!requestedProvider || (r.provider || "gemini") === requestedProvider)
                   )
+                  .sort((a, b) =>
+                    (effectiveDaily(a) - effectiveDaily(b)) ||
+                    (a.in_flight_count - b.in_flight_count) ||
+                    a.last_activity_at.localeCompare(b.last_activity_at)
+                  )
+                  .slice(0, 20)
                   .map(r => ({ ...r }))
               };
             }

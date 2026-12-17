@@ -453,6 +453,58 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
         self.assertEqual(len(item["conflictHistory"]), 1)
         self.assertEqual(item["conflictHistory"][0]["rejectedAnswer"], "DFA-complement")
 
+    def test_merge_contributions_preserves_study_guide_tier_in_amauoed_dir(self):
+        with tempfile.TemporaryDirectory() as data_dir:
+            am_dir = Path(data_dir, "amauoed")
+            am_dir.mkdir(parents=True)
+            study_guide_snapshot = {
+                "subjectCode": "IT6200",
+                "subjectName": "Introduction to Human Computer Interaction",
+                "updatedAt": "2026-12-17T00:00:00Z",
+                "refreshedAt": "2026-12-17T00:00:00Z",
+                "tier": "study_guide",
+                "sourceName": "AMAUOED",
+                "sourceUrl": "https://amauoed.com/courses/it/introduction-to-human-computer-interaction-6200-it",
+                "sourceFormat": "AMAUOED course answer cards",
+                "verified": False,
+                "totalQuestions": 1,
+                "questions": [
+                    {
+                        "question": "Study guide snapshot question?",
+                        "answer": "Snapshot Answer",
+                        "choices": ["Snapshot Answer", "Other"],
+                        "wrongAnswers": ["Other"],
+                        "verified": False,
+                        "confirmations": 1,
+                        "source": "amauoed",
+                        "evidenceType": "study_guide_candidate",
+                        "sourceUrl": "https://amauoed.com/courses/it/introduction-to-human-computer-interaction-6200-it",
+                    }
+                ],
+            }
+            ama_path = am_dir / "IT6200.json"
+            ama_path.write_text(json.dumps(study_guide_snapshot, indent=2), encoding="utf-8")
+
+            res = mc.validate_and_merge(
+                {
+                    "subjectCode": "IT6200",
+                    "questions": [
+                        {
+                            "question": "Verified review question in main bundle?",
+                            "answer": "Verified Answer",
+                            "choices": ["Verified Answer", "Distractor"],
+                            "verified": True,
+                            "source": "amauoed",
+                            "evidenceType": "moodle_review",
+                        }
+                    ],
+                },
+                data_dir,
+            )
+            self.assertEqual(res["newMerged"], 1)
+            preserved = json.loads(ama_path.read_text(encoding="utf-8"))
+            self.assertEqual(preserved, study_guide_snapshot)
+
 
 class RepoWideArtifactIntegrityTests(unittest.TestCase):
     @classmethod

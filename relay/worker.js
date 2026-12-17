@@ -12,7 +12,7 @@
  *   PUBLIC_DATABASE_URL, PUBLIC_MIRROR_URL, PUBLIC_EXTENSION_URL, PUBLIC_DATABASE_RAW_URL
  */
 
-const LATEST_VERSION = "0.1.10";
+const LATEST_VERSION = "0.1.11";
 
 function getLatestVersion(env) {
   return env.LATEST_CLIENT_VERSION || LATEST_VERSION;
@@ -52,6 +52,7 @@ const CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY = 1;
 const CONTRIBUTOR_MAX_PROMPT_LENGTH = 12_000;
 const CONTRIBUTOR_AUTH_FAILURE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const CONTRIBUTOR_COMMUNITY_MAX_CANDIDATES = 3;
+const MAX_ACTIVE_KEYS_PER_OWNER = 5;
 const SUPPORTED_AI_PROVIDERS = new Set(["gemini", "anthropic", "openai", "openai_compatible"]);
 const ACCOUNT_TRANSFER_MAX_BODY_BYTES = 90 * 1024;
 const sharedPoolState = {
@@ -332,8 +333,8 @@ function chooseSharedPoolKey(keys) {
   return keys.find(key => (sharedPoolState.keyCooldowns.get(key) || 0) <= now) || null;
 }
 
-function quarantineSharedPoolKey(key) {
-  sharedPoolState.keyCooldowns.set(key, Date.now() + SHARED_POOL_KEY_COOLDOWN_MS);
+function quarantineSharedPoolKey(key, durationMs = SHARED_POOL_KEY_COOLDOWN_MS) {
+  sharedPoolState.keyCooldowns.set(key, Date.now() + durationMs);
 }
 
 function contributorEncryptionSecret(env) {
@@ -403,6 +404,25 @@ function cleanModelHint(value) {
   const trimmed = value.trim();
   if (!trimmed || trimmed.length > 128) return "";
   return /^[A-Za-z0-9._:/-]+$/.test(trimmed) ? trimmed : "";
+}
+
+function normalizeModelHintForProvider(provider, modelHint) {
+  const cleaned = cleanModelHint(modelHint);
+  if (!cleaned) return "";
+  if (provider === "gemini") {
+    return cleaned.replace(/^models\//i, "");
+  }
+  return cleaned;
+}
+
+function isValidModelHintForProvider(provider, modelHint) {
+  const normalized = normalizeModelHintForProvider(provider, modelHint);
+  if (!normalized) return true;
+  if (provider === "gemini") return /^gemini-[A-Za-z0-9._-]+$/i.test(normalized);
+  if (provider === "anthropic") return /^claude-[A-Za-z0-9._-]+$/i.test(normalized);
+  if (provider === "openai") return /^(?:gpt-[A-Za-z0-9._-]+|o[1-9][A-Za-z0-9._-]*|chatgpt-[A-Za-z0-9._-]+)$/i.test(normalized);
+  if (provider === "openai_compatible") return Boolean(cleanModelHint(normalized));
+  return false;
 }
 
 function isPrivateOrReservedIpv4(hostname) {
@@ -492,6 +512,13 @@ async function registerContributorKey(request, env, corsHeaders) {
   if (!contributorConfigAvailable(env)) {
     return jsonResponse({ error: "Contributor key sharing is not configured" }, 503, corsHeaders);
   }
+  const ipRl = checkRateLimit("register_ip", getRateLimitKey(request), 30, 60_000);
+  if (!ipRl.allowed) {
+    return new Response(JSON.stringify({ error: "Too many registration requests. Please slow down." }), {
+      status: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(ipRl.retryAfterSeconds || 60) }
+    });
+  }
   const parsed = await readBoundedJson(request, 4_096);
   if (parsed.tooLarge) {
     return jsonResponse({ error: "Contributor registration request is too large" }, 413, corsHeaders);
@@ -512,9 +539,13 @@ async function registerContributorKey(request, env, corsHeaders) {
   const ownerToken = contributorOwnerToken(request);
   const mode = contributorMode(payload.mode);
   const rawModelHint = typeof payload.modelHint === "string" ? payload.modelHint.trim() : "";
-  const modelHint = rawModelHint ? cleanModelHint(rawModelHint) : "";
-  if (rawModelHint && !modelHint) {
+  const cleanedHint = rawModelHint ? cleanModelHint(rawModelHint) : "";
+  const modelHint = cleanedHint ? normalizeModelHintForProvider(provider, cleanedHint) : "";
+  if (rawModelHint && (!cleanedHint || !modelHint)) {
     return jsonResponse({ error: "Invalid modelHint format" }, 400, corsHeaders);
+  }
+  if (modelHint && !isValidModelHintForProvider(provider, modelHint)) {
+    return jsonResponse({ error: "Incompatible modelHint for selected provider" }, 400, corsHeaders);
   }
   let safeBaseUrl = null;
   if (provider === "openai_compatible") {
@@ -528,11 +559,24 @@ async function registerContributorKey(request, env, corsHeaders) {
     return jsonResponse({ error: "Explicit consent, a valid provider API key, owner token, and mode are required" }, 400, corsHeaders);
   }
   try {
+    const ownerHash = await hashOwnerToken(ownerToken);
+    const ownerRl = checkRateLimit("register_owner", ownerHash, 10, 60 * 60_000);
+    if (!ownerRl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many key registrations for this owner. Please try again later." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(ownerRl.retryAfterSeconds || 3600) }
+      });
+    }
+    const activeRow = await env.DB.prepare(
+      "SELECT COUNT(*) AS active_count FROM contributor_gemini_keys WHERE owner_hash = ? AND revoked_at IS NULL"
+    ).bind(ownerHash).first();
+    if (Number(activeRow?.active_count || 0) >= MAX_ACTIVE_KEYS_PER_OWNER) {
+      return jsonResponse({ error: "Maximum active contributor keys reached for this owner" }, 429, corsHeaders);
+    }
     const nowMs = Date.now();
     const now = new Date(nowMs).toISOString();
     const leaseUntil = new Date(nowMs + CONTRIBUTOR_INACTIVITY_MS).toISOString();
     const keyId = crypto.randomUUID();
-    const ownerHash = await hashOwnerToken(ownerToken);
     const encrypted = await encryptContributorKey(rawApiKey, env);
     const storedModelHint = modelHint || (provider === "openai_compatible" ? (env.OPENAI_COMPATIBLE_DEFAULT_MODEL || "gpt-4o-mini") : null);
     await env.DB.prepare(
@@ -616,10 +660,35 @@ async function markOwnerKeyActive(env, keyId, ownerHash) {
   ).bind(nowIso, leaseUntil, nowIso, keyId, ownerHash).run();
 }
 
-async function persistContributorCooldown(env, keyId, status) {
+function isProviderAuthFailure(status, result = null) {
+  if (status === 401 || status === 403) return true;
+  if (status !== 400) return false;
+  const provider = result?.provider || "gemini";
+  if (provider !== "gemini") return false;
+  const combined = [
+    result?.errorReason,
+    result?.errorCode,
+    result?.errorStatus,
+    result?.errorMessage
+  ]
+    .filter(v => v !== undefined && v !== null)
+    .map(v => String(v))
+    .join(" ")
+    .toLowerCase();
+  if (!combined) return false;
+  return (
+    combined.includes("api_key_invalid") ||
+    combined.includes("api_key_service_blocked") ||
+    combined.includes("api key not valid") ||
+    combined.includes("api key expired") ||
+    combined.includes("invalid api key")
+  );
+}
+
+async function persistContributorCooldown(env, keyId, status, result = null) {
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
-  const isAuthFailure = status === 401 || status === 403;
+  const isAuthFailure = isProviderAuthFailure(status, result);
   const cooldownMs = isAuthFailure ? CONTRIBUTOR_AUTH_FAILURE_COOLDOWN_MS : SHARED_POOL_KEY_COOLDOWN_MS;
   const cooldownUntil = new Date(nowMs + cooldownMs).toISOString();
   sharedPoolState.keyCooldowns.set(`contributor:${keyId}`, nowMs + cooldownMs);
@@ -722,78 +791,133 @@ async function releaseContributorReservation(env, keyId) {
 
 async function callProviderInference({ provider, apiKey, modelHint, baseUrl, prompt, maxOutputTokens, env, signal }) {
   const activeProvider = normalizeAiProvider(provider || "gemini") || "gemini";
-  const hint = cleanModelHint(modelHint);
-  let modelUsed = "";
-  let endpoint = "";
-  let headers = { "Content-Type": "application/json" };
-  let requestBody = null;
-
-  if (activeProvider === "gemini") {
-    modelUsed = hint || env.GEMINI_SHARED_MODEL || "gemini-2.0-flash";
-    endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelUsed)}:generateContent`;
-    headers["x-goog-api-key"] = apiKey;
-    requestBody = {
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { maxOutputTokens }
-    };
-  } else if (activeProvider === "anthropic") {
-    modelUsed = hint || "claude-3-5-haiku-latest";
-    endpoint = "https://api.anthropic.com/v1/messages";
-    headers["x-api-key"] = apiKey;
-    headers["anthropic-version"] = "2023-06-01";
-    requestBody = {
-      model: modelUsed,
-      max_tokens: maxOutputTokens,
-      messages: [{ role: "user", content: prompt }]
-    };
-  } else if (activeProvider === "openai") {
-    modelUsed = hint || "gpt-4o-mini";
-    endpoint = "https://api.openai.com/v1/chat/completions";
-    headers["Authorization"] = `Bearer ${apiKey}`;
-    requestBody = {
-      model: modelUsed,
-      max_tokens: maxOutputTokens,
-      messages: [{ role: "user", content: prompt }]
-    };
-  } else if (activeProvider === "openai_compatible") {
-    const safeBaseUrl = validateSafeBaseUrl(baseUrl);
+  const normalizedHint = normalizeModelHintForProvider(activeProvider, modelHint);
+  const hint = normalizedHint && isValidModelHintForProvider(activeProvider, normalizedHint) ? normalizedHint : "";
+  let safeBaseUrl = "";
+  if (activeProvider === "openai_compatible") {
+    safeBaseUrl = validateSafeBaseUrl(baseUrl);
     if (!safeBaseUrl) {
       return { ok: false, status: 400, provider: activeProvider, modelUsed: "" };
     }
-    modelUsed = hint || env.OPENAI_COMPATIBLE_DEFAULT_MODEL || "gpt-4o-mini";
-    endpoint = `${safeBaseUrl}/chat/completions`;
-    headers["Authorization"] = `Bearer ${apiKey}`;
-    requestBody = {
-      model: modelUsed,
-      max_tokens: maxOutputTokens,
-      messages: [{ role: "user", content: prompt }]
-    };
   }
 
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(requestBody),
-    signal
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    return { ok: false, status: response.status, provider: activeProvider, modelUsed };
-  }
-  let text = "";
-  if (activeProvider === "gemini") {
-    text = String(data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+  let modelCandidates = [];
+  if (hint) {
+    modelCandidates = [hint];
+  } else if (activeProvider === "gemini") {
+    const primary = env.GEMINI_SHARED_MODEL || "gemini-2.0-flash";
+    modelCandidates = Array.from(new Set([primary, "gemini-2.0-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"]));
   } else if (activeProvider === "anthropic") {
-    text = Array.isArray(data?.content)
-      ? data.content.filter(block => block && block.type === "text" && block.text).map(block => block.text).join("\n").trim()
-      : "";
+    modelCandidates = ["claude-3-5-haiku-latest", "claude-3-5-sonnet-latest"];
+  } else if (activeProvider === "openai") {
+    modelCandidates = ["gpt-4o-mini", "gpt-4.1-mini"];
   } else {
-    text = String(data?.choices?.[0]?.message?.content || "").trim();
+    modelCandidates = [env.OPENAI_COMPATIBLE_DEFAULT_MODEL || "gpt-4o-mini"];
   }
-  if (!text) {
-    return { ok: false, status: 503, provider: activeProvider, modelUsed };
+
+  for (let i = 0; i < modelCandidates.length; i += 1) {
+    const modelUsed = modelCandidates[i];
+    let endpoint = "";
+    const headers = { "Content-Type": "application/json" };
+    let requestBody = null;
+
+    if (activeProvider === "gemini") {
+      const shouldDisableThinking = /^gemini-(?:2\.5|3)(?!.*pro)/i.test(modelUsed);
+      endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelUsed)}:generateContent`;
+      headers["x-goog-api-key"] = apiKey;
+      requestBody = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.1,
+          maxOutputTokens,
+          ...(shouldDisableThinking ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+        }
+      };
+    } else if (activeProvider === "anthropic") {
+      endpoint = "https://api.anthropic.com/v1/messages";
+      headers["x-api-key"] = apiKey;
+      headers["anthropic-version"] = "2023-06-01";
+      requestBody = {
+        model: modelUsed,
+        max_tokens: maxOutputTokens,
+        messages: [{ role: "user", content: prompt }]
+      };
+    } else if (activeProvider === "openai") {
+      endpoint = "https://api.openai.com/v1/chat/completions";
+      headers["Authorization"] = `Bearer ${apiKey}`;
+      requestBody = {
+        model: modelUsed,
+        max_tokens: maxOutputTokens,
+        messages: [{ role: "user", content: prompt }]
+      };
+    } else {
+      endpoint = `${safeBaseUrl}/chat/completions`;
+      headers["Authorization"] = `Bearer ${apiKey}`;
+      requestBody = {
+        model: modelUsed,
+        max_tokens: maxOutputTokens,
+        messages: [{ role: "user", content: prompt }]
+      };
+    }
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(requestBody),
+      signal
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const errorReason = Array.isArray(data?.error?.details)
+        ? (data.error.details.find(d => d && typeof d.reason === "string")?.reason || "")
+        : "";
+      const errorStatus = typeof data?.error?.status === "string" ? data.error.status : "";
+      const errorCode = data?.error?.code !== undefined && data?.error?.code !== null ? String(data.error.code) : "";
+      const errorMessage = typeof data?.error?.message === "string"
+        ? data.error.message
+        : (typeof data?.error === "string" ? data.error : "");
+      const failResult = {
+        ok: false,
+        status: response.status,
+        errorStatus,
+        errorCode,
+        errorReason,
+        errorMessage,
+        provider: activeProvider,
+        modelUsed
+      };
+      if (response.status === 404 && !hint && i + 1 < modelCandidates.length) {
+        continue;
+      }
+      return failResult;
+    }
+
+    let text = "";
+    let finishReason = "";
+    if (activeProvider === "gemini") {
+      const parts = Array.isArray(data?.candidates?.[0]?.content?.parts)
+        ? data.candidates[0].content.parts
+        : [];
+      text = parts
+        .filter(p => p && !p.thought && typeof p.text === "string")
+        .map(p => p.text)
+        .join("")
+        .trim();
+      finishReason = String(data?.candidates?.[0]?.finishReason || "").trim();
+    } else if (activeProvider === "anthropic") {
+      text = Array.isArray(data?.content)
+        ? data.content.filter(block => block && block.type === "text" && block.text).map(block => block.text).join("\n").trim()
+        : "";
+    } else {
+      text = String(data?.choices?.[0]?.message?.content || "").trim();
+    }
+    if (!text) {
+      return { ok: false, status: 503, finishReason, provider: activeProvider, modelUsed };
+    }
+    return { ok: true, status: 200, text, provider: activeProvider, modelUsed };
   }
-  return { ok: true, status: 200, text, provider: activeProvider, modelUsed };
+
+  return { ok: false, status: 503, provider: activeProvider, modelUsed: "" };
 }
 
 async function handleOwnerContributorAiRequest(request, env, corsHeaders, { prompt, mode, keyId, maxOutputTokens }) {
@@ -836,8 +960,9 @@ async function handleOwnerContributorAiRequest(request, env, corsHeaders, { prom
         signal: request.signal
       });
       if (!result.ok) {
-        if (!request.signal?.aborted) {
-          await persistContributorCooldown(env, row.key_id, result.status || 503);
+        const isContentFinishFailure = result.finishReason === "MAX_TOKENS" || result.finishReason === "SAFETY" || result.finishReason === "RECITATION";
+        if (!request.signal?.aborted && !isContentFinishFailure) {
+          await persistContributorCooldown(env, row.key_id, result.status || 503, result);
         }
         return jsonResponse(
           { error: "Contributor AI provider is temporarily unavailable", retryable: true },
@@ -875,8 +1000,8 @@ async function handleAiRequest(request, env, corsHeaders) {
   const payload = parsed.payload;
   const prompt = typeof payload.prompt === "string" ? payload.prompt.trim() : "";
   const maxOutputTokens = Number.isInteger(payload.maxOutputTokens)
-    ? Math.min(512, Math.max(1, payload.maxOutputTokens))
-    : 64;
+    ? Math.min(2048, Math.max(16, payload.maxOutputTokens))
+    : 128;
   if (!prompt || prompt.length > CONTRIBUTOR_MAX_PROMPT_LENGTH) {
     return jsonResponse({ error: "Invalid shared AI request" }, 400, corsHeaders);
   }
@@ -954,8 +1079,10 @@ async function handleAiRequest(request, env, corsHeaders) {
             modelUsed: result.modelUsed
           }, 200, corsHeaders);
         }
-        if (result.status === 401 || result.status === 403 || result.status === 429 || result.status >= 500) {
-          quarantineSharedPoolKey(key);
+        const isContentFinishFailure = result.finishReason === "MAX_TOKENS" || result.finishReason === "SAFETY" || result.finishReason === "RECITATION";
+        const isAuthFail = isProviderAuthFailure(result.status, result);
+        if (!isContentFinishFailure && (isAuthFail || result.status === 429 || result.status >= 500)) {
+          quarantineSharedPoolKey(key, isAuthFail ? CONTRIBUTOR_AUTH_FAILURE_COOLDOWN_MS : SHARED_POOL_KEY_COOLDOWN_MS);
         }
       } catch (_) {
         if (request.signal?.aborted) {
@@ -974,6 +1101,8 @@ async function handleAiRequest(request, env, corsHeaders) {
     const nowMs = Date.now();
     const nowIso = new Date(nowMs).toISOString();
     const cutoffIso = new Date(nowMs - CONTRIBUTOR_INACTIVITY_MS).toISOString();
+    const minuteCutoffIso = new Date(nowMs - CONTRIBUTOR_WINDOW_MS).toISOString();
+    const dayCutoffIso = new Date(nowMs - CONTRIBUTOR_DAY_MS).toISOString();
     const query = requestedProvider
       ? `SELECT * FROM contributor_gemini_keys
          WHERE mode IN ('contributor', 'community') AND revoked_at IS NULL
@@ -981,19 +1110,52 @@ async function handleAiRequest(request, env, corsHeaders) {
            AND (cooldown_until IS NULL OR cooldown_until <= ?)
            AND last_activity_at <= ?
            AND in_flight_count < ?
+           AND (key_window_started_at IS NULL OR key_window_started_at = '' OR key_window_started_at <= ? OR key_window_count < ?)
+           AND (daily_community_count = 0 OR daily_window_started_at IS NULL OR daily_window_started_at = '' OR daily_window_started_at <= ? OR daily_community_count < (CASE WHEN mode = 'community' THEN ? ELSE ? END))
            AND COALESCE(provider, 'gemini') = ?
-         ORDER BY in_flight_count ASC, last_activity_at ASC LIMIT 20`
+         ORDER BY
+           CASE WHEN daily_window_started_at IS NULL OR daily_window_started_at = '' OR daily_window_started_at <= ? THEN 0 ELSE daily_community_count END ASC,
+           in_flight_count ASC,
+           last_activity_at ASC
+         LIMIT 20`
       : `SELECT * FROM contributor_gemini_keys
          WHERE mode IN ('contributor', 'community') AND revoked_at IS NULL
            AND COALESCE(paused_by_owner, 0) = 0
            AND (cooldown_until IS NULL OR cooldown_until <= ?)
            AND last_activity_at <= ?
            AND in_flight_count < ?
-         ORDER BY in_flight_count ASC, last_activity_at ASC LIMIT 20`;
+           AND (key_window_started_at IS NULL OR key_window_started_at = '' OR key_window_started_at <= ? OR key_window_count < ?)
+           AND (daily_community_count = 0 OR daily_window_started_at IS NULL OR daily_window_started_at = '' OR daily_window_started_at <= ? OR daily_community_count < (CASE WHEN mode = 'community' THEN ? ELSE ? END))
+         ORDER BY
+           CASE WHEN daily_window_started_at IS NULL OR daily_window_started_at = '' OR daily_window_started_at <= ? THEN 0 ELSE daily_community_count END ASC,
+           in_flight_count ASC,
+           last_activity_at ASC
+         LIMIT 20`;
     const stmt = env.DB.prepare(query);
     const candidatesRes = requestedProvider
-      ? await stmt.bind(nowIso, cutoffIso, CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY, requestedProvider).all()
-      : await stmt.bind(nowIso, cutoffIso, CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY).all();
+      ? await stmt.bind(
+          nowIso,
+          cutoffIso,
+          CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY,
+          minuteCutoffIso,
+          CONTRIBUTOR_MAX_REQUESTS_PER_KEY,
+          dayCutoffIso,
+          COMMUNITY_KEY_DAILY_LIMIT,
+          CONTRIBUTOR_KEY_DAILY_LIMIT,
+          requestedProvider,
+          dayCutoffIso
+        ).all()
+      : await stmt.bind(
+          nowIso,
+          cutoffIso,
+          CONTRIBUTOR_MAX_IN_FLIGHT_PER_KEY,
+          minuteCutoffIso,
+          CONTRIBUTOR_MAX_REQUESTS_PER_KEY,
+          dayCutoffIso,
+          COMMUNITY_KEY_DAILY_LIMIT,
+          CONTRIBUTOR_KEY_DAILY_LIMIT,
+          dayCutoffIso
+        ).all();
     const eligible = (candidatesRes?.results || []).filter(
       candidate => !contributorKeyQuarantined(candidate.key_id) && contributorAvailableToCommunity(candidate, nowMs)
     );
@@ -1025,8 +1187,9 @@ async function handleAiRequest(request, env, corsHeaders) {
             modelUsed: result.modelUsed
           }, 200, corsHeaders);
         }
-        if (!request.signal?.aborted) {
-          await persistContributorCooldown(env, candidate.key_id, result.status || 503);
+        const isContentFinishFailure = result.finishReason === "MAX_TOKENS" || result.finishReason === "SAFETY" || result.finishReason === "RECITATION";
+        if (!request.signal?.aborted && !isContentFinishFailure) {
+          await persistContributorCooldown(env, candidate.key_id, result.status || 503, result);
         }
       } catch (_) {
         if (request.signal?.aborted) {
@@ -1041,57 +1204,6 @@ async function handleAiRequest(request, env, corsHeaders) {
   } catch (_) {
     return jsonResponse({ error: "No active contributor capacity is available", retryable: true }, 503, corsHeaders);
   }
-}
-
-async function handleJevProxyRequest(request, env, corsHeaders) {
-  const rl = checkRateLimit("jev", getRateLimitKey(request), 60, 60_000);
-  if (!rl.allowed) {
-    return new Response(JSON.stringify({ error: "Too many requests. Please slow down." }), {
-      status: 429,
-      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfterSeconds || 60) }
-    });
-  }
-
-  const parsed = await readBoundedJson(request, 32_768);
-  if (parsed.tooLarge) {
-    return jsonResponse({ error: "Jev request is too large" }, 413, corsHeaders);
-  }
-  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
-    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
-  }
-  const payload = parsed.payload;
-
-  const typesafeKey = (env.TYPESAFE_API_KEY || "").trim();
-  if (typesafeKey) {
-    try {
-      const response = await fetch("https://api.typesafe.ai/v1/systemone", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${typesafeKey}`
-        },
-        body: JSON.stringify(payload),
-        signal: request.signal
-      });
-      const data = await response.json().catch(() => ({}));
-      return jsonResponse(data, response.status, corsHeaders);
-    } catch (_) {
-      return jsonResponse({ error: "Jev provider unavailable" }, 503, corsHeaders);
-    }
-  }
-
-  if (env.AI && typeof env.AI.run === "function") {
-    try {
-      const aiResult = await env.AI.run("typesafe/jev", payload);
-      return jsonResponse(aiResult, 200, corsHeaders);
-    } catch (_) {
-      return jsonResponse({ error: "Workers AI Jev failure" }, 503, corsHeaders);
-    }
-  }
-
-  return jsonResponse({
-    error: "Server-side Jev key not configured. Set TYPESAFE_API_KEY in worker secrets or provide it in client settings."
-  }, 501, corsHeaders);
 }
 
 function parseVersion(value) {
@@ -1607,6 +1719,76 @@ async function handleCourseReviewabilityStatus(request, env, corsHeaders) {
   }
 }
 
+function normalizeCourseCode(value) {
+  return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+async function fetchRepoCourseExists(rawBase, relativePath, subjectCode) {
+  const courseResponse = await fetch(`${rawBase.replace(/\/+$/, "")}/${relativePath}`);
+  if (!courseResponse.ok) return false;
+  const course = await courseResponse.json().catch(() => null);
+  return Boolean(course && typeof course === "object" && String(course.subjectCode || "").trim().toUpperCase() === subjectCode);
+}
+
+function extractAmauoedCatalogCodes(html, catalogUrl = "https://amauoed.com/courses") {
+  const codes = new Set();
+  if (typeof html !== "string" || !html) return codes;
+  let catalogHost = "amauoed.com";
+  try {
+    catalogHost = new URL(catalogUrl).hostname.toLowerCase();
+  } catch (_) {}
+
+  const anchorRe = /<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+  while ((match = anchorRe.exec(html)) !== null) {
+    const rawHref = (match[1] ?? match[2] ?? match[3] ?? "").trim();
+    if (!rawHref || !rawHref.includes("/courses/")) continue;
+
+    let parsedHref;
+    try {
+      parsedHref = new URL(rawHref, catalogUrl);
+    } catch (_) {
+      continue;
+    }
+    const host = parsedHref.hostname.toLowerCase();
+    if (host !== catalogHost && host !== "amauoed.com" && host !== "www.amauoed.com") {
+      continue;
+    }
+    if (!parsedHref.pathname.includes("/courses/")) continue;
+
+    const innerText = (match[4] || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const textForwardRe = /\b([A-Za-z]{2,10})[- ]?(\d{3,4}[A-Za-z]?)\b/g;
+    let textMatch;
+    while ((textMatch = textForwardRe.exec(innerText)) !== null) {
+      codes.add(normalizeCourseCode(`${textMatch[1]}${textMatch[2]}`));
+    }
+
+    const slug = parsedHref.pathname.replace(/\/+$/, "").split("/").pop() || "";
+    const trailingReversed = slug.match(/(?:^|[-_])(\d{3,4}[A-Za-z]?)-([A-Za-z]{2,10})$/);
+    if (trailingReversed) {
+      codes.add(normalizeCourseCode(`${trailingReversed[2]}${trailingReversed[1]}`));
+    } else {
+      const slugReversedRe = /(?:^|[^A-Za-z0-9])(\d{3,4}[A-Za-z]?)[- _]([A-Za-z]{2,10})(?=$|[^A-Za-z0-9])/g;
+      let revMatch;
+      while ((revMatch = slugReversedRe.exec(slug)) !== null) {
+        codes.add(normalizeCourseCode(`${revMatch[2]}${revMatch[1]}`));
+      }
+      const slugForwardRe = /(?:^|[^A-Za-z0-9])([A-Za-z]{2,10})[- _]?(\d{3,4}[A-Za-z]?)(?=$|[^A-Za-z0-9])/g;
+      let fwdMatch;
+      while ((fwdMatch = slugForwardRe.exec(slug)) !== null) {
+        codes.add(normalizeCourseCode(`${fwdMatch[1]}${fwdMatch[2]}`));
+      }
+    }
+  }
+  return codes;
+}
+
 async function handleStudyGuideRefreshRequest(request, env, corsHeaders) {
   if (!env.DB) {
     return jsonResponse({ error: "Study-guide refresh queue is not configured" }, 503, corsHeaders);
@@ -1627,11 +1809,36 @@ async function handleStudyGuideRefreshRequest(request, env, corsHeaders) {
   try {
     const rawBase = env.PUBLIC_DATABASE_RAW_URL || "";
     if (rawBase) {
-      const courseResponse = await fetch(`${rawBase.replace(/\/+$/, "")}/data/${subjectCode}.json`);
-      if (!courseResponse.ok) return jsonResponse({ error: "Unknown course code" }, 404, corsHeaders);
-      const course = await courseResponse.json();
-      if (!course || course.subjectCode !== subjectCode) {
-        return jsonResponse({ error: "Unknown course code" }, 404, corsHeaders);
+      let validated = await fetchRepoCourseExists(rawBase, `data/${subjectCode}.json`, subjectCode);
+      if (!validated) {
+        validated = await fetchRepoCourseExists(rawBase, `data/amauoed/${subjectCode}.json`, subjectCode);
+      }
+      if (!validated) {
+        const catalogUrl = env.AMAUOED_CATALOG_URL || "https://amauoed.com/courses";
+        let catalogResponse;
+        try {
+          catalogResponse = await fetch(catalogUrl, {
+            headers: {
+              "User-Agent": "AMAES-Community-Relay/1.0 (+https://study-tool-amaes.pages.dev/)",
+              "Accept": "text/html,application/xhtml+xml"
+            }
+          });
+        } catch (_) {
+          return jsonResponse({ error: "Course catalog lookup failed" }, 503, corsHeaders);
+        }
+        if (!catalogResponse || !catalogResponse.ok) {
+          return jsonResponse({ error: "Course catalog lookup failed" }, 503, corsHeaders);
+        }
+        let catalogHtml = "";
+        try {
+          catalogHtml = await catalogResponse.text();
+        } catch (_) {
+          return jsonResponse({ error: "Course catalog lookup failed" }, 503, corsHeaders);
+        }
+        const catalogCodes = extractAmauoedCatalogCodes(catalogHtml, catalogUrl);
+        if (!catalogCodes.has(normalizeCourseCode(subjectCode))) {
+          return jsonResponse({ error: "Unknown course code" }, 404, corsHeaders);
+        }
       }
     }
 
@@ -2450,10 +2657,6 @@ export default {
       return handleAiRequest(request, env, corsHeaders);
     }
 
-    if (request.method === "POST" && (path === "/ai/jev" || path === "/jev")) {
-      return handleJevProxyRequest(request, env, corsHeaders);
-    }
-
     if (request.method === "POST" && (path === "/admin/flags" || path === "/admin/killswitch" || path === "/admin/config")) {
       const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
       if (!adminKey) {
@@ -2603,6 +2806,10 @@ export default {
 
     if (request.method !== "POST") {
       return jsonResponse({ error: "Only POST requests are accepted for question submissions" }, 405, corsHeaders);
+    }
+
+    if (path !== "/") {
+      return jsonResponse({ error: "Not found" }, 404, corsHeaders);
     }
 
     const rl = checkRateLimit("submit", getRateLimitKey(request), 60, 60_000);

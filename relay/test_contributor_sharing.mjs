@@ -237,6 +237,16 @@ function makeMockDb() {
             return { meta: { changes: 0 } };
           },
           async first() {
+            if (normalized.startsWith("SELECT COUNT(*) AS active_count FROM contributor_gemini_keys WHERE owner_hash = ? AND revoked_at IS NULL")) {
+              const [ownerHash] = params;
+              let activeCount = 0;
+              for (const row of keyRows.values()) {
+                if (row.owner_hash === ownerHash && row.revoked_at === null) {
+                  activeCount += 1;
+                }
+              }
+              return { active_count: activeCount };
+            }
             if (normalized.startsWith("SELECT * FROM contributor_gemini_keys WHERE key_id = ? AND owner_hash = ?")) {
               const [keyId, ownerHash] = params;
               const row = keyRows.get(keyId);
@@ -251,7 +261,24 @@ function makeMockDb() {
           },
           async all() {
             if (normalized.startsWith("SELECT * FROM contributor_gemini_keys WHERE mode IN ('contributor', 'community')")) {
-              const [nowIso, cutoffIso, maxInFlight, requestedProvider] = params;
+              const hasProvider = normalized.includes("COALESCE(provider, 'gemini') = ?");
+              const [
+                nowIso,
+                cutoffIso,
+                maxInFlight,
+                minuteCutoffIso,
+                maxRpm,
+                dayCutoffIso,
+                communityDailyLimit,
+                contributorDailyLimit,
+                ...rest
+              ] = params;
+              const requestedProvider = hasProvider ? rest[0] : "";
+              const orderDayCutoffIso = hasProvider ? rest[1] : rest[0];
+              const effectiveDaily = (r) =>
+                (!r.daily_window_started_at || r.daily_window_started_at <= orderDayCutoffIso)
+                  ? 0
+                  : Number(r.daily_community_count || 0);
               const matches = Array.from(keyRows.values())
                 .filter(r =>
                   (r.mode === "contributor" || r.mode === "community") &&
@@ -260,9 +287,15 @@ function makeMockDb() {
                   (r.cooldown_until === null || r.cooldown_until <= nowIso) &&
                   r.last_activity_at <= cutoffIso &&
                   r.in_flight_count < maxInFlight &&
+                  (!r.key_window_started_at || r.key_window_started_at <= minuteCutoffIso || r.key_window_count < maxRpm) &&
+                  (Number(r.daily_community_count || 0) === 0 || !r.daily_window_started_at || r.daily_window_started_at <= dayCutoffIso || r.daily_community_count < (r.mode === "community" ? communityDailyLimit : contributorDailyLimit)) &&
                   (!requestedProvider || (r.provider || "gemini") === requestedProvider)
                 )
-                .sort((a, b) => (a.in_flight_count - b.in_flight_count) || a.last_activity_at.localeCompare(b.last_activity_at))
+                .sort((a, b) =>
+                  (effectiveDaily(a) - effectiveDaily(b)) ||
+                  (a.in_flight_count - b.in_flight_count) ||
+                  a.last_activity_at.localeCompare(b.last_activity_at)
+                )
                 .slice(0, 20)
                 .map(r => ({ ...r }));
               return { results: matches };
@@ -490,6 +523,7 @@ const fallbackEnv = {
 };
 keyRows.get(anthropicKeyId).last_activity_at = new Date(Date.now() - 40 * 60 * 1000).toISOString();
 keyRows.get(openaiKeyId).last_activity_at = new Date(Date.now() - 35 * 60 * 1000).toISOString();
+keyRows.get(openaiKeyId).daily_community_count = keyRows.get(anthropicKeyId).daily_community_count;
 upstreamCalls.length = 0;
 upstreamResponder = async (reqInfo) => {
   if (reqInfo.url.includes("generativelanguage.googleapis.com")) {

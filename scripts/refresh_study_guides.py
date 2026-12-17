@@ -28,6 +28,44 @@ MAX_AM_PAGES = 40
 MAX_JENNY_POSTS_PER_COURSE = 5
 last_request_at = 0.0
 
+MULTIBYTE_QP_RE = re.compile(
+    r"(?:=[CD][0-9A-F]=[89AB][0-9A-F]|=E[0-9A-F](?:=[89AB][0-9A-F]){2}|=F[0-4](?:=[89AB][0-9A-F]){3})",
+    re.IGNORECASE,
+)
+WORD_EQ20_RE = re.compile(r"(?<=[a-zA-Z])=20(?=[a-zA-Z])")
+UI_BADGE_SUFFIX_RE = re.compile(
+    r"(?:\s*\+\s*)?(?:Web Study Guide\s*\([^)]+\)|Community Candidate\s*\([^)]+\))\s*$",
+    re.IGNORECASE,
+)
+
+
+def decode_safe_qp(text: str) -> str:
+    if not text or "=" not in text:
+        return text
+
+    def _decode_utf8_run(match: re.Match) -> str:
+        raw = match.group(0)
+        try:
+            return bytes.fromhex(raw.replace("=", "")).decode("utf-8")
+        except (ValueError, UnicodeDecodeError):
+            return raw
+
+    decoded = MULTIBYTE_QP_RE.sub(_decode_utf8_run, text)
+    return WORD_EQ20_RE.sub(" ", decoded)
+
+
+def clean_scraped_text(value: str) -> str:
+    if not isinstance(value, str):
+        return ""
+    cleaned = decode_safe_qp(html.unescape(value))
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    while True:
+        stripped = UI_BADGE_SUFFIX_RE.sub("", cleaned).strip()
+        if stripped == cleaned:
+            break
+        cleaned = stripped
+    return cleaned
+
 
 def normalize(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", html.unescape(value).lower()))
@@ -37,22 +75,30 @@ def normalize_for_deduplication(value: str) -> str:
     return " ".join(html.unescape(value).casefold().split()).rstrip(".:?!;,")
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, max_attempts: int = 3) -> bytes:
     global last_request_at
-    wait = REQUEST_INTERVAL_SECONDS - (time.monotonic() - last_request_at)
-    if wait > 0:
-        time.sleep(wait)
-    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    try:
-        with urlopen(request, timeout=30) as response:
-            if response.status < 200 or response.status >= 300:
-                raise RuntimeError(f"HTTP {response.status}: {url}")
-            body = response.read()
-    except (HTTPError, URLError, TimeoutError) as error:
-        raise RuntimeError(f"Unable to fetch {url}: {error}") from error
-    finally:
-        last_request_at = time.monotonic()
-    return body
+    last_error: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        wait = REQUEST_INTERVAL_SECONDS - (time.monotonic() - last_request_at)
+        if wait > 0:
+            time.sleep(wait)
+        request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+        try:
+            with urlopen(request, timeout=30) as response:
+                if response.status < 200 or response.status >= 300:
+                    raise RuntimeError(f"HTTP {response.status}: {url}")
+                return response.read()
+        except HTTPError as error:
+            if 400 <= error.code < 500:
+                raise RuntimeError(f"Unable to fetch {url}: {error}") from error
+            last_error = error
+        except (URLError, TimeoutError, OSError) as error:
+            last_error = error
+        finally:
+            last_request_at = time.monotonic()
+        if attempt < max_attempts:
+            time.sleep(REQUEST_INTERVAL_SECONDS * attempt)
+    raise RuntimeError(f"Unable to fetch {url}: {last_error}") from last_error
 
 
 class Node:
@@ -68,8 +114,10 @@ class Node:
 
     def text(self) -> str:
         return " ".join(
-            child.text() if isinstance(child, Node) else child
-            for child in self.children
+            " ".join(
+                child.text() if isinstance(child, Node) else child
+                for child in self.children
+            ).split()
         ).strip()
 
     def text_without_badges(self) -> str:
@@ -125,6 +173,29 @@ class TreeParser(HTMLParser):
             self.stack[-1].children.append(data)
 
 
+def _extract_amauoed_code(subtitle: str, url: str) -> str:
+    code_match = re.search(r"([A-Za-z]+[- ]?\d{3,4}[A-Za-z]*)", subtitle)
+    if code_match:
+        return re.sub(r"[^A-Z0-9]", "", code_match.group(1).upper())
+    rev_subtitle = re.search(r"(?:^|\b)(\d{3,4}[A-Za-z]?)-([A-Za-z]+)(?:\b|$)", subtitle)
+    if rev_subtitle:
+        return f"{rev_subtitle.group(2)}{rev_subtitle.group(1)}".upper()
+    slug = urlparse(url).path.rsplit("/", 1)[-1]
+    rev_slug = re.search(r"(?:^|-)(\d{3,4}[A-Za-z]?)-([A-Za-z]+)$", slug)
+    if rev_slug:
+        return f"{rev_slug.group(2)}{rev_slug.group(1)}".upper()
+    fwd_slug = re.search(r"(?:^|-)([A-Za-z]{2,6}-?\d{3,4}[A-Za-z]*)$", slug)
+    if fwd_slug:
+        return re.sub(r"[^A-Z0-9]", "", fwd_slug.group(1).upper())
+    rev_slug_any = re.search(r"(?:^|-)(\d{3,4}[A-Za-z]?)-([A-Za-z]{2,6})(?:-|$)", slug)
+    if rev_slug_any:
+        return f"{rev_slug_any.group(2)}{rev_slug_any.group(1)}".upper()
+    fwd_slug_any = re.search(r"(?:^|-)([A-Za-z]{2,6}-?\d{3,4}[A-Za-z]*)(?:-|$)", slug)
+    if fwd_slug_any:
+        return re.sub(r"[^A-Z0-9]", "", fwd_slug_any.group(1).upper())
+    return ""
+
+
 def parse_amauoed_catalog(document: str) -> list[dict]:
     parser = TreeParser()
     parser.feed(document)
@@ -137,14 +208,10 @@ def parse_amauoed_catalog(document: str) -> list[dict]:
         title = card.text() if card else anchor.text()
         subtitle_node = anchor.find(lambda node: "card-subtitle" in node.classes)
         subtitle = subtitle_node.text() if subtitle_node else ""
-        code_match = re.search(r"([A-Za-z]+[- ]?\d{3,4}[A-Za-z]*)", subtitle)
-        if not code_match:
-            code_match = re.search(r"([A-Za-z]+[- ]?\d{3,4}[A-Za-z]*)", urlparse(url).path.rsplit("/", 1)[-1])
-        raw_code = code_match.group(1) if code_match else ""
         result.append({
             "url": url,
             "title": title,
-            "code": re.sub(r"[^A-Z0-9]", "", raw_code.upper()),
+            "code": _extract_amauoed_code(subtitle, url),
         })
     return result
 
@@ -187,7 +254,7 @@ def parse_amauoed_questions(document: str, source_url: str) -> list[dict]:
             (node.tag == "p" and "card-text" in node.classes))
         if not question_node:
             continue
-        question = question_node.text()
+        question = clean_scraped_text(question_node.text())
         choices = card.find_all(lambda node: node.tag == "li")
         correct = []
         correct_chips = card.find_all(lambda node:
@@ -199,14 +266,16 @@ def parse_amauoed_questions(document: str, source_url: str) -> list[dict]:
             answer_node = chip.parent
             while answer_node and answer_node.tag != "li":
                 answer_node = answer_node.parent
-            answer = answer_node.text_without_badges() if answer_node else ""
+            answer = clean_scraped_text(answer_node.text_without_badges()) if answer_node else ""
             if answer and normalize(answer) not in {normalize(item) for item in correct}:
                 correct.append(answer)
         if not correct:
             for item in choices:
                 strong = item.find(lambda node: node.tag == "strong")
                 if strong and strong.text():
-                    correct.append(strong.text())
+                    cleaned_strong = clean_scraped_text(strong.text())
+                    if cleaned_strong:
+                        correct.append(cleaned_strong)
 
         if not question or not correct:
             continue
@@ -216,7 +285,10 @@ def parse_amauoed_questions(document: str, source_url: str) -> list[dict]:
             continue
         seen.add(identity)
 
-        choice_texts = [item.text_without_badges() for item in choices if item.text_without_badges()]
+        choice_texts = [
+            cleaned for cleaned in (clean_scraped_text(item.text_without_badges()) for item in choices)
+            if cleaned
+        ]
         wrong = [item for item in choice_texts if normalize(item) not in {normalize(value) for value in correct}]
         answer = ", ".join(correct)
         results.append({
@@ -233,24 +305,34 @@ def parse_amauoed_questions(document: str, source_url: str) -> list[dict]:
     return results
 
 
-def crawl_amauoed(course: dict, catalog: list[dict]) -> tuple[str, list[dict]] | None:
+def crawl_amauoed(course: dict, catalog: list[dict],
+                  stats: dict[str, int] | None = None) -> tuple[str, list[dict]] | None:
     match = match_course(course, catalog)
     if not match:
         return None
     all_questions = []
     seen = set()
+    pages_crawled = 0
     for page in range(1, MAX_AM_PAGES + 1):
         page_url = match["url"] if page == 1 else f"{match['url']}?page={page}"
         document = fetch(page_url).decode("utf-8", errors="replace")
         questions = parse_amauoed_questions(document, match["url"])
         if not questions:
             break
+        added = 0
         for question in questions:
             key = (normalize_for_deduplication(question["question"]),
                    normalize_for_deduplication(question["answer"]))
             if key not in seen:
                 seen.add(key)
                 all_questions.append(question)
+                added += 1
+        if added == 0:
+            break
+        pages_crawled += 1
+    if stats is not None:
+        stats["pages_crawled"] = pages_crawled
+        stats["total_questions"] = len(all_questions)
     return match["url"], all_questions
 
 
@@ -278,7 +360,7 @@ def parse_jenny_csv(csv_text: str, source_url: str) -> list[dict]:
     for row in csv.reader(StringIO(csv_text, newline="")):
         if len(row) < 2:
             continue
-        answer, question = (re.sub(r"\s+", " ", cell).strip() for cell in row[:2])
+        answer, question = (clean_scraped_text(cell) for cell in row[:2])
         if not answer or not question or normalize(answer) in {"answer", "correct answer"}:
             continue
         identity = (normalize_for_deduplication(question), normalize_for_deduplication(answer))
@@ -321,6 +403,8 @@ def crawl_jenny(course: dict) -> tuple[str, list[dict]] | None:
 
 def load_courses(subject_code: str | None = None) -> list[dict]:
     courses = []
+    seen_codes: set[str] = set()
+    target_code = subject_code.upper() if subject_code else None
     for path in sorted(COURSE_DIR.glob("*.json")):
         if path.name == "manifest.json":
             continue
@@ -329,14 +413,40 @@ def load_courses(subject_code: str | None = None) -> list[dict]:
         except (OSError, json.JSONDecodeError):
             continue
         if data.get("subjectCode") and isinstance(data.get("questions"), list):
-            if subject_code and data["subjectCode"].upper() != subject_code:
+            code = data["subjectCode"].upper()
+            if target_code and code != target_code:
                 continue
+            seen_codes.add(code)
             courses.append({"subjectCode": data["subjectCode"], "subjectName": data.get("subjectName") or data["subjectCode"]})
+    if subject_code is None:
+        for source_dir in (AM_SOURCE_DIR, JENNY_SOURCE_DIR):
+            if not source_dir.exists():
+                continue
+            for path in sorted(source_dir.glob("*.json")):
+                try:
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                if (
+                    data.get("tier") == "study_guide"
+                    and data.get("verified") is False
+                    and data.get("subjectCode")
+                    and isinstance(data.get("questions"), list)
+                ):
+                    code = data["subjectCode"].upper()
+                    if code in seen_codes:
+                        continue
+                    seen_codes.add(code)
+                    courses.append({
+                        "subjectCode": data["subjectCode"],
+                        "subjectName": data.get("subjectName") or data["subjectCode"],
+                    })
     return courses
 
 
 def write_tier(directory: Path, course: dict, source_name: str, source_url: str,
-               source_format: str, questions: list[dict]) -> bool | None:
+               source_format: str, questions: list[dict],
+               allow_legacy_migration: bool = False) -> bool | None:
     if not questions:
         return False
     directory.mkdir(parents=True, exist_ok=True)
@@ -344,10 +454,15 @@ def write_tier(directory: Path, course: dict, source_name: str, source_url: str,
     if path.exists():
         existing = json.loads(path.read_text(encoding="utf-8"))
         existing_questions = existing.get("questions", [])
-        if (existing.get("tier") != "study_guide" or existing.get("verified") is not False or
-                not isinstance(existing_questions, list) or
-                any(not isinstance(question, dict) or question.get("verified") is not False
-                    for question in existing_questions)):
+        is_study_guide_candidate = (
+            existing.get("tier") == "study_guide"
+            and existing.get("verified") is False
+            and isinstance(existing_questions, list)
+            and all(isinstance(question, dict) and question.get("verified") is False
+                    for question in existing_questions)
+        )
+        can_migrate_legacy = allow_legacy_migration and existing.get("tier") == "amauoed"
+        if not is_study_guide_candidate and not can_migrate_legacy:
             return None
     refreshed_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     payload = {
@@ -373,31 +488,54 @@ def write_tier(directory: Path, course: dict, source_name: str, source_url: str,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--course-code", help="Refresh only this course code")
+    parser.add_argument(
+        "--migrate-legacy",
+        action="store_true",
+        help="Allow replacing legacy tier: amauoed files with unverified study_guide snapshots",
+    )
+    parser.add_argument(
+        "--source",
+        choices=["all", "amauoed", "jennysonline"],
+        default="all",
+        help="Limit refresh to a specific study-guide source",
+    )
     args = parser.parse_args()
     subject_code = args.course_code.upper() if args.course_code else None
     if subject_code and not re.fullmatch(r"[A-Z0-9_-]{2,16}", subject_code):
         print("Invalid course code.", file=sys.stderr)
         return 2
     courses = load_courses(subject_code)
-    if not courses:
-        print("No matching primary course file found; refusing an empty refresh.", file=sys.stderr)
-        return 1
 
     catalog = []
     errors = 0
-    try:
-        catalog = parse_amauoed_catalog(fetch("https://amauoed.com/courses").decode("utf-8", errors="replace"))
-    except Exception as error:
-        errors += 1
-        print(f"AMAUOED catalog unavailable; leaving its existing snapshots untouched: {error}", file=sys.stderr)
+    if args.source in ("all", "amauoed") or not courses:
+        try:
+            catalog = parse_amauoed_catalog(fetch("https://amauoed.com/courses").decode("utf-8", errors="replace"))
+        except Exception as error:
+            errors += 1
+            print(f"AMAUOED catalog unavailable; leaving its existing snapshots untouched: {error}", file=sys.stderr)
+
+    if not courses:
+        if subject_code:
+            normalized_target = re.sub(r"[^A-Z0-9]", "", subject_code.upper())
+            catalog_matches = [item for item in catalog if item.get("code") == normalized_target]
+            if catalog_matches:
+                catalog_title = catalog_matches[0].get("title") or subject_code
+                courses = [{"subjectCode": subject_code, "subjectName": catalog_title}]
+        if not courses:
+            print("No matching primary or AMAUOED catalog course found; refusing an empty refresh.", file=sys.stderr)
+            return 1
 
     changed = 0
     for course in courses:
         code = course["subjectCode"]
-        for source_name, directory, crawler, source_format in (
-            ("AMAUOED", AM_SOURCE_DIR, lambda: crawl_amauoed(course, catalog), "AMAUOED course answer cards"),
-            ("Jenny's Online", JENNY_SOURCE_DIR, lambda: crawl_jenny(course), "Blogger post with published Google Sheet"),
-        ):
+        am_stats: dict[str, int] = {}
+        sources = []
+        if args.source in ("all", "amauoed"):
+            sources.append(("AMAUOED", AM_SOURCE_DIR, lambda: crawl_amauoed(course, catalog, stats=am_stats), "AMAUOED course answer cards"))
+        if args.source in ("all", "jennysonline"):
+            sources.append(("Jenny's Online", JENNY_SOURCE_DIR, lambda: crawl_jenny(course), "Blogger post with published Google Sheet"))
+        for source_name, directory, crawler, source_format in sources:
             try:
                 result = crawler()
                 if not result:
@@ -408,12 +546,21 @@ def main() -> int:
                     errors += 1
                     print(f"ERROR {code} {source_name}: matched page had no parseable rows; kept prior snapshot", file=sys.stderr)
                     continue
-                updated = write_tier(directory, course, source_name, source_url, source_format, questions)
+                updated = write_tier(
+                    directory,
+                    course,
+                    source_name,
+                    source_url,
+                    source_format,
+                    questions,
+                    allow_legacy_migration=args.migrate_legacy,
+                )
                 if updated is None:
                     print(f"SKIP {code} {source_name}: protected existing non-candidate data")
                     continue
                 changed += int(updated)
-                print(f"{'UPDATED' if updated else 'UNCHANGED'} {code} {source_name}: {len(questions)} unverified rows")
+                page_note = f" ({am_stats['pages_crawled']} pages)" if source_name == "AMAUOED" and "pages_crawled" in am_stats else ""
+                print(f"{'UPDATED' if updated else 'UNCHANGED'} {code} {source_name}: {len(questions)} unverified rows{page_note}")
             except Exception as error:
                 errors += 1
                 print(f"ERROR {code} {source_name}: {error}", file=sys.stderr)

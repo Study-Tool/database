@@ -757,6 +757,7 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
         json.dump(verified_data, f, indent=2, ensure_ascii=False)
 
     # 4. Save Tier 3: AMAUOED Catalog (questions sourced from amauoed.com)
+    # Never overwrite unverified study_guide snapshots maintained by refresh_study_guides.py.
     amauoed_dir = os.path.join(data_dir, "amauoed")
     os.makedirs(amauoed_dir, exist_ok=True)
     amauoed_questions = [
@@ -764,17 +765,31 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
         if "amauoed" in str(q.get("source", "")).lower()
     ]
     if amauoed_questions:
-        amauoed_data = {
-            "subjectCode": subject_code,
-            "subjectName": existing_data.get("subjectName", subject_code),
-            "updatedAt": now_iso,
-            "totalQuestions": len(amauoed_questions),
-            "tier": "amauoed",
-            "questions": amauoed_questions
-        }
         ama_file = os.path.join(amauoed_dir, f"{subject_code}.json")
-        with open(ama_file, "w", encoding="utf-8") as f:
-            json.dump(amauoed_data, f, indent=2, ensure_ascii=False)
+        preserve_study_guide = False
+        if os.path.exists(ama_file):
+            try:
+                with open(ama_file, "r", encoding="utf-8") as f:
+                    existing_ama = json.load(f)
+                if (
+                    isinstance(existing_ama, dict)
+                    and existing_ama.get("tier") == "study_guide"
+                    and existing_ama.get("verified") is False
+                ):
+                    preserve_study_guide = True
+            except (OSError, json.JSONDecodeError):
+                pass
+        if not preserve_study_guide:
+            amauoed_data = {
+                "subjectCode": subject_code,
+                "subjectName": existing_data.get("subjectName", subject_code),
+                "updatedAt": now_iso,
+                "totalQuestions": len(amauoed_questions),
+                "tier": "amauoed",
+                "questions": amauoed_questions
+            }
+            with open(ama_file, "w", encoding="utf-8") as f:
+                json.dump(amauoed_data, f, indent=2, ensure_ascii=False)
 
     update_readme_table(data_dir)
 
