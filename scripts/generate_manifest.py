@@ -304,19 +304,58 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
     updated_timestamps = sorted(c["updatedAt"] for c in courses if c.get("updatedAt"))
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    uncat_meta = None
+    uncat_count = 0
+    uncat_path = data_dir / "jennysonline" / "_uncategorized.json"
+    if uncat_path.exists():
+        try:
+            uncat_bytes = uncat_path.read_bytes()
+            uncat_data = json.loads(uncat_bytes.decode("utf-8"))
+            uncat_questions = uncat_data.get("questions") if isinstance(uncat_data.get("questions"), list) else []
+            uncat_count = len(uncat_questions)
+            if uncat_count > 0:
+                uncat_updated = str(uncat_data.get("updatedAt") or uncat_data.get("refreshedAt") or "")
+                uncat_meta = {
+                    "code": "UNCATEGORIZED",
+                    "title": str(uncat_data.get("subjectName") or "Uncategorized (Jenny's Online Archive)"),
+                    "dept": "other",
+                    "deptLabel": "Uncategorized Archive",
+                    "slug": "uncategorized",
+                    "canonicalPath": "/courses/other/uncategorized",
+                    "isUncategorized": True,
+                    "verifiedCount": 0,
+                    "totalEntries": uncat_count,
+                    "studyGuideCount": uncat_count,
+                    "rawCount": uncat_count,
+                    "updatedAt": uncat_updated,
+                    "updatedDate": uncat_updated[:10] if len(uncat_updated) >= 10 else "",
+                    "sha256": hashlib.sha256(uncat_bytes).hexdigest(),
+                    "rawPath": "data/jennysonline/_uncategorized.json",
+                }
+        except (OSError, json.JSONDecodeError):
+            uncat_meta = None
+            uncat_count = 0
+
+    totals_obj = {
+        "courses": len(courses),
+        "verifiedAnswers": total_verified,
+        "totalEntries": total_entries,
+        "studyGuideEntries": total_study_guide,
+        "rawEntries": total_raw,
+    }
+    if uncat_count > 0:
+        totals_obj["uncategorizedEntries"] = uncat_count
+        totals_obj["globalTotalEntries"] = total_entries + uncat_count
+
     manifest = {
         "schemaVersion": 1,
         "generatedAt": generated_at,
         "latestCourseUpdatedAt": updated_timestamps[-1] if updated_timestamps else generated_at,
-        "totals": {
-            "courses": len(courses),
-            "verifiedAnswers": total_verified,
-            "totalEntries": total_entries,
-            "studyGuideEntries": total_study_guide,
-            "rawEntries": total_raw,
-        },
+        "totals": totals_obj,
         "courses": courses,
     }
+    if uncat_meta is not None:
+        manifest["uncategorized"] = uncat_meta
     return manifest, repaired_files
 
 

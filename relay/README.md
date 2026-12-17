@@ -102,7 +102,7 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `PUBLIC_DATABASE_RAW_URL` | Var | Base raw URL used by `POST /study-guides/refresh` to verify that a requested `subjectCode` exists in `data/` or `data/amauoed/`. |
 | `AMAUOED_CATALOG_URL` | Var | Optional override for the AMAUOED catalog URL (`https://amauoed.com/courses` default) checked when a requested course is not yet in `data/`. |
 | `MIN_CLIENT_VERSION` | Var | Minimum allowed client version (`0.1.0` default; `426` returned when `REQUIRE_CLIENT_VERSION = "true"`). |
-| `LATEST_CLIENT_VERSION` | Var | Latest published extension version (`0.1.11` in `wrangler.toml`). |
+| `LATEST_CLIENT_VERSION` | Var | Latest published extension version (`0.1.12` in `wrangler.toml`). |
 | `REQUIRE_CLIENT_VERSION` | Var | Set to `"true"` to enforce `MIN_CLIENT_VERSION` on `POST /` and `POST /ai`. |
 | `KILL_SWITCH` | Var | Set to `"true"` or `"1"` to enable the global kill switch flag. |
 | `DISABLED_FEATURES` | Var | Comma-separated list or JSON object disabling specific feature flags (`autoQuiz`, `aiSolver`, `autoMarker`, `cloudSync`, `highlighter`). |

@@ -266,7 +266,7 @@ function createStatefulMockDb() {
   return db;
 }
 
-// 2. Version default = 0.1.11 and public vs admin CORS separation
+// 2. Version default = 0.1.12 and public vs admin CORS separation
 {
   const { worker } = createWorkerInstance();
   const db = createStatefulMockDb();
@@ -276,7 +276,7 @@ function createStatefulMockDb() {
   assert.equal(verRes.status, 200);
   assert.equal(verRes.headers.get("Access-Control-Allow-Origin"), "*");
   const verJson = await verRes.json();
-  assert.equal(verJson.latestVersion, "0.1.11");
+  assert.equal(verJson.latestVersion, "0.1.12");
 
   // Public 400 error on POST / must still include corsHeaders
   const badSubRes = await worker.fetch(
@@ -374,7 +374,7 @@ function createStatefulMockDb() {
       body: JSON.stringify({
         subjectCode: "CS6204",
         contributorId: "contrib-1",
-        clientVersion: "0.1.11",
+        clientVersion: "0.1.12",
         description: "Auto-pick skipped dropdown question #3",
         questionsSummary: [{ num: 3, type: "gapselect", answered: false, grade: "0/1" }],
         settings: { autoQuizMode: true, aiQuizEnabled: false },

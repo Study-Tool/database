@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T13:39:42Z",
+  "generatedAt": "2026-12-17T14:20:23Z",
   "latestCourseUpdatedAt": "2026-12-17T13:39:19Z",
   "totals": {
     "courses": 134,
     "verifiedAnswers": 11430,
     "totalEntries": 28289,
     "studyGuideEntries": 16859,
-    "rawEntries": 36858
+    "rawEntries": 36858,
+    "uncategorizedEntries": 7233,
+    "globalTotalEntries": 35522
   },
   "courses": [
     {
@@ -2154,5 +2156,22 @@
       "sha256": "1b4a251005e242a73d2d23b4a0e8b86fad55c66ba2de9e384c93a23848134294",
       "rawPath": "data/amauoed/TAX6148.json"
     }
-  ]
+  ],
+  "uncategorized": {
+    "code": "UNCATEGORIZED",
+    "title": "Uncategorized (Jenny's Online Archive)",
+    "dept": "other",
+    "deptLabel": "Uncategorized Archive",
+    "slug": "uncategorized",
+    "canonicalPath": "/courses/other/uncategorized",
+    "isUncategorized": true,
+    "verifiedCount": 0,
+    "totalEntries": 7233,
+    "studyGuideCount": 7233,
+    "rawCount": 7233,
+    "updatedAt": "2026-12-17T14:19:24Z",
+    "updatedDate": "2026-12-17",
+    "sha256": "f30aa24b4b80c290c4bff78905a3e1dad002a9dd6df44128a60eca48b968f711",
+    "rawPath": "data/jennysonline/_uncategorized.json"
+  }
 }
