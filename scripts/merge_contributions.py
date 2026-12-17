@@ -46,6 +46,9 @@ LOW_TRUST_OR_CACHED_REPLAY_MARKERS = (
     "batch-course-harvester",
     "grades-harvester",
     "study-guide",
+    "study_guide",
+    "study_guide_archive",
+    "uncategorized_archive",
 )
 LOW_TRUST_EVIDENCE_TYPES = {
     "study_guide_candidate",
@@ -756,40 +759,41 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
     with open(ver_file, "w", encoding="utf-8") as f:
         json.dump(verified_data, f, indent=2, ensure_ascii=False)
 
-    # 4. Save Tier 3: AMAUOED Catalog (questions sourced from amauoed.com)
+    # 4. Save Tier 3: Study-Guide Legacy Catalog (questions sourced from study guides)
     # Never overwrite unverified study_guide snapshots maintained by refresh_study_guides.py.
-    amauoed_dir = os.path.join(data_dir, "amauoed")
-    os.makedirs(amauoed_dir, exist_ok=True)
-    amauoed_questions = [
+    study_guides_dir = os.path.join(data_dir, "study-guides")
+    os.makedirs(study_guides_dir, exist_ok=True)
+    study_guide_questions = [
         q for q in existing_data["questions"]
-        if "amauoed" in str(q.get("source", "")).lower()
+        if str(q.get("source", "")).strip().lower() == "study_guide"
+        or "amauoed" in str(q.get("source", "")).lower()
     ]
-    if amauoed_questions:
-        ama_file = os.path.join(amauoed_dir, f"{subject_code}.json")
+    if study_guide_questions:
+        sg_file = os.path.join(study_guides_dir, f"{subject_code}.json")
         preserve_study_guide = False
-        if os.path.exists(ama_file):
+        if os.path.exists(sg_file):
             try:
-                with open(ama_file, "r", encoding="utf-8") as f:
-                    existing_ama = json.load(f)
+                with open(sg_file, "r", encoding="utf-8") as f:
+                    existing_sg = json.load(f)
                 if (
-                    isinstance(existing_ama, dict)
-                    and existing_ama.get("tier") == "study_guide"
-                    and existing_ama.get("verified") is False
+                    isinstance(existing_sg, dict)
+                    and existing_sg.get("tier") == "study_guide"
+                    and existing_sg.get("verified") is False
                 ):
                     preserve_study_guide = True
             except (OSError, json.JSONDecodeError):
                 pass
         if not preserve_study_guide:
-            amauoed_data = {
+            study_guide_data = {
                 "subjectCode": subject_code,
                 "subjectName": existing_data.get("subjectName", subject_code),
                 "updatedAt": now_iso,
-                "totalQuestions": len(amauoed_questions),
-                "tier": "amauoed",
-                "questions": amauoed_questions
+                "totalQuestions": len(study_guide_questions),
+                "tier": "study_guide_legacy",
+                "questions": study_guide_questions
             }
-            with open(ama_file, "w", encoding="utf-8") as f:
-                json.dump(amauoed_data, f, indent=2, ensure_ascii=False)
+            with open(sg_file, "w", encoding="utf-8") as f:
+                json.dump(study_guide_data, f, indent=2, ensure_ascii=False)
 
     update_readme_table(data_dir)
 
@@ -801,7 +805,7 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
         "rejected": rejected_count,
         "totalInFile": len(existing_data["questions"]),
         "totalVerified": len(verified_questions),
-        "totalAmauoed": len(amauoed_questions)
+        "totalStudyGuide": len(study_guide_questions)
     }
 
 def update_readme_table(data_dir: str = "data"):

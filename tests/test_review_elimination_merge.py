@@ -20,7 +20,7 @@ class ReviewEliminationMergeTests(unittest.TestCase):
                         "question": "It is any process or technology that allows users who forgot their passwords authenticate and reset the passwords of their account",
                         "answer": "Self-service password reset",
                         "verified": False,
-                        "source": "amauoed",
+                        "source": "study_guide",
                         "wrongAnswers": []
                     }]
                 }, file)
@@ -52,7 +52,7 @@ class ReviewEliminationMergeTests(unittest.TestCase):
                     "question": elimination["questions"][0]["question"],
                     "answer": "Self-service password reset",
                     "verified": False,
-                    "source": "amauoed",
+                    "source": "study_guide",
                     "wrongAnswers": []
                 }]
             }
@@ -105,7 +105,7 @@ class ReviewEliminationMergeTests(unittest.TestCase):
                         "question": "Which side of a production is replaced in bottom-up parsing?",
                         "answer": "right\u2011hand side",
                         "verified": False,
-                        "source": "amauoed",
+                        "source": "study_guide",
                         "wrongAnswers": []
                     }]
                 }, file)

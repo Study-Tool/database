@@ -15,10 +15,10 @@ database/
 │   │   └── [SUBCODE].json       # High-consensus & Moodle-verified ground truth
 │   ├── community/
 │   │   └── [SUBCODE].json       # Community submissions archive with confirmation counts
-│   ├── amauoed/
-│   │   └── [SUBCODE].json       # Unverified AMAUOED study-guide baseline
-│   └── jennysonline/
-│       └── [SUBCODE].json       # Unverified Jenny's Online study-guide baseline
+│   ├── study-guides/
+│   │   └── [SUBCODE].json       # Unverified study-guide baseline
+│   └── archive/
+│       └── [SUBCODE].json       # Unverified study-archive baseline
 ├── migrations/                  # Cloudflare D1 SQL migrations (0001..0005)
 ├── relay/                       # Cloudflare Worker relay source & Node tests
 ├── scripts/                     # Merge, manifest, D1 export/triage & study-guide refresh tools
@@ -30,8 +30,8 @@ database/
 1. **`data/[SUBCODE].json` (Unified Course Bank)**: Combines verified Moodle evidence, community entries, and study-guide entries (distinguished by `verified`, `isAiSuggestion`, and `source`).
 2. **`data/verified/[SUBCODE].json` (Verified Review Key)**: Contains entries confirmed by Moodle review screens (`review_screen`, `moodle_review`, `official_review`, `Grades-Harvester`), 100%-score attempts (`moodle_100_percent`), or `confirmations >= 2` (excluding AI suggestions). Used for high-confidence auto-selection.
 3. **`data/community/[SUBCODE].json` (Community Archive)**: Mirrors the merged community pool and confirmation counters (`confirmations`).
-4. **`data/amauoed/[SUBCODE].json` (AMAUOED Study-Guide Tier)**: Unverified reference baseline (`verified: false`) fetched from AMAUOED study guides. Never promoted directly into the verified tier.
-5. **`data/jennysonline/[SUBCODE].json` (Jenny's Online Study-Guide Tier)**: Unverified source snapshot (`verified: false`) refreshed from Blogger feeds via `scripts/refresh_study_guides.py`.
+4. **`data/study-guides/[SUBCODE].json` (Study-Guide Tier)**: Unverified reference baseline (`verified: false`) synchronized from community study guides. Never promoted directly into the verified tier.
+5. **`data/archive/[SUBCODE].json` (Study-Archive Tier)**: Unverified source snapshot (`verified: false`) refreshed from published study archives via `scripts/refresh_study_guides.py` and `scripts/sync_archive_all.py`.
 
 ### Study-Guide Refresh Queue & Workflows
 - Monthly scheduled refreshes run via `.github/workflows/refresh-study-guides.yml` (`scripts/refresh_study_guides.py`).
@@ -104,7 +104,7 @@ Example aligned with `data/CS6204.json`:
 | `verified` | `boolean` | `true` when backed by verified Moodle review, 100%-score evidence, or consensus; `false` for study guides and demoted entries. |
 | `isAiSuggestion` | `boolean` | `true` for unverified AI-generated suggestions (excluded from `verified/`). |
 | `confirmations` | `integer` | Number of matching submissions/confirmations observed. |
-| `source` | `string` | Provenance tag (e.g., `review_screen`, `Grades-Harvester`, `moodle_100_percent`, `moodle_review_elimination`, `anomaly_demoted`, `amauoed`, `jennysonline`). |
+| `source` | `string` | Provenance tag (e.g., `review_screen`, `Grades-Harvester`, `moodle_100_percent`, `moodle_review_elimination`, `anomaly_demoted`, `study_guide`, `study_guide_archive`, `uncategorized_archive`). |
 | `originType` | `string` | Assessment category (`quiz`, `exam`, etc.). |
 | `originLabel` | `string` | Human-readable assessment label (e.g., `Quiz`). |
 | `firstSeenAt` | `string` | ISO 8601 UTC timestamp when the question was first recorded. |

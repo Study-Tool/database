@@ -13,9 +13,9 @@
 | :--- | :--- | :--- |
 | **Active Subject Archives** | **134 Courses** | Primary structured JSON course databases in `data/` |
 | **Question Entries** | **11,430 Verified Answers (28,289 Total Entries)** | Canonical deduplicated answer-bearing counts from `data/manifest.json` (16,859 study-guide entries; 36,858 raw entries across `data/*.json`) |
-| **AMAUOED Study Guides** | **126 Snapshots** | Monthly refreshed study-guide source snapshots (`data/amauoed/`) |
-| **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots (`data/jennysonline/`) |
-| **Client Minimum Version** | **v0.1.0+ (Latest v0.1.11)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
+| **Course Study Guides** | **126 Snapshots** | Monthly refreshed study-guide source snapshots (`data/study-guides/`) |
+| **Study Archive Guides** | **9 Snapshots** | Monthly refreshed study-archive source snapshots (`data/archive/`) |
+| **Client Minimum Version** | **v0.1.0+ (Latest v0.1.12)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
 | **Serverless Relay** | `amaes-community-relay` | Cloudflare Worker + D1 SQL consensus engine |
 | **Web Portal &amp; Dashboard** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) · [Answer Lookup](https://study-tool-amaes.pages.dev/dashboard) | Official web installer, relay health monitor, and subject question search |
 
@@ -25,7 +25,7 @@
 
 ## Client compatibility
 
-The current AMAES Toolkit policy allows extension version **0.1.0 or newer** (latest **0.1.11**).
+The current AMAES Toolkit policy allows extension version **0.1.0 or newer** (latest **0.1.12**).
 Older, missing, or invalid client versions (including the discontinued 1.x userscripts) are rejected by the relay with `426 Upgrade Required`.
 The authoritative configured minimum is [`relay/wrangler.toml`](relay/wrangler.toml).
 
@@ -110,8 +110,8 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 - `data/`: Active course question banks in structured JSON format.
   - `data/verified/`: Official review key archives.
   - `data/community/`: Consensus-backed community contributions.
-  - AMAUOED course snapshots: monthly refreshed, source-attributed suggestions kept unverified and separate from the primary course bank.
-  - Jenny's Online course snapshots: monthly refreshed, source-attributed suggestions kept unverified and separate from the primary course bank.
+  - Course study-guide snapshots (`data/study-guides/`): monthly refreshed, source-attributed suggestions kept unverified and separate from the primary course bank.
+  - Study archive snapshots (`data/archive/`): monthly refreshed, source-attributed suggestions kept unverified and separate from the primary course bank.
 - `docs/`: Technical specifications and architectural guides ([`docs/`](docs/)).
 - `relay/`: Cloudflare Worker source code for secure, rate-limited anonymous submissions.
 - `scripts/`: Automated anti-sabotage merge engine and validation utilities.
@@ -276,14 +276,14 @@ The toolkit also checks each source tier when a course is accessed. Fresh shared
 snapshots are cached locally using the source's update timestamp; if a source
 snapshot is missing or older than 30 days, the client uses a fresh local copy
 while queuing a shared refresh, or discovers the source live if its local copy
-is stale too. AMAUOED and Jenny suggestions remain separate and equally
-unverified. Existing legacy AMAUOED tier files containing verified rows are
+is stale too. Course study-guide and study-archive suggestions remain separate and equally
+unverified. Existing legacy study-guide tier files containing verified rows are
 preserved rather than replaced by fresh unverified candidates.
 
 The relay (`POST /study-guides/refresh`) accepts only a course code plus a
 random installation identifier and records deduplicated requests in the D1
 `study_guide_refresh_requests` table (`issue_number = NULL`). It does not accept
-or store scraped questions from the browser. Pending requests are exported for
+or store captured questions from the browser. Pending requests are exported for
 maintainer triage via `scripts/export-d1-triage.mjs` (`GET /v1/triage/export`
 and `POST /v1/triage/ack`) and executed via `workflow_dispatch` on
 [`refresh-requested-study-guide.yml`](.github/workflows/refresh-requested-study-guide.yml),
@@ -296,8 +296,7 @@ The updated `relay/worker.js` must be deployed to Cloudflare for on-access
 requests to reach this D1 queue; until deployment, clients still perform source
 lookups and cache results locally, but shared writes remain on the monthly job.
 
-Jenny discovery uses Blogger's feed endpoint, not the `/search` path disallowed
-by that site's `robots.txt`. Course requests are checked against existing
+Archive discovery uses feed endpoints, not disallowed search paths. Course requests are checked against existing
 primary course files; unsupported or unknown course codes are rejected by the
 refresh script. Manual runs are available via `workflow_dispatch`.
 

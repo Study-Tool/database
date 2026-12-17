@@ -453,19 +453,17 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
         self.assertEqual(len(item["conflictHistory"]), 1)
         self.assertEqual(item["conflictHistory"][0]["rejectedAnswer"], "DFA-complement")
 
-    def test_merge_contributions_preserves_study_guide_tier_in_amauoed_dir(self):
+    def test_merge_contributions_preserves_study_guide_tier_in_study_guides_dir(self):
         with tempfile.TemporaryDirectory() as data_dir:
-            am_dir = Path(data_dir, "amauoed")
-            am_dir.mkdir(parents=True)
+            sg_dir = Path(data_dir, "study-guides")
+            sg_dir.mkdir(parents=True)
             study_guide_snapshot = {
                 "subjectCode": "IT6200",
                 "subjectName": "Introduction to Human Computer Interaction",
                 "updatedAt": "2026-12-17T00:00:00Z",
                 "refreshedAt": "2026-12-17T00:00:00Z",
                 "tier": "study_guide",
-                "sourceName": "AMAUOED",
-                "sourceUrl": "https://amauoed.com/courses/it/introduction-to-human-computer-interaction-6200-it",
-                "sourceFormat": "AMAUOED course answer cards",
+                "sourceName": "Study Guide",
                 "verified": False,
                 "totalQuestions": 1,
                 "questions": [
@@ -476,14 +474,13 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
                         "wrongAnswers": ["Other"],
                         "verified": False,
                         "confirmations": 1,
-                        "source": "amauoed",
+                        "source": "study_guide",
                         "evidenceType": "study_guide_candidate",
-                        "sourceUrl": "https://amauoed.com/courses/it/introduction-to-human-computer-interaction-6200-it",
                     }
                 ],
             }
-            ama_path = am_dir / "IT6200.json"
-            ama_path.write_text(json.dumps(study_guide_snapshot, indent=2), encoding="utf-8")
+            sg_path = sg_dir / "IT6200.json"
+            sg_path.write_text(json.dumps(study_guide_snapshot, indent=2), encoding="utf-8")
 
             res = mc.validate_and_merge(
                 {
@@ -494,7 +491,7 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
                             "answer": "Verified Answer",
                             "choices": ["Verified Answer", "Distractor"],
                             "verified": True,
-                            "source": "amauoed",
+                            "source": "study_guide",
                             "evidenceType": "moodle_review",
                         }
                     ],
@@ -502,7 +499,7 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
                 data_dir,
             )
             self.assertEqual(res["newMerged"], 1)
-            preserved = json.loads(ama_path.read_text(encoding="utf-8"))
+            preserved = json.loads(sg_path.read_text(encoding="utf-8"))
             self.assertEqual(preserved, study_guide_snapshot)
 
 
@@ -513,7 +510,8 @@ class RepoWideArtifactIntegrityTests(unittest.TestCase):
         cls.root_files = sorted(p for p in cls.data_dir.glob("*.json") if p.name != "manifest.json")
         cls.community_dir = cls.data_dir / "community"
         cls.verified_dir = cls.data_dir / "verified"
-        cls.amauoed_dir = cls.data_dir / "amauoed"
+        cls.study_guides_dir = cls.data_dir / "study-guides"
+        cls.archive_dir = cls.data_dir / "archive"
 
     def _scan_tier_files(self, files):
         prompt_leaks = []
@@ -555,7 +553,8 @@ class RepoWideArtifactIntegrityTests(unittest.TestCase):
             self.root_files
             + sorted(self.community_dir.glob("*.json"))
             + sorted(self.verified_dir.glob("*.json"))
-            + sorted(self.amauoed_dir.glob("*.json"))
+            + sorted(self.study_guides_dir.glob("*.json"))
+            + sorted(p for p in self.archive_dir.glob("*.json") if p.name != "_crossref.json")
         )
         prompt_leaks, ui_suffixes, qp_hits = self._scan_tier_files(all_files)
         self.assertEqual(prompt_leaks, [], f"Found AI prompt leaks: {prompt_leaks[:5]}")

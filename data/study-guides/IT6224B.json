@@ -1,0 +1,4267 @@
+{
+  "subjectCode": "IT6224B",
+  "subjectName": "Data Communications and Networking 3",
+  "updatedAt": "2026-12-07T04:37:22Z",
+  "totalQuestions": 146,
+  "tier": "study_guide_legacy",
+  "questions": [
+    {
+      "question": "10. Which three steps in the design and implementation of a multiarea OSPF network are considered planning steps? (Choose a letter)",
+      "answer": "2, 4 & 5",
+      "choices": [
+        "2, 4 & 5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "7. Which two networks are part of the summary route 192.168.32.0/22? (Choose a letter)",
+      "answer": "2 & 3",
+      "choices": [
+        "2 & 3"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "8. In OSPF discussions what is used to facilitate hierarchical routing in OSPF?",
+      "answer": "the use of multiple areas",
+      "choices": [
+        "the use of multiple areas"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A CCIE network administrator is verifying a multi-area OSPF configuration by checking the routing table on a router in area 1. The administrator notices a route to a network that is connected to a router in area 2. Which code appears in front of this route in the routing table within area 1?",
+      "answer": "O IA",
+      "choices": [
+        "a. O",
+        "b. C",
+        "c. O IA",
+        "d. O E2",
+        "a. O E2",
+        "c. O",
+        "d. O IA",
+        "O IA",
+        "a. O IA",
+        "b. O IA",
+        "c. O E2",
+        "d. C",
+        "a. C"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-10-04T15:46:46Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "A CCNA network administrator configures a router with the command sequence:",
+      "answer": "The router will load IOS from the TFTP server. If the image fails to load, it will load the IOS image from ROM.",
+      "choices": [
+        "The router will load IOS from the TFTP server. If the image fails to load, it will load the IOS image from ROM."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A CCNA network administrator configures a router with the command sequence: R1(config)# boot system tftp://c1900-universalk9-mz.SPA.152-4.M3.bin R1(config)# boot system rom What is the effect of the command sequence?",
+      "answer": "The router will load IOS from the TFTP server. If the image fails to load, it will load the IOS image from ROM.",
+      "choices": [
+        "The router will load IOS from the TFTP server. If the image fails to load, it will load the IOS image from ROM."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A certified network administrator is trying to add a new router into an established OSPF network. The networks attached to the new router do not appear in the routing tables of the other OSPF routers. Given the information in the partial configuration shown below, what configuration error is causing this problem?",
+      "answer": "The network wildcard mask is configured improperly.",
+      "choices": [
+        "The network wildcard mask is configured improperly."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A certified network administrator of RMS Company has just changed the router ID on a router that is working in an OSPFv2 environment. What should the administrator do to reset the adjacencies and use the new router ID?",
+      "answer": "Issue the clear ip ospf process privileged mode command.",
+      "choices": [
+        "a. Shutdown interfaces",
+        "b. Issue the clear ip ospf process privileged mode command.",
+        "c. Change the OSPFv2 process ID.",
+        "d. Configure the network statements.",
+        "b. Configure the network statements.",
+        "c. Issue the clear ip ospf process privileged mode command.",
+        "d. Change the OSPFv2 process ID.",
+        "a. Issue the clear ip ospf process privileged mode command.",
+        "b. Shutdown interfaces",
+        "c. Configure the network statements.",
+        "Issue the clear ip ospf process privileged mode command.",
+        "a. Configure the network statements.",
+        "b. Change the OSPFv2 process ID.",
+        "c. Shutdown interfaces",
+        "d. Issue the clear ip ospf process privileged mode command.",
+        "a. Change the OSPFv2 process ID."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-10-04T15:32:08Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "A certified network engineer of a new startup company is configuring an EtherChannel link between switches SW1 and SW2 by using the command SW2(config-if-range)# channel-group 1 mode passive. Which command must be used on SW1 to enable this EtherChannel?",
+      "answer": "SW1(config-if-range)# channel-group 1 mode active",
+      "choices": [
+        "SW1(config-if-range)# channel-group 1 mode active",
+        "a. SW1(config-if-range)# channel-group 1 mode auto",
+        "b. SW1(config-if-range)# channel-group 1 mode active",
+        "c. SW1(config-if-range)# channel-group 1 mode desirable",
+        "d. SW1(config-if-range)# channel-group 1 mode passive",
+        "a. SW1(config-if-range)# channel-group 1 mode desirable",
+        "c. SW1(config-if-range)# channel-group 1 mode auto",
+        "a. SW1(config-if-range)# channel-group 1 mode active",
+        "b. SW1(config-if-range)# channel-group 1 mode desirable",
+        "c. SW1(config-if-range)# channel-group 1 mode passive",
+        "d. SW1(config-if-range)# channel-group 1 mode auto",
+        "a. SW1(config-if-range)# channel-group 1 mode passive",
+        "b. SW1(config-if-range)# channel-group 1 mode auto",
+        "d. SW1(config-if-range)# channel-group 1 mode active",
+        "c. SW1(config-if-range)# channel-group 1 mode active",
+        "d. SW1(config-if-range)# channel-group 1 mode desirable"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 70,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A certified network expert is configuring a LAN with a redundant first hop to make better use of the available network resources. Which protocol should the engineer implement?",
+      "answer": "GLBP",
+      "choices": [
+        "GLBP",
+        "a. FHRP",
+        "b. GLBP",
+        "c. HSRP",
+        "d. VRRP",
+        "a. HSRP",
+        "c. VRRP",
+        "d. FHRP"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 55,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A company has deployed four 48-port access layer switches to a switch block. For redundancy each access layer switch will connect to two distribution layer",
+      "answer": "176",
+      "choices": [
+        "176"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A connection to a switch went down suddenly, how long can it take for a network using RSTP to converge again after a topology change?",
+      "answer": "6sec",
+      "choices": [
+        "6sec",
+        "a. 10sec",
+        "b. 50sec",
+        "c. 6sec",
+        "d. 15sec",
+        "a. 15sec",
+        "d. 10sec",
+        "a. 6sec",
+        "b. 15sec",
+        "c. 50sec",
+        "b. 6sec"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A network administrator discovers a visitor is trying to flood an AP with deauthentication frames. After some interrogation the security department finds out he is from a competitor company. The attack the visitor used is called jamming.",
+      "answer": "TRUE",
+      "choices": [
+        "TRUE",
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 59,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A network administrator enters the following command sequence on a Cisco 3560 switch. What is the purpose of these commands?",
+      "answer": "to make the Gi0/1 port a routed port",
+      "choices": [
+        "to make the Gi0/1 port a routed port"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A network administrator is implementing OSPF in a portion of the network and must ensure that only specific routes are advertised via OSPF. Which network statement would configure the OSPF process for networks 192.168.4.0, 192.168.5.0, 192.168.6.0, and 192.168.7.0, now located in the backbone area, and inject them into the OSPF domain?",
+      "answer": "c",
+      "choices": [
+        "a. w",
+        "b. c",
+        "c. w",
+        "d. w",
+        "a. c",
+        "b. w",
+        "d. c",
+        "c",
+        "c. c"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 65,
+      "firstSeenAt": "2026-10-04T15:41:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "A network administrator of an international herbal company is verifying a multi-area OSPF configuration by checking the routing table on a router in area 1. The administrator notices a route to a network that is connected to a router in area 2. Which code appears in front of this route in the routing table within area 1?",
+      "answer": "O IA",
+      "choices": [
+        "a. O IA",
+        "b. O",
+        "c. C",
+        "d. O E2",
+        "O IA",
+        "a. O",
+        "b. O E2",
+        "c. O IA",
+        "d. C",
+        "d. O",
+        "c. O E2"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 64,
+      "firstSeenAt": "2026-10-06T09:58:24Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "A network engineer in ABC Enterprise is asked to stop auto route summary in EIGRP, which command you will use to prevent auto summary?",
+      "answer": "c",
+      "choices": [
+        "c"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A network link connected to a switch went down. How long can it take for a network using spanning tree topology to converge again after a topology change?",
+      "answer": "up to 50 seconds",
+      "choices": [
+        "up to 50 seconds",
+        "a. up to 50 seconds",
+        "b. up to 15 seconds",
+        "c. up to 10 seconds",
+        "d. up to 20 seconds",
+        "b. up to 10 seconds",
+        "c. up to 20 seconds",
+        "d. up to 15 seconds",
+        "c. up to 15 seconds",
+        "a. up to 10 seconds",
+        "b. up to 50 seconds",
+        "a. up to 15 seconds",
+        "b. up to 20 seconds",
+        "c. up to 50 seconds",
+        "d. up to 10 seconds"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 71,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "A network problem occurs suddenly, what is the initial approach that should be used to troubleshoot a broadcast storm in a switched network?",
+      "answer": "Manually remove redundant links in the switched network.",
+      "choices": [
+        "a. Insert redundant links to replace the failed STP links.",
+        "b. Manually remove redundant links in the switched network.",
+        "c. Replace the cables on failed STP links.",
+        "d. Replace all instances of STP with RSTP.",
+        "Manually remove redundant links in the switched network.",
+        "a. Manually remove redundant links in the switched network.",
+        "b. Insert redundant links to replace the failed STP links.",
+        "b. Replace all instances of STP with RSTP.",
+        "d. Manually remove redundant links in the switched network.",
+        "a. Replace all instances of STP with RSTP.",
+        "a. Replace the cables on failed STP links.",
+        "c. Replace all instances of STP with RSTP."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 63,
+      "firstSeenAt": "2026-10-06T09:46:13Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "A newly hired certified network engineer of RMS Industries is troubleshooting a switch and wants to verify if it is a root bridge. Which of the following listed below is the right command to display the correct information?",
+      "answer": ". show spanning-tree",
+      "choices": [
+        ". show spanning-tree",
+        "a. show vlan",
+        "b. show running-config",
+        "c. show spanning-tree",
+        "d. show startup-config",
+        "a. show running-config",
+        "b. show startup-config",
+        "d. show vlan",
+        "c. show running-config",
+        "d. show spanning-tree"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 49,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "alternateAnswers": [
+        {
+          "answer": "show spanning-tree",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "answer": "show spanning-tree",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "show spanning-tree",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ]
+    },
+    {
+      "question": "Access Layer is a design model layer that provides connectivity for the users.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False",
+        "TRUE"
+      ],
+      "verified": true,
+      "confirmations": 75,
+      "firstSeenAt": "2026-09-22T08:09:58Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Among the choices below which command would you use, If you want to disable STP on a port connected to a server?",
+      "answer": "spanning-tree portfast",
+      "choices": [
+        "spanning-tree portfast",
+        "a. disable spanning-tree",
+        "b. spanning-tree off",
+        "c. spanning-tree portfast",
+        "d. spanning-tree security",
+        "a. spanning-tree portfast",
+        "b. disable spanning-tree",
+        "c. spanning-tree off",
+        "c. spanning-tree security",
+        "d. spanning-tree portfast",
+        "a. spanning-tree off",
+        "b. spanning-tree security",
+        "d. disable spanning-tree",
+        "a. spanning-tree security",
+        "c. disable spanning-tree",
+        "d. spanning-tree off"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 71,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Among the choices below, which protocol specified by RFC 2281 provides network redundancy for IP networks, ensuring that user traffic immediately and transparently recovers from first-hop failures in network edge devices or access circuits?",
+      "answer": "HSRP",
+      "choices": [
+        "a. HSRP",
+        "b. ICMP",
+        "c. IRDP",
+        "d. STP",
+        "a. ICMP",
+        "b. STP",
+        "c. HSRP",
+        "d. IRDP",
+        "HSRP",
+        "c. ICMP",
+        "a. STP",
+        "b. IRDP",
+        "d. HSRP",
+        "b. HSRP",
+        "d. ICMP"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 78,
+      "firstSeenAt": "2026-09-23T14:44:45Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Among the choices listed below, which port state will switch ports ?immediately transition to when configured for PortFast",
+      "answer": "Forwarding",
+      "choices": [
+        "Forwarding",
+        "a. Learning",
+        "b. Listening",
+        "c. Blocking",
+        "d. Forwarding",
+        "b. Forwarding",
+        "c. Listening",
+        "d. Blocking"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 55,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Among the features of EIGRP which uses multicast and unicast rather than broadcast?",
+      "answer": "Less Overhead",
+      "choices": [
+        "Less Overhead"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Among the listed below which is a feature of EIGRP?",
+      "answer": "Load balancing",
+      "choices": [
+        "Load balancing"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in chapter 1, the duplication of devices, services, or connections so that, in the event of a failure, the redundant devices, services , or connections can perform the work of those that failed.",
+      "answer": "Redundancy",
+      "choices": [
+        "Redundancy",
+        "a. Duplication",
+        "b. Redundancy",
+        "c. Backup",
+        "d. Bundle",
+        "a. Backup",
+        "c. Bundle",
+        "d. Duplication",
+        "d. Backup"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 62,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in Chapter 2 of Scaling Networks , which non-proprietary protocol provides router redundancy for a group of routers which support IPv4 LANs?",
+      "answer": "VRRPv2",
+      "choices": [
+        "VRRPv2",
+        "a. SLB",
+        "b. GLBP",
+        "c. HSRP",
+        "d. VRRPv2",
+        "a. HSRP",
+        "c. VRRPv2",
+        "d. SLB",
+        "b. VRRPv2",
+        "c. GLBP",
+        "d. HSRP",
+        "a. GLBP",
+        "b. SLB",
+        "a. VRRPv2",
+        "c. SLB"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 61,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in Chapter 2, what do you called a design methodology for building networks in three layers including access, distribution, and core.",
+      "answer": "hierarchical network",
+      "choices": [
+        "hierarchical network",
+        "a. hierarchical network",
+        "b. STP",
+        "c. Collapsed Core",
+        "d. Etherchannel technology",
+        "a. Etherchannel technology",
+        "b. hierarchical network",
+        "d. STP",
+        "c. hierarchical network",
+        "d. Collapsed Core",
+        "a. STP",
+        "c. Etherchannel technology",
+        "b. Collapsed Core"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 71,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in chapter 7 as one of the EIGRP concepts what is the purpose of using protocol-dependent modules in EIGRP?",
+      "answer": "to accommodate routing of different network layer protocols",
+      "choices": [
+        "to accommodate routing of different network layer protocols"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in chapter 7, when an EIGRP-enabled router uses a password to accept routes from other EIGRP-enabled routers, which mechanism is used?",
+      "answer": "EIGRP authentication",
+      "choices": [
+        "EIGRP authentication",
+        "a. bounded updates",
+        "b. Diffusing Update Algorithm",
+        "c. EIGRP authentication",
+        "d. Reliable Transport Protocol",
+        "a. EIGRP authentication",
+        "b. Reliable Transport Protocol",
+        "c. Diffusing Update Algorithm",
+        "d. bounded updates",
+        "c. bounded updates",
+        "c. Reliable Transport Protocol",
+        "a. Diffusing Update Algorithm",
+        "b. bounded updates",
+        "a. Reliable Transport Protocol",
+        "d. Diffusing Update Algorithm"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 69,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in chapter 9 of Scaling Networks what is the major release number in the IOS image name c1900-universalk9-mz.SPA.152-3.T.bin?",
+      "answer": "15",
+      "choices": [
+        "15"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in link state advertisement which two statements correctly describe OSPF type 3 LSAs? 1. Type 3 LSAs are used to update routes between OSPF areas. 2. Type 3 LSAs are known as router link entries . 3. Type 3 LSAs are used for routes to networks outside the OSPF autonomous system . 4. Type 3 LSAs are known as autonomous system external LSA entries. 5. Type 3 LSAs are generated without requiring a full SPF calculation.",
+      "answer": "1 & 5",
+      "choices": [
+        "1 & 5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in our topic Scaling Networks chapter 6,which area is referred to as the \"backbone area\"?",
+      "answer": "Area 0",
+      "choices": [
+        "a. Area 0",
+        "b. Area 10",
+        "c. Area 1",
+        "d. Area 2",
+        "Area 0",
+        "a. Area 2",
+        "b. Area 1",
+        "c. Area 10",
+        "d. Area 0",
+        "a. Area 10",
+        "b. Area 2"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 62,
+      "firstSeenAt": "2026-10-06T10:03:20Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "As discussed in this chapter multiarea OSPF what OSPF LSA type is used to inform routers of the router ID of the DR in each multiaccess network in an OSPF area?",
+      "answer": "type 2",
+      "choices": [
+        "a. type 3",
+        "b. type 4",
+        "c. type 2",
+        "d. type 1",
+        "type 2",
+        "a. type 2",
+        "c. type 1",
+        "d. type 3",
+        "b. type 2",
+        "c. type 4",
+        "a. type 1",
+        "c. type 3",
+        "d. type 4",
+        "b. type 1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-10-06T10:01:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "As discussed in this chapter, beginning with the Cisco IOS Software Release 15.0, which license is a prerequisite for installing additional technology pack licenses?",
+      "answer": "IPBase",
+      "choices": [
+        "IPBase"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As discussed in wireless LAN technologies and standards, what wireless LAN technology that is an IEEE 802.16 WWAN standard that provides wireless broadband access of up to 30mi (50km)?",
+      "answer": "WIMAX",
+      "choices": [
+        "a. WLAN",
+        "b. WIMAX",
+        "c. Satellite broadband",
+        "d. Cellular broadband",
+        "a. Cellular broadband",
+        "d. WLAN",
+        "b. Satellite broadband",
+        "c. WIMAX",
+        "WIMAX",
+        "b. Cellular broadband",
+        "d. Satellite broadband",
+        "a. WIMAX",
+        "c. Cellular broadband",
+        "d. WIMAX",
+        "a. Satellite broadband",
+        "b. WLAN",
+        "c. WLAN"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 101,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "As shown from the network diagram above, the command “show ipv6 route can be issued on router R2 to verify the propagation of static default router from R1 to R2\" Why is MD5 authentication is more secure than simple authentication of OSPF updates?",
+      "answer": "MD5 does not send the password to the neighbor router.",
+      "choices": [
+        "MD5 does not send the password to the neighbor router."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "As shown in the exhibit below, which protocol information is being displayed in the output?",
+      "answer": "GLBP",
+      "choices": [
+        "GLBP"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Based on the discussion in this chapter, which command syntax will initiate EtherChannel interface configuration mode?",
+      "answer": "interface port-channel interface-identifier",
+      "choices": [
+        "a. interface port-channel interface-identifier",
+        "b. interface range interface-identifier",
+        "c. interface interface-identifier",
+        "d. channel-group group-identifier",
+        "interface port-channel interface-identifier",
+        "a. channel-group group-identifier",
+        "b. interface port-channel interface-identifier",
+        "d. interface range interface-identifier",
+        "a. interface interface-identifier",
+        "c. channel-group group-identifier",
+        "d. interface port-channel interface-identifier",
+        "b. interface interface-identifier",
+        "c. interface range interface-identifier",
+        "c. interface port-channel interface-identifier",
+        "a. interface range interface-identifier"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 70,
+      "firstSeenAt": "2026-10-06T09:47:58Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Discussed in chapter 9, what code in the Cisco IOS 15 image filename C1900-UNIVERSALK9-MZ.SPA.153-3.M.BIN Indicates that the file is digitally signed by Cisco?",
+      "answer": "SPA",
+      "choices": [
+        "SPA"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Divides the network into functional components while still maintaining the core, distribution, and access layers of the three-layer model as discussed in chapter 2 LAN Redundancy?",
+      "answer": "Cisco Enterprise Architecture",
+      "choices": [
+        "Cisco Enterprise Architecture",
+        "a. Cisco Enterprise Architecture",
+        "b. Collapsed Core",
+        "c. Enterprise edge",
+        "d. Hierarchical network",
+        "b. Hierarchical network",
+        "d. Collapsed Core",
+        "b. Enterprise edge",
+        "c. Hierarchical network",
+        "a. Enterprise edge",
+        "c. Collapsed Core",
+        "d. Cisco Enterprise Architecture"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 63,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During EIGRP operation where do successor routes stored?",
+      "answer": "in the routing table and the topology table",
+      "choices": [
+        "in the routing table and the topology table"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During EIGRP operation which two EIGRP packet types are sent with reliable delivery?",
+      "answer": "Hello & Ack",
+      "choices": [
+        "Hello & Ack"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During network troubleshooting in MAX Industries factory 2 routers, R1 and R2, have established an EIGRP neighbor relationship, but there is still a connectivity problem. Which issue could be causing this problem?",
+      "answer": "An access list that is blocking the advertisements from other networks was configured in each or both routers",
+      "choices": [
+        "An access list that is blocking the advertisements from other networks was configured in each or both routers"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During router configuration what OSPF LSA type is used to inform routers of the router ID of the DR in each multiaccess network in an OSPF area?",
+      "answer": "type 2",
+      "choices": [
+        "a. type 0",
+        "b. type 1",
+        "c. type 2",
+        "d. type 3",
+        "a. type 3",
+        "b. type 0",
+        "c. type 1",
+        "d. type 2",
+        "type 2",
+        "d. type 0",
+        "b. type 2",
+        "b. type 3",
+        "d. type 1",
+        "c. type 0",
+        "a. type 1",
+        "c. type 3"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 69,
+      "firstSeenAt": "2026-10-04T15:41:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "During summarization configuration what address and wild card mask can be used to enable EIGRP for only the subnet 192.168.100.192 255.255.255.192?",
+      "answer": "192.168.100.192 0.0.0.63",
+      "choices": [
+        "192.168.100.192 0.0.0.63"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During the discussion in this chapter, what is a characteristic of in-band device management?",
+      "answer": "It is used to monitor and make configuration changes to a network device over a network connection.",
+      "choices": [
+        "It is used to monitor and make configuration changes to a network device over a network connection.",
+        "a. It is used to monitor and make configuration changes to a network device over a network connection.",
+        "b. It uses a direct connection to a console or AUX port.",
+        "c. It is used for initial configuration or when a network connection is unavailable.",
+        "d. It uses a terminal emulation client.",
+        "a. It uses a direct connection to a console or AUX port.",
+        "b. It is used to monitor and make configuration changes to a network device over a network connection.",
+        "a. It uses a terminal emulation client.",
+        "c. It uses a direct connection to a console or AUX port.",
+        "d. It is used for initial configuration or when a network connection is unavailable."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 58,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "It is used to monitor and make configuration changes to a network device over a network connection.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "It is used to monitor and make configuration changes to a network device over a network connection.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ]
+    },
+    {
+      "question": "During the discussion of OSPF networks on chapter 6, what is used to facilitate hierarchical routing in OSPF?",
+      "answer": "the use of multiple areas",
+      "choices": [
+        "the use of multiple areas",
+        "a. the use of multiple areas",
+        "b. frequent SPF calculations",
+        "c. the election of designated routers",
+        "d. the use of router ids",
+        "a. the election of designated routers",
+        "b. the use of router ids",
+        "c. the use of multiple areas",
+        "d. frequent SPF calculations",
+        "c. frequent SPF calculations",
+        "d. the election of designated routers",
+        "a. frequent SPF calculations",
+        "b. the use of multiple areas",
+        "c. the use of router ids"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During the implementation what is the term used to express the thickness or height of a switch?",
+      "answer": "Rack Unit or RU",
+      "choices": [
+        "Rack Unit or RU",
+        "a. Inches",
+        "b. Rack Unit or RU",
+        "c. Centimeter",
+        "d. watts",
+        "a. watts",
+        "d. Inches",
+        "a. Rack Unit or RU",
+        "b. Inches",
+        "c. watts",
+        "d. Centimeter",
+        "a. Centimeter",
+        "b. watts",
+        "c. Rack Unit or RU"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 59,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During the network troubleshooting in RMS Hospital the network administrator notice an EIGRP problem on a router and needs to confirm the IP addresses of the devices with which the router has established adjacency. The retransmit interval and the queue counts for the adjacent routers also need to be checked.",
+      "answer": "c",
+      "choices": [
+        "c"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During the network troubleshooting in RMS Hospital the network administrator notice an EIGRP problem on a router and needs to confirm the IP addresses of the devices with which the router has established adjacency. The retransmit interval and the queue counts for the adjacent routers also need to be checked. What command will display the required information?",
+      "answer": "c",
+      "choices": [
+        "c"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During the testing and troubleshooting, the senior network administrator investigates and notices the following entry: O*E2 0.0.0.0/0 [110/1] via 192.168.16.3, 00:20:22, Serial0/0/0 What information can be gathered from this output?",
+      "answer": "This route is a propagated default route.",
+      "choices": [
+        "a. The metric for this route is 110",
+        "b. The route is located two hops away.",
+        "c. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3",
+        "d. This route is a propagated default route.",
+        "This route is a propagated default route.",
+        "b. This route is a propagated default route.",
+        "d. The route is located two hops away.",
+        "a. The route is located two hops away.",
+        "b. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3",
+        "c. This route is a propagated default route.",
+        "d. The metric for this route is 110",
+        "a. This route is a propagated default route.",
+        "c. The route is located two hops away.",
+        "a. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3",
+        "b. The metric for this route is 110",
+        "d. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 65,
+      "firstSeenAt": "2026-10-04T15:41:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "During the upgrade of IOS system image, a router is powered on, where will the router first search for a valid IOS image to load by default?",
+      "answer": "flash memory",
+      "choices": [
+        "flash memory"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "During the wireless implementation planning what type of wireless antenna is best suited for providing coverage in large open spaces, such as hallways or large conference rooms?",
+      "answer": "In wireless topologies, Yagi is a type of directional antenna that can be used in long distance Wi-Fi networking.",
+      "choices": [
+        "In wireless topologies, Yagi is a type of directional antenna that can be used in long distance Wi-Fi networking.",
+        "a. parabolic dish",
+        "b. omnidirectional",
+        "c. Yagi",
+        "d. directional",
+        "a. Yagi",
+        "c. parabolic dish",
+        "b. Yagi",
+        "c. directional",
+        "d. omnidirectional"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Yagi"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 38,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "omnidirectional",
+          "timestamp": "2026-11-28T04:17:53Z"
+        }
+      ],
+      "lastEvidenceAt": "2026-12-04T04:38:07Z"
+    },
+    {
+      "question": "During troubleshooting, the administrator notices the following entry: O*E2 0.0.0.0/0 [110/1] via 192.168.16.3, 00:20:22, Serial0/0/0 What information can be gathered from this output?",
+      "answer": "This route is a propagated default route.",
+      "choices": [
+        "This route is a propagated default route.",
+        "a. This route is a propagated default route.",
+        "b. The route is located two hops away.",
+        "c. The metric for this route is 110",
+        "d. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3.",
+        "a. The metric for this route is 110",
+        "c. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3.",
+        "d. This route is a propagated default route.",
+        "a. The route is located two hops away.",
+        "b. The edge of the OSPF area 0 is the interface that is addressed 192.168.16.3.",
+        "c. This route is a propagated default route.",
+        "d. The metric for this route is 110"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 69,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "How many switches in a network must be running STP or RSTP in order to avoid broadcast storms?",
+      "answer": "At least one in each loop",
+      "choices": [
+        "At least one in each loop",
+        "a. At least the switch that is chosen as the root bridge.",
+        "b. At least one in each loop.",
+        "c. At least one.",
+        "d. All of them.",
+        "a. At least one in each loop.",
+        "b. At least the switch that is chosen as the root bridge.",
+        "c. All of them.",
+        "d. At least one.",
+        "a. At least one.",
+        "c. At least the switch that is chosen as the root bridge."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 48,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "alternateAnswers": [
+        {
+          "answer": "At least one in each loop.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "answer": "At least one in each loop.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "At least one in each loop.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ]
+    },
+    {
+      "question": "How much traffic for a 12port gigabit switch capable of generating when operating at full wire speed?",
+      "answer": "12 Gb/s, by providing full bandwidth to each port",
+      "choices": [
+        "a. 24 Gb/s, because this is the maximum forwarding rate on Cisco switches",
+        "b. 26 Gb/s, because of overhead requirements",
+        "c. 1 Gb/s, because data can only be forwarded from one port at a time",
+        "d. 12 Gb/s, by providing full bandwidth to each port",
+        "a. 1 Gb/s, because data can only be forwarded from one port at a time",
+        "b. 12 Gb/s, by providing full bandwidth to each port",
+        "c. 26 Gb/s, because of overhead requirements",
+        "d. 24 Gb/s, because this is the maximum forwarding rate on Cisco switches",
+        "a. 12 Gb/s, by providing full bandwidth to each port",
+        "c. 24 Gb/s, because this is the maximum forwarding rate on Cisco switches",
+        "d. 1 Gb/s, because data can only be forwarded from one port at a time",
+        "12 Gb/s, by providing full bandwidth to each port",
+        "a. 26 Gb/s, because of overhead requirements",
+        "b. 24 Gb/s, because this is the maximum forwarding rate on Cisco switches",
+        "c. 12 Gb/s, by providing full bandwidth to each port",
+        "b. 1 Gb/s, because data can only be forwarded from one port at a time",
+        "d. 26 Gb/s, because of overhead requirements"
+      ],
+      "verified": true,
+      "confirmations": 82,
+      "firstSeenAt": "2026-09-22T08:07:16Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "If a range of ports is being configured for EtherChannel by the use of PAgP, which mode will form the bundled channel only if the port receives PAgP packets from another device?",
+      "answer": "auto",
+      "choices": [
+        "a. auto",
+        "b. passive",
+        "c. on",
+        "d. desirable",
+        "a. passive",
+        "b. desirable",
+        "d. auto",
+        "a. on",
+        "c. passive",
+        "c. desirable",
+        "d. on",
+        "auto",
+        "b. on",
+        "c. auto",
+        "a. desirable",
+        "d. passive"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 93,
+      "firstSeenAt": "2026-09-23T13:58:50Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "If you are a network design engineer, which type of router would an enterprise use to allow customers to access content anytime and anyplace, regardless of whether they are at home or work?",
+      "answer": "Network edge routers",
+      "choices": [
+        "a. Network edge routers",
+        "b. Service provider routers",
+        "c. Branch routers",
+        "d. Modular routers",
+        "a. Modular routers",
+        "d. Network edge routers",
+        "a. Service provider routers",
+        "b. Branch routers",
+        "c. Modular routers",
+        "b. Network edge routers",
+        "d. Branch routers",
+        "Network edge routers",
+        "b. Modular routers",
+        "c. Service provider routers",
+        "c. Network edge routers",
+        "a. Branch routers"
+      ],
+      "verified": true,
+      "confirmations": 80,
+      "firstSeenAt": "2026-09-22T08:07:16Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "If you want to disable STP on a port connected to a server, which command would you use?",
+      "answer": "spanning-tree portfast",
+      "choices": [
+        "a. spanning-tree portfast",
+        "b. disable spanning-tree",
+        "c. spanning-tree off",
+        "d. spanning-tree security",
+        "b. spanning-tree security",
+        "d. disable spanning-tree",
+        "spanning-tree portfast",
+        "a. disable spanning-tree",
+        "d. spanning-tree portfast",
+        "a. spanning-tree off",
+        "c. spanning-tree portfast",
+        "a. spanning-tree security",
+        "b. spanning-tree off",
+        "c. disable spanning-tree",
+        "c. spanning-tree security",
+        "d. spanning-tree off"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 76,
+      "firstSeenAt": "2026-09-23T14:44:45Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In AP technology which type of management frame may regularly be broadcast by an AP?",
+      "answer": "beacon",
+      "choices": [
+        "beacon",
+        "a. probe response",
+        "b. probe request",
+        "c. authentication",
+        "d. beacon",
+        "a. authentication",
+        "c. beacon",
+        "d. probe response",
+        "a. probe request",
+        "b. beacon"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 56,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In chapter 6 which area is referred to as the \"backbone area\"?",
+      "answer": ". Area 0",
+      "choices": [
+        ". Area 0",
+        "a. Area 100",
+        "b. Area 1000",
+        "c. Area 0",
+        "d. Area 1",
+        "a. Area 1000",
+        "b. Area 1",
+        "c. Area 100",
+        "d. Area 0",
+        "d. Area 100",
+        "b. Area 0",
+        "c. Area 1000",
+        "b. Area 100"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Area 1000",
+        "Area 100"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 52,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "alternateAnswers": [
+        {
+          "answer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "answer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        }
+      ],
+      "lastEvidenceAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In Cisco APs that operate in a home environment and Cisco APs that operate in a corporate environment what is the most likely advantage of corporate access points?",
+      "answer": "Many corporate AP models can operate in either autonomous mode or controller-based mode.",
+      "choices": [
+        "Many corporate AP models can operate in either autonomous mode or controller-based mode.",
+        "a. Controller-based APs are used in the corporate environment, and they are server-dependent devices that require an initial configuration to operate.",
+        "b. Autonomous APs are used only in the home environment, and they incorporate the functions of a router, switch, and AP into one device.",
+        "c. Cisco corporate APs do not support PoE.",
+        "d. Many corporate AP models can operate in either autonomous mode or controller-based mode.",
+        "a. Cisco corporate APs do not support PoE.",
+        "b. Many corporate AP models can operate in either autonomous mode or controller-based mode.",
+        "c. Controller-based APs are used in the corporate environment, and they are server-dependent devices that require an initial configuration to operate.",
+        "d. Autonomous APs are used only in the home environment, and they incorporate the functions of a router, switch, and AP into one device.",
+        "c. Many corporate AP models can operate in either autonomous mode or controller-based mode.",
+        "d. Controller-based APs are used in the corporate environment, and they are server-dependent devices that require an initial configuration to operate."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 62,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In etherchannel configuration what is a requirement to configure a trunking EtherChannel between two switches?",
+      "answer": "The allowed range of VLANs must be the same on both switches",
+      "choices": [
+        "The allowed range of VLANs must be the same on both switches",
+        "a. The participating interfaces must be physically contiguous on a switch.",
+        "b. The allowed range of VLANs must be the same on both switches.",
+        "c. The participating interfaces must be on the same module on a switch.",
+        "d. The participating interfaces must be assigned the same VLAN number on both switches",
+        "b. The participating interfaces must be on the same module on a switch.",
+        "c. The participating interfaces must be assigned the same VLAN number on both switches",
+        "d. The allowed range of VLANs must be the same on both switches.",
+        "c. The allowed range of VLANs must be the same on both switches.",
+        "a. The participating interfaces must be assigned the same VLAN number on both switches",
+        "d. The participating interfaces must be physically contiguous on a switch.",
+        "c. The participating interfaces must be physically contiguous on a switch.",
+        "a. The participating interfaces must be on the same module on a switch.",
+        "b. The participating interfaces must be assigned the same VLAN number on both switches",
+        "d. The participating interfaces must be on the same module on a switch.",
+        "a. The allowed range of VLANs must be the same on both switches.",
+        "b. The participating interfaces must be physically contiguous on a switch."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 51,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "alternateAnswers": [
+        {
+          "answer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "answer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-30T04:38:49Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-11-30T04:38:49Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-07T04:37:22Z"
+        },
+        {
+          "rejectedAnswer": "The allowed range of VLANs must be the same on both switches.",
+          "timestamp": "2026-12-07T04:37:22Z"
+        }
+      ]
+    },
+    {
+      "question": "In FHRP operation, two or more routers are represented as a single virtual router.",
+      "answer": "TRUE",
+      "choices": [
+        "TRUE",
+        "a. True",
+        "b. False"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 53,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In implementing EtherChannel technology, which PAgP mode combination will establish an EtherChannel?",
+      "answer": "switch 1 set to desirable; switch 2 set to desirable.",
+      "choices": [
+        "a. switch 1 set to auto; switch 2 set to auto.",
+        "b. switch 1 set to desirable; switch 2 set to desirable.",
+        "c. switch 1 set to on; switch 2 set to desirable.",
+        "d. switch 1 set to auto; switch 2 set to on.",
+        "a. switch 1 set to auto; switch 2 set to on.",
+        "b. switch 1 set to auto; switch 2 set to auto.",
+        "d. switch 1 set to desirable; switch 2 set to desirable.",
+        "c. switch 1 set to auto; switch 2 set to on.",
+        "d. switch 1 set to on; switch 2 set to desirable.",
+        "a. switch 1 set to on; switch 2 set to desirable.",
+        "b. switch 1 set to auto; switch 2 set to on.",
+        "c. switch 1 set to desirable; switch 2 set to desirable.",
+        "d. switch 1 set to auto; switch 2 set to auto.",
+        "switch 1 set to desirable; switch 2 set to desirable.",
+        "a. switch 1 set to desirable; switch 2 set to desirable.",
+        "b. switch 1 set to on; switch 2 set to desirable.",
+        "c. switch 1 set to auto; switch 2 set to auto."
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 71,
+      "firstSeenAt": "2026-09-23T13:58:50Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In managing cisco devices, which two requirements must always be met to use in-band management to configure a network device?",
+      "answer": "at least one network interface that is connected and operational & Telnet, SSH, or HTTP access to the device",
+      "choices": [
+        "at least one network interface that is connected and operational & Telnet, SSH, or HTTP access to the device",
+        "a. a direct connection to the console port & at least one network interface that is connected and operational",
+        "b. a direct connection to the auxiliary port & Telnet, SSH, or HTTP access to the device",
+        "c. a terminal emulation client & a direct connection to the console port",
+        "d. at least one network interface that is connected and operational & Telnet, SSH, or HTTP access to the device",
+        "a. a terminal emulation client & a direct connection to the console port",
+        "b. at least one network interface that is connected and operational & Telnet, SSH, or HTTP access to the device",
+        "c. a direct connection to the console port & at least one network interface that is connected and operational",
+        "d. a direct connection to the auxiliary port & Telnet, SSH, or HTTP access to the device",
+        "b. a direct connection to the console port & at least one network interface that is connected and operational",
+        "c. at least one network interface that is connected and operational & Telnet, SSH, or HTTP access to the device",
+        "c. a direct connection to the auxiliary port & Telnet, SSH, or HTTP access to the device",
+        "d. a terminal emulation client & a direct connection to the console port"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 70,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In network troubleshooting, which command can be issued on a router to verify that automatic summarization is enabled?",
+      "answer": "show ip protocols",
+      "choices": [
+        "a. show ip eigrp interfaces",
+        "b. show ip protocols",
+        "c. show ip interface brief",
+        "d. show ip eigrp neighbors",
+        "a. show ip eigrp neighbors",
+        "b. show ip eigrp interfaces",
+        "d. show ip protocols",
+        "a. show ip protocols",
+        "c. show ip eigrp neighbors",
+        "d. show ip interface brief",
+        "show ip protocol",
+        "c. show ip protocols",
+        "d. show ip eigrp interfaces",
+        "b. show ip interface brief",
+        "a. show ip interface brief",
+        "b. show ip eigrp neighbors"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 77,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-04T04:38:07Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-06T04:19:14Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-06T04:19:14Z"
+        },
+        {
+          "rejectedAnswer": "show ip protocol",
+          "timestamp": "2026-12-07T04:37:22Z"
+        }
+      ]
+    },
+    {
+      "question": "In networking term, port density refers to the number of ports available on a single switch.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False",
+        "TRUE"
+      ],
+      "verified": true,
+      "confirmations": 73,
+      "firstSeenAt": "2026-09-22T08:07:16Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "isAiSuggestion": false,
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In networking world, \"Rack unit\" is the term used to express the thickness or height of a switch.",
+      "answer": "True",
+      "choices": [
+        "a. True",
+        "b. False",
+        "TRUE"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 81,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In OSPF configuration understanding which parameter would you tune to affect the selection of a static route as a backup, when a dynamic protocol is also being used?",
+      "answer": "administrative distance",
+      "choices": [
+        "a. administrative distance",
+        "b. hop count",
+        "c. link bandwidth",
+        "d. link delay",
+        "administrative distance",
+        "a. hop count",
+        "b. link delay",
+        "d. administrative distance"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 57,
+      "firstSeenAt": "2026-10-06T10:04:45Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In OSPF networks discussion what router that has at least one interface that is attached to a non-OSPF network?",
+      "answer": "ASBR",
+      "choices": [
+        "a. Internal Router",
+        "b. ASBR",
+        "c. Backbone Router",
+        "d. ABR",
+        "a. ABR",
+        "c. Internal Router",
+        "d. Backbone Router",
+        "ASBR",
+        "b. ABR",
+        "c. ASBR",
+        "b. Internal Router",
+        "a. Backbone Router",
+        "d. Internal Router",
+        "a. ASBR",
+        "b. Backbone Router",
+        "c. ABR"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 73,
+      "firstSeenAt": "2026-10-04T15:32:08Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In RMS University, the network admin is trying to add a new router into an established OSPF network. The network attached to the new router do not appear in the routing tables of the other OSPF routers. Given the information in the partial configuration shown below, what configuration error is causing this problem? Router(config)# router ospf 1 Router(config-router)# network 10.0.0.0 255.0.0.0 area 0",
+      "answer": "The network wildcard mask is configured improperly.",
+      "choices": [
+        "a. The OSPF area is configured improperly.",
+        "b. The network wildcard mask is configured improperly.",
+        "c. The process id is configured improperly.",
+        "d. The network number is configured improperly.",
+        "b. The network number is configured improperly.",
+        "d. The network wildcard mask is configured improperly.",
+        "The network wildcard mask is configured improperly.",
+        "a. The process id is configured improperly.",
+        "c. The network number is configured improperly.",
+        "d. The OSPF area is configured improperly.",
+        "b. The OSPF area is configured improperly.",
+        "a. The network number is configured improperly.",
+        "b. The process id is configured improperly.",
+        "c. The network wildcard mask is configured improperly."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "firstSeenAt": "2026-10-04T15:34:12Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In single-area OSPF concepts which parameter would you tune to affect the selection of a static route as a backup, when a dynamic protocol is also being used?",
+      "answer": "administrative distance",
+      "choices": [
+        "a. hop count",
+        "b. link delay",
+        "c. administrative distance",
+        "d. link bandwidth",
+        "a. administrative distance",
+        "b. link bandwidth",
+        "c. hop count",
+        "d. link delay",
+        "b. hop count",
+        "c. link bandwidth",
+        "a. link bandwidth",
+        "administrative distance",
+        "d. hop count",
+        "d. administrative distance",
+        "a. link delay"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 74,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In specific 802.11 wireless lan standard what frequency band is assigned for 802.11a?",
+      "answer": "5Ghz",
+      "choices": [
+        "5Ghz",
+        "a. 5Ghz",
+        "b. 2.4Ghz",
+        "c. 5Mhz",
+        "d. 2.4Mhz",
+        "a. 5Mhz",
+        "c. 2.4Mhz",
+        "d. 5Ghz",
+        "a. 2.4Ghz",
+        "b. 5Ghz",
+        "d. 5Mhz"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 69,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In specific 802.11 wireless lan standard what maximum speed can 802.11n reached?",
+      "answer": "600Mbps",
+      "choices": [
+        "600Mbps",
+        "a. 128Mbps",
+        "b. 600Mbps",
+        "c. 1Gps",
+        "d. 54Mbps",
+        "a. 1Gps",
+        "b. 54Mbps",
+        "c. 600Mbps",
+        "d. 128Mbps",
+        "d. 1Gps",
+        "b. 128Mbps",
+        "c. 54Mbps",
+        "d. 600Mbps",
+        "a. 600Mbps",
+        "c. 128Mbps"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 72,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In terms of network reliability, the ability of a network to be up most of the time. Sometimes referred to as 99.999, or \"five nines\".",
+      "answer": "Reliability",
+      "choices": [
+        "Reliability",
+        "a. Scalability",
+        "b. Integrity",
+        "c. Flexibility",
+        "d. Reliability",
+        "a. Reliability",
+        "b. Scalability",
+        "d. Integrity"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 57,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In the understanding of dynamic routing protocol operations. A scenario where a router has learned three possible routes that could be used to reach a destination network. One route is from EIGRP and has a composite metric of 20514560. Another route is from OSPF with a metric of 782. The last is from RIPv2 and has a metric of 4. Which route or routes will the router will install in the routing table?",
+      "answer": "the EIGRP route",
+      "choices": [
+        "the EIGRP route",
+        "a. the OSPF and RIPv2 routes",
+        "b. the OSPF route",
+        "c. the EIGRP route",
+        "d. the RIPv2 route",
+        "a. the EIGRP route",
+        "b. the OSPF and RIPv2 routes",
+        "c. the RIPv2 route",
+        "d. the OSPF route",
+        "d. the OSPF and RIPv2 routes",
+        "a. the OSPF route",
+        "d. the EIGRP route",
+        "b. the EIGRP route",
+        "c. the OSPF route",
+        "b. the RIPv2 route",
+        "c. the OSPF and RIPv2 routes"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 74,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In this chapter, which is a characteristic of a Layer 2 loop?",
+      "answer": "Broadcast frames are forwarded back to the sending switch",
+      "choices": [
+        "Broadcast frames are forwarded back to the sending switch",
+        "a. Routers continually forward packets to other routers.",
+        "b. The Time-to-Live attribute of a frame is set to infinity.",
+        "c. A switch is continually forwarding the same unicast frame.",
+        "d. Broadcast frames are forwarded back to the sending switch."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 44,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Broadcast frames are forwarded back to the sending switch.",
+          "timestamp": "2026-12-03T05:37:15Z"
+        }
+      ]
+    },
+    {
+      "question": "In this chapter, which two types of spanning tree protocols can cause sub-optimal traffic flows because they assume only one spanning-tree instance for the entire bridged network?",
+      "answer": "STP & RSTP",
+      "choices": [
+        "STP & RSTP",
+        "a. PVST+ & VRRP",
+        "b. STP & RSTP",
+        "c. STP & MSTP",
+        "d. Rapid PVST+ & RSTP",
+        "c. Rapid PVST+ & RSTP",
+        "d. STP & MSTP",
+        "a. STP & RSTP",
+        "b. STP & MSTP",
+        "c. PVST+ & VRRP"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 58,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In today's current switch technology, Which statement describes a characteristic of Cisco Meraki switches?",
+      "answer": "They are cloud-managed access switches that enable virtual stacking of switches.",
+      "choices": [
+        "a. They promote infrastructure scalability, operational continuity, and transport flexibility.",
+        "b. They are campus LAN switches that perform the same functions as Cisco 2960 switches.",
+        "c. They are service provider switches that aggregate traffic at the edge of the network.",
+        "d. They are cloud-managed access switches that enable virtual stacking of switches.",
+        "a. They are cloud-managed access switches that enable virtual stacking of switches.",
+        "b. They promote infrastructure scalability, operational continuity, and transport flexibility.",
+        "d. They are campus LAN switches that perform the same functions as Cisco 2960 switches.",
+        "a. They are campus LAN switches that perform the same functions as Cisco 2960 switches.",
+        "c. They are cloud-managed access switches that enable virtual stacking of switches.",
+        "d. They are service provider switches that aggregate traffic at the edge of the network.",
+        "They are cloud-managed access switches that enable virtual stacking of switches.",
+        "a. They are service provider switches that aggregate traffic at the edge of the network.",
+        "d. They promote infrastructure scalability, operational continuity, and transport flexibility.",
+        "b. They are cloud-managed access switches that enable virtual stacking of switches.",
+        "c. They promote infrastructure scalability, operational continuity, and transport flexibility.",
+        "b. They are service provider switches that aggregate traffic at the edge of the network.",
+        "c. They are campus LAN switches that perform the same functions as Cisco 2960 switches."
+      ],
+      "verified": true,
+      "confirmations": 85,
+      "firstSeenAt": "2026-09-22T08:09:58Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In troubleshooting OSPF issues which command is used to verify that OSPF is enabled and also provides a list of the networks that are being advertised by the network?",
+      "answer": "show ip protocols",
+      "choices": [
+        "a. show ip mac-address",
+        "b. show ipospf interface",
+        "c. show ip route ospf",
+        "d. show ip protocols",
+        "a. show ip protocols",
+        "b. show ip route ospf",
+        "c. show ip mac-address",
+        "d. show ipospf interface",
+        "show ip protocols",
+        "c. show ipospf interface",
+        "a. show ipospf interface",
+        "a. show ip route ospf",
+        "b. show ip protocols",
+        "d. show ip mac-address",
+        "d. show ip route ospf"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 68,
+      "firstSeenAt": "2026-10-04T15:32:08Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In troubleshooting OSPF issues why do OSPF serial interfaces usually require manual bandwidth configuration?",
+      "answer": "OSPF uses the bandwidth value to compute routes for its routing table.",
+      "choices": [
+        "a. All serial interfaces default to a value of 1.544 Mb/s.",
+        "b. Each side of an OSPF serial link should be configured with a unique value.",
+        "c. OSPF uses the bandwidth value to compute routes for its routing table.",
+        "d. OSPF uses the bandwidth value to compute the router IDs",
+        "a. Each side of an OSPF serial link should be configured with a unique value.",
+        "b. OSPF uses the bandwidth value to compute the router IDs",
+        "c. All serial interfaces default to a value of 1.544 Mb/s.",
+        "d. OSPF uses the bandwidth value to compute routes for its routing table.",
+        "OSPF uses the bandwidth value to compute routes for its routing table.",
+        "a. OSPF uses the bandwidth value to compute routes for its routing table.",
+        "b. All serial interfaces default to a value of 1.544 Mb/s.",
+        "c. OSPF uses the bandwidth value to compute the router IDs",
+        "d. Each side of an OSPF serial link should be configured with a unique value.",
+        "c. Each side of an OSPF serial link should be configured with a unique value.",
+        "a. OSPF uses the bandwidth value to compute the router IDs"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 63,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In understanding basic features and operation of EIGRP what is the EIGRP metric?",
+      "answer": "K-values",
+      "choices": [
+        "K-values",
+        "a. Hop count",
+        "b. Delay only",
+        "c. K-values",
+        "d. Bandwidth only",
+        "a. K-values",
+        "b. Bandwidth only",
+        "c. Delay only",
+        "d. Hop count",
+        "a. Delay only",
+        "b. K-values",
+        "c. Bandwidth only"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 61,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In understanding Cisco IOS image which statement describes a difference between the IOS 15.0 extended maintenance release and a standard maintenance release?",
+      "answer": "The standard maintenance release enables faster IOS feature delivery than the extended maintenance release does.",
+      "choices": [
+        "The standard maintenance release enables faster IOS feature delivery than the extended maintenance release does."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In understanding concepts of OSPF which three statements describe the routing protocol OSPF? 1. It supports VLSM. 2. It is used to route between autonomous systems. 3. It confines network instability to one area of the network. 4. It increases routing overhead on the network. 5. It allows extensive control of routing updates 6. It is simpler to configure than RIPv2.",
+      "answer": "1, 3, 5",
+      "choices": [
+        "1, 3, 5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In understanding IOS system image files what statement describes a Cisco IOS image with the “universalk9_npe” designation for Cisco ISR G2 routers?",
+      "answer": "It is an IOS version that, at the request of some countries, removes any strong cryptographic functionality.",
+      "choices": [
+        "It is an IOS version that, at the request of some countries, removes any strong cryptographic functionality."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In understanding IOS system image files which IOS 12.4 software package integrates full features, including voice, security, and VPN capabilities, for all routing protocols?",
+      "answer": "Advanced Enterprise Services",
+      "choices": [
+        "Advanced Enterprise Services"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In understanding link aggregation what is a best practice to use before beginning an EtherChannel implementation?",
+      "answer": "Shut down each of the affected interfaces.",
+      "choices": [
+        "Shut down each of the affected interfaces.",
+        "a. Shut down each of the affected interfaces.",
+        "b. Assign affected interfaces to VLAN 1.",
+        "c. Enable each of the affected interfaces.",
+        "d. Assign affected interfaces to the management VLAN.",
+        "a. Assign affected interfaces to the management VLAN.",
+        "b. Enable each of the affected interfaces.",
+        "c. Shut down each of the affected interfaces.",
+        "d. Assign affected interfaces to VLAN 1.",
+        "c. Assign affected interfaces to VLAN 1.",
+        "a. Assign affected interfaces to VLAN 1.",
+        "b. Assign affected interfaces to the management VLAN.",
+        "d. Enable each of the affected interfaces."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "In understanding OSPF concepts which parameter or parameters are used to calculate OSPF cost in Cisco routers?",
+      "answer": "Bandwidth",
+      "choices": [
+        "a. Bandwidth and MTU",
+        "b. Bandwidth",
+        "c. Bandwidth, Delay and MTU",
+        "d. Hello",
+        "Bandwidth",
+        "a. Bandwidth",
+        "b. Bandwidth, Delay and MTU",
+        "c. Bandwidth and MTU",
+        "a. Bandwidth, Delay and MTU",
+        "b. Hello",
+        "d. Bandwidth, Delay and MTU",
+        "c. Bandwidth"
+      ],
+      "wrongAnswers": [
+        "Bandwidth, Delay and MTU"
+      ],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 29,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "wrongAnswerEvidence": true,
+      "lastEvidenceAt": "2026-11-27T04:26:32Z"
+    },
+    {
+      "question": "In verifying multiarea OSPF which command can be used to verify the contents of the LSDB in an OSPF area?",
+      "answer": "show ip ospf database",
+      "choices": [
+        "a. show ip ospf database",
+        "b. show ip route ospf",
+        "c. show running-config",
+        "d. show ip ospf neighbor",
+        "b. show ip ospf neighbor",
+        "d. show ip route ospf",
+        "show ip ospf database",
+        "a. show ip route ospf",
+        "d. show ip ospf database",
+        "b. show ip ospf database",
+        "c. show ip ospf neighbor",
+        "d. show running-config",
+        "a. show ip ospf neighbor",
+        "b. show running-config",
+        "c. show ip ospf database"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 69,
+      "firstSeenAt": "2026-10-04T15:34:12Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "In wireless LAN security what is an advantage of SSID cloaking?",
+      "answer": "Clients will have to manually identify the SSID to connect to the network.",
+      "choices": [
+        "Clients will have to manually identify the SSID to connect to the network.",
+        "a. Clients will have to manually identify the SSID to connect to the network.",
+        "b. It provides free Internet access in public locations where knowing the SSID is of no concern.",
+        "c. It is the best way to secure a wireless network.",
+        "d. SSIDs are very difficult to discover because APs do not broadcast them.",
+        "a. It is the best way to secure a wireless network.",
+        "b. SSIDs are very difficult to discover because APs do not broadcast them.",
+        "c. It provides free Internet access in public locations where knowing the SSID is of no concern.",
+        "d. Clients will have to manually identify the SSID to connect to the network.",
+        "a. It provides free Internet access in public locations where knowing the SSID is of no concern.",
+        "b. It is the best way to secure a wireless network.",
+        "c. Clients will have to manually identify the SSID to connect to the network.",
+        "c. SSIDs are very difficult to discover because APs do not broadcast them."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 63,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Observe the given output below. A certified network engineer is troubleshooting host connectivity on a LAN that uses a first hop redundancy protocol. Which IPv4 gateway address should be configured on the host?",
+      "answer": "192.168.2.100",
+      "choices": [
+        "192.168.2.100",
+        "a. 192.168.2.2",
+        "b. 192.168.2.1",
+        "c. 192.168.2.0",
+        "d. 192.168.2.100",
+        "b. 192.168.2.0",
+        "c. 192.168.2.1",
+        "a. 192.168.2.0",
+        "b. 192.168.2.100",
+        "d. 192.168.2.2",
+        "a. 192.168.2.100",
+        "b. 192.168.2.2",
+        "d. 192.168.2.1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 61,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "R1(config)# boot system rom",
+      "answer": "R1(config)# boot system rom",
+      "choices": [
+        "R1(config)# boot system rom"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "R1(config)# boot system tftp://c1900-universalk9-mz.SPA.152-4.M3.bin",
+      "answer": "R1(config)# boot system tftp://c1900-universalk9-mz.SPA.152-4.M3.bin",
+      "choices": [
+        "R1(config)# boot system tftp://c1900-universalk9-mz.SPA.152-4.M3.bin"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Refer to the exhibit shown above. A certified network administrator is troubleshooting the four routers that are connected to an Ethernet LAN segment and are configured to run OSPFv3. However, none of the routers are receiving routing updates. What is the cause of the problem?",
+      "answer": "All of the routers have an OSPFv3 interface priority of 0.",
+      "choices": [
+        "All of the routers have an OSPFv3 interface priority of 0."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Refer to the exhibit shown. What command statement must be issued to complete the configuration at R1 for multiarea OSPF.",
+      "answer": "network 192.168.10.128 0.0.0.127 area 1",
+      "choices": [
+        "network 192.168.10.128 0.0.0.127 area 1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Refer to the exhibit. In RMS Robotics Industries network, Four routers are connected to an Ethernet LAN segment and are configured to run OSPFv3. However, none of the routers are receiving routing updates. What is the cause of the problem?",
+      "answer": "All of the routers have an OSPFv3 interface priority of 0.",
+      "choices": [
+        "All of the routers have an OSPFv3 interface priority of 0."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Refer to the network topology diagram above. A certified network expert has configured the OSPF timers to the values that are shown in the graphic. What is the result of having those manually configured timers?",
+      "answer": "The R1 dead timer expires between hello packets from R2",
+      "choices": [
+        "The R1 dead timer expires between hello packets from R2"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Refer to the series of ip addresses below. A network specialist has been asked to summarize the networks shown in the exhibit as part of a multiarea OSPF implementation. All addresses are using a subnet mask of 255.255.255.0. What is the correct summarization for these eight networks? 10.0.4.0 10.0.8.0 10.0.5.0 10.0.9.0 10.0.6.0 10.0.10.0 10.0.7.0 10.0.11.0",
+      "answer": "10.0.0.0 255.255.240.0",
+      "choices": [
+        "a. 10.0.4.0 255.255.0.0",
+        "b. 10.0. 8.0 255.255.248.0",
+        "c. 10.0.0.0 255.255.240.0",
+        "d. 10.0.4.0 255.255.248.0",
+        "a. 10.0.0.0 255.255.240.0",
+        "b. 10.0.4.0 255.255.248.0",
+        "c. 10.0.4.0 255.255.0.0",
+        "d. 10.0. 8.0 255.255.248.0",
+        "10.0.0.0 255.255.240.0",
+        "c. 10.0. 8.0 255.255.248.0",
+        "d. 10.0.4.0 255.255.0.0",
+        "a. 10.0. 8.0 255.255.248.0",
+        "b. 10.0.4.0 255.255.0.0",
+        "a. 10.0.4.0 255.255.248.0",
+        "b. 10.0.0.0 255.255.240.0",
+        "c. 10.0.4.0 255.255.248.0"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 70,
+      "firstSeenAt": "2026-10-04T15:41:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Refer to the test result above. These two routers are configured to run OSPFv3 but they are not forming a neighbor adjacency. What is the cause of the problem?",
+      "answer": "The routers are configured with the same router ID.",
+      "choices": [
+        "The routers are configured with the same router ID."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Referring to the diagram below of Chooks-to-Go office. Which switching technology would allow each access layer switch link to be aggregated to provide more bandwidth between each Layer 2 switch and the Layer 3 switch?",
+      "answer": "EtherChannel",
+      "choices": [
+        "EtherChannel"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Referring to the exhibit, the command “show ipv6 route can be issued on router R2 to verify the propagation of a static default router from R1 to R2\" As discussed in this chapter why is MD5 authentication is more secure than simple authentication of OSPF updates?a",
+      "answer": "MD5 does not send the password to the neighbor router.",
+      "choices": [
+        "MD5 does not send the password to the neighbor router."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Referring to the sample result above, a network specialist has configured eigrp authentication between routers R! and R2. After there routing tables are received, it is noted that neither router is receiving eigrp updates. What is a possible cause for this failure?",
+      "answer": "The same autonomous system numbers must be used in the interface configurations of each router.",
+      "choices": [
+        "The same autonomous system numbers must be used in the interface configurations of each router."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Referring to the test result shown above. Given the output for this command, if the router ID has not been manually set, what router ID will OSPF use for this RouterD?",
+      "answer": "172.16.5.1",
+      "choices": [
+        "172.16.5.1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Standard Electric Company is planning the implementation of Rapid PVST+ on a production network. How are the Rapid PVST+ link types determined on the switch interfaces?",
+      "answer": "Link types are determined automatically",
+      "choices": [
+        "Link types are determined automatically",
+        "a. Link types are determined automatically.",
+        "b. Link types can only be configured on access ports configured with a single VLAN.",
+        "c. Link types can only be determined if PortFast has been configured",
+        "d. Link types must be configured with specific port configuration commands.",
+        "a. Link types must be configured with specific port configuration commands.",
+        "b. Link types can only be determined if PortFast has been configured",
+        "c. Link types can only be configured on access ports configured with a single VLAN.",
+        "d. Link types are determined automatically.",
+        "a. Link types can only be determined if PortFast has been configured",
+        "b. Link types are determined automatically.",
+        "c. Link types are determined automatically.",
+        "b. Link types must be configured with specific port configuration commands.",
+        "d. Link types can only be configured on access ports configured with a single VLAN."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 52,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "alternateAnswers": [
+        {
+          "answer": "Link types are determined automatically.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "answer": "Link types are determined automatically.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Link types are determined automatically.",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ]
+    },
+    {
+      "question": "The client of a networking company requires VPN connectivity for workers who must travel frequently. To support the VPN server, the customer router must be upgraded to a new Cisco IOS software version with the Advanced IP Services feature set. What should the field engineer do before copying the new IOS to the router?",
+      "answer": "Issue the show version and the show flash commands to ensure that the router has enough memory and file space to support the new IOS image.",
+      "choices": [
+        "Issue the show version and the show flash commands to ensure that the router has enough memory and file space to support the new IOS image."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "The network engineer of Stark Industries has manually configured the hello interval to 15 seconds on an interface of a router that is running OSPFv2. By default, how will the dead interval on the interface be affected?",
+      "answer": "The dead interval will now be 60 seconds.",
+      "choices": [
+        "a. The dead interval will now be 15 seconds.",
+        "b. The dead interval will now be 30 seconds.",
+        "c. The dead interval will not change from the default value.",
+        "d. The dead interval will now be 60 seconds.",
+        "a. The dead interval will now be 60 seconds.",
+        "c. The dead interval will now be 15 seconds.",
+        "d. The dead interval will not change from the default value.",
+        "The dead interval will now be 60 seconds.",
+        "a. The dead interval will not change from the default value.",
+        "b. The dead interval will not change from the default value.",
+        "c. The dead interval will now be 30 seconds."
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 60,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "The network specialist has manually configured the hello interval to 15 seconds on an interface of a router that is running OSPFv2. By default, how will the dead interval on the interface be affected?",
+      "answer": "The dead interval will now be 60 seconds.",
+      "choices": [
+        "a. The dead interval will now be 60 seconds.",
+        "b. The dead interval will now be 15 seconds.",
+        "c. The dead interval will not change from the default value.",
+        "d. The dead interval will now be 30 seconds.",
+        "The dead interval will now be 60 seconds.",
+        "a. The dead interval will not change from the default value.",
+        "b. The dead interval will now be 60 seconds.",
+        "c. The dead interval will now be 30 seconds.",
+        "d. The dead interval will now be 15 seconds.",
+        "b. The dead interval will not change from the default value.",
+        "c. The dead interval will now be 15 seconds.",
+        "b. The dead interval will now be 30 seconds.",
+        "d. The dead interval will not change from the default value.",
+        "d. The dead interval will now be 60 seconds."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 62,
+      "firstSeenAt": "2026-10-06T10:03:20Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "The PRD company network engineer is upgrading the Cisco IOS image on a Cisco ISR 4000 series. What command could the engineer use to verify the total amount of flash memory as well as how much flash memory is currently available?",
+      "answer": "show flash0:",
+      "choices": [
+        "show flash0:"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "This always appear in certification exams so remember this, which parameter or parameters are used to calculate OSPF cost in Cisco routers?",
+      "answer": "Bandwidth",
+      "choices": [
+        "a. Bandwidth",
+        "b. Bandwidth,& hops",
+        "c. Bandwidth, MTU, Reliability, Delay and Load",
+        "d. Hello",
+        "Bandwidth",
+        "a. Bandwidth,& hops",
+        "b. Bandwidth, MTU, Reliability, Delay and Load",
+        "c. Bandwidth",
+        "b. Hello",
+        "d. Bandwidth, MTU, Reliability, Delay and Load",
+        "a. Hello",
+        "d. Bandwidth",
+        "c. Bandwidth,& hops"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-10-04T15:34:12Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "What command will display the required information?",
+      "answer": "What command will display the required information?",
+      "choices": [
+        "What command will display the required information?"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 41,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "c",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ]
+    },
+    {
+      "question": "What do you called the number of ports available on a single switch?",
+      "answer": "Port density",
+      "choices": [
+        "Port density",
+        "a. Bandwidth capacity",
+        "b. Port capacity",
+        "c. Port number",
+        "d. Port density",
+        "a. Port number",
+        "b. Port density",
+        "c. Bandwidth capacity",
+        "d. Port capacity",
+        "a. Port density",
+        "b. Port number",
+        "a. Port capacity",
+        "d. Port number",
+        "c. Port density",
+        "d. Bandwidth capacity"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 70,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "What does an O IA routing table entry mean?",
+      "answer": "Inter-area route",
+      "choices": [
+        "a. Inter-area route",
+        "b. External route",
+        "c. Intra-area route",
+        "d. Internal route",
+        "a. Intra-area route",
+        "c. Internal route",
+        "d. Inter-area route",
+        "Inter-area route",
+        "a. Internal route",
+        "b. Inter-area route",
+        "d. External route"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 64,
+      "firstSeenAt": "2026-10-06T10:01:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "What happens when a router has two network statements in different areas?",
+      "answer": "It becomes ABR",
+      "choices": [
+        "a. It becomes DR",
+        "b. It becomes ABR",
+        "c. It becomes ASBR",
+        "d. It becomes BDR",
+        "b. It becomes BDR",
+        "d. It becomes ABR",
+        "a. It becomes ABR",
+        "d. It becomes DR",
+        "a. It becomes ASBR",
+        "c. It becomes ABR",
+        "a. It becomes BDR",
+        "b. It becomes DR",
+        "d. It becomes ASBR",
+        "It becomes ABR",
+        "b. It becomes ASBR",
+        "c. It becomes BDR",
+        "c. It becomes DR"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 77,
+      "firstSeenAt": "2026-10-04T15:41:56Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "What is the default hello timer value for STP BPDU frames",
+      "answer": "2 seconds",
+      "choices": [
+        "2 seconds",
+        "a. 4 seconds",
+        "b. 10 seconds",
+        "c. 5 seconds",
+        "d. 2 seconds",
+        "a. 2 seconds",
+        "b. 4 seconds",
+        "d. 10 seconds",
+        "c. 4 seconds",
+        "d. 5 seconds",
+        "b. 5 seconds",
+        "c. 2 seconds",
+        "a. 10 seconds",
+        "b. 2 seconds",
+        "d. 4 seconds"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 83,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "What is the effect of the command sequence?",
+      "answer": "What is the effect of the command sequence?",
+      "choices": [
+        "What is the effect of the command sequence?"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "What is the frequency range of the IEEE 802.11b standard as discussed in wireless LAN standards?",
+      "answer": "2.4GHz",
+      "choices": [
+        "2.4GHz",
+        "a. 5Gbps",
+        "b. 5GHz",
+        "c. 2.4GHz",
+        "d. 2.4Gbps",
+        "a. 5GHz",
+        "b. 5Gbps",
+        "c. 2.4Gbps",
+        "d. 2.4GHz",
+        "a. 2.4GHz",
+        "d. 5GHz",
+        "a. 2.4Gbps",
+        "c. 5Gbps"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "What is the useof in-band device management and how it is done?",
+      "answer": "It is used to monitor and make configuration changes to a network device over a network connection.",
+      "choices": [
+        "a. It uses a direct connection to a console or AUX port.",
+        "b. It is used for initial configuration or when a network connection is unavailable.",
+        "c. It uses a terminal emulation client.",
+        "d. It is used to monitor and make configuration changes to a network device over a network connection.",
+        "c. It is used to monitor and make configuration changes to a network device over a network connection.",
+        "d. It uses a terminal emulation client.",
+        "It is used to monitor and make configuration changes to a network device over a network connection.",
+        "a. It is used to monitor and make configuration changes to a network device over a network connection.",
+        "c. It uses a direct connection to a console or AUX port.",
+        "a. It is used for initial configuration or when a network connection is unavailable.",
+        "b. It uses a direct connection to a console or AUX port.",
+        "d. It is used for initial configuration or when a network connection is unavailable.",
+        "b. It uses a terminal emulation client."
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 77,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "What routing table descriptor is used to identify OSPF summary networks that originate from an ABR?",
+      "answer": "O IA",
+      "choices": [
+        "a. O IA",
+        "b. O",
+        "c. O E2",
+        "d. O E1",
+        "a. O",
+        "b. O IA",
+        "c. O E1",
+        "d. O E2",
+        "O IA",
+        "a. O E2",
+        "c. O IA",
+        "b. O E2",
+        "b. O E1",
+        "d. O"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-10-04T15:34:12Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "What wireless LAN technology that operates in the range of a few hundred feet?",
+      "answer": "WLAN",
+      "choices": [
+        "WLAN",
+        "a. WIMAX",
+        "b. WPAN",
+        "c. WLAN",
+        "d. Wi-Fi",
+        "a. WLAN",
+        "b. WIMAX",
+        "c. WPAN",
+        "a. Wi-Fi",
+        "d. WLAN",
+        "b. WLAN",
+        "c. Wi-Fi",
+        "d. WPAN",
+        "c. WIMAX",
+        "a. WPAN",
+        "d. WIMAX"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 68,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "When a customer purchases a Cisco IOS 15.0 software package, what serves as the receipt for that customer and is used to obtain the license as well?",
+      "answer": "End User License Agreement",
+      "choices": [
+        "End User License Agreement"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "When OSPFv2 neighbors are establishing adjacencies, in which state do they elect a DR and BDR router?",
+      "answer": "Two-Way state",
+      "choices": [
+        "a. Init state",
+        "b. One-Way state",
+        "c. Loading state",
+        "d. Two-Way state",
+        "a. Loading state",
+        "b. Two-Way state",
+        "c. One-Way state",
+        "d. Init state",
+        "Two-Way state",
+        "a. Two-Way state",
+        "a. One-Way state",
+        "b. Loading state",
+        "c. Two-Way state",
+        "d. One-Way state",
+        "c. Init state"
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which among the listed below are the 2 functional parts of the network that can be combined to form a collapsed core design in Cisco Enterprise Architecture?",
+      "answer": "Distribution and core layer",
+      "choices": [
+        "a. Enterprise edge and access layer",
+        "b. Provider edge and access layer",
+        "c. Access and distribution layer",
+        "d. Distribution and core layer",
+        "a. Provider edge and access layer",
+        "b. Distribution and core layer",
+        "c. Enterprise edge and access layer",
+        "d. Access and distribution layer",
+        "a. Distribution and core layer",
+        "b. Enterprise edge and access layer",
+        "d. Provider edge and access layer",
+        "Distribution and core layer",
+        "b. Access and distribution layer",
+        "c. Provider edge and access layer",
+        "c. Distribution and core layer",
+        "d. Enterprise edge and access layer",
+        "a. Access and distribution layer"
+      ],
+      "verified": true,
+      "confirmations": 84,
+      "firstSeenAt": "2026-09-22T08:09:58Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "questionType": "multichoice",
+      "isAiSuggestion": false,
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which area is referred to as the \"backbone area\"?",
+      "answer": ". Area 0",
+      "choices": [
+        ". Area 0",
+        "a. Area 10",
+        "b. Area 999",
+        "c. Area 1",
+        "d. Area 0",
+        "a. Area 999",
+        "b. Area 0",
+        "c. Area 10",
+        "d. Area 1",
+        "a. Area 0",
+        "b. Area 1",
+        "c. Area 999",
+        "d. Area 10",
+        "d. Area 999",
+        "a. Area 1",
+        "b. Area 10",
+        "c. Area 0"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Area 10",
+        "Area 999"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 47,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "alternateAnswers": [
+        {
+          "answer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "answer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-27T04:26:32Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-28T04:17:53Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-30T04:38:49Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-11-30T04:38:49Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-02T05:28:42Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-03T05:37:15Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-06T04:19:14Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-06T04:19:14Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-06T04:19:14Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        },
+        {
+          "rejectedAnswer": "Area 0",
+          "timestamp": "2026-12-07T04:37:22Z"
+        }
+      ],
+      "lastEvidenceAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which command statement below will a network engineer issue to verify the configured hello and dead timer intervals on a point-to-point WAN link between two routers that are running OSPFv2?",
+      "answer": "show ip ospf interface serial 0/0/0",
+      "choices": [
+        "a. show ip ospf interface serial 0/0/0",
+        "b. show ip ospf interface fastethernet 0/1",
+        "c. show ip ospf neighbor",
+        "d. show ipv6 ospf interface serial 0/0/0",
+        "show ip ospf interface serial 0/0/0",
+        "a. show ipv6 ospf interface serial 0/0/0",
+        "b. show ip ospf interface serial 0/0/0",
+        "c. show ip ospf interface fastethernet 0/1",
+        "d. show ip ospf neighbor",
+        "b. show ip ospf neighbor",
+        "d. show ip ospf interface serial 0/0/0",
+        "a. show ip ospf interface fastethernet 0/1",
+        "c. show ip ospf interface serial 0/0/0",
+        "d. show ip ospf interface fastethernet 0/1",
+        "b. show ipv6 ospf interface serial 0/0/0"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "firstSeenAt": "2026-10-06T10:04:45Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which command will a network engineer issue to verify the configured hello and dead timer intervals on a point-to-point WAN link between two routers that are running OSPFv2?",
+      "answer": "show ipospf interface serial 0/0/0",
+      "choices": [
+        "show ipospf interface serial 0/0/0",
+        "a. show ipospf interface fastethernet 0/1",
+        "b. show ipv6 ospf interface serial 0/0/0",
+        "c. show ipospf interface serial 0/0/0",
+        "d. show ipospf neighbor",
+        "a. show ipv6 ospf interface serial 0/0/0",
+        "b. show ipospf interface fastethernet 0/1",
+        "c. show ipospf neighbor",
+        "d. show ipospf interface serial 0/0/0",
+        "a. show ipospf interface serial 0/0/0",
+        "d. show ipv6 ospf interface serial 0/0/0",
+        "a. show ipospf neighbor",
+        "b. show ipospf interface serial 0/0/0",
+        "c. show ipv6 ospf interface serial 0/0/0",
+        "d. show ipospf interface fastethernet 0/1"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 63,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which describes a multiarea OSPF network?",
+      "answer": "It has a core backbone area with other areas connected to the backbone area.",
+      "choices": [
+        "a. It has a core backbone area with other areas connected to the backbone area.",
+        "b. It has multiple routers that run multiple routing protocols simultaneously, and each protocol consists of an area",
+        "c. It requires a three-layer hierarchical network design approach.",
+        "d. It consists of multiple network areas that are daisy-chained together.",
+        "a. It consists of multiple network areas that are daisy-chained together.",
+        "b. It has a core backbone area with other areas connected to the backbone area.",
+        "d. It has multiple routers that run multiple routing protocols simultaneously, and each protocol consists of an area",
+        "c. It has multiple routers that run multiple routing protocols simultaneously, and each protocol consists of an area",
+        "d. It requires a three-layer hierarchical network design approach.",
+        "a. It requires a three-layer hierarchical network design approach.",
+        "c. It consists of multiple network areas that are daisy-chained together.",
+        "a. It has multiple routers that run multiple routing protocols simultaneously, and each protocol consists of an area",
+        "It has a core backbone area with other areas connected to the backbone area.",
+        "b. It consists of multiple network areas that are daisy-chained together."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-10-04T15:32:08Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which IEEE wireless standard is known as WiGig and operates using a tri-band solution in the 2, 4, 5, and 60 GHz ranges?",
+      "answer": "802.11ad",
+      "choices": [
+        "802.11ad",
+        "a. 802.11ac",
+        "b. 802.11g",
+        "c. 802.11ad",
+        "d. 802.11n",
+        "a. 802.11n",
+        "b. 802.11ac",
+        "c. 802.11g",
+        "d. 802.11ad",
+        "a. 802.11g",
+        "b. 802.11ad",
+        "c. 802.11n",
+        "d. 802.11ac"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 61,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which network design solution below in the current technology today will extend access layer connectivity to user devices?",
+      "answer": "Wireless connectivity implementation",
+      "choices": [
+        "a. Routing protocol implementation",
+        "b. Implementing etherChannel implementation",
+        "c. Wireless connectivity implementation",
+        "d. Redundancy implementation",
+        "c. Redundancy implementation",
+        "d. Wireless connectivity implementation",
+        "a. Redundancy implementation",
+        "b. Routing protocol implementation",
+        "c. Implementing etherChannel implementation",
+        "b. Wireless connectivity implementation",
+        "d. Implementing etherChannel implementation",
+        "Wireless connectivity implementation",
+        "a. Wireless connectivity implementation",
+        "b. Redundancy implementation",
+        "d. Routing protocol implementation",
+        "a. Implementing etherChannel implementation",
+        "c. Routing protocol implementation"
+      ],
+      "verified": true,
+      "confirmations": 84,
+      "firstSeenAt": "2026-09-22T08:09:58Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which security mode is the least secure choice when a home wireless router is configured. It is also the first security mode used for wireless?",
+      "answer": "WEP",
+      "choices": [
+        "WEP",
+        "a. TKIP",
+        "b. WPA2-Personal",
+        "c. WPA",
+        "d. WEP",
+        "a. WPA",
+        "b. TKIP",
+        "c. WEP",
+        "d. WPA2-Personal",
+        "a. WEP",
+        "d. TKIP",
+        "c. WPA2-Personal",
+        "b. WEP",
+        "a. WPA2-Personal",
+        "b. WPA",
+        "c. TKIP"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which security mode is the least secure choice when a home wireless router is configured?",
+      "answer": "WEP",
+      "choices": [
+        "WEP",
+        "a. WPA2-Personal",
+        "b. TKIP",
+        "c. WEP",
+        "d. WPA",
+        "a. TKIP",
+        "b. WPA2-Personal",
+        "c. WPA",
+        "d. WEP",
+        "a. WEP",
+        "b. WPA",
+        "c. TKIP",
+        "d. WPA2-Personal",
+        "d. TKIP",
+        "b. WEP"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 69,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which show command is used to display the collection of OSPF link states?",
+      "answer": "show ip ospf database",
+      "choices": [
+        "a. show ip ospf link-state",
+        "b. show ip ospf database",
+        "c. show ip ospf lsa database",
+        "d. show ip ospf neighbors",
+        "a. show ip ospf neighbors",
+        "b. show ip ospf lsa database",
+        "c. show ip ospf database",
+        "d. show ip ospf link-state",
+        "a. show ip ospf lsa database",
+        "b. show ip ospf link-state",
+        "show ip ospf database",
+        "c. show ip ospf neighbors",
+        "c. show ip ospf link-state",
+        "d. show ip ospf database",
+        "a. show ip ospf database"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 68,
+      "firstSeenAt": "2026-10-04T15:34:12Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which statement describes a multiarea OSPF network?",
+      "answer": "c. It has a core backbone area with other areas connected to the backbone area.",
+      "choices": [
+        "c. It has a core backbone area with other areas connected to the backbone area.",
+        "a. It consists of multiple network areas that are daisy-chained together.",
+        "b. It has multiple routers that run multiple routing protocols simultaneously, and each protocol consists of an area.",
+        "c. It requires a three-layer",
+        "d. It has a core backbone area with other areas connected to the backbone area.",
+        "a. It has multiple routers that run multiple routing protocols simultaneously, and each protocol consists of an area.",
+        "b. It has a core backbone area with other areas connected to the backbone area.",
+        "d. It consists of multiple network areas that are daisy-chained together.",
+        "b. It requires a three-layer",
+        "a. It has a core backbone area with other areas connected to the backbone area."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 51,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "It has a core backbone area with other areas connected to the backbone area.",
+          "timestamp": "2026-11-30T04:38:49Z"
+        }
+      ]
+    },
+    {
+      "question": "Which statement is correct as discussed in this chapter regarding the use of PAgP to create EtherChannels?",
+      "answer": "It is Cisco proprietary.",
+      "choices": [
+        "a. It requires full duplex.",
+        "b. It is Cisco proprietary.",
+        "c. It increases the number of ports that are participating in spanning tree.",
+        "d. It requires more physical links than LACP does.",
+        "It is Cisco proprietary.",
+        "a. It is Cisco proprietary.",
+        "b. It requires more physical links than LACP does.",
+        "d. It requires full duplex.",
+        "a. It requires more physical links than LACP does.",
+        "b. It requires full duplex.",
+        "d. It is Cisco proprietary.",
+        "b. It increases the number of ports that are participating in spanning tree.",
+        "c. It is Cisco proprietary."
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 65,
+      "firstSeenAt": "2026-10-06T09:47:58Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which switchport mode makes the interface able to convert the link to a trunk",
+      "answer": "switchport mode access",
+      "choices": [
+        "switchport mode access"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which switchport mode puts the interface into permanent nontrunking ?",
+      "answer": "switchport mode dynamic auto",
+      "choices": [
+        "switchport mode dynamic auto"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which switchport mode Puts the interface into permanent trunking mode and negotiates",
+      "answer": "switchport mode trunk",
+      "choices": [
+        "switchport mode trunk"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which three statements describe the routing protocol OSPF as discussed in Chapter 5? 1. It supports VLSM. 2. It is used to route between autonomous systems. 3. It confines network instability to one area of the network. 4. It increases routing overhead on the network. 5. It allows extensive control of routing updates 6. It is simpler to configure than RIPv2.",
+      "answer": "1, 3, 5",
+      "choices": [
+        "1, 3, 5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which three statements describe the routing protocol OSPF? 1. It supports VLSM. 2. It is used to route between autonomous systems. 3. It confines network instability to one area of the network. 4. It increases routing overhead on the network. 5. It allows extensive control of routing updates 6. It is simpler to configure than RIPv2.",
+      "answer": "1, 3, 5",
+      "choices": [
+        "1, 3, 5"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 42,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which two functional parts of the network are combined to form a collapsed core design as discussed in Cisco Enterprise Architecture?",
+      "answer": "distribution and core layer",
+      "choices": [
+        "distribution and core layer",
+        "a. access and distribution layer",
+        "b. provider edge and access layer",
+        "c. distribution and core layer",
+        "d. enterprise edge and access layer",
+        "a. enterprise edge and access layer",
+        "c. access and distribution layer",
+        "d. distribution and core layer",
+        "a. provider edge and access layer",
+        "b. enterprise edge and access layer",
+        "d. access and distribution layer"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 53,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z"
+    },
+    {
+      "question": "Which two pieces of information are used by the OSPF MD5 algorithm to generate a signature?",
+      "answer": "Secret key & OSPF message",
+      "choices": [
+        "a. Interface ip address & secret key",
+        "b. OSPF router ID & loopback interface",
+        "c. Secret key & OSPF message",
+        "d. Router hostname & mac-address",
+        "Secret key & OSPF message",
+        "a. Secret key & OSPF message",
+        "b. Router hostname & mac-address",
+        "c. OSPF router ID & loopback interface",
+        "d. Interface ip address & secret key",
+        "a. OSPF router ID & loopback interface",
+        "b. Interface ip address & secret key",
+        "c. Router hostname & mac-address",
+        "d. Secret key & OSPF message",
+        "a. Router hostname & mac-address",
+        "b. Secret key & OSPF message",
+        "c. Interface ip address & secret key"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 62,
+      "firstSeenAt": "2026-10-06T10:03:20Z",
+      "source": "study_guide",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Which type of wireless antenna is best suited for providing coverage in large open spaces, such as hallways or large conference rooms?",
+      "answer": "Omnidirectiona",
+      "choices": [
+        "Omnidirectiona",
+        "a. Yagi",
+        "b. Omnidirectional",
+        "c. Space sattelite",
+        "d. VHF antenna",
+        "a. VHF antenna",
+        "b. Yagi",
+        "d. Omnidirectional",
+        "c. Omnidirectional",
+        "d. Space sattelite",
+        "b. VHF antenna"
+      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [
+        "Space sattelite"
+      ],
+      "wrongAnswerEvidence": true,
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 48,
+      "firstSeenAt": "2026-11-27T04:26:32Z",
+      "source": "study_guide",
+      "originType": "exam",
+      "originLabel": "Exam",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "conflictHistory": [
+        {
+          "rejectedAnswer": "Omnidirectional",
+          "timestamp": "2026-11-27T04:26:32Z"
+        }
+      ],
+      "lastEvidenceAt": "2026-12-02T05:28:42Z"
+    },
+    {
+      "question": "Why do OSPF serial interfaces usually require manual bandwidth configuration?",
+      "answer": "OSPF uses the bandwidth value to compute routes for its routing table.",
+      "choices": [
+        "a. OSPF uses the bandwidth value to compute routes for its routing table.",
+        "b. Bandwidth value affects the actual speed of the link.",
+        "c. All serial interfaces default to a value of 1.544 Mb/s.",
+        "d. Each side of an OSPF serial link should be configured with a unique value.",
+        "OSPF uses the bandwidth value to compute routes for its routing table.",
+        "b. All serial interfaces default to a value of 1.544 Mb/s.",
+        "c. Each side of an OSPF serial link should be configured with a unique value.",
+        "d. Bandwidth value affects the actual speed of the link.",
+        "a. Bandwidth value affects the actual speed of the link.",
+        "b. Each side of an OSPF serial link should be configured with a unique value.",
+        "d. OSPF uses the bandwidth value to compute routes for its routing table.",
+        "c. OSPF uses the bandwidth value to compute routes for its routing table.",
+        "d. All serial interfaces default to a value of 1.544 Mb/s.",
+        "a. All serial interfaces default to a value of 1.544 Mb/s."
+      ],
+      "wrongAnswers": [],
+      "verified": true,
+      "isAiSuggestion": false,
+      "confirmations": 66,
+      "firstSeenAt": "2026-09-23T14:45:38Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    },
+    {
+      "question": "Why would a network administrator of RMS Defence Contractor company issue the show cdp neigbors command on a router especially if a network problem occurs?",
+      "answer": "To display device ID and other information about directly connected Cisco devices",
+      "choices": [
+        "a. To display router ID and other information about OSPF neighbors",
+        "b. To display device ID and other information about directly connected Cisco devices",
+        "c. To display routing table and other information about directly connected Cisco devices",
+        "d. To display line status and other information about directly connected Cisco devices",
+        "a. To display routing table and other information about directly connected Cisco devices",
+        "c. To display line status and other information about directly connected Cisco devices",
+        "d. To display router ID and other information about OSPF neighbors",
+        "b. To display line status and other information about directly connected Cisco devices",
+        "c. To display device ID and other information about directly connected Cisco devices",
+        "d. To display routing table and other information about directly connected Cisco devices",
+        "c. To display router ID and other information about OSPF neighbors",
+        "a. To display line status and other information about directly connected Cisco devices",
+        "b. To display routing table and other information about directly connected Cisco devices",
+        "d. To display device ID and other information about directly connected Cisco devices",
+        "To display device ID and other information about directly connected Cisco devices",
+        "a. To display device ID and other information about directly connected Cisco devices",
+        "b. To display router ID and other information about OSPF neighbors"
+      ],
+      "verified": true,
+      "confirmations": 91,
+      "firstSeenAt": "2026-09-22T08:07:16Z",
+      "lastVerifiedAt": "2026-12-07T04:37:22Z",
+      "source": "study_guide",
+      "wrongAnswers": [],
+      "isAiSuggestion": false,
+      "questionType": "multichoice",
+      "originType": "exam",
+      "originLabel": "Exam"
+    }
+  ],
+  "sourceName": "Study Guide"
+}

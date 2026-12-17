@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the opted-in course study-guide snapshots from AMAUOED and Jenny's Online."""
+"""Refresh the opted-in course study-guide and study-archive snapshots."""
 
 from __future__ import annotations
 
@@ -20,8 +20,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSE_DIR = ROOT / "data"
-AM_SOURCE_DIR = COURSE_DIR / "amauoed"
-JENNY_SOURCE_DIR = COURSE_DIR / "jennysonline"
+AM_SOURCE_DIR = COURSE_DIR / "study-guides"
+ARCHIVE_SOURCE_DIR = COURSE_DIR / "archive"
 USER_AGENT = "AMAES-Study-Guide-Refresh/1.0 (monthly public study-guide snapshot)"
 REQUEST_INTERVAL_SECONDS = 1.5
 MAX_AM_PAGES = 40
@@ -298,9 +298,8 @@ def parse_amauoed_questions(document: str, source_url: str) -> list[dict]:
             "wrongAnswers": wrong,
             "verified": False,
             "confirmations": 1,
-            "source": "amauoed",
+            "source": "study_guide",
             "evidenceType": "study_guide_candidate",
-            "sourceUrl": source_url,
         })
     return results
 
@@ -373,9 +372,8 @@ def parse_jenny_csv(csv_text: str, source_url: str) -> list[dict]:
             "choices": [],
             "verified": False,
             "confirmations": 1,
-            "source": "jennysonline",
+            "source": "study_guide_archive",
             "evidenceType": "study_guide_candidate",
-            "sourceUrl": source_url,
         })
     return questions
 
@@ -419,7 +417,7 @@ def load_courses(subject_code: str | None = None) -> list[dict]:
             seen_codes.add(code)
             courses.append({"subjectCode": data["subjectCode"], "subjectName": data.get("subjectName") or data["subjectCode"]})
     if subject_code is None:
-        for source_dir in (AM_SOURCE_DIR, JENNY_SOURCE_DIR):
+        for source_dir in (AM_SOURCE_DIR, ARCHIVE_SOURCE_DIR):
             if not source_dir.exists():
                 continue
             for path in sorted(source_dir.glob("*.json")):
@@ -461,7 +459,7 @@ def write_tier(directory: Path, course: dict, source_name: str, source_url: str,
             and all(isinstance(question, dict) and question.get("verified") is False
                     for question in existing_questions)
         )
-        can_migrate_legacy = allow_legacy_migration and existing.get("tier") == "amauoed"
+        can_migrate_legacy = allow_legacy_migration and existing.get("tier") in ("study_guide_legacy", "amauoed")
         if not is_study_guide_candidate and not can_migrate_legacy:
             return None
     refreshed_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -472,7 +470,6 @@ def write_tier(directory: Path, course: dict, source_name: str, source_url: str,
         "refreshedAt": refreshed_at,
         "tier": "study_guide",
         "sourceName": source_name,
-        "sourceUrl": source_url,
         "sourceFormat": source_format,
         "verified": False,
         "totalQuestions": len(questions),
@@ -491,11 +488,11 @@ def main() -> int:
     parser.add_argument(
         "--migrate-legacy",
         action="store_true",
-        help="Allow replacing legacy tier: amauoed files with unverified study_guide snapshots",
+        help="Allow replacing legacy tier: study_guide_legacy/amauoed files with unverified study_guide snapshots",
     )
     parser.add_argument(
         "--source",
-        choices=["all", "amauoed", "jennysonline"],
+        choices=["all", "study-guides", "archive", "amauoed", "jennysonline"],
         default="all",
         help="Limit refresh to a specific study-guide source",
     )
@@ -508,12 +505,12 @@ def main() -> int:
 
     catalog = []
     errors = 0
-    if args.source in ("all", "amauoed") or not courses:
+    if args.source in ("all", "study-guides", "amauoed") or not courses:
         try:
             catalog = parse_amauoed_catalog(fetch("https://amauoed.com/courses").decode("utf-8", errors="replace"))
         except Exception as error:
             errors += 1
-            print(f"AMAUOED catalog unavailable; leaving its existing snapshots untouched: {error}", file=sys.stderr)
+            print(f"Study-guide catalog unavailable; leaving existing snapshots untouched: {error}", file=sys.stderr)
 
     if not courses:
         if subject_code:
@@ -523,7 +520,7 @@ def main() -> int:
                 catalog_title = catalog_matches[0].get("title") or subject_code
                 courses = [{"subjectCode": subject_code, "subjectName": catalog_title}]
         if not courses:
-            print("No matching primary or AMAUOED catalog course found; refusing an empty refresh.", file=sys.stderr)
+            print("No matching primary or study-guide catalog course found; refusing an empty refresh.", file=sys.stderr)
             return 1
 
     changed = 0
@@ -531,10 +528,10 @@ def main() -> int:
         code = course["subjectCode"]
         am_stats: dict[str, int] = {}
         sources = []
-        if args.source in ("all", "amauoed"):
-            sources.append(("AMAUOED", AM_SOURCE_DIR, lambda: crawl_amauoed(course, catalog, stats=am_stats), "AMAUOED course answer cards"))
-        if args.source in ("all", "jennysonline"):
-            sources.append(("Jenny's Online", JENNY_SOURCE_DIR, lambda: crawl_jenny(course), "Blogger post with published Google Sheet"))
+        if args.source in ("all", "study-guides", "amauoed"):
+            sources.append(("Study Guide", AM_SOURCE_DIR, lambda: crawl_amauoed(course, catalog, stats=am_stats), "Course study guide"))
+        if args.source in ("all", "archive", "jennysonline"):
+            sources.append(("Study Guide Archive", ARCHIVE_SOURCE_DIR, lambda: crawl_jenny(course), "Published study archive"))
         for source_name, directory, crawler, source_format in sources:
             try:
                 result = crawler()
@@ -559,7 +556,7 @@ def main() -> int:
                     print(f"SKIP {code} {source_name}: protected existing non-candidate data")
                     continue
                 changed += int(updated)
-                page_note = f" ({am_stats['pages_crawled']} pages)" if source_name == "AMAUOED" and "pages_crawled" in am_stats else ""
+                page_note = f" ({am_stats['pages_crawled']} pages)" if source_name == "Study Guide" and "pages_crawled" in am_stats else ""
                 print(f"{'UPDATED' if updated else 'UNCHANGED'} {code} {source_name}: {len(questions)} unverified rows{page_note}")
             except Exception as error:
                 errors += 1

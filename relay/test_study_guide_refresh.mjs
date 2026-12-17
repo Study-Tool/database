@@ -32,15 +32,22 @@ const fetchMock = async (input, init = {}) => {
   const url = String(input);
   requests.push({ url, method: init.method || "GET", body: init.body });
   if (url.includes("raw.githubusercontent.com")) {
-    const isAmauoedTier = url.includes("/data/amauoed/");
+    const isStudyGuideTier = url.includes("/data/study-guides/");
+    const isLegacyTier = url.includes("/data/amauoed/");
     const code = url.split("/").pop().replace(/\.json$/, "");
-    if (!isAmauoedTier && code === "CS6204") {
+    if (!isStudyGuideTier && !isLegacyTier && code === "CS6204") {
       return new Response(JSON.stringify({ subjectCode: code }), {
         status: 200,
         headers: { "Content-Type": "application/json" }
       });
     }
-    if (isAmauoedTier && code === "IT6200") {
+    if (isStudyGuideTier && code === "IT6200") {
+      return new Response(JSON.stringify({ subjectCode: code }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    if (isLegacyTier && code === "IT6201") {
       return new Response(JSON.stringify({ subjectCode: code }), {
         status: 200,
         headers: { "Content-Type": "application/json" }
@@ -139,18 +146,27 @@ assert.equal(duplicateResponse.status, 200);
 assert.equal((await duplicateResponse.json()).duplicate, true);
 assert.equal(requests.filter(item => item.url.endsWith("/issues")).length, 0);
 
-// 2. Fallback to data/amauoed/<CODE>.json when data/<CODE>.json is 404 (no catalog fetch needed)
-const beforeAmauoedCatalogCalls = requests.filter(item => item.url === "https://amauoed.com/courses").length;
-const amauoedTierResponse = await worker.fetch(request("IT6200"), env, { corsHeaders });
-assert.equal(amauoedTierResponse.status, 202);
-assert.deepEqual(await amauoedTierResponse.json(), { success: true, queued: true, stored: "d1" });
+// 2. Primary data/study-guides/<CODE>.json and legacy data/amauoed/<CODE>.json fallback (no catalog fetch needed)
+const beforeCatalogCalls = requests.filter(item => item.url === "https://amauoed.com/courses").length;
+const studyGuideTierResponse = await worker.fetch(request("IT6200"), env, { corsHeaders });
+assert.equal(studyGuideTierResponse.status, 202);
+assert.deepEqual(await studyGuideTierResponse.json(), { success: true, queued: true, stored: "d1" });
 assert.equal(
   requests.filter(item => item.url === "https://amauoed.com/courses").length,
-  beforeAmauoedCatalogCalls,
-  "data/amauoed/<CODE>.json hit must not trigger AMAUOED catalog fetch"
+  beforeCatalogCalls,
+  "data/study-guides/<CODE>.json hit must not trigger external catalog fetch"
 );
 
-// 3. Brand-new course CS6302 accepted via AMAUOED catalog when data/ and data/amauoed/ are 404
+const legacyTierResponse = await worker.fetch(request("IT6201"), env, { corsHeaders });
+assert.equal(legacyTierResponse.status, 202);
+assert.deepEqual(await legacyTierResponse.json(), { success: true, queued: true, stored: "d1" });
+assert.equal(
+  requests.filter(item => item.url === "https://amauoed.com/courses").length,
+  beforeCatalogCalls,
+  "legacy data/amauoed/<CODE>.json fallback hit must not trigger external catalog fetch"
+);
+
+// 3. Brand-new course CS6302 accepted via external catalog when data/, data/study-guides/, and data/amauoed/ are 404
 const cs6302Response = await worker.fetch(request("CS6302"), env, { corsHeaders });
 assert.equal(cs6302Response.status, 202);
 assert.deepEqual(await cs6302Response.json(), { success: true, queued: true, stored: "d1" });
@@ -177,7 +193,7 @@ assert.deepEqual(await unknownResponse.json(), { error: "Unknown course code" })
 assert.equal(requests.filter(item => item.url.endsWith("/issues")).length, 0);
 
 // 6. Upstream catalog non-2xx and network errors return 503 (never misclassified as 404)
-const customCatalogEnv = { ...env, AMAUOED_CATALOG_URL: "https://catalog.example/courses" };
+const customCatalogEnv = { ...env, STUDY_GUIDE_CATALOG_URL: "https://catalog.example/courses" };
 catalogBehavior = { mode: "http_error", status: 502 };
 const upstreamErrorRes = await worker.fetch(request("CS6400"), customCatalogEnv, { corsHeaders });
 assert.equal(upstreamErrorRes.status, 503);
@@ -189,6 +205,12 @@ const networkErrorRes = await worker.fetch(request("CS6401"), customCatalogEnv, 
 assert.equal(networkErrorRes.status, 503);
 assert.deepEqual(await networkErrorRes.json(), { error: "Course catalog lookup failed" });
 assert.equal(refreshRows.some(row => row.subjectCode === "CS6401"), false);
-assert.ok(requests.some(item => item.url === "https://catalog.example/courses"), "AMAUOED_CATALOG_URL override must be used");
+assert.ok(requests.some(item => item.url === "https://catalog.example/courses"), "STUDY_GUIDE_CATALOG_URL override must be used");
+
+// 6b. Legacy AMAUOED_CATALOG_URL alias continues working when STUDY_GUIDE_CATALOG_URL is unset
+const legacyCatalogEnv = { ...env, AMAUOED_CATALOG_URL: "https://catalog.example/legacy-courses" };
+const legacyCatalogRes = await worker.fetch(request("CS6402"), legacyCatalogEnv, { corsHeaders });
+assert.equal(legacyCatalogRes.status, 503);
+assert.ok(requests.some(item => item.url === "https://catalog.example/legacy-courses"), "AMAUOED_CATALOG_URL legacy alias must still work");
 
 console.log("On-access study-guide refresh relay invariants passed");

@@ -1,0 +1,636 @@
+{
+  "subjectCode": "ITE6100B",
+  "subjectName": "Fundamentals of Database System",
+  "updatedAt": "2026-12-17T13:26:42Z",
+  "refreshedAt": "2026-12-17T13:26:42Z",
+  "tier": "study_guide",
+  "sourceName": "Study Guide",
+  "verified": false,
+  "totalQuestions": 52,
+  "questions": [
+    {
+      "question": "A computerized system that permits users to create and maintain a database.",
+      "answer": "database management system",
+      "choices": [
+        "database management system"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A displayed schema is called Schema figure.",
+      "answer": "False",
+      "choices": [
+        "False"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A process of producing a set of tables (relations) with a proper attribute.",
+      "answer": "Normalization",
+      "choices": [
+        "Normalization"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A single entity instance of one entity class is related to a multiple entity instance of another entity class",
+      "answer": "One-to-Many",
+      "choices": [
+        "One-to-Many"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A single entity instance of one entity class is related to a single entity instance of another entity class.",
+      "answer": "One-to-One",
+      "choices": [
+        "One-to-One"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "All possible column values",
+      "answer": "Domain",
+      "choices": [
+        "Domain"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Attribute is a name for a set of similar things that you can list. Like objects, events, people.",
+      "answer": "False",
+      "choices": [
+        "False"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Column header / field A",
+      "answer": "Attributes",
+      "choices": [
+        "Attributes"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Controlling Redundancy is used to improve the performance of queries.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Data abstraction is the data type, relationships and constraints that apply to the data.",
+      "answer": "False",
+      "choices": [
+        "False"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Data Manipulation Language is use for manipulating data in a database.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Data model is a collection of concepts that is used to describe the structure of a database.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Database System automatically takes care of backup and recovery.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Describes how entities are related.",
+      "answer": "relationships",
+      "choices": [
+        "relationships"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Each entity instance of one entity class is related to a multiple entity instance of another entity class; and vice versa.",
+      "answer": "Many-to-Many",
+      "choices": [
+        "Many-to-Many"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Entities can be related indirectly by two (2) relationships.",
+      "answer": "Transitive Relationship",
+      "choices": [
+        "Transitive Relationship"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Facts that can be recorded and that have implicit meaning.",
+      "answer": "data",
+      "choices": [
+        "data"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Indirect relationship causes functional dependency.",
+      "answer": "transitive dependency",
+      "choices": [
+        "transitive dependency"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Internal Level describes the physical storage structure of the database.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is a collection of related data.",
+      "answer": "database",
+      "choices": [
+        "database"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is a question or an inquiry, sometimes loosely used for all types of interactions with databases",
+      "answer": "query",
+      "choices": [
+        "query"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is a stricter form of 2 nd and 3 rd normal form",
+      "answer": "Boyce Codd Normal Form (BC/NF)",
+      "choices": [
+        "Boyce Codd Normal Form (BC/NF)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is between high-level and low-level data models.",
+      "answer": "implementation data models",
+      "choices": [
+        "implementation data models"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is the number of attributes in a relation.",
+      "answer": "Degree of Relation",
+      "choices": [
+        "Degree of Relation"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is the number of tuples in a relation.",
+      "answer": "Cardinality of relation",
+      "choices": [
+        "Cardinality of relation"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Its is one or more columns of a relation or table that is used to identify a record.",
+      "answer": "Key",
+      "choices": [
+        "Key"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Matching Type Common Data Types",
+      "answer": "Matching Type Common Data Types",
+      "choices": [
+        "Matching Type Common Data Types"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Matching Type Relational database schema commonly defines:",
+      "answer": "Matching Type Relational database schema commonly defines:",
+      "choices": [
+        "Matching Type Relational database schema commonly defines:"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Maximum Cardinality describes the maximum number of entity instances in the relationship.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Minimum Cardinality describes the minimum number of entity instances that must participate in a relationship",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Multi-value dependency",
+      "answer": "4th Normal Form (4NF)",
+      "choices": [
+        "4th Normal Form (4NF)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "NO Partial Dependency",
+      "answer": "2nd Normal Form (2NF)",
+      "choices": [
+        "2nd Normal Form (2NF)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "No primary key can be null.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "NO Transitive Dependency",
+      "answer": "3rd Normal Form (3NF)",
+      "choices": [
+        "3rd Normal Form (3NF)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "NO “repeating groups” (columns)",
+      "answer": "1st Normal Form (1NF)",
+      "choices": [
+        "1st Normal Form (1NF)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Null means a value is unknown.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Null means zero",
+      "answer": "False",
+      "choices": [
+        "False"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "People whose jobs require access to the database for querying, updating, and generating reports",
+      "answer": "end users",
+      "choices": [
+        "end users"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Physical data models is a concept that shows how the data is stored on the computer.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Relational Model is a table with columns and rows.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Relationships can't have attributes.",
+      "answer": "False",
+      "choices": [
+        "False"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Table definition",
+      "answer": "Schema of relation",
+      "choices": [
+        "Schema of relation"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The participation of an entity in the relationship is mandatory.",
+      "answer": "Mandatory",
+      "choices": [
+        "Mandatory"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The participation of an entity in the relationship is optional.",
+      "answer": "Optional",
+      "choices": [
+        "Optional"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The relational model (RM) was first described by Edgar F. Codd",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The table is in a 1NF if It satisfies the definition of a relation.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The table is in a 2NF if there's NO Partial Dependency.",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "There’s no difference between the description of database and the database itself.",
+      "answer": "False",
+      "choices": [
+        "False"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "They are liable for identifying the data to be stored within the database and for selecting appropriate structures to represent and store this data",
+      "answer": "database designers",
+      "choices": [
+        "database designers"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This relationship exists if they are independent or different to each other.",
+      "answer": "Multiple Relationship",
+      "choices": [
+        "Multiple Relationship"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "We call the database and DBMS software together as a",
+      "answer": "database system",
+      "choices": [
+        "database system"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Who is responsible in administering the primary and secondary resource in the database?",
+      "answer": "database administrator",
+      "choices": [
+        "database administrator"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    }
+  ]
+}

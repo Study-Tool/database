@@ -13,7 +13,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import generate_manifest as gm
-import merge_amauoed_scratch as mas
+import merge_study_guide_scratch as msgs
 
 
 class GenerateManifestDualTierTests(unittest.TestCase):
@@ -21,11 +21,11 @@ class GenerateManifestDualTierTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo_root = Path(tmp)
             data_dir = repo_root / "data"
-            ama_dir = data_dir / "amauoed"
+            sg_dir = data_dir / "study-guides"
             verified_dir = data_dir / "verified"
             community_dir = data_dir / "community"
-            jenny_dir = data_dir / "jennysonline"
-            for d in (ama_dir, verified_dir, community_dir, jenny_dir):
+            arch_dir = data_dir / "archive"
+            for d in (sg_dir, verified_dir, community_dir, arch_dir):
                 d.mkdir(parents=True)
 
             # Ignored tier files should never be picked up as courses
@@ -37,14 +37,18 @@ class GenerateManifestDualTierTests(unittest.TestCase):
                 json.dumps({"subjectCode": "IGNORE2", "questions": [{"question": "Q?", "answer": "A"}]}),
                 encoding="utf-8",
             )
-            (jenny_dir / "IGNORE3.json").write_text(
+            (arch_dir / "IGNORE3.json").write_text(
                 json.dumps({"subjectCode": "IGNORE3", "questions": [{"question": "Q?", "answer": "A"}]}),
+                encoding="utf-8",
+            )
+            (arch_dir / "_uncategorized.json").write_text(
+                json.dumps({"subjectCode": "UNCATEGORIZED", "questions": []}),
                 encoding="utf-8",
             )
             (data_dir / "manifest.json").write_text(json.dumps({"schemaVersion": 1}), encoding="utf-8")
 
             # 1. Dual-source course (CS6205): tests verified vs unverified, dedupe, anomaly_demoted, wrongAnswers,
-            #    non-code subjectName preference from amauoed when root has code-only name, sha256, rawCount, updatedAt.
+            #    non-code subjectName preference from study-guides when root has code-only name, sha256, rawCount, updatedAt.
             root_cs6205 = {
                 "subjectCode": "CS6205",
                 "subjectName": "CS6205",
@@ -125,9 +129,9 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             root_cs6205_bytes = json.dumps(root_cs6205, indent=2).encode("utf-8")
             ama_cs6205_bytes = json.dumps(ama_cs6205, indent=2).encode("utf-8")
             (data_dir / "CS6205.json").write_bytes(root_cs6205_bytes)
-            (ama_dir / "CS6205.json").write_bytes(ama_cs6205_bytes)
+            (sg_dir / "CS6205.json").write_bytes(ama_cs6205_bytes)
 
-            # 2. AMAUOED-only course (ACTG6144): must NOT create root data/ACTG6144.json
+            # 2. Study-guide-only course (ACTG6144): must NOT create root data/ACTG6144.json
             ama_actg = {
                 "subjectCode": "ACTG6144",
                 "subjectName": "Cost Accounting and Control",
@@ -142,7 +146,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
                 ],
             }
             ama_actg_bytes = json.dumps(ama_actg, indent=2).encode("utf-8")
-            (ama_dir / "ACTG6144.json").write_bytes(ama_actg_bytes)
+            (sg_dir / "ACTG6144.json").write_bytes(ama_actg_bytes)
 
             # 3. Root-only course (BAMM6301)
             root_bamm = {
@@ -156,7 +160,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             root_bamm_bytes = json.dumps(root_bamm, indent=2).encode("utf-8")
             (data_dir / "BAMM6301.json").write_bytes(root_bamm_bytes)
 
-            # 4. Restricted course (answerSharingDisabled: true) present in BOTH root and amauoed -> MUST be skipped
+            # 4. Restricted course (answerSharingDisabled: true) present in BOTH root and study-guides -> MUST be skipped
             (data_dir / "RES101.json").write_text(
                 json.dumps({
                     "subjectCode": "RES101",
@@ -166,7 +170,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
                 }),
                 encoding="utf-8",
             )
-            (ama_dir / "RES101.json").write_text(
+            (sg_dir / "RES101.json").write_text(
                 json.dumps({
                     "subjectCode": "RES101",
                     "subjectName": "Restricted Course",
@@ -204,7 +208,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             self.assertEqual(actg["totalEntries"], 2)
             self.assertEqual(actg["studyGuideCount"], 2)
             self.assertEqual(actg["rawCount"], 4)
-            self.assertEqual(actg["rawPath"], "data/amauoed/ACTG6144.json")
+            self.assertEqual(actg["rawPath"], "data/study-guides/ACTG6144.json")
             self.assertEqual(actg["sha256"], hashlib.sha256(ama_actg_bytes).hexdigest())
 
             bamm = by_code["BAMM6301"]
@@ -221,7 +225,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             self.assertEqual(manifest["totals"]["studyGuideEntries"], 5)
             self.assertEqual(manifest["totals"]["rawEntries"], 15)
 
-            # Check update_readme updates AMAUOED Study Guides snapshot count
+            # Check update_readme updates Course Study Guides and Study Archive Guides snapshot counts
             readme_path = repo_root / "README.md"
             readme_path.write_text(
                 "\n".join([
@@ -229,7 +233,8 @@ class GenerateManifestDualTierTests(unittest.TestCase):
                     "| :--- | :--- | :--- |",
                     "| **Active Subject Archives** | **1 Courses** | Primary |",
                     "| **Question Entries** | **1 Verified Answers (1 Total Entries)** | old |",
-                    "| **AMAUOED Study Guides** | **99 Snapshots** | Monthly refreshed (`data/amauoed/`) |",
+                    "| **Course Study Guides** | **99 Snapshots** | Monthly refreshed (`data/study-guides/`) |",
+                    "| **Study Archive Guides** | **88 Snapshots** | Monthly refreshed (`data/archive/`) |",
                     "",
                     "> The automated [`Course Archives`](#course-archives) table below old",
                     "",
@@ -243,10 +248,11 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             updated_readme = readme_path.read_text(encoding="utf-8")
             self.assertIn("**3 Courses**", updated_readme)
             self.assertIn("**2 Verified Answers (7 Total Entries)**", updated_readme)
-            self.assertIn("**3 Snapshots**", updated_readme)
+            self.assertIn("**Course Study Guides** | **3 Snapshots**", updated_readme)
+            self.assertIn("**Study Archive Guides** | **1 Snapshots**", updated_readme)
 
 
-class MergeAmauoedScratchTests(unittest.TestCase):
+class MergeStudyGuideScratchTests(unittest.TestCase):
     def test_clean_scraped_text_preserves_html_tags_and_short_questions_while_rejecting_artifacts(self):
         payload = {
             "subjectCode": "IT6317",
@@ -291,11 +297,15 @@ class MergeAmauoedScratchTests(unittest.TestCase):
                 {"question": "No answer?", "answer": "   "},
             ],
         }
-        merged, stats = mas.merge_course_payloads("IT6317", [payload])
+        merged, stats = msgs.merge_course_payloads("IT6317", [payload])
         self.assertIsNotNone(merged)
         self.assertEqual(stats["kept"], 3)
         self.assertEqual(stats["rejected"], 4)
         self.assertEqual(merged["tier"], "study_guide")
+        self.assertEqual(merged["sourceName"], "Study Guide")
+        self.assertNotIn("sourceUrl", merged)
+        self.assertNotIn("sourceUrls", merged)
+        self.assertNotIn("sourceFormat", merged)
         self.assertFalse(merged["verified"])
         self.assertEqual(merged["totalQuestions"], 3)
         self.assertEqual(len(merged["questions"]), 3)
@@ -308,8 +318,10 @@ class MergeAmauoedScratchTests(unittest.TestCase):
         self.assertIn(html_q, by_q)
         self.assertEqual(by_q[html_q]["answer"], "<a> and <h1> \u00b7 <script>")
         self.assertFalse(by_q[html_q]["verified"])
+        self.assertEqual(by_q[html_q]["source"], "study_guide")
+        self.assertNotIn("sourceUrl", by_q[html_q])
 
-    def test_multi_url_it6201_merge_combines_sources_and_preserves_source_urls(self):
+    def test_multi_url_it6201_merge_combines_sources_and_omits_source_urls(self):
         url_packet = "https://amauoed.com/courses/it/cisco-introduction-to-packet-tracer-6201-it"
         url_data_comm = "https://amauoed.com/courses/it/data-communications-and-networking-1-6201-it"
 
@@ -358,23 +370,26 @@ class MergeAmauoedScratchTests(unittest.TestCase):
             ],
         }
 
-        merged, stats = mas.merge_course_payloads("IT6201", [packet_payload, data_comm_payload])
+        merged, stats = msgs.merge_course_payloads("IT6201", [packet_payload, data_comm_payload])
         self.assertIsNotNone(merged)
         self.assertEqual(merged["subjectCode"], "IT6201")
         self.assertEqual(
             merged["subjectName"],
             "Data Communications and Networking 1 (Cisco Packet Tracer)",
         )
-        self.assertEqual(merged["sourceUrl"], url_data_comm)
-        self.assertEqual(merged["sourceUrls"], [url_data_comm, url_packet])
+        self.assertEqual(merged["sourceName"], "Study Guide")
+        self.assertNotIn("sourceUrl", merged)
+        self.assertNotIn("sourceUrls", merged)
+        self.assertNotIn("sourceFormat", merged)
         self.assertEqual(merged["tier"], "study_guide")
         self.assertFalse(merged["verified"])
         self.assertEqual(merged["totalQuestions"], 3)
         self.assertEqual(stats["deduped"], 1)
 
         by_q = {q["question"]: q for q in merged["questions"]}
-        self.assertEqual(by_q["What can you do in Physical tab?"]["sourceUrl"], url_packet)
-        self.assertEqual(by_q["Which layer handles routing?"]["sourceUrl"], url_data_comm)
+        self.assertNotIn("sourceUrl", by_q["What can you do in Physical tab?"])
+        self.assertNotIn("sourceUrl", by_q["Which layer handles routing?"])
+        self.assertEqual(by_q["What can you do in Physical tab?"]["source"], "study_guide")
         self.assertEqual(by_q["Shared question?"]["choices"], ["OSI Model", "TCP/IP"])
         self.assertEqual(by_q["Shared question?"]["wrongAnswers"], ["TCP/IP"])
 
@@ -382,11 +397,11 @@ class MergeAmauoedScratchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             scratch_dir = root / "scratch"
-            scratch_ama = scratch_dir / "amauoed"
+            scratch_ama = scratch_dir / "study-guides"
             scratch_ama.mkdir(parents=True)
 
             data_dir = root / "data"
-            out_ama = data_dir / "amauoed"
+            out_ama = data_dir / "study-guides"
             out_ama.mkdir(parents=True)
 
             # Existing skippedInFlight file and existing root/verified/community files must stay untouched
@@ -424,7 +439,7 @@ class MergeAmauoedScratchTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            res = mas.merge_scratch_directory(scratch_dir, output_dir=out_ama, require_finished=True)
+            res = msgs.merge_scratch_directory(scratch_dir, output_dir=out_ama, require_finished=True)
             self.assertEqual(res["created"], ["GE6300"])
             self.assertEqual(res["skippedInFlight"], ["IT6200"])
             self.assertEqual(json.loads((out_ama / "IT6200.json").read_text(encoding="utf-8")), skipped_payload)
@@ -464,11 +479,11 @@ class MergeAmauoedScratchTests(unittest.TestCase):
             return FakeResp(page1)
 
         monotonic_values = iter([100.0, 100.0, 100.5, 102.5])
-        with patch.object(mas, "_last_request_at", 0.0), \
-             patch.object(mas, "urlopen", side_effect=fake_urlopen), \
-             patch.object(mas.time, "sleep", side_effect=lambda s: sleep_calls.append(s)), \
-             patch.object(mas.time, "monotonic", side_effect=lambda: next(monotonic_values)):
-            result = mas.scrape_course_url_sequential(
+        with patch.object(msgs, "_last_request_at", 0.0), \
+             patch.object(msgs, "urlopen", side_effect=fake_urlopen), \
+             patch.object(msgs.time, "sleep", side_effect=lambda s: sleep_calls.append(s)), \
+             patch.object(msgs.time, "monotonic", side_effect=lambda: next(monotonic_values)):
+            result = msgs.scrape_course_url_sequential(
                 "https://amauoed.com/courses/it/example-6201-it",
                 "IT6201",
                 "Example",

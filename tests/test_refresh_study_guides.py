@@ -41,7 +41,9 @@ class StudyGuideRefreshTests(unittest.TestCase):
         self.assertEqual(rows[0]["answer"], "Right")
         self.assertEqual(rows[0]["wrongAnswers"], ["Wrong"])
         self.assertFalse(rows[0]["verified"])
+        self.assertEqual(rows[0]["source"], "study_guide")
         self.assertEqual(rows[0]["evidenceType"], "study_guide_candidate")
+        self.assertNotIn("sourceUrl", rows[0])
 
     def test_amauoed_cards_decode_qp_arrows_without_corrupting_sql_literals(self):
         page = """
@@ -66,6 +68,8 @@ class StudyGuideRefreshTests(unittest.TestCase):
         self.assertEqual(rows[0]["question"], "Question line one line two")
         self.assertEqual(rows[0]["answer"], "Delivery")
         self.assertFalse(rows[0]["verified"])
+        self.assertEqual(rows[0]["source"], "study_guide_archive")
+        self.assertNotIn("sourceUrl", rows[0])
         self.assertEqual(rows[1]["question"], "Question line one, line two")
 
     def test_jenny_feed_json_requires_exact_title_and_allowed_post_host(self):
@@ -92,7 +96,7 @@ class StudyGuideRefreshTests(unittest.TestCase):
             directory = Path(temporary)
             existing = {
                 "subjectCode": "CS6301",
-                "tier": "amauoed",
+                "tier": "study_guide_legacy",
                 "questions": [{"question": "Existing", "answer": "Answer", "verified": True}],
             }
             path = directory / "CS6301.json"
@@ -100,9 +104,9 @@ class StudyGuideRefreshTests(unittest.TestCase):
             result = refresh.write_tier(
                 directory,
                 {"subjectCode": "CS6301", "subjectName": "Logic Design"},
-                "AMAUOED",
+                "Study Guide",
                 "https://amauoed.com/courses/example",
-                "AMAUOED course answer cards",
+                "Course study guide",
                 [{"question": "New candidate", "answer": "Unconfirmed", "verified": False}],
             )
             self.assertIsNone(result)
@@ -182,12 +186,12 @@ class StudyGuideRefreshTests(unittest.TestCase):
         self.assertEqual(stats["total_questions"], 3)
         self.assertEqual(calls, [base_url, f"{base_url}?page=2", f"{base_url}?page=3"])
 
-    def test_write_tier_migrate_legacy_flag_controls_legacy_amauoed_overwrite(self):
+    def test_write_tier_migrate_legacy_flag_controls_legacy_study_guide_overwrite(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             legacy = {
                 "subjectCode": "CS6207",
-                "tier": "amauoed",
+                "tier": "study_guide_legacy",
                 "verified": None,
                 "questions": [{"question": "Legacy Q", "answer": "Legacy A", "verified": True}],
             }
@@ -201,33 +205,34 @@ class StudyGuideRefreshTests(unittest.TestCase):
                 "wrongAnswers": ["Other"],
                 "verified": False,
                 "confirmations": 1,
-                "source": "amauoed",
+                "source": "study_guide",
                 "evidenceType": "study_guide_candidate",
-                "sourceUrl": "https://amauoed.com/courses/cs/programming-languages-with-compiler-6207-cs",
             }]
             # Default: must protect legacy tier
             self.assertIsNone(refresh.write_tier(
                 directory,
                 {"subjectCode": "CS6207", "subjectName": "Programming Languages with Compiler"},
-                "AMAUOED",
+                "Study Guide",
                 "https://amauoed.com/courses/cs/programming-languages-with-compiler-6207-cs",
-                "AMAUOED course answer cards",
+                "Course study guide",
                 new_rows,
             ))
-            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["tier"], "amauoed")
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["tier"], "study_guide_legacy")
 
             # Explicit migration: replaces legacy tier with unverified study_guide snapshot
             self.assertTrue(refresh.write_tier(
                 directory,
                 {"subjectCode": "CS6207", "subjectName": "Programming Languages with Compiler"},
-                "AMAUOED",
+                "Study Guide",
                 "https://amauoed.com/courses/cs/programming-languages-with-compiler-6207-cs",
-                "AMAUOED course answer cards",
+                "Course study guide",
                 new_rows,
                 allow_legacy_migration=True,
             ))
             migrated = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(migrated["tier"], "study_guide")
+            self.assertEqual(migrated["sourceName"], "Study Guide")
+            self.assertNotIn("sourceUrl", migrated)
             self.assertFalse(migrated["verified"])
             self.assertEqual(migrated["totalQuestions"], 1)
             self.assertEqual(migrated["questions"][0]["question"], "Fresh Q")
@@ -235,10 +240,10 @@ class StudyGuideRefreshTests(unittest.TestCase):
     def test_main_scrapes_brand_new_catalog_course_without_primary_file_and_discovers_on_full_refresh(self):
         with tempfile.TemporaryDirectory() as temporary:
             data_dir = Path(temporary)
-            am_dir = data_dir / "amauoed"
-            jenny_dir = data_dir / "jennysonline"
+            am_dir = data_dir / "study-guides"
+            archive_dir = data_dir / "archive"
             am_dir.mkdir(parents=True)
-            jenny_dir.mkdir(parents=True)
+            archive_dir.mkdir(parents=True)
 
             # Primary course IT6200 exists, CS6302 does NOT exist in data/
             (data_dir / "IT6200.json").write_text(
@@ -274,12 +279,12 @@ class StudyGuideRefreshTests(unittest.TestCase):
 
             with patch.object(refresh, "COURSE_DIR", data_dir), \
                  patch.object(refresh, "AM_SOURCE_DIR", am_dir), \
-                 patch.object(refresh, "JENNY_SOURCE_DIR", jenny_dir), \
+                 patch.object(refresh, "ARCHIVE_SOURCE_DIR", archive_dir), \
                  patch.object(refresh, "fetch", side_effect=fake_fetch):
                 # load_courses("CS6302") still returns [] without data/CS6302.json
                 self.assertEqual(refresh.load_courses("CS6302"), [])
 
-                # main() with --course-code CS6302 falls back to AMAUOED catalog and creates data/amauoed/CS6302.json
+                # main() with --course-code CS6302 falls back to catalog and creates data/study-guides/CS6302.json
                 with patch.object(sys, "argv", ["refresh_study_guides.py", "--course-code", "CS6302"]):
                     exit_code = refresh.main()
                 self.assertEqual(exit_code, 0)
@@ -290,10 +295,12 @@ class StudyGuideRefreshTests(unittest.TestCase):
                 self.assertEqual(cs6302_data["subjectCode"], "CS6302")
                 self.assertEqual(cs6302_data["subjectName"], "Application Life Cycle Management")
                 self.assertEqual(cs6302_data["tier"], "study_guide")
+                self.assertEqual(cs6302_data["sourceName"], "Study Guide")
+                self.assertNotIn("sourceUrl", cs6302_data)
                 self.assertFalse(cs6302_data["verified"])
                 self.assertEqual(cs6302_data["totalQuestions"], 1)
 
-                # Monthly full refresh (subject_code is None) discovers data/amauoed/CS6302.json without duplicating IT6200
+                # Monthly full refresh (subject_code is None) discovers data/study-guides/CS6302.json without duplicating IT6200
                 discovered = refresh.load_courses(None)
                 self.assertEqual([c["subjectCode"] for c in discovered], ["IT6200", "CS6302"])
 

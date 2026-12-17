@@ -1,0 +1,768 @@
+{
+  "subjectCode": "IT3615",
+  "subjectName": "Web Application Development 2",
+  "updatedAt": "2026-12-17T13:23:31Z",
+  "refreshedAt": "2026-12-17T13:23:31Z",
+  "tier": "study_guide",
+  "sourceName": "Study Guide",
+  "verified": false,
+  "totalQuestions": 63,
+  "questions": [
+    {
+      "question": "$(document)ready() function calls if the browser contents has properly loaded its contents and is browsing",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "$that->db->insert_id() function returns the auto incremented or last inserted id from the query",
+      "answer": "$this->db->insert_id()",
+      "choices": [
+        "$this->db->insert_id()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A cart library method used to add item to the shopping cart",
+      "answer": "add()",
+      "choices": [
+        "add()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A cart library method used to update the information of a specific cart item",
+      "answer": "replace()",
+      "choices": [
+        "replace()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A materializeCSS class that extends up to 100% of the browser's width to hold page contents",
+      "answer": "Container-fluid grid",
+      "choices": [
+        "Container-fluid grid"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A materializeCSS class that provides a 70% space of the browser's full width and allows you to center the content horizontally",
+      "answer": "Container",
+      "choices": [
+        "Container"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A Query is a formatted result of database queries and contain useful data for decision making and analysis",
+      "answer": "reports",
+      "choices": [
+        "reports"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "An input required to verify the user's record existence in order to reset his/her password",
+      "answer": "Email Address",
+      "choices": [
+        "Email Address"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "application to help the program perform small or simple task such as formatting a parameter, computation or series of commands",
+      "answer": "autoloaded",
+      "choices": [
+        "autoloaded"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "CI file directory where autoload classes and functions are defined",
+      "answer": "Application/config/autoloadphp",
+      "choices": [
+        "Application/config/autoloadphp"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "CI file directory where the database configuration settings and database groups is found",
+      "answer": "Application/config/databasephp",
+      "choices": [
+        "Application/config/databasephp"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "CI function code to load a Model class",
+      "answer": "$this->load",
+      "choices": [
+        "$this->load"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Creator of CI",
+      "answer": "Ellislab",
+      "choices": [
+        "Ellislab"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "CSS stands for",
+      "answer": "Cascading Style Sheets",
+      "choices": [
+        "Cascading Style Sheets"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Database Normalization is the process of organizing the columns/records or attributes and tables of the database to minimize data redundancy",
+      "answer": "Database Normalization",
+      "choices": [
+        "Database Normalization"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Form helper class helps us by returning formatted HTML form elements",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Function that fetch the data as a single row array",
+      "answer": "row_array()",
+      "choices": [
+        "row_array()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Given the URLhttp://wwwabccom/student/record/201512345 State the following 201512345",
+      "answer": "data (ex id)",
+      "choices": [
+        "data (ex id)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Given the URLhttp://wwwabccom/student/record/201512345 State the following record",
+      "answer": "data (ex id)",
+      "choices": [
+        "data (ex id)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "htaccess file that will automatically route the indexphp next to the Controller",
+      "answer": "htaccess",
+      "choices": [
+        "htaccess"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In CI what does URI stands for",
+      "answer": "Uniform Resources Identifier",
+      "choices": [
+        "Uniform Resources Identifier"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "is a design language or design convention for modern applications and website",
+      "answer": "Material Design",
+      "choices": [
+        "Material Design"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It helps us enable sorting, pagination and search to our table data",
+      "answer": "DataTable jQuery plugin",
+      "choices": [
+        "DataTable jQuery plugin"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is a configuration file that is used for configuration of site-access issues, such as URL redirect, URL shortening, Access-security control",
+      "answer": "htaccess",
+      "choices": [
+        "htaccess"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is the horizontal dimension of the grid system that separate page contents line after line",
+      "answer": "Rows",
+      "choices": [
+        "Rows"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is the vertical dimension of the grid system that hold the actual page contents and is limited into 12s per line",
+      "answer": "Columns",
+      "choices": [
+        "Columns"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is used creates a sliding down transition within a given time on a selected element",
+      "answer": "//slideUp(interval) //slideRight(interval) //slideDown(interval) //toggle()",
+      "choices": [
+        "//slideUp(interval) //slideRight(interval) //slideDown(interval) //toggle()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is used to get or set values from and to an input element particularly textboxes",
+      "answer": "val()",
+      "choices": [
+        "val()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "javascript library that makes web scripting easier for us",
+      "answer": "jQuery",
+      "choices": [
+        "jQuery"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "JQuery method used to creates a sliding to the left transition within a given time on a selected element",
+      "answer": "slideLeft(interval)",
+      "choices": [
+        "slideLeft(interval)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "JQuery method used to hide selected element(s)",
+      "answer": "hide()",
+      "choices": [
+        "hide()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "MaterializeCSS class prefix for desktop or larger devices",
+      "answer": "l",
+      "choices": [
+        "l"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "MaterializeCSS class prefix for mobile devices",
+      "answer": "s",
+      "choices": [
+        "s"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Meaning of URN",
+      "answer": "Uniform Resource Name",
+      "choices": [
+        "Uniform Resource Name"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Method that accepts 'secondary recipients' that receives the mail just to keep them informed",
+      "answer": "$cc",
+      "choices": [
+        "$cc"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Method that accepts the email's body or content",
+      "answer": "$message",
+      "choices": [
+        "$message"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Method that accepts the email's title or heading text",
+      "answer": "subject($subject)",
+      "choices": [
+        "subject($subject)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Method that accepts the recipient's email address",
+      "answer": "to()",
+      "choices": [
+        "to()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Method that returns a string containing any server messages, email header and email message",
+      "answer": "$this->email->print_debugger()",
+      "choices": [
+        "$this->email->print_debugger()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Name the university that created MaterialDesign CSS",
+      "answer": "Carnegie Mellon University",
+      "choices": [
+        "Carnegie Mellon University"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "PHP version currently in use on most websites and included several new features such as support for object-oriented programming",
+      "answer": "PHP 5",
+      "choices": [
+        "PHP 5"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "PHP version that enabled the filter extension by default Native JSON default",
+      "answer": "2",
+      "choices": [
+        "2"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "PHP version that uses void return type, class constant visibility modifiers, null types",
+      "answer": "1",
+      "choices": [
+        "1"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "runs a back-end database query and displays the information in organized and informational manner",
+      "answer": "single report page",
+      "choices": [
+        "single report page"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "SEARCH methods is very useful on getting pieces of data, one at a time particularly on multiple tables and databases",
+      "answer": "look up",
+      "choices": [
+        "look up"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "simply a new method that we use to extend jQuery'sprototype object",
+      "answer": "jQuery Plugin",
+      "choices": [
+        "jQuery Plugin"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The second URI segment",
+      "answer": "method",
+      "choices": [
+        "method"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The third URI Segment",
+      "answer": "parameter",
+      "choices": [
+        "parameter"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used creates a sliding up transition within a given time on a selected element",
+      "answer": "slideUp()",
+      "choices": [
+        "slideUp()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to create a sliding down transition within a given time on a selected element",
+      "answer": "slideDown()",
+      "choices": [
+        "slideDown()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to create a sliding to the left transition within a given time on a selected element",
+      "answer": "slideLeft()",
+      "choices": [
+        "slideLeft()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to get or set values from and to a non-input element like divs",
+      "answer": "text()",
+      "choices": [
+        "text()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to get or set values from and to an input element particularly textboxes",
+      "answer": "val()",
+      "choices": [
+        "val()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to produce a fading in effect within a given time on a selected element",
+      "answer": "fadeIn(interval)",
+      "choices": [
+        "fadeIn(interval)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to produce a fading out effect within a given time on a selected element",
+      "answer": "fadeOut(interval)",
+      "choices": [
+        "fadeOut(interval)"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to show selected element(s)",
+      "answer": "show()",
+      "choices": [
+        "show()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This command is used to toggle, switch or alternate the selected item's visibility: show and hide",
+      "answer": "toggle()",
+      "choices": [
+        "toggle()"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "URI stands for Uniform Resource Identity",
+      "answer": "Uniform Resources Identifier",
+      "choices": [
+        "Uniform Resources Identifier"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Version of PHP that introduces the use of superglobals",
+      "answer": "1",
+      "choices": [
+        "1"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Version of PHP that uses namespace support late static binding",
+      "answer": "3",
+      "choices": [
+        "3"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "We should subject a user for approval on registration",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following is correct from the given statement below: //$query - $this->db->get('mytable'); //return $query->result();",
+      "answer": "Select all records and return as an array of objects",
+      "choices": [
+        "Select all records and return as an array of objects"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "will be loaded by the controller passing the returned data from the model",
+      "answer": "view",
+      "choices": [
+        "view"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    }
+  ]
+}

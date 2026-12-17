@@ -1811,10 +1811,13 @@ async function handleStudyGuideRefreshRequest(request, env, corsHeaders) {
     if (rawBase) {
       let validated = await fetchRepoCourseExists(rawBase, `data/${subjectCode}.json`, subjectCode);
       if (!validated) {
+        validated = await fetchRepoCourseExists(rawBase, `data/study-guides/${subjectCode}.json`, subjectCode);
+      }
+      if (!validated) {
         validated = await fetchRepoCourseExists(rawBase, `data/amauoed/${subjectCode}.json`, subjectCode);
       }
       if (!validated) {
-        const catalogUrl = env.AMAUOED_CATALOG_URL || "https://amauoed.com/courses";
+        const catalogUrl = env.STUDY_GUIDE_CATALOG_URL || env.AMAUOED_CATALOG_URL || "https://amauoed.com/courses";
         let catalogResponse;
         try {
           catalogResponse = await fetch(catalogUrl, {

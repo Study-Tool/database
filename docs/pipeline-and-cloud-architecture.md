@@ -64,7 +64,7 @@ sequenceDiagram
 - **Responsibilities**:
   1. **Sanitization & Leak Prevention**: Rejects AI prompt-leakage markers, strips HTML/XSS payloads, decodes safe quoted-printable sequences, strips echoed Cloze leaks and UI badges, and normalizes Unicode hyphens.
   2. **Deduplication & Consensus**: Normalizes question keys, increments `confirmations`, protects `anomaly_demoted` entries, processes `moodle_review_elimination` wrong-answer evidence, and records/caps `conflictHistory`.
-  3. **Multi-File Persistence**: Writes `data/[SUBCODE].json`, `data/community/[SUBCODE].json`, `data/verified/[SUBCODE].json`, and `data/amauoed/[SUBCODE].json`, and updates `data/manifest.json` and `README.md` via `generate_manifest.py`.
+  3. **Multi-File Persistence**: Writes `data/[SUBCODE].json`, `data/community/[SUBCODE].json`, `data/verified/[SUBCODE].json`, and `data/study-guides/[SUBCODE].json`, and updates `data/manifest.json` and `README.md` via `generate_manifest.py`.
 
 ---
 

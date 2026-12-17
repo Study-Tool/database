@@ -69,7 +69,7 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `POST` | `/unknown-question` (alias `/telemetry/unknown-question`) | Public | Records default-on anonymous sanitized unknown Moodle question signatures (client opt-out via `amaes_telemetry_opt_in = "false"`) into `reported_unknown_signatures`. |
 | `POST` | `/telemetry/anomaly` (alias `/anomaly`) | Public | Persists safety-critical `VERIFIED_ANSWER_FAILED` / anomaly reports into `anomaly_reports` and `reported_quiz_anomalies`. |
 | `POST` | `/report-bug` (alias `/bug-report`) | Public | Persists user-submitted diagnostic bug reports (including `questionsSummary` and `settings`) into `bug_reports`. |
-| `POST` | `/study-guides/refresh` | `X-AMAES-Installation` | Validates course code against `PUBLIC_DATABASE_RAW_URL` (`data/` and `data/amauoed/`) or `AMAUOED_CATALOG_URL` (`https://amauoed.com/courses`), and queues a deduplicated refresh request in `study_guide_refresh_requests`. |
+| `POST` | `/study-guides/refresh` | `X-AMAES-Installation` | Validates course code against `PUBLIC_DATABASE_RAW_URL` (`data/` and `data/study-guides/`) or `STUDY_GUIDE_CATALOG_URL`, and queues a deduplicated refresh request in `study_guide_refresh_requests`. |
 | `POST` | `/course-reviewability/report` | `X-AMAES-Installation` | Records a restricted-review report (`reviewPermitted: false`) keyed by hashed installation ID and `subjectCode`. |
 | `GET` | `/course-reviewability` | Public | Returns 90-day restriction report count and whether answer sharing is disabled for `?subjectCode=CODE`. |
 | `POST` | `/transfer/create` | `X-AMAES-Installation` | Stores client-encrypted (`AES-GCM`) setup transfer `{ lookupHash, iv, ciphertext }` in `account_transfers` (rate-limited). |
@@ -99,8 +99,8 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `GEMINI_SHARED_KEY_1..3` | Secrets | Optional server-owned Gemini keys tried first in community `/ai` fallback mode. |
 | `GEMINI_SHARED_MODEL` | Var | Default Gemini model (`gemini-2.0-flash` if unset). |
 | `OPENAI_COMPATIBLE_DEFAULT_MODEL` | Var | Default model hint for `openai_compatible` contributor requests when omitted. |
-| `PUBLIC_DATABASE_RAW_URL` | Var | Base raw URL used by `POST /study-guides/refresh` to verify that a requested `subjectCode` exists in `data/` or `data/amauoed/`. |
-| `AMAUOED_CATALOG_URL` | Var | Optional override for the AMAUOED catalog URL (`https://amauoed.com/courses` default) checked when a requested course is not yet in `data/`. |
+| `PUBLIC_DATABASE_RAW_URL` | Var | Base raw URL used by `POST /study-guides/refresh` to verify that a requested `subjectCode` exists in `data/` or `data/study-guides/`. |
+| `STUDY_GUIDE_CATALOG_URL` | Var | Optional override for the external study-guide catalog URL checked when a requested course is not yet in `data/`. |
 | `MIN_CLIENT_VERSION` | Var | Minimum allowed client version (`0.1.0` default; `426` returned when `REQUIRE_CLIENT_VERSION = "true"`). |
 | `LATEST_CLIENT_VERSION` | Var | Latest published extension version (`0.1.12` in `wrangler.toml`). |
 | `REQUIRE_CLIENT_VERSION` | Var | Set to `"true"` to enforce `MIN_CLIENT_VERSION` on `POST /` and `POST /ai`. |

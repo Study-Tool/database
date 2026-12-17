@@ -59,7 +59,7 @@ jobs:
           set -eu
           git config user.name "RealGoodStudent"
           git config user.email "357379015+RealGoodStudent@users.noreply.github.com"
-          git add data/am* data/jennysonline
+          git add data/study-guides data/archive
           if git diff --cached --quiet; then
             echo "No source snapshot changes for ${{ steps.request.outputs.course_code }}."
             exit 0

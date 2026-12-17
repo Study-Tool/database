@@ -209,35 +209,35 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
         code = str(data.get("subjectCode") or json_path.stem).strip().upper()
         entries_by_code.setdefault(code, {})["root"] = (json_path, raw_bytes, data)
 
-    ama_dir = data_dir / "amauoed"
-    if ama_dir.exists():
-        for ama_path in sorted(ama_dir.glob("*.json")):
-            if fix_totals and fix_total_questions_field(ama_path):
-                repaired_files.append(str(ama_path))
-            ama_bytes = ama_path.read_bytes()
-            ama_data = json.loads(ama_bytes.decode("utf-8"))
-            code = str(ama_data.get("subjectCode") or ama_path.stem).strip().upper()
-            entries_by_code.setdefault(code, {})["ama"] = (ama_path, ama_bytes, ama_data)
+    sg_dir = data_dir / "study-guides"
+    if sg_dir.exists():
+        for sg_path in sorted(sg_dir.glob("*.json")):
+            if fix_totals and fix_total_questions_field(sg_path):
+                repaired_files.append(str(sg_path))
+            sg_bytes = sg_path.read_bytes()
+            sg_data = json.loads(sg_bytes.decode("utf-8"))
+            code = str(sg_data.get("subjectCode") or sg_path.stem).strip().upper()
+            entries_by_code.setdefault(code, {})["sg"] = (sg_path, sg_bytes, sg_data)
 
     for code in sorted(entries_by_code):
         entry = entries_by_code[code]
         root_tuple = entry.get("root")
-        ama_tuple = entry.get("ama")
+        sg_tuple = entry.get("sg")
 
         root_path, root_bytes, root_data = root_tuple if root_tuple else (None, None, None)
-        ama_path, ama_bytes, ama_data = ama_tuple if ama_tuple else (None, None, None)
+        sg_path, sg_bytes, sg_data = sg_tuple if sg_tuple else (None, None, None)
 
         if root_data and root_data.get("answerSharingDisabled"):
             continue
-        if root_data is None and ama_data and ama_data.get("answerSharingDisabled"):
+        if root_data is None and sg_data and sg_data.get("answerSharingDisabled"):
             continue
 
         root_name = str(root_data.get("subjectName") or "").strip() if root_data else ""
-        ama_name = str(ama_data.get("subjectName") or "").strip() if ama_data else ""
+        sg_name = str(sg_data.get("subjectName") or "").strip() if sg_data else ""
         if root_name and root_name.upper() != code:
             title = root_name
-        elif ama_name and ama_name.upper() != code:
-            title = ama_name
+        elif sg_name and sg_name.upper() != code:
+            title = sg_name
         else:
             title = COURSE_TITLE_MAP.get(code, code)
 
@@ -250,31 +250,31 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
             if (root_data and isinstance(root_data.get("questions"), list))
             else []
         )
-        ama_questions = (
-            ama_data.get("questions")
-            if (ama_data and isinstance(ama_data.get("questions"), list))
+        sg_questions = (
+            sg_data.get("questions")
+            if (sg_data and isinstance(sg_data.get("questions"), list))
             else []
         )
-        counts = compute_course_counts(root_questions, ama_questions if ama_data is not None else None)
+        counts = compute_course_counts(root_questions, sg_questions if sg_data is not None else None)
         if counts["totalEntries"] == 0:
             continue
 
         updated_candidates = []
         if root_data and root_data.get("updatedAt"):
             updated_candidates.append(str(root_data["updatedAt"]))
-        if ama_data and ama_data.get("updatedAt"):
-            updated_candidates.append(str(ama_data["updatedAt"]))
+        if sg_data and sg_data.get("updatedAt"):
+            updated_candidates.append(str(sg_data["updatedAt"]))
         updated_at = max(updated_candidates) if updated_candidates else ""
         updated_date = updated_at[:10] if len(updated_at) >= 10 else ""
 
-        if root_bytes is not None and ama_bytes is not None:
-            sha256 = hashlib.sha256(root_bytes + b"\n" + ama_bytes).hexdigest()
+        if root_bytes is not None and sg_bytes is not None:
+            sha256 = hashlib.sha256(root_bytes + b"\n" + sg_bytes).hexdigest()
         elif root_bytes is not None:
             sha256 = hashlib.sha256(root_bytes).hexdigest()
         else:
-            sha256 = hashlib.sha256(ama_bytes).hexdigest()
+            sha256 = hashlib.sha256(sg_bytes).hexdigest()
 
-        raw_path = f"data/{root_path.name}" if root_path is not None else f"data/amauoed/{ama_path.name}"
+        raw_path = f"data/{root_path.name}" if root_path is not None else f"data/study-guides/{sg_path.name}"
 
         courses.append({
             "code": code,
@@ -306,7 +306,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
 
     uncat_meta = None
     uncat_count = 0
-    uncat_path = data_dir / "jennysonline" / "_uncategorized.json"
+    uncat_path = data_dir / "archive" / "_uncategorized.json"
     if uncat_path.exists():
         try:
             uncat_bytes = uncat_path.read_bytes()
@@ -317,7 +317,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
                 uncat_updated = str(uncat_data.get("updatedAt") or uncat_data.get("refreshedAt") or "")
                 uncat_meta = {
                     "code": "UNCATEGORIZED",
-                    "title": str(uncat_data.get("subjectName") or "Uncategorized (Jenny's Online Archive)"),
+                    "title": str(uncat_data.get("subjectName") or "Uncategorized Study Archive"),
                     "dept": "other",
                     "deptLabel": "Uncategorized Archive",
                     "slug": "uncategorized",
@@ -330,7 +330,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
                     "updatedAt": uncat_updated,
                     "updatedDate": uncat_updated[:10] if len(uncat_updated) >= 10 else "",
                     "sha256": hashlib.sha256(uncat_bytes).hexdigest(),
-                    "rawPath": "data/jennysonline/_uncategorized.json",
+                    "rawPath": "data/archive/_uncategorized.json",
                 }
         except (OSError, json.JSONDecodeError):
             uncat_meta = None
@@ -368,8 +368,14 @@ def update_readme(repo_root: Path, manifest: dict, data_dir: Path | None = None)
     totals = manifest["totals"]
     courses = manifest["courses"]
     resolved_data_dir = data_dir or (repo_root / "data")
-    ama_dir = resolved_data_dir / "amauoed"
-    ama_snapshots = len(list(ama_dir.glob("*.json"))) if ama_dir.exists() else 0
+    sg_dir = resolved_data_dir / "study-guides"
+    sg_snapshots = len(list(sg_dir.glob("*.json"))) if sg_dir.exists() else 0
+    arch_dir = resolved_data_dir / "archive"
+    arch_snapshots = (
+        len([p for p in arch_dir.glob("*.json") if not p.name.startswith("_")])
+        if arch_dir.exists()
+        else 0
+    )
 
     # 1. Update Course Archives table
     table_rows = [
@@ -404,8 +410,13 @@ def update_readme(repo_root: Path, manifest: dict, data_dir: Path | None = None)
         new_content,
     )
     new_content = re.sub(
-        r"(\|\s*\*\*AMAUOED Study Guides\*\*\s*\|\s*\*\*)[0-9,]+ Snapshots(\*\*)",
-        rf"\g<1>{ama_snapshots:,} Snapshots\2",
+        r"(\|\s*\*\*Course Study Guides\*\*\s*\|\s*\*\*)[0-9,]+ Snapshots(\*\*)",
+        rf"\g<1>{sg_snapshots:,} Snapshots\2",
+        new_content,
+    )
+    new_content = re.sub(
+        r"(\|\s*\*\*Study Archive Guides\*\*\s*\|\s*\*\*)[0-9,]+ Snapshots(\*\*)",
+        rf"\g<1>{arch_snapshots:,} Snapshots\2",
         new_content,
     )
     new_content = re.sub(

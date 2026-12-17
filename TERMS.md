@@ -56,7 +56,7 @@ THE SOFTWARE IS PROVIDED ON AN **"AS IS"** AND **"AS AVAILABLE"** BASIS, WITHOUT
 To the maximum extent permitted by applicable law, the authors, maintainers, contributors, and copyright holders expressly disclaim all warranties, including but not limited to:
 * Implied warranties of merchantability, fitness for a particular purpose, and non-infringement.
 * Any warranty that the Software will meet your requirements, be compatible with future Moodle updates, operate without interruption, or be completely bug-free or secure.
-* Any warranty regarding the accuracy, correctness, completeness, or reliability of any answers, hints, confidence scores, web-scraped study guide data, or community submissions provided by or through the Software.
+* Any warranty regarding the accuracy, correctness, completeness, or reliability of any answers, hints, confidence scores, unverified study-guide archives, or community submissions provided by or through the Software.
 
 ---
 

@@ -1,0 +1,1614 @@
+{
+  "subjectCode": "ECE6171",
+  "subjectName": "Fundamentals of Mixed Signals and Sensors",
+  "updatedAt": "2026-12-17T13:13:17Z",
+  "refreshedAt": "2026-12-17T13:13:17Z",
+  "tier": "study_guide",
+  "sourceName": "Study Guide",
+  "verified": false,
+  "totalQuestions": 98,
+  "questions": [
+    {
+      "question": "A Answer is a line segment which joins two nodes",
+      "answer": "z-kX(z)",
+      "choices": [
+        "zkX(z)",
+        "z-kX(z)",
+        "X(z-k)",
+        "X(z+k)"
+      ],
+      "wrongAnswers": [
+        "zkX(z)",
+        "X(z-k)",
+        "X(z+k)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A branch has gain but no direction.",
+      "answer": "Represent all the signals, variables, and summing points and take-off points as branches",
+      "choices": [
+        "Represent all the signals, variables, and summing points and take-off points as branches",
+        "Represent the transfer functions inside the blocks of diagrams as gains of the signal flow diagram",
+        "Represent the blocks of diagram as branches in signal flow graph"
+      ],
+      "wrongAnswers": [
+        "Represent the transfer functions inside the blocks of diagrams as gains of the signal flow diagram",
+        "Represent the blocks of diagram as branches in signal flow graph"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A continuous signal can be represented as the product of an impulse function and the signal itself.",
+      "answer": "A delay in the function by 3 units in time",
+      "choices": [
+        "A delay in the function by 3 units in time",
+        "The function itself",
+        "An advance in the function by 3 units in time",
+        "Cannot be determined"
+      ],
+      "wrongAnswers": [
+        "The function itself",
+        "An advance in the function by 3 units in time",
+        "Cannot be determined"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A device is a Answer when input is electrical and output a physical quantity",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A device which converts one form of energy to another",
+      "answer": "Transducer",
+      "choices": [
+        "Sensor",
+        "Transducer",
+        "Resistor"
+      ],
+      "wrongAnswers": [
+        "Sensor",
+        "Resistor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A measure of the \"amplification\" of an amplifier",
+      "answer": "Gain",
+      "choices": [
+        "Gain",
+        "Impedance",
+        "Efficiency"
+      ],
+      "wrongAnswers": [
+        "Impedance",
+        "Efficiency"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "a numerical expression representing the performance or efficiency of a procedure.",
+      "answer": "Figure of merit",
+      "choices": [
+        "Figure of merit",
+        "Figure of error"
+      ],
+      "wrongAnswers": [
+        "Figure of error"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A signal flow graph is the graphical representation of the relationships between the variables of set linear algebraic equations.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "According to Time shifting property of z-transform, if X(z) is the z-transform of x then what is the z-transform of x(n-k)?",
+      "answer": "z-kX(z)",
+      "choices": [
+        "X(z+k)",
+        "zkX(z)",
+        "z-kX(z)",
+        "X(z-k)"
+      ],
+      "wrongAnswers": [
+        "X(z+k)",
+        "zkX(z)",
+        "X(z-k)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Aliasing arises when a signal is discretely sampled at a rate that is insufficient to capture the changes in the signal.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Answer is used to measure deflection, stress, pressure, etcThe resistance of the sensing element changes with applied strain",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "At what frequency should a signal composed of a single sinewave at a frequency of 6 Hz be sampled in accordance to the Nyquist Theorem?",
+      "answer": "6Hz",
+      "choices": [
+        "6Hz",
+        "3Hz",
+        "12Hz"
+      ],
+      "wrongAnswers": [
+        "3Hz",
+        "12Hz"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Auto correlation function and energy spectral densities are Fourier transform pairs.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Biological Phenomena is a common detectable phenomena.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Capacitance Transducers are used to measure acceleration along one or more axis and are relatively insensitive to orthogonal directions",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Class A amplifier is more efficient than Class B amplifier.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Class AB that has lower efficinecy of less thant 40% but good signal reproduction and linearity.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Class C amplifier is used for VHF, UHF and SHF Frequencies.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Data conversion accuracy enhances system performance In-depth understanding of data converter performance is important in many applications.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Data converters must represent blank continuous values in a range using a set of discrete values A blank binary code is used to represent the value",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Decimation involves the use of which of the following components?",
+      "answer": "Digital anti-aliasing filter",
+      "choices": [
+        "Digital anti-aliasing filter",
+        "Sampling rate expander",
+        "Sampling rate compressor"
+      ],
+      "wrongAnswers": [
+        "Sampling rate expander",
+        "Sampling rate compressor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Decimation works by inserting zero-valued samples for each input signal.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "DeconvolutionCorrelation is the reverse process of convolution widely used in signal and image processing",
+      "answer": "t<0",
+      "choices": [
+        "t=0",
+        "t>0",
+        "Always",
+        "t<0"
+      ],
+      "wrongAnswers": [
+        "Always"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Electric Field transmission lines Magnetic Field coaxial lines sensors are used for power steering,security, and current measurements on Electric Field transmission lines Magnetic Field coaxial lines",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Faraday’s Law of Induction states that coil resist a change in magnetic field by generating an opposing voltage/current",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "FET stands for _____________.",
+      "answer": "Bipolar junction transistor, Unipolar junction transistor",
+      "choices": [
+        "Bipolar junction transistor",
+        "Unipolar junction transistor",
+        "multi-junction transistor"
+      ],
+      "wrongAnswers": [
+        "multi-junction transistor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Flywheel Effect See back Effect to transform a temperature difference to a voltage difference",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "For a causal L.T.I. system, the impulse response is 0 for _________",
+      "answer": "Discrete Correlation",
+      "choices": [
+        "Auto Correlation",
+        "Discrete Correlation",
+        "Cross Correlation"
+      ],
+      "wrongAnswers": [
+        "Auto Correlation",
+        "Cross Correlation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Happens in ADCs when an output code does not occur for any input voltage",
+      "answer": "audio",
+      "choices": [
+        "video",
+        "switch",
+        "audio",
+        "motion"
+      ],
+      "wrongAnswers": [
+        "video",
+        "switch",
+        "motion"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Identify the FET terminals stated :blankSource , terminal through which the carriers enter the channel blank Drain , where the carriers leave the channel blankGate , the terminal that modulates the channel conductivity",
+      "answer": "Field-effect Transistor",
+      "choices": [
+        "Field-emitter Transistor",
+        "Filter-effect Transistor",
+        "Field-effect Transistor"
+      ],
+      "wrongAnswers": [
+        "Field-emitter Transistor",
+        "Filter-effect Transistor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Identify which is NOT a step for converting a block diagram into an equivalent signal flow graph.",
+      "answer": "Represent all the signals, variables, and summing points and take-off points as branches",
+      "choices": [
+        "Represent the transfer functions inside the blocks of diagrams as gains of the signal flow diagram",
+        "Represent the blocks of diagram as branches in signal flow graph",
+        "Represent all the signals, variables, and summing points and take-off points as branches"
+      ],
+      "wrongAnswers": [
+        "Represent the transfer functions inside the blocks of diagrams as gains of the signal flow diagram",
+        "Represent the blocks of diagram as branches in signal flow graph"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In an amplifier, if a capacitor can be accurately controlled, then the gain cannot be accurately controlled.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Increasing the input code should always decrease the output voltage.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Increasing the input code should always increase the output voltage.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Is the discrete time LTI system with impulse response h=an (|a| < 1) BIBO stable?",
+      "answer": "ROC is a disconnection region",
+      "choices": [
+        "A two-sided sequence (neither left nor right-sided) has a ROC consisting of a ring in the z-plane, bounded on the interior and exterior by a pole",
+        "The ROC cannot contain any poles",
+        "ROC is a disconnection region",
+        "The Fourier transform of x[n] converges absolutely if and only if the ROCof the z-transform includes the unit circle"
+      ],
+      "wrongAnswers": [
+        "A two-sided sequence (neither left nor right-sided) has a ROC consisting of a ring in the z-plane, bounded on the interior and exterior by a pole",
+        "The ROC cannot contain any poles",
+        "The Fourier transform of x[n] converges absolutely if and only if the ROCof the z-transform includes the unit circle"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is a mathematical operation used to express the relation between input and output of an LTI system",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is a measure of the step size error",
+      "answer": "Effective number of bits",
+      "choices": [
+        "sampling jitter",
+        "Monotonicity and missing codes",
+        "Effective number of bits"
+      ],
+      "wrongAnswers": [
+        "sampling jitter",
+        "Monotonicity and missing codes"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It refers to the measure of similarity between two signals",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Large signals uses this kind of amplifier",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Multirate systems can increase or decrease the sampling-rate of a signal.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Power amplifier delivers power to the load and is the product of the voltage and current applied to the load with the output signal power being greater that the input signal power.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Power Density Spectrum is the measure of similarity between two different signals.",
+      "answer": "Power Density Spectrum",
+      "choices": [
+        "Power Density Spectrum",
+        "Energy Density Spectrum"
+      ],
+      "wrongAnswers": [
+        "Energy Density Spectrum"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Radio Frequencies uses Class B amplifier with the configuration of common collector .",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Refers to the preservation of information.",
+      "answer": "Interpolation",
+      "choices": [
+        "Interpolation",
+        "Decimation"
+      ],
+      "wrongAnswers": [
+        "Decimation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Signal flow graphs are reliable to find transfer function than block diagram reduction technique.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Small Amplifiers are designed to amplify very small signal voltage levels of only a few Class A AmplifiersSmall Signal AmplifiersLarge Signal Amplifiers from sensors or audio signals",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Switched capacitor circuits can be used to build regulators.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Switched capacitor-integrator is more accurate than continuous time integrator.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Tells us the frequency where the SINAD is 3 dBlower than the best case value",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The ADC quantizes the input voltage to a finite number of bits.",
+      "answer": "Figure of merit",
+      "choices": [
+        "Figure of merit",
+        "Figure of error"
+      ],
+      "wrongAnswers": [
+        "Figure of error"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The common conversion methods are Physical, RadioactiveChemicalMagnetic , and biological",
+      "answer": "Change the overlapping area of the parallel electrodes, Change distance between the parallel electrodes",
+      "choices": [
+        "Change the overlapping area of the parallel electrodes",
+        "Change distance between the parallel electrodes",
+        "Change the size of the capacitor"
+      ],
+      "wrongAnswers": [
+        "Change the size of the capacitor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The convolution of a discrete signal with itself is _________",
+      "answer": "Squaring the signal",
+      "choices": [
+        "Squaring the signal",
+        "None of the above",
+        "Doubling the signal",
+        "Adding two signals"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Doubling the signal",
+        "Adding two signals"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The convolution of a function with an impulse function delayed to an instant 3 in time results in ____________",
+      "answer": "A delay in the function by 3 units in time",
+      "choices": [
+        "A delay in the function by 3 units in time",
+        "Cannot be determined",
+        "An advance in the function by 3 units in time",
+        "The function itself"
+      ],
+      "wrongAnswers": [
+        "Cannot be determined",
+        "An advance in the function by 3 units in time",
+        "The function itself"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The cost is an economic factor to consider in choosing a sensor.",
+      "answer": "Transducer",
+      "choices": [
+        "Transducer",
+        "Resistor",
+        "Sensor"
+      ],
+      "wrongAnswers": [
+        "Resistor",
+        "Sensor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The easiest way to smooth a signal is to increase its resolution.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The FET is a unipolar junction transistor.",
+      "answer": "common gate",
+      "choices": [
+        "common base",
+        "common collector",
+        "common emitter",
+        "common gate"
+      ],
+      "wrongAnswers": [
+        "common base",
+        "common collector",
+        "common emitter"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The FET's three terminals are Source,Drain and CollectorBaseGate",
+      "answer": "Class A Amplifier",
+      "choices": [
+        "Class A Amplifier",
+        "Class B Amplifier",
+        "Class C Amplifier"
+      ],
+      "wrongAnswers": [
+        "Class B Amplifier",
+        "Class C Amplifier"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "the inverse z-transform can be performed by evaluating a Answer integral",
+      "answer": "x+y ↔X(z)+Y(z)",
+      "choices": [
+        "x+y ↔X(z)Y(z)",
+        "xy ↔X(z)+Y(z)",
+        "xy ↔X(z)Y(z)",
+        "x+y ↔X(z)+Y(z)"
+      ],
+      "wrongAnswers": [
+        "xy ↔X(z)+Y(z)",
+        "xy ↔X(z)Y(z)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The most inefficient amplifier class of amplifier.",
+      "answer": "Class C Amplifier",
+      "choices": [
+        "Class AB Amplifier",
+        "Class B Amplifier",
+        "Class C Amplifier"
+      ],
+      "wrongAnswers": [
+        "Class AB Amplifier",
+        "Class B Amplifier"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The multistage approach allows a significant relaxation of the anti-alias and anti-imaging filters, with a consequent reduction in the filter complexity",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The narrowband amplifies a specific range of frequencies, to the exclusion of other frequencies.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The opposition exhibited by its output terminals to an alternating current (AC) of a particular frequency is called Amplifier Efficiency.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The range of a convuluted signal of two unequal rectangles is the difference of the lower limits and upper limits.",
+      "answer": "Integration of Output",
+      "choices": [
+        "Shifting property",
+        "Differentiation of Output",
+        "Convolution with impulse",
+        "Integration of Output"
+      ],
+      "wrongAnswers": [
+        "Shifting property",
+        "Differentiation of Output",
+        "Convolution with impulse"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The resulting signal when a continuous time periodic signal x(t) having period T, is convolved with itself is a periodic having period of T/2",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The sampling frequency should be less than the highest frequency contained in the signal.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The simple way to avoid aliasing of course is to always have enough samples to capture the spatial or temporal variations in a signal.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The subscript ___________ is added to the period of clock signal T to emphasize that it's the clock signal.",
+      "answer": "CLK",
+      "choices": [
+        "T",
+        "CLK",
+        "Ton"
+      ],
+      "wrongAnswers": [
+        "T",
+        "Ton"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The term SONAR stands for \"Solar Navigation and Radar\"",
+      "answer": "Sound, Physical",
+      "choices": [
+        "Chemical",
+        "Sound",
+        "Physical",
+        "Biological"
+      ],
+      "wrongAnswers": [
+        "Chemical",
+        "Biological"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The three terminals of a semiconductor are called emmiter,base and gate.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The two types of convolution are continuous and discrete convolution.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "This tells us how many of these bits contains useful information.",
+      "answer": "Uniform quantization steps are not constant",
+      "choices": [
+        "Uniform quantization steps are not constant",
+        "Quantization error uncorrelated with input",
+        "All quantization levels have equal probability"
+      ],
+      "wrongAnswers": [
+        "Quantization error uncorrelated with input",
+        "All quantization levels have equal probability"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Transistor where the current condition is due to both charge carries of holes and electrons",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Ultrasonic sensors are used for position measurements.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Use mason’s gain formula to find the transfer function of the given signal flow graph:",
+      "answer": "abdeg/1-(bc+ef)+bcef",
+      "choices": [
+        "adcdef/1-(bc+ef)+bcef",
+        "abd/1-(bc+ef)+bcef",
+        "abd/1-(ac)",
+        "abdeg/1-(bc+ef)+bcef"
+      ],
+      "wrongAnswers": [
+        "adcdef/1-(bc+ef)+bcef",
+        "abd/1-(bc+ef)+bcef",
+        "abd/1-(ac)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What are the types of Transistor? (Choose two)",
+      "answer": "Unipolar junction transistor, Bipolar junction transistor",
+      "choices": [
+        "Unipolar junction transistor",
+        "Bipolar junction transistor",
+        "multi-junction transistor"
+      ],
+      "wrongAnswers": [
+        "multi-junction transistor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What density spectrum can be measured in this formula?",
+      "answer": "Squaring the signal",
+      "choices": [
+        "None of the above",
+        "Doubling the signal",
+        "Squaring the signal",
+        "Adding two signals"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "Doubling the signal",
+        "Adding two signals"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is ADC?",
+      "answer": "Analog-to-Digital Converter",
+      "choices": [
+        "Analog-to-Digital Converter",
+        "African Democratic Congress",
+        "Attack Damage Carry"
+      ],
+      "wrongAnswers": [
+        "African Democratic Congress",
+        "Attack Damage Carry"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is DAC?",
+      "answer": "Digital-to-Analog Converter",
+      "choices": [
+        "Deferred Acquisition Costs",
+        "Digital-to-Analog Converter",
+        "Development Assistance Committee"
+      ],
+      "wrongAnswers": [
+        "Deferred Acquisition Costs",
+        "Development Assistance Committee"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the classification of amplifier that uses the common emitter configuration of transistor?",
+      "answer": "Class A Amplifier",
+      "choices": [
+        "Class B Amplifier",
+        "Class A Amplifier",
+        "Class C Amplifier"
+      ],
+      "wrongAnswers": [
+        "Class B Amplifier",
+        "Class C Amplifier"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the formula for noise power spectral density?",
+      "answer": "Total power / bandwidth",
+      "choices": [
+        "Total power / bandwidth",
+        "Bandwidth / Total power",
+        "Noise power of signal/Interpolated signal"
+      ],
+      "wrongAnswers": [
+        "Bandwidth / Total power",
+        "Noise power of signal/Interpolated signal"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the ROC of z-transform of finite duration anti-causal sequence?",
+      "answer": "z∞",
+      "choices": [
+        "z∞",
+        "Entire z-plane, except at z=0",
+        "z=0"
+      ],
+      "wrongAnswers": [
+        "Entire z-plane, except at z=0",
+        "z=0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the set of all values of z for which X(z) attains a finite value?",
+      "answer": "3/(1-2z-1)-4/(1-3z-1)",
+      "choices": [
+        "3/(1-2z)-4/(1-3z)",
+        "None of the above",
+        "3/(1-2z-1)-4/(1-3z-1)",
+        "3/(1+2z-1)-4/(1+3z-1)"
+      ],
+      "wrongAnswers": [
+        "3/(1-2z)-4/(1-3z)",
+        "None of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the z-transform of the signal x B1nu(-n-1)?",
+      "answer": "True",
+      "choices": [
+        "True"
+      ],
+      "wrongAnswers": [],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the z-transform of the signal x= -αnu(-n-1)?",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the z-transform of the signal x=[3(2n)-4(3n)]u?",
+      "answer": "3/(1-2z-1)-4/(1-3z-1)",
+      "choices": [
+        "3/(1+2z-1)-4/(1+3z-1)",
+        "None of the above",
+        "3/(1-2z)-4/(1-3z)",
+        "3/(1-2z-1)-4/(1-3z-1)"
+      ],
+      "wrongAnswers": [
+        "None of the above",
+        "3/(1-2z)-4/(1-3z)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What should be the sampling frequency if the highest frequency of the signal is 5Hz?",
+      "answer": "5hz",
+      "choices": [
+        "25Hz",
+        "10Hz",
+        "5hz"
+      ],
+      "wrongAnswers": [
+        "25Hz",
+        "10Hz"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is NOT a property of convolution?",
+      "answer": "Integration of Output",
+      "choices": [
+        "Shifting property",
+        "Differentiation of Output",
+        "Convolution with impulse",
+        "Integration of Output"
+      ],
+      "wrongAnswers": [
+        "Shifting property",
+        "Differentiation of Output",
+        "Convolution with impulse"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is NOT a property of the region of convergence?",
+      "answer": "ROC is a disconnection region",
+      "choices": [
+        "ROC is a disconnection region",
+        "A two-sided sequence (neither left nor right-sided) has a ROC consisting of a ring in the z-plane, bounded on the interior and exterior by a pole",
+        "The Fourier transform of x[n] converges absolutely if and only if the ROC of the z-transform includes the unit circle",
+        "The ROC cannot contain any poles"
+      ],
+      "wrongAnswers": [
+        "A two-sided sequence (neither left nor right-sided) has a ROC consisting of a ring in the z-plane, bounded on the interior and exterior by a pole",
+        "The Fourier transform of x[n] converges absolutely if and only if the ROC of the z-transform includes the unit circle",
+        "The ROC cannot contain any poles"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is NOT a quantization noise assumption?",
+      "answer": "Uniform quantization steps are not constant",
+      "choices": [
+        "Uniform quantization steps are not constant",
+        "All quantization levels have equal probability",
+        "Quantization error uncorrelated with input"
+      ],
+      "wrongAnswers": [
+        "All quantization levels have equal probability",
+        "Quantization error uncorrelated with input"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is NOT a static specification?",
+      "answer": "jitter",
+      "choices": [
+        "Monotomy",
+        "Missing codes",
+        "Offset",
+        "jitter"
+      ],
+      "wrongAnswers": [
+        "Monotomy",
+        "Missing codes",
+        "Offset"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is NOT a transistor configuration?",
+      "answer": "common gate",
+      "choices": [
+        "common emitter",
+        "common gate",
+        "common base",
+        "common collector"
+      ],
+      "wrongAnswers": [
+        "common emitter",
+        "common base",
+        "common collector"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is not a type of correlation?",
+      "answer": "Discrete Correlation",
+      "choices": [
+        "Auto Correlation",
+        "Cross Correlation",
+        "Discrete Correlation"
+      ],
+      "wrongAnswers": [
+        "Auto Correlation",
+        "Cross Correlation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which is NOT an effect of aliasing?",
+      "answer": "Retinal images",
+      "choices": [
+        "Wagon wheel effect",
+        "Retinal images",
+        "Text images"
+      ],
+      "wrongAnswers": [
+        "Wagon wheel effect",
+        "Text images"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following is/are an analog input/output ?",
+      "answer": "audio",
+      "choices": [
+        "video",
+        "motion",
+        "switch",
+        "audio"
+      ],
+      "wrongAnswers": [
+        "video",
+        "motion",
+        "switch"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following is/are NOT a detectable phenomena?",
+      "answer": "Sound, Physical",
+      "choices": [
+        "Sound",
+        "Chemical",
+        "Physical",
+        "Biological"
+      ],
+      "wrongAnswers": [
+        "Chemical",
+        "Biological"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following justifies the linearity property of z-transform?[x↔X(z)].",
+      "answer": "x+y ↔X(z)+Y(z)",
+      "choices": [
+        "x+y ↔X(z)Y(z)",
+        "xy ↔X(z)+Y(z)",
+        "xy ↔X(z)Y(z)",
+        "x+y ↔X(z)+Y(z)"
+      ],
+      "wrongAnswers": [
+        "xy ↔X(z)+Y(z)",
+        "xy ↔X(z)Y(z)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following series has an ROC as mentioned below?",
+      "answer": "αnu",
+      "choices": [
+        "αnu",
+        "α-nu",
+        "α-nu(-n)"
+      ],
+      "wrongAnswers": [
+        "α-nu(-n)"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following variations can be done to make capacitance based sensors ? (Choose one or more)",
+      "answer": "Change the overlapping area of the parallel electrodes, Change distance between the parallel electrodes",
+      "choices": [
+        "Change the size of the capacitor",
+        "Change the overlapping area of the parallel electrodes",
+        "Change distance between the parallel electrodes"
+      ],
+      "wrongAnswers": [
+        "Change the size of the capacitor"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    }
+  ]
+}

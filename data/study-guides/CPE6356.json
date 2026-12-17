@@ -1,0 +1,1873 @@
+{
+  "subjectCode": "CPE6356",
+  "subjectName": "Introduction to HDL",
+  "updatedAt": "2026-12-17T13:08:19Z",
+  "refreshedAt": "2026-12-17T13:08:19Z",
+  "tier": "study_guide",
+  "sourceName": "Study Guide",
+  "verified": false,
+  "totalQuestions": 100,
+  "questions": [
+    {
+      "question": "(1217)8 is equivalent to",
+      "answer": "(028F)16",
+      "choices": [
+        "(2297)10",
+        "(1217)16",
+        "(028F)16",
+        "(0B17)16"
+      ],
+      "wrongAnswers": [
+        "(2297)10",
+        "(1217)16",
+        "(0B17)16"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "2’s complement is obtained by adding 1 to 1’s complement of a number.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "3 bits full adder contains ________",
+      "answer": "8 combinational inputs",
+      "choices": [
+        "8 combinational inputs",
+        "4 combinational inputs",
+        "6 combinational inputs",
+        "3 combinational inputs"
+      ],
+      "wrongAnswers": [
+        "4 combinational inputs",
+        "6 combinational inputs",
+        "3 combinational inputs"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "7’s complement of 432 is _________________",
+      "answer": "345",
+      "choices": [
+        "777",
+        "345",
+        "543",
+        "432"
+      ],
+      "wrongAnswers": [
+        "777",
+        "543",
+        "432"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": ">> operator is used to denote _________",
+      "answer": "right shift",
+      "choices": [
+        "less than",
+        "left shift",
+        "right shift",
+        "greater than"
+      ],
+      "wrongAnswers": [
+        "less than",
+        "left shift",
+        "greater than"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A ____________ is a circuit with only one output but can have multiple inputs.",
+      "answer": "Logic gate",
+      "choices": [
+        "Truth table",
+        "Boolean circuit",
+        "Binary circuit",
+        "Logic gate"
+      ],
+      "wrongAnswers": [
+        "Truth table",
+        "Boolean circuit",
+        "Binary circuit"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A bit in a computer terminology means either 0 or 1.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A computer language that is written in binary codes only is _____",
+      "answer": "machine language",
+      "choices": [
+        "Pascal",
+        "C#",
+        "machine language",
+        "C"
+      ],
+      "wrongAnswers": [
+        "Pascal",
+        "C#",
+        "C"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A digital multiplexer is a combinational circuit that selects ___________",
+      "answer": "One digital information from several sources and transmits the selected one",
+      "choices": [
+        "Many decimal outputs and accepts the selected information",
+        "One digital information from several sources and transmits the selected one",
+        "Many digital information and convert them into one",
+        "Many decimal inputs and transmits the selected information"
+      ],
+      "wrongAnswers": [
+        "Many decimal outputs and accepts the selected information",
+        "Many digital information and convert them into one",
+        "Many decimal inputs and transmits the selected information"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "A technique that allocates time slots dynamically.",
+      "answer": "Statistical TDM",
+      "choices": [
+        "Statistical TDM",
+        "Dynamic TDM",
+        "WDM",
+        "TDM"
+      ],
+      "wrongAnswers": [
+        "Dynamic TDM",
+        "WDM",
+        "TDM"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "ABC is a valid hexadecimal number.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Boolean Function is of the form of ________",
+      "answer": "Truth values",
+      "choices": [
+        "K=f(X,Y,X)",
+        "Truth values",
+        "Algebraic Expression",
+        "Truth Table"
+      ],
+      "wrongAnswers": [
+        "K=f(X,Y,X)",
+        "Algebraic Expression",
+        "Truth Table"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Convert (22)8 into its corresponding decimal number.",
+      "answer": "18",
+      "choices": [
+        "81",
+        "82",
+        "18",
+        "28"
+      ],
+      "wrongAnswers": [
+        "81",
+        "82",
+        "28"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Convert (52)16 into its decimal equivalent.",
+      "answer": "82",
+      "choices": [
+        "28",
+        "83",
+        "82",
+        "80"
+      ],
+      "wrongAnswers": [
+        "28",
+        "83",
+        "80"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Convert 111 110 010 from base 2 to base 8",
+      "answer": "762",
+      "choices": [
+        "215",
+        "672",
+        "762",
+        "125"
+      ],
+      "wrongAnswers": [
+        "215",
+        "672",
+        "125"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Convert the binary equivalent 10101 to its decimal equivalent.",
+      "answer": "21",
+      "choices": [
+        "22",
+        "12",
+        "31",
+        "21"
+      ],
+      "wrongAnswers": [
+        "22",
+        "12",
+        "31"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Convert the binary number 11001 to decimal.",
+      "answer": "25",
+      "choices": [
+        "3",
+        "15",
+        "13",
+        "25"
+      ],
+      "wrongAnswers": [
+        "3",
+        "15",
+        "13"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "For a two-input XNOR gate, with the input waveforms as shown below, which output waveform is correct?",
+      "answer": "d",
+      "choices": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
+      "wrongAnswers": [
+        "b",
+        "a",
+        "c"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "For the device shown here, assume the D input is LOW, both S inputs are LOW and the input is LOW. What is the status of the Y’ outputs?",
+      "answer": "All but Y0 are HIGH",
+      "choices": [
+        "All but Y0 are LOW",
+        "All are HIGH",
+        "All but Y0 are HIGH",
+        "All are LOW"
+      ],
+      "wrongAnswers": [
+        "All but Y0 are LOW",
+        "All are HIGH",
+        "All are LOW"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "For voice, each channel contains a ___ word of digitized data.",
+      "answer": "1",
+      "choices": [
+        "1",
+        "4",
+        "0",
+        "2"
+      ],
+      "wrongAnswers": [
+        "4",
+        "0",
+        "2"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "How many AND gates are required to realize the following expression Y=AB+BC?",
+      "answer": "2",
+      "choices": [
+        "4",
+        "1",
+        "2",
+        "8"
+      ],
+      "wrongAnswers": [
+        "4",
+        "1",
+        "8"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "How many AND, OR and EXOR gates are required for the configuration of full adder?",
+      "answer": "2, 1, 2",
+      "choices": [
+        "1, 2, 2",
+        "3, 1, 2",
+        "2, 1, 2",
+        "4, 0, 1"
+      ],
+      "wrongAnswers": [
+        "1, 2, 2",
+        "3, 1, 2",
+        "4, 0, 1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "How many select lines would be required for an 8-line-to-1-line multiplexer?",
+      "answer": "3",
+      "choices": [
+        "4",
+        "2",
+        "3",
+        "8"
+      ],
+      "wrongAnswers": [
+        "4",
+        "2",
+        "8"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "If a 3-input AND gate has eight input possibilities, how many of those possibilities will result in a HIGH output?",
+      "answer": "1",
+      "choices": [
+        "8",
+        "2",
+        "1",
+        "7"
+      ],
+      "wrongAnswers": [
+        "8",
+        "2",
+        "7"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "If a 3-input NOR gate has eight input possibilities, how many of those possibilities will result in a HIGH output?",
+      "answer": "1",
+      "choices": [
+        "1",
+        "2",
+        "8",
+        "7"
+      ],
+      "wrongAnswers": [
+        "2",
+        "8",
+        "7"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "If a signal passing through a gate is inhibited by sending a LOW into one of the inputs, and the output is HIGH, the gate is a:",
+      "answer": "NAND",
+      "choices": [
+        "AND",
+        "NAND",
+        "OR",
+        "NOR"
+      ],
+      "wrongAnswers": [
+        "AND",
+        "OR",
+        "NOR"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In a multiplexer the output depends on its ___________",
+      "answer": "Select inputs",
+      "choices": [
+        "Enable pin",
+        "Data inputs",
+        "Select inputs",
+        "Select outputs"
+      ],
+      "wrongAnswers": [
+        "Enable pin",
+        "Data inputs",
+        "Select outputs"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In a number system, each position of a digit represents a specific power of the base.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In double precision format, the size of the mantissa is ______",
+      "answer": "52 bit",
+      "choices": [
+        "72",
+        "52 bit",
+        "32 bit",
+        "64"
+      ],
+      "wrongAnswers": [
+        "72",
+        "32 bit",
+        "64"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In parts of the processor, adders are used to calculate ____________",
+      "answer": "All of the Mentioned",
+      "choices": [
+        "Increment and decrement operators",
+        "Table indices",
+        "Addresses",
+        "All of the Mentioned"
+      ],
+      "wrongAnswers": [
+        "Increment and decrement operators",
+        "Table indices",
+        "Addresses"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In the boolean function w=f(X,Y,Z), what is the RHS referred to as ________",
+      "answer": "expression",
+      "choices": [
+        "literals",
+        "right hand side",
+        "expression",
+        "boolean"
+      ],
+      "wrongAnswers": [
+        "literals",
+        "right hand side",
+        "boolean"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In the hexadecimal system, we allow _______ values for each digit of a number",
+      "answer": "16",
+      "choices": [
+        "10",
+        "8",
+        "16",
+        "2"
+      ],
+      "wrongAnswers": [
+        "10",
+        "8",
+        "2"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In the IEEE floating point representation, the hexadecimal value 0 × 00000000 corresponds to",
+      "answer": "the special value +0",
+      "choices": [
+        "the normalized value 2-127",
+        "the special value +0",
+        "the normalized value +0",
+        "the normalized value 2-126"
+      ],
+      "wrongAnswers": [
+        "the normalized value 2-127",
+        "the normalized value +0",
+        "the normalized value 2-126"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "In this technique, there is a link between subscriber and network and a local loop.",
+      "answer": "ASDL",
+      "choices": [
+        "TSDL",
+        "ASDL",
+        "SSDL",
+        "DSDL"
+      ],
+      "wrongAnswers": [
+        "TSDL",
+        "SSDL",
+        "DSDL"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "It is rooted in binary code, a series of zeroes and ones each having an opposite value.",
+      "answer": "Digital Logic",
+      "choices": [
+        "Decimal Base",
+        "Numeric System",
+        "Radix Number System",
+        "Digital Logic"
+      ],
+      "wrongAnswers": [
+        "Decimal Base",
+        "Numeric System",
+        "Radix Number System"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Latches constructed with NOR and NAND gates tend to remain in the latched condition due to which configuration feature?",
+      "answer": "Cross coupling",
+      "choices": [
+        "Low input voltages",
+        "Cross coupling",
+        "Gate impedance",
+        "Synchronous operation"
+      ],
+      "wrongAnswers": [
+        "Low input voltages",
+        "Gate impedance",
+        "Synchronous operation"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Let r denote number system radix. The only value(s) of r that satisfy the equation",
+      "answer": "any value > 2",
+      "choices": [
+        "decimal 10",
+        "decimal 11",
+        "any value > 2",
+        "decimal 10 and 11"
+      ],
+      "wrongAnswers": [
+        "decimal 10",
+        "decimal 11",
+        "decimal 10 and 11"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Many time slots are wasted in __________",
+      "answer": "Synchronous TDM",
+      "choices": [
+        "FDM",
+        "Asynchronous TDM",
+        "TDM",
+        "Synchronous TDM"
+      ],
+      "wrongAnswers": [
+        "FDM",
+        "Asynchronous TDM",
+        "TDM"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "New CPU whose instruction set includes the instruction set of its predecessor CPU is said to be ___________ with its predecessor.",
+      "answer": "backward compatible",
+      "choices": [
+        "fully compatible",
+        "forward compatible",
+        "backward compatible",
+        "compatible"
+      ],
+      "wrongAnswers": [
+        "fully compatible",
+        "forward compatible",
+        "compatible"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Number of outputs in a half adder _____________",
+      "answer": "2",
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "wrongAnswers": [
+        "1",
+        "3",
+        "0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "One multiplexer can take the place of ___________",
+      "answer": "Several SSI logic gates or combinational logic circuits",
+      "choices": [
+        "Several SSI logic gates or combinational logic circuits",
+        "Combinational logic circuits",
+        "Several Ex-NOR gates",
+        "Several SSI logic gates"
+      ],
+      "wrongAnswers": [
+        "Combinational logic circuits",
+        "Several Ex-NOR gates",
+        "Several SSI logic gates"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Output will be a LOW for any case when one or more inputs are zero for a:",
+      "answer": "AND Gate",
+      "choices": [
+        "AND Gate",
+        "OR Gate",
+        "NOT Gate",
+        "NOR Gate"
+      ],
+      "wrongAnswers": [
+        "OR Gate",
+        "NOT Gate",
+        "NOR Gate"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "P is a 16-bit signed integer. The 2's complement representation of P is (F87B)16.The 2's complement representation of 8*P",
+      "answer": "(C3D8)16",
+      "choices": [
+        "(C3D8)16",
+        "(F878)16",
+        "(187B)16",
+        "(987B)16"
+      ],
+      "wrongAnswers": [
+        "(F878)16",
+        "(187B)16",
+        "(987B)16"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The 10’s complement of 562 is __________",
+      "answer": "3",
+      "choices": [
+        "4",
+        "7",
+        "3",
+        "8"
+      ],
+      "wrongAnswers": [
+        "4",
+        "7",
+        "8"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The 16’s complement of 74E will be __________",
+      "answer": "F8B2",
+      "choices": [
+        "8C2",
+        "2B8",
+        "8B2",
+        "F8B2"
+      ],
+      "wrongAnswers": [
+        "8C2",
+        "2B8",
+        "8B2"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The 1’s complement of 1111111110.101 is _______________",
+      "answer": "1010",
+      "choices": [
+        "1010",
+        "0000000000010",
+        "1111111110101",
+        "1101"
+      ],
+      "wrongAnswers": [
+        "0000000000010",
+        "1111111110101",
+        "1101"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The 32 bit representation of the decimal number is called as ____",
+      "answer": "Single-precision",
+      "choices": [
+        "Extended format",
+        "Double-precision",
+        "None of the mentioned",
+        "Single-precision"
+      ],
+      "wrongAnswers": [
+        "Extended format",
+        "Double-precision",
+        "None of the mentioned"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The 9’s complement of 6578 is ___________",
+      "answer": "3421",
+      "choices": [
+        "3124",
+        "3420",
+        "3421",
+        "1234"
+      ],
+      "wrongAnswers": [
+        "3124",
+        "3420",
+        "1234"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The ________ gate is an OR gate followed by a NOT gate.",
+      "answer": "NOR",
+      "choices": [
+        "NAND",
+        "NOR",
+        "EXNOR",
+        "EXOR"
+      ],
+      "wrongAnswers": [
+        "NAND",
+        "EXNOR",
+        "EXOR"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The binary equivalent of the decimal number 10 is __________",
+      "answer": "1010",
+      "choices": [
+        "0010",
+        "10",
+        "010",
+        "1010"
+      ],
+      "wrongAnswers": [
+        "0010",
+        "10",
+        "010"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The binary number 111 in octal format is ________________",
+      "answer": "7",
+      "choices": [
+        "7",
+        "6",
+        "5",
+        "8"
+      ],
+      "wrongAnswers": [
+        "6",
+        "5",
+        "8"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The binary number 1110 in hexadecimal format is _____________",
+      "answer": "E",
+      "choices": [
+        "E",
+        "15",
+        "14",
+        "6"
+      ],
+      "wrongAnswers": [
+        "15",
+        "14",
+        "6"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The Boolean expression for a 3-input AND gate is ________.",
+      "answer": "X = ABC",
+      "choices": [
+        "X = AB",
+        "X = A + B + C",
+        "X = AB + C",
+        "X = ABC"
+      ],
+      "wrongAnswers": [
+        "X = AB",
+        "X = A + B + C",
+        "X = AB + C"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The carry propagation can be expressed as ________",
+      "answer": "Cp = A + B",
+      "choices": [
+        "All but Y0 are HIGH",
+        "Cp = AB",
+        "Cp = A + B",
+        "All but Y0 are LOW"
+      ],
+      "wrongAnswers": [
+        "All but Y0 are HIGH",
+        "Cp = AB",
+        "All but Y0 are LOW"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The complement of the input given is obtained in case of:",
+      "answer": "NOT",
+      "choices": [
+        "AND+NOR",
+        "NOR",
+        "EX-OR",
+        "NOT"
+      ],
+      "wrongAnswers": [
+        "AND+NOR",
+        "NOR",
+        "EX-OR"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The complement term for X’.Y’.Z + X.Y will be _____________",
+      "answer": "(X+Y+Z’)(X’+Y’)",
+      "choices": [
+        "XYZ’+X’Y’",
+        "(X+Y+Z’)(X’+Y)",
+        "(X+Y+Z’)(X’+Y’)"
+      ],
+      "wrongAnswers": [
+        "XYZ’+X’Y’"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The decimal value 0.5 in IEEE single precision floating point representation has",
+      "answer": "fraction bits of 000…000 and exponent value of −1",
+      "choices": [
+        "fraction bits of 000…000 and exponent value of 0",
+        "fraction bits of 100…000 and exponent value of 0",
+        "fraction bits of 000…000 and exponent value of −1"
+      ],
+      "wrongAnswers": [
+        "fraction bits of 000…000 and exponent value of 0",
+        "fraction bits of 100…000 and exponent value of 0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The device shown here is most likely a ________",
+      "answer": "Demultiplexer",
+      "choices": [
+        "Inverter",
+        "Demultiplexer",
+        "Multiplexer",
+        "Comparator"
+      ],
+      "wrongAnswers": [
+        "Inverter",
+        "Multiplexer",
+        "Comparator"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The expression of a NAND gate is_______",
+      "answer": "(AB)’",
+      "choices": [
+        "AB",
+        "(A+B)’",
+        "A’B+AB’",
+        "(AB)’"
+      ],
+      "wrongAnswers": [
+        "(A+B)’",
+        "A’B+AB’"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The following figure shows a ___________ gate.",
+      "answer": "NOR",
+      "choices": [
+        "NOR",
+        "EXOR",
+        "NAND",
+        "OR"
+      ],
+      "wrongAnswers": [
+        "EXOR",
+        "NAND",
+        "OR"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The format used to present the logic output for the various combinations of logic inputs to a gate is called a:",
+      "answer": "truth table",
+      "choices": [
+        "truth table",
+        "input logic function",
+        "Boolean constant",
+        "Boolean variable"
+      ],
+      "wrongAnswers": [
+        "input logic function",
+        "Boolean constant",
+        "Boolean variable"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The general form for calculating the number of rows in a truth table is ________",
+      "answer": "2n",
+      "choices": [
+        "2n+1",
+        "-2n",
+        "2n",
+        "2n-1"
+      ],
+      "wrongAnswers": [
+        "2n+1",
+        "2n-1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The input hexadecimal representation of 1110 is _______________",
+      "answer": "E",
+      "choices": [
+        "15",
+        "14",
+        "E",
+        "0111"
+      ],
+      "wrongAnswers": [
+        "15",
+        "14",
+        "0111"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The max term when X=Y=Z=1 is ________",
+      "answer": "x’+y’+z’",
+      "choices": [
+        "x+y+z",
+        "x’y’z’",
+        "xyz",
+        "x’+y’+z’"
+      ],
+      "wrongAnswers": [
+        "xyz"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The maximum number of bits sufficient to represent a hexadecimal number in binary:",
+      "answer": "4",
+      "choices": [
+        "7",
+        "3",
+        "4",
+        "8"
+      ],
+      "wrongAnswers": [
+        "7",
+        "3",
+        "8"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The min term when X=Y=Z=0 is _____________",
+      "answer": "x’y’z’",
+      "choices": [
+        "x+y+z",
+        "x’+y’+z’",
+        "xyz",
+        "x’y’z’"
+      ],
+      "wrongAnswers": [
+        "xyz"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The minterm of any expression is denoted by ___________",
+      "answer": "m",
+      "choices": [
+        "m",
+        "Mt",
+        "min"
+      ],
+      "wrongAnswers": [
+        "Mt",
+        "min"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The normalized representation of 0.0010110 * 2 9 is _______",
+      "answer": "0 10000101 0110",
+      "choices": [
+        "0 10001000 0010110",
+        "0 10000101 0110",
+        "0 10101010 1110",
+        "0 11110100 11100"
+      ],
+      "wrongAnswers": [
+        "0 10001000 0010110",
+        "0 10101010 1110",
+        "0 11110100 11100"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The number of literals in the expression F=X.Y’ + Z are _____________",
+      "answer": "3",
+      "choices": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "wrongAnswers": [
+        "4",
+        "2",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The numbers written to the power of 10 in the representation of decimal numbers are called as _____",
+      "answer": "Scale factors",
+      "choices": [
+        "Height factors",
+        "Scale factors",
+        "Size factors",
+        "None of the mentioned"
+      ],
+      "wrongAnswers": [
+        "Height factors",
+        "Size factors",
+        "None of the mentioned"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The octal equivalent of 1100101.001010 is ______",
+      "answer": "14512",
+      "choices": [
+        "62412",
+        "14521",
+        "15412",
+        "14512"
+      ],
+      "wrongAnswers": [
+        "62412",
+        "14521",
+        "15412"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The Output is LOW if any one of the inputs is HIGH in case of a _________ gate.",
+      "answer": "NAND",
+      "choices": [
+        "NAND",
+        "NOR",
+        "AND",
+        "OR"
+      ],
+      "wrongAnswers": [
+        "NOR",
+        "AND",
+        "OR"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The output of a NOR gate is HIGH if ________.",
+      "answer": "all inputs are LOW",
+      "choices": [
+        "any input is HIGH",
+        "all inputs are HIGH",
+        "any input is LOW",
+        "all inputs are LOW"
+      ],
+      "wrongAnswers": [
+        "any input is HIGH",
+        "all inputs are HIGH",
+        "any input is LOW"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The output of an AND gate with three inputs, A, B, and C, is HIGH when ________.",
+      "answer": "A = 1, B = 1, C = 1",
+      "choices": [
+        "A = 1, B = 0, C = 1",
+        "A = 0, B = 0, C = 0",
+        "A = 1, B = 1, C = 0",
+        "A = 1, B = 1, C = 1"
+      ],
+      "wrongAnswers": [
+        "A = 1, B = 0, C = 1",
+        "A = 0, B = 0, C = 0",
+        "A = 1, B = 1, C = 0"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The output of an OR gate with three inputs, A, B, and C, is LOW when ________.",
+      "answer": "A = 0, B = 0, C = 0",
+      "choices": [
+        "A = 0, B = 0, C = 1",
+        "A = 0, B = 1, C = 1",
+        "A = 0, B = 0, C = 0",
+        "all of the above"
+      ],
+      "wrongAnswers": [
+        "A = 0, B = 0, C = 1",
+        "A = 0, B = 1, C = 1",
+        "all of the above"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The result obtained on subtraction using 2’s complement of 1111-0010 will be _________",
+      "answer": "1101",
+      "choices": [
+        "11101",
+        "11011",
+        "1011",
+        "1101"
+      ],
+      "wrongAnswers": [
+        "11101",
+        "11011",
+        "1011"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The result of X+X.Y is X.",
+      "answer": "True",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "False"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The sequential circuit is also called ___________",
+      "answer": "Latch",
+      "choices": [
+        "Strobe",
+        "Adder",
+        "Latch",
+        "Flip-flop"
+      ],
+      "wrongAnswers": [
+        "Strobe",
+        "Adder",
+        "Flip-flop"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The smallest integer that can be represented by an 8-bit number in 2’s complement form is",
+      "answer": "-128",
+      "choices": [
+        "0",
+        "-256",
+        "-128",
+        "-127"
+      ],
+      "wrongAnswers": [
+        "0",
+        "-256",
+        "-127"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The subtraction using 1’s complement of 110 – 100 will give the result ___________",
+      "answer": "010",
+      "choices": [
+        "011",
+        "010",
+        "-010",
+        "-011"
+      ],
+      "wrongAnswers": [
+        "011",
+        "-011"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "The value of radix in binary number system is _____________",
+      "answer": "2",
+      "choices": [
+        "10",
+        "8",
+        "1",
+        "2"
+      ],
+      "wrongAnswers": [
+        "10",
+        "8",
+        "1"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "There are 5 universal gates.",
+      "answer": "False",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "wrongAnswers": [
+        "True"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What could be the maximum value of a single digit in an octal number system?",
+      "answer": "7",
+      "choices": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "wrongAnswers": [
+        "5",
+        "8",
+        "6"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What does the symbol D represent in a hexadecimal number system?",
+      "answer": "13",
+      "choices": [
+        "13",
+        "14",
+        "8",
+        "16"
+      ],
+      "wrongAnswers": [
+        "14",
+        "8",
+        "16"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is a multiplexer?",
+      "answer": "A multiplexer is a device which converts many signals into one",
+      "choices": [
+        "A multiplexer is a device which converts many signals into one",
+        "It takes one input and results into many output",
+        "It is a type of decoder which decodes several inputs and gives one output",
+        "It is a type of encoder which decodes several inputs and gives one output"
+      ],
+      "wrongAnswers": [
+        "It takes one input and results into many output",
+        "It is a type of decoder which decodes several inputs and gives one output",
+        "It is a type of encoder which decodes several inputs and gives one output"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is correct instruction if you want the control to go to the location 2000h?",
+      "answer": "JMP 2000h",
+      "choices": [
+        "RET 2000h",
+        "MOV A, 2000h",
+        "JMP 2000h",
+        "MOV 2000h"
+      ],
+      "wrongAnswers": [
+        "RET 2000h",
+        "MOV A, 2000h",
+        "MOV 2000h"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the 1’s complement of 11010?",
+      "answer": "00101",
+      "choices": [
+        "00110",
+        "00101",
+        "11010",
+        "11011"
+      ],
+      "wrongAnswers": [
+        "00110",
+        "11010",
+        "11011"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the complement of X’Y’Z?",
+      "answer": "X+Y+Z’",
+      "choices": [
+        "X+YZ",
+        "XYZ’",
+        "X+Y+Z’",
+        "X’+Y+’Z’"
+      ],
+      "wrongAnswers": [
+        "X+YZ",
+        "XYZ’"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What is the indication of a short to ground in the output of a driving gate?",
+      "answer": "There is a signal loss to all load gates",
+      "choices": [
+        "Only the output of the defective gate is affected",
+        "The affected node will be stuck in the HIGH state",
+        "There is a signal loss to all load gates",
+        "The node may be stuck in either the HIGH or the LOW state"
+      ],
+      "wrongAnswers": [
+        "Only the output of the defective gate is affected",
+        "The affected node will be stuck in the HIGH state",
+        "The node may be stuck in either the HIGH or the LOW state"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What kind of a flag is the sign flag?",
+      "answer": "Status",
+      "choices": [
+        "Address",
+        "General Purpose",
+        "Status",
+        "Instruction"
+      ],
+      "wrongAnswers": [
+        "Address",
+        "General Purpose",
+        "Instruction"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "What type of logic circuit is represented by the figure shown below?",
+      "answer": "XNOR",
+      "choices": [
+        "AND",
+        "NAND",
+        "XNOR",
+        "XOR"
+      ],
+      "wrongAnswers": [
+        "AND",
+        "NAND",
+        "XOR"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the circuits in figure (a to d) is the sum-of-products implementation of figure (e)?",
+      "answer": "d",
+      "choices": [
+        "c",
+        "b",
+        "a",
+        "d"
+      ],
+      "wrongAnswers": [
+        "c",
+        "b",
+        "a"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following combinations of logic gates can decode binary 1101?",
+      "answer": "One 4-input AND gate, one inverter",
+      "choices": [
+        "One 4-input AND gate, one OR gate",
+        "One 4-input AND gate, one inverter",
+        "One 4-input NAND gate, one inverter",
+        "One 4-input AND gate"
+      ],
+      "wrongAnswers": [
+        "One 4-input AND gate, one OR gate",
+        "One 4-input NAND gate, one inverter",
+        "One 4-input AND gate"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following correctly describes the distributive law.",
+      "answer": "(A+B)C=AC+BC",
+      "choices": [
+        "( A+B)(C+D)=AB+CD",
+        "(AB)(A+B)=AB",
+        "(A+B)C=AC+BC",
+        "(AB)C=ACAB"
+      ],
+      "wrongAnswers": [
+        "( A+B)(C+D)=AB+CD",
+        "(AB)(A+B)=AB",
+        "(AB)C=ACAB"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following gates has the exact inverse output of the OR gate for all possible input combinations?",
+      "answer": "NOR",
+      "choices": [
+        "NOT",
+        "NOR",
+        "AND",
+        "NAND"
+      ],
+      "wrongAnswers": [
+        "NOT",
+        "AND",
+        "NAND"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following is not a binary number?",
+      "answer": "11E",
+      "choices": [
+        "101",
+        "000",
+        "11E",
+        "1111"
+      ],
+      "wrongAnswers": [
+        "101",
+        "000",
+        "1111"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following is not a positional number system?",
+      "answer": "Roman Number System",
+      "choices": [
+        "Octal Number System",
+        "Roman Number System",
+        "Binary Number System",
+        "Hexadecimal Number System"
+      ],
+      "wrongAnswers": [
+        "Octal Number System",
+        "Binary Number System",
+        "Hexadecimal Number System"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following is the correct representation of a binary number?",
+      "answer": "(000)2",
+      "choices": [
+        "(110)2",
+        "(124)2",
+        "(000)2",
+        "1110"
+      ],
+      "wrongAnswers": [
+        "(110)2",
+        "(124)2",
+        "1110"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following logic expressions represents the logic diagram shown?",
+      "answer": "X=A’B’+AB",
+      "choices": [
+        "X=(AB)’+AB",
+        "X=(AB)’+A’B’",
+        "X=A’B’+AB",
+        "X=AB’+A’B"
+      ],
+      "wrongAnswers": [
+        "X=(AB)’+AB",
+        "X=(AB)’+A’B’",
+        "X=AB’+A’B"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    },
+    {
+      "question": "Which of the following logical operations is represented by the + sign in Boolean algebra?",
+      "answer": "OR",
+      "choices": [
+        "inversion",
+        "complementation",
+        "AND",
+        "OR"
+      ],
+      "wrongAnswers": [
+        "inversion",
+        "complementation",
+        "AND"
+      ],
+      "verified": false,
+      "confirmations": 1,
+      "source": "study_guide",
+      "evidenceType": "study_guide_candidate"
+    }
+  ]
+}
