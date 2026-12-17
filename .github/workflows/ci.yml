@@ -1,0 +1,60 @@
+name: Database & Relay CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Python test suite
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
+
+      - name: Run Cloudflare Relay syntax and test suite
+        run: |
+          set -eu
+          node --check relay/worker.js
+          for t in relay/test_*.mjs; do
+            echo "Running $t"
+            node "$t"
+          done
+
+      - name: Verify read-only manifest and README count parity
+        run: |
+          python3 -B -c "
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          import generate_manifest
+          m, _ = generate_manifest.build_manifest(Path('data'))
+          c = json.loads(Path('data/manifest.json').read_text(encoding='utf-8'))
+          assert m['totals'] == c['totals'], f'totals mismatch: {m[\"totals\"]} vs {c[\"totals\"]}'
+          assert m['courses'] == c['courses'], 'courses mismatch (counts or sha256)'
+          readme = Path('README.md').read_text(encoding='utf-8')
+          t = m['totals']
+          assert f\"{t['courses']:,} Courses\" in readme, 'README course count mismatch'
+          assert f\"{t['verifiedAnswers']:,} Verified Answers ({t['totalEntries']:,} Total Entries)\" in readme, 'README entry counts mismatch'
+          print(f\"Manifest & README parity OK: {t['courses']} courses, {t['verifiedAnswers']:,} verified, {t['totalEntries']:,} total\")
+          "
+
+      - name: Run privacy check
+        run: bash .githooks/privacy-check

@@ -1,6 +1,6 @@
 # Free Background Serverless Relay (Cloudflare Worker)
 
-Enables zero-friction, background submission of verified answers, anomaly telemetry, and encrypted multi-provider AI key sharing directly from students' browser extensions without requiring students to log in or create a GitHub account.
+Enables zero-friction, background submission of verified answers, anomaly telemetry, bug reports, encrypted setup transfers, and encrypted multi-provider AI key sharing directly from students' browser extensions without requiring students to log in or create a GitHub account.
 
 ## Deployment Overview
 
@@ -10,18 +10,112 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
    wrangler d1 migrations apply amaes-community-relay --remote
    ```
 2. Set the returned `database_id` in `database/relay/wrangler.toml` under `[[d1_databases]]`.
-3. Configure Wrangler secrets:
-   - `EXPORT_SECRET`: shared secret used by `GET /v1/export` and `POST /v1/export/ack`
+3. Configure Wrangler secrets (see [Environment Variables & Secrets](#environment-variables--secrets)):
+   - `EXPORT_SECRET`: shared secret used by `GET /v1/export`, `POST /v1/export/ack`, `GET /v1/triage/export`, and `POST /v1/triage/ack`
+   - `ADMIN_KEY`: bearer secret for `POST /admin/flags`, `/admin/killswitch`, and `/admin/config`
    - `GEMINI_KEY_ENCRYPTION_SECRET`: server-side secret used to derive the AES-GCM key for encrypted contributor keys
-   - Optional shared fallback keys: `GEMINI_SHARED_KEY_1`, `GEMINI_SHARED_KEY_2`, `GEMINI_SHARED_KEY_3`
+   - Optional shared fallback / proxy keys: `GEMINI_SHARED_KEY_1..3`, `TYPESAFE_API_KEY`
 4. Deploy the worker from `database/relay/`:
    ```sh
    wrangler deploy
    ```
 
+## D1 Migrations & Schema History
+
+`database/migrations/` uses numbered SQL migrations tracked by Wrangler:
+
+| Migration | Purpose |
+| :--- | :--- |
+| `0001_contributor_gemini_keys.sql` | Creates `contributor_gemini_keys` and `contributor_owner_usage`. |
+| `0002_account_transfers.sql` | Creates `account_transfers` and `account_transfer_requests` (note: shares the historical `0002_` prefix with `0002_contributor_quota_reservations.sql`; both files are independent and idempotent when applied by Wrangler's filename migration tracker). |
+| `0002_contributor_quota_reservations.sql` | Adds daily quota and `in_flight_count` columns to contributor key tables. |
+| `0003_d1_submissions_and_reports.sql` | Creates `community_submissions`, `anomaly_reports`, and `bug_reports`. |
+| `0004_multiprovider_contributor_keys.sql` | Adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`. |
+| `0005_consolidate_runtime_tables.sql` | Consolidates all remaining runtime tables (`telemetry_events` + `created_at` index, `feature_flags`, `remote_config_overrides`, `course_reviewability_reports`, `study_guide_refresh_requests`, `community_submission_dedupe`, `reported_unknown_signatures`, `reported_quiz_anomalies`, and `triage_cursors`) so `worker.js` does not run hot-path DDL on live requests. |
+
+---
+
+## API Endpoint Reference
+
+### Health, Status & Remote Config
+
+| Method | Route (and Aliases) | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` / `HEAD` | `/` or `/status` | Public | Returns service metadata, public links, and endpoint summary. |
+| `GET` / `HEAD` | `/ping` or `/active` | Public | Stateless liveness check (`{"status":"ok"}`). |
+| `GET` / `HEAD` | `/health` | Public | Health check (`{"status":"ok","healthy":true}`). |
+| `GET` / `HEAD` | `/version` or `/flags` | Public | Returns `minimumVersion`, `latestVersion`, `updateUrl`, `flags`, and `announcement`. |
+| `GET` / `HEAD` | `/favicon.ico` or `/favicon.png` | Public | Proxies or redirects to `PUBLIC_LOGO_URL`. |
+| `GET` | `/v1/config` (alias `/config`) | Public | Returns `minVersion`, `latestVersion`, `links`, `flags`, `selectors`, `rules`, `themeVars`, `cssRules`, `userscriptNotice`, `announcement`, and `updatedAt`. |
+
+### Community Submissions, Export & Triage
+
+| Method | Route (and Aliases) | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/` | Version header | Queues sanitized verified answers or review eliminations into `community_submissions` (checks course reviewability, bounded JSON, rate limits, and `contributionId` dedupe). |
+| `GET` | `/v1/recent` (alias `/recent`) | Public | Returns deduplicated pending D1 submissions for `?subjectCode=CODE`. |
+| `GET` | `/v1/export` (alias `/export`) | `EXPORT_SECRET` | Paginated export (`?afterId=<int>`, optional `?all=1`, max 2,000 rows/page) returning `{ exportedAt, submissionCount, subjectCount, maxId, hasMore, subjects }`. |
+| `POST` | `/v1/export/ack` (alias `/export/ack`) | `EXPORT_SECRET` | Marks pending `community_submissions` up to `{ maxId }` as `exported`. |
+| `GET` | `/v1/triage/export` | `EXPORT_SECRET` | Exports unacknowledged triage records (`?kind=all\|bug_reports\|anomaly_reports\|unknown_signatures\|study_guide_refresh&limit=1..500`) using `triage_cursors`, returning `{ exportedAt, bugReports, anomalyReports, unknownSignatures, studyGuideRefreshRequests, cursors, hasMore }`. |
+| `POST` | `/v1/triage/ack` | `EXPORT_SECRET` | Advances `triage_cursors` (`{ maxBugId?, maxAnomalyId?, latestUnknownAt?, latestRefreshAt? }`) so acknowledged triage items are not re-exported. |
+
+### Telemetry, Diagnostics, Reviewability & Transfers
+
+| Method | Route (and Aliases) | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/telemetry` (alias `/telemetry/usage`) | Public | Records default-on anonymous usage pulse (`heartbeat` / `quiz_completed`; client opt-out via `amaes_telemetry_opt_in = "false"`) in `telemetry_events`. |
+| `GET` | `/telemetry/stats` (alias `/stats`) | Public | Returns aggregate 24h / 7d / 30d counts from `telemetry_events`. |
+| `POST` | `/unknown-question` (alias `/telemetry/unknown-question`) | Public | Records default-on anonymous sanitized unknown Moodle question signatures (client opt-out via `amaes_telemetry_opt_in = "false"`) into `reported_unknown_signatures`. |
+| `POST` | `/telemetry/anomaly` (alias `/anomaly`) | Public | Persists safety-critical `VERIFIED_ANSWER_FAILED` / anomaly reports into `anomaly_reports` and `reported_quiz_anomalies`. |
+| `POST` | `/report-bug` (alias `/bug-report`) | Public | Persists user-submitted diagnostic bug reports (including `questionsSummary` and `settings`) into `bug_reports`. |
+| `POST` | `/study-guides/refresh` | `X-AMAES-Installation` | Validates course code against `PUBLIC_DATABASE_RAW_URL` and queues a deduplicated refresh request in `study_guide_refresh_requests`. |
+| `POST` | `/course-reviewability/report` | `X-AMAES-Installation` | Records a restricted-review report (`reviewPermitted: false`) keyed by hashed installation ID and `subjectCode`. |
+| `GET` | `/course-reviewability` | Public | Returns 90-day restriction report count and whether answer sharing is disabled for `?subjectCode=CODE`. |
+| `POST` | `/transfer/create` | `X-AMAES-Installation` | Stores client-encrypted (`AES-GCM`) setup transfer `{ lookupHash, iv, ciphertext }` in `account_transfers` (rate-limited). |
+| `POST` | `/transfer/consume` | `X-AMAES-Installation` | Atomically fetches and deletes one-time transfer `{ iv, ciphertext }` by `lookupHash`. |
+
+### AI Routing, Contributor Keys & Admin
+
+| Method | Route (and Aliases) | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/ai` | Version header + Owner or Installation | Unified AI inference proxy (owner private/contributor mode or 30m-idle community fallback pool). |
+| `POST` | `/ai/jev` (alias `/jev`) | Public | Proxies Jev inference via `TYPESAFE_API_KEY` or Workers `AI` binding. |
+| `POST` | `/keys/register` | `X-AMAES-Owner-Token` | Validates and encrypts (`AES-GCM`) an opt-in contributor API key in `contributor_gemini_keys`. |
+| `POST` | `/keys/activity` | `X-AMAES-Owner-Token` | Updates `last_activity_at` and optional `paused` state, immediately excluding active owners from community borrowing. |
+| `POST` | `/keys/revoke` | `X-AMAES-Owner-Token` | Immediately revokes a contributor key (`revoked_at = now`). |
+| `POST` | `/keys/delete` | `X-AMAES-Owner-Token` | Immediately deletes a contributor key row from D1. |
+| `POST` | `/admin/flags`, `/admin/killswitch`, `/admin/config` | `ADMIN_KEY` | Updates `feature_flags` (`killSwitch`, feature toggles) and `remote_config_overrides` (`selectors`, `rules`, `themeVars`, `cssRules`, `userscriptNotice`, `announcement`). |
+
+---
+
+## Environment Variables & Secrets
+
+| Variable / Secret | Kind | Description |
+| :--- | :--- | :--- |
+| `DB` | D1 Binding | Primary Cloudflare D1 database binding (`amaes-community-relay`). |
+| `AI` | Workers AI Binding | Optional Cloudflare Workers AI binding used as Jev fallback when `TYPESAFE_API_KEY` is unset. |
+| `EXPORT_SECRET` | Secret | Shared bearer / `X-AMAES-Export-Secret` secret for `/v1/export*` and `/v1/triage/*`. |
+| `ADMIN_KEY` (alias `ADMIN_SECRET`) | Secret | Bearer token protecting `/admin/flags`, `/admin/killswitch`, and `/admin/config`. |
+| `GEMINI_KEY_ENCRYPTION_SECRET` (alias `CONTRIBUTOR_KEY_ENCRYPTION_SECRET`) | Secret | Server-side secret used to derive the `AES-GCM` encryption key for `contributor_gemini_keys`. |
+| `GEMINI_SHARED_KEY_1..3` | Secrets | Optional server-owned Gemini keys tried first in community `/ai` fallback mode. |
+| `TYPESAFE_API_KEY` | Secret | Optional API key for `https://api.typesafe.ai/v1/systemone` on `POST /ai/jev`. |
+| `GEMINI_SHARED_MODEL` | Var | Default Gemini model (`gemini-2.0-flash` if unset). |
+| `OPENAI_COMPATIBLE_DEFAULT_MODEL` | Var | Default model hint for `openai_compatible` contributor requests when omitted. |
+| `PUBLIC_DATABASE_RAW_URL` | Var | Base raw URL used by `POST /study-guides/refresh` to verify that a requested `subjectCode` exists in `data/`. |
+| `MIN_CLIENT_VERSION` | Var | Minimum allowed client version (`0.1.0` default; `426` returned when `REQUIRE_CLIENT_VERSION = "true"`). |
+| `LATEST_CLIENT_VERSION` | Var | Latest published extension version (`0.1.10` in `wrangler.toml`). |
+| `REQUIRE_CLIENT_VERSION` | Var | Set to `"true"` to enforce `MIN_CLIENT_VERSION` on `POST /` and `POST /ai`. |
+| `KILL_SWITCH` | Var | Set to `"true"` or `"1"` to enable the global kill switch flag. |
+| `DISABLED_FEATURES` | Var | Comma-separated list or JSON object disabling specific feature flags (`autoQuiz`, `aiSolver`, `autoMarker`, `cloudSync`, `highlighter`). |
+| `MOODLE_SELECTORS_JSON`, `REMOTE_RULES_JSON`, `REMOTE_THEME_VARS_JSON`, `REMOTE_CSS_RULES_JSON`, `USERSCRIPT_NOTICE_JSON` | Vars | Optional JSON strings overriding default `/v1/config` sections (merged with D1 `remote_config_overrides`). |
+| `GLOBAL_ANNOUNCEMENT` (alias `PUBLIC_ANNOUNCEMENT`) | Var | Optional announcement string or JSON payload served via `/version` and `/v1/config`. |
+| `PUBLIC_HOMEPAGE_URL`, `PUBLIC_SUPPORT_URL`, `PUBLIC_REPO_URL`, `PUBLIC_DATABASE_URL`, `PUBLIC_MIRROR_URL`, `PUBLIC_EXTENSION_URL`, `PUBLIC_LOGO_URL`, `PUBLIC_UPDATE_URL` | Vars | Public link metadata returned in `/v1/config`, `/version`, and `/` responses. |
+
+---
+
 ## Client compatibility and privacy
 
-The relay checks `X-AMAES-Client-Version` against `MIN_CLIENT_VERSION` when `REQUIRE_CLIENT_VERSION = "true"`. Older clients receive `426 Upgrade Required` with the official update URL (`https://study-tool-amaes.pages.dev/#install-step`).
+The relay checks `X-AMAES-Client-Version` against `MIN_CLIENT_VERSION` when `REQUIRE_CLIENT_VERSION = "true"`. Older clients receive `426 Upgrade Required` with the official update URL (`https://study-tool-amaes.pages.dev/install`).
 
 The relay does not collect IP addresses or personally identifiable account data. `/ping` is a stateless health response, `/version` exposes compatibility metadata, and `/v1/config` exposes dynamic links, feature flags, and remote rules (default `copyCardCollapseMinItems: 5`).
 
@@ -29,9 +123,13 @@ Repository links:
 - Extension: [Study-Tool/amaes](https://github.com/Study-Tool/amaes)
 - Database: [Study-Tool/database](https://github.com/Study-Tool/database)
 
+<a id="contributor-key-sharing"></a>
+
 ## Shared AI fallback and opt-in contributor key sharing
 
 The relay exposes `POST /ai` for unified shared-AI routing and opt-in encrypted contributor key proxying.
+
+<a id="supported-providers"></a>
 
 ### Supported providers
 
@@ -44,7 +142,7 @@ The relay exposes `POST /ai` for unified shared-AI routing and opt-in encrypted 
 
 ### Contributor key lifecycle and 30-minute inactivity window
 
-Create D1 tables with migrations `0001` through `0004` (`0004_multiprovider_contributor_keys.sql` adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`). The relay never logs, returns, or forwards raw keys or `owner_hash` except in the upstream provider authentication header for the active request.
+Apply all D1 migrations (`0001` through `0005`, where `0004_multiprovider_contributor_keys.sql` adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`). The relay never logs, returns, or forwards raw keys or `owner_hash` except in the upstream provider authentication header for the active request.
 
 Registration requires:
 - `consent: true` as explicit opt-in;
@@ -68,7 +166,7 @@ Key sharing behavior:
 - A newly registered key starts with `last_activity_at = now` and is **not** available to community borrowers until the owner has been inactive for **30 minutes** (`CONTRIBUTOR_INACTIVITY_MS = 30 * 60 * 1000`).
 - Calling `POST /keys/activity` (with optional `paused: true` / `false`) or making an owner request (`mode: "private"` or `"contributor"`) on `POST /ai` immediately updates `last_activity_at` (and `paused_by_owner`), immediately excluding the key from the 30-minute idle community pool.
 - Calling `POST /keys/revoke` or `POST /keys/delete` with `X-AMAES-Owner-Token` immediately disables or removes the key.
-- Inactive keys older than 30 days are cleaned up automatically by the scheduled cron handler.
+- Inactive keys older than 30 days (and stale `telemetry_events`, `anomaly_reports`, `bug_reports`, `course_reviewability_reports`, `study_guide_refresh_requests`, and `reported_unknown_signatures` older than 90 days) are cleaned up automatically by the scheduled cron handler (`47 3 * * *`).
 
 ### Unified `POST /ai` routing
 

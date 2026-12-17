@@ -2,7 +2,7 @@
   "subjectCode": "CS6205",
   "subjectName": "Automata Theory and Formal Languages",
   "updatedAt": "2026-12-14T05:07:00Z",
-  "totalQuestions": 326,
+  "totalQuestions": 325,
   "tier": "verified",
   "questions": [
     {
@@ -239,125 +239,7 @@
       "source": "review_screen",
       "lastVerifiedAt": "2026-12-11T04:58:02Z",
       "originType": "exam",
-      "originLabel": "Exam",
-      "conflictHistory": [
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "Pumping Lemma",
-          "timestamp": "2026-12-11T04:58:02Z"
-        }
-      ]
+      "originLabel": "Exam"
     },
     {
       "question": "__ is a finite set of states.",
@@ -832,8 +714,10 @@
     {
       "question": "A DFA is represented by digraphs called [Dropdown 1: state diagram] .",
       "answer": "state diagram",
-      "choices": [],
-      "questionType": "shortanswer",
+      "choices": [
+        "state diagram"
+      ],
+      "questionType": "gapselect",
       "wrongAnswers": [
         "final state",
         "initial state",
@@ -878,10 +762,11 @@
       "wrongAnswers": [
         "final state",
         "initial state",
-        "vertices"
+        "vertices",
+        "State Diagram"
       ],
       "wrongAnswerEvidence": true,
-      "verified": true,
+      "verified": false,
       "isAiSuggestion": false,
       "confirmations": 58,
       "firstSeenAt": "2026-11-26T04:23:54Z",
@@ -1317,7 +1202,7 @@
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: alphabet] .",
-      "answer": "A formal language is a set of strings, each string composed of symbols from a finite set called [alphabet] .",
+      "answer": "alphabet",
       "choices": [],
       "questionType": "shortanswer",
       "wrongAnswers": [
@@ -1332,109 +1217,7 @@
       "source": "review_screen",
       "lastVerifiedAt": "2026-12-07T04:37:20Z",
       "originType": "exam",
-      "originLabel": "Exam",
-      "conflictHistory": [
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-06T04:19:18Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-07T04:37:20Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-08T04:27:41Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "alphabet",
-          "timestamp": "2026-12-11T04:58:02Z"
-        }
-      ]
+      "originLabel": "Exam"
     },
     {
       "question": "A formal language is a set of strings, each string composed of symbols from a finite set called [Dropdown 1: language] .",
@@ -4658,24 +4441,6 @@
         "A x B = B x A",
         "is not possible"
       ],
-      "wrongAnswerEvidence": false,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 58,
-      "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "amauoed",
-      "originType": "exam",
-      "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z"
-    },
-    {
-      "question": "If A = {3, 4, 6, 8} and",
-      "answer": "{ 4,6}",
-      "choices": [
-        "{ 4,6}"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [],
       "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,

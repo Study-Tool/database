@@ -1,6 +1,6 @@
 # Terms of Use and Disclaimer
 
-**Last Updated:** September 2026
+**Last Updated:** December 2026
 
 Please read these Terms of Use and Disclaimer ("Terms") carefully before accessing, cloning, downloading, using, or contributing to the **AMAES Study Database**, **AMAES Toolkit**, associated scripts, or documentation (collectively, the "Database & Software").
 
@@ -34,14 +34,18 @@ The Software is developed and released strictly for lawful study assistance, sel
 
 ---
 
-## 3. Anonymous Community Data Sharing
+## 3. Data Flows, Privacy &amp; Anonymous Community Sharing
 
-To facilitate shared knowledge and crowdsourced accuracy, the Software may include an optional, community-driven answer synchronization feature.
+The Database &amp; Software are designed to minimize data collection and keep personal student records local to your browser:
 
-* **Strict Anonymity:** When enabled, the Software only synchronizes non-personal question-and-answer pairs extracted from confirmed post-quiz review feedback.
-* **Zero Personally Identifiable Information (PII):** The Software does **not** collect, store, or transmit your name, student ID number, email address, physical location, IP address, passwords, grades, overall scores, or Moodle authentication cookies/tokens.
-* **Client-Generated Tokens:** Submissions utilize an ephemeral, random client-side token strictly used to deduplicate repeated network attempts and mitigate spam. This token contains zero user-identifiable data.
-* **Opt-Out Control:** You may disable community sharing at any time in the toolkit settings under the Database tab without losing the core client-side highlighting and solver features.
+* **Zero Personally Identifiable Information (PII):** The Database &amp; Software do **not** collect, store, or transmit your name, student ID number, email address, physical location, IP address, passwords, grades, overall scores, or Moodle authentication cookies/tokens.
+* **Anonymous Verified &amp; Elimination Sharing (`POST /`):** When enabled, the client synchronizes non-personal question-and-answer pairs and eliminated wrong choices extracted from confirmed post-quiz review feedback and 100%-score attempts, using an ephemeral random `contributionId` token strictly for deduplication. You may opt out at any time in the toolkit settings under the **Library** tab (`Auto-Share Reviews`, preference `amaes_auto_community_share`) without losing core client-side highlighting and solver features.
+* **Default-On Anonymous Usage Telemetry &amp; Unknown Question Format Uploads (Opt-Out):** By default, the client sends anonymous usage pulses (`POST /telemetry`, `/telemetry/usage`—throttled to at most one `heartbeat` every 6 hours plus `quiz_completed` events containing only a random anonymous `anon_id`, client `version`, `event`, `session_quizzes_solved`, and `fast_mode_enabled`) and sanitized unknown-question format signatures (`POST /unknown-question`—stripping embedded base64 images, redacting `sesskey`/`attempt`/`token` parameters, and persisting only `signature`, `subject_code`, and `reported_at`). Student names, student ID numbers, email addresses, physical locations, IP addresses, passwords, grades, and Moodle session cookies/tokens are never collected. You may opt out at any time by setting `amaes_telemetry_opt_in = "false"` in toolkit storage or `localStorage`; when opted out, zero network requests are sent to `/telemetry` or `/unknown-question`, and unrecognized question format signatures are logged locally in `localStorage` (`amaes_unknown_question_types`) only.
+* **Safety-Critical Anomaly &amp; User-Triggered Bug Reports:** Automated anomaly reports (`POST /telemetry/anomaly`) trigger only when a verified database answer fails on a graded quiz (`VERIFIED_ANSWER_FAILED`) so stale entries can be quarantined. User bug reports (`POST /report-bug`) are sent only when explicitly submitted by the user.
+* **Contributor AI Key Sharing (`POST /keys/register`, `POST /ai`):** In the AI Setup modal, contributor sharing is checked by default unless unchecked (`amaes_contributor_opt_out`). Shared keys are encrypted at rest using `AES-GCM` in Cloudflare D1, enter the shared fallback pool only after **30 minutes of owner inactivity**, and are proxied server-side (`POST /ai`) without exposing raw keys or `owner_hash` to borrowers. Owner activity (`POST /keys/activity`) pauses sharing immediately, and revoking or deleting a key (`POST /keys/revoke`, `POST /keys/delete`) disables or removes the stored copy immediately.
+* **Encrypted Setup Transfer (`POST /transfer/create`, `POST /transfer/consume`):** Device transfers encrypt selected settings, accounts, and keys client-side with `AES-GCM` before upload, indexed by a `SHA-256` lookup hash and rate-limited via a `SHA-256` hash of the anonymous `X-AMAES-Installation` header.
+* **Course Reviewability &amp; Study-Guide Refresh Hashes:** Course reviewability reports (`POST /course-reviewability/report`) and study-guide refresh requests (`POST /study-guides/refresh`) store a `SHA-256` hash of the anonymous `X-AMAES-Installation` header alongside the subject code solely for deduplication and abuse prevention.
+* **Account Switcher Local Storage Caveat:** Optional Moodle credentials saved in the extension's **Account Switcher** are stored unencrypted in local browser extension storage and submitted only to Moodle's login form; they are never sent to toolkit or database relay servers unless explicitly included in a client-encrypted Setup Transfer. Anyone with access to your browser profile or device storage may be able to view locally saved credentials.
 
 ---
 

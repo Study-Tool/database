@@ -1,77 +1,76 @@
 # Database Schema & Directory Architecture
 
-This document defines the storage schemas, directory hierarchy, and question format used across the **AMAES Study Database**.
+This document defines the storage schemas, directory hierarchy, canonical manifest, and study-guide refresh flow used across `Study-Tool/database`.
 
 ---
 
 ## 1. Directory Structure
 
+```text
+database/
+├── data/
+│   ├── manifest.json            # Canonical totals, per-course counts, slugs & SHA-256 hashes
+│   ├── [SUBCODE].json           # Unified primary course database (e.g. CS6204.json)
+│   ├── verified/
+│   │   └── [SUBCODE].json       # High-consensus & Moodle-verified ground truth
+│   ├── community/
+│   │   └── [SUBCODE].json       # Community submissions archive with confirmation counts
+│   ├── amauoed/
+│   │   └── [SUBCODE].json       # Unverified AMAUOED study-guide baseline
+│   └── jennysonline/
+│       └── [SUBCODE].json       # Unverified Jenny's Online study-guide baseline
+├── migrations/                  # Cloudflare D1 SQL migrations (0001..0005)
+├── relay/                       # Cloudflare Worker relay source & Node tests
+├── scripts/                     # Merge, manifest, D1 export/triage & study-guide refresh tools
+└── tests/                       # Python unittest integrity & sanitization suite
 ```
-data/
-├── [SUBCODE].json           # Primary unified production database
-├── verified/
-│   └── [SUBCODE].json       # High-consensus, officially verified answers
-├── community/
-│   └── [SUBCODE].json       # Continuous community submissions queue
-├── amauoed/
-│   └── [SUBCODE].json       # Web-scraped reference baseline
-└── jennysonline/
-    └── [SUBCODE].json       # Source registry for unconfirmed external suggestions
-```
 
-### Purpose of Each Tier
+### Purpose of Each Data Tier
 
-1. **`data/[SUBCODE].json` (Production Bank)**:
-   - Primary endpoint served directly to students' userscripts on course open.
-   - Combines verified submissions and consensus-validated community questions.
-2. **`data/verified/[SUBCODE].json` (Verified Review Key)**:
-   - Contains questions confirmed by 100% full-mark quiz reviews or official Moodle checkmark feedback.
-   - Used for zero-hallucination, 100% confidence auto-selection.
-3. **`data/community/[SUBCODE].json` (Community Archive)**:
-   - Records all validated anonymous student submissions received via the Cloudflare relay.
-   - Tracks confirmation counters (`confirmations: N`) as multiple students submit the same answer.
-4. **`data/amauoed/[SUBCODE].json` (Catalog Fallback)**:
-   - Monthly source snapshot containing unverified, source-attributed AMAUOED candidates. It is fetched as a study-guide tier and is never part of the verified primary bank.
-5. **`data/jennysonline/[SUBCODE].json` (Study-Guide Source Registry)**:
-   - Monthly source snapshot containing unverified, source-attributed Jenny's Online candidates. The refresh job uses Blogger's feed API, title-matches posts, and only imports published sheets. These rows are never part of the verified primary bank.
+1. **`data/[SUBCODE].json` (Unified Course Bank)**: Combines verified Moodle evidence, community entries, and study-guide entries (distinguished by `verified`, `isAiSuggestion`, and `source`).
+2. **`data/verified/[SUBCODE].json` (Verified Review Key)**: Contains entries confirmed by Moodle review screens (`review_screen`, `moodle_review`, `official_review`, `Grades-Harvester`), 100%-score attempts (`moodle_100_percent`), or `confirmations >= 2` (excluding AI suggestions). Used for high-confidence auto-selection.
+3. **`data/community/[SUBCODE].json` (Community Archive)**: Mirrors the merged community pool and confirmation counters (`confirmations`).
+4. **`data/amauoed/[SUBCODE].json` (AMAUOED Study-Guide Tier)**: Unverified reference baseline (`verified: false`) fetched from AMAUOED study guides. Never promoted directly into the verified tier.
+5. **`data/jennysonline/[SUBCODE].json` (Jenny's Online Study-Guide Tier)**: Unverified source snapshot (`verified: false`) refreshed from Blogger feeds via `scripts/refresh_study_guides.py`.
 
-Both source tiers are refreshed by `scripts/refresh_study_guides.py` and
-`.github/workflows/refresh-study-guides.yml`. The workflow refreshes courses
-already present in the primary `data/` directory, throttles source requests,
-and preserves snapshots on missing sources or parse failures. On course access,
-the toolkit checks each tier's source timestamp and requests a course-specific
-refresh through the relay when a snapshot is absent or at least 30 days old.
-The relay queues only the course code; its issue workflow fetches source data
-server-side and writes only to the appropriate unverified source tier.
+### Study-Guide Refresh Queue & Workflows
+- Monthly scheduled refreshes run via `.github/workflows/refresh-study-guides.yml` (`scripts/refresh_study_guides.py`).
+- On-demand student refresh requests from the extension hit `POST /study-guides/refresh` on the Cloudflare relay, which validates the course code against `PUBLIC_DATABASE_RAW_URL`, hashes `X-AMAES-Installation`, and queues the request in D1 (`study_guide_refresh_requests` with `issue_number = NULL`).
+- Maintainers or CI export pending refresh requests using `scripts/export-d1-triage.mjs` (`GET /v1/triage/export`) and run `.github/workflows/refresh-requested-study-guide.yml` via `workflow_dispatch` (`course_code` input).
 
 ---
 
 ## 2. Course Database JSON Schema
 
-Each course file (e.g., `data/CS6204.json`) adheres to the following JSON schema:
+Example aligned with `data/CS6204.json`:
 
 ```json
 {
   "subjectCode": "CS6204",
   "subjectName": "Computer Architecture and Organization",
-  "updatedAt": "2026-09-11T18:00:43Z",
-  "totalQuestions": 47,
+  "updatedAt": "2026-12-11T04:58:03Z",
+  "totalQuestions": 189,
   "questions": [
     {
-      "question": "What is the primary function of the Program Counter (PC)?",
-      "answer": "Holds the memory address of the next instruction to be fetched.",
+      "question": "______ are used to correct the error(s) present in the received data (bit stream) so that, we will get the original data.",
+      "answer": "Error correction codes",
       "choices": [
-        "Holds the memory address of the next instruction to be fetched.",
-        "Stores the result of the Arithmetic Logic Unit",
-        "Decodes the current instruction opcode",
-        "Controls bus arbitration"
+        "a. Error correction parity",
+        "b. Error correction codes",
+        "c. Error detection codes",
+        "d. Error detection parity"
       ],
-      "wrongAnswers": [
-        "Stores the result of the Arithmetic Logic Unit"
-      ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
       "verified": true,
-      "confirmations": 3,
-      "term": "Midterm"
+      "isAiSuggestion": false,
+      "confirmations": 67,
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz",
+      "firstSeenAt": "2026-09-15T03:04:15Z",
+      "lastVerifiedAt": "2026-12-11T04:58:03Z"
     }
   ]
 }
@@ -81,35 +80,44 @@ Each course file (e.g., `data/CS6204.json`) adheres to the following JSON schema
 
 ## 3. Field Specifications
 
-### Root Object
+### Root Course Object
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `subjectCode` | `string` | Normalized uppercase course code (e.g., `CS6204`, `ITE6100`). |
+| `subjectCode` | `string` | Normalized uppercase course code (e.g., `CS6204`, `ITE6200`). |
 | `subjectName` | `string` | Full human-readable course title. |
-| `updatedAt` | `string` | ISO 8601 UTC timestamp of the last database merge. |
-| `totalQuestions` | `integer` | Total count of unique questions in the file. |
-| `questions` | `array` | Array of Question Objects (detailed below). |
-
----
+| `updatedAt` | `string` | ISO 8601 UTC timestamp of the latest course merge. |
+| `totalQuestions` | `integer` | Total number of objects in `questions` (`rawCount` in `manifest.json`). |
+| `reviewabilityStatus` | `string` | Optional restriction flag preserved across primary and verified tiers when present. |
+| `questions` | `array` | Array of Question Objects sorted alphabetically by `question`. |
 
 ### Question Object
 
-| Field | Type | Required | Description |
-| :--- | :--- | :---: | :--- |
-| `question` | `string` | **Yes** | Clean question text stripped of Moodle preambles and HTML formatting. |
-| `answer` | `string` | **Yes** | Verified correct answer string (or comma-separated values for multi-choice). |
-| `choices` | `array[string]` | No | List of all available answer choices presented on the question card. |
-| `wrongAnswers` | `array[string]` | No | List of options confirmed incorrect (eliminated via 0.00 marks or red crosses). |
-| `verified` | `boolean` | No | Flag set to `true` when answer is verified by full marks or checkmark feedback. |
-| `confirmations`| `integer` | No | Number of independent students who submitted this exact answer key. |
-| `term` | `string` | No | Associated academic term (`Prelim`, `Midterm`, `Prefi`, or `Final`). |
-| `source` | `string` | No | Origin tag (e.g., `review_harvester`, `community_relay`, `amauoed_catalog`). |
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `question` | `string` | Cleaned question stem stripped of Moodle preambles and unsafe HTML. |
+| `answer` | `string` | Canonical answer string (may be `""` when only elimination evidence exists; legacy entries may use `answers` array). |
+| `choices` | `array[string]` | Observed answer choices presented on the question card. |
+| `wrongAnswers` | `array[string]` | Options confirmed incorrect via Moodle review feedback or elimination. |
+| `wrongAnswerEvidence` | `boolean` | `true` when `wrongAnswers` contains confirmed review elimination evidence. |
+| `questionType` | `string` | Moodle question type (`multichoice`, `truefalse`, `shortanswer`, `match`, `gapselect`, `ddwtos`, `ddimageortext`, `ddmarker`, `essay`). |
+| `verified` | `boolean` | `true` when backed by verified Moodle review, 100%-score evidence, or consensus; `false` for study guides and demoted entries. |
+| `isAiSuggestion` | `boolean` | `true` for unverified AI-generated suggestions (excluded from `verified/`). |
+| `confirmations` | `integer` | Number of matching submissions/confirmations observed. |
+| `source` | `string` | Provenance tag (e.g., `review_screen`, `Grades-Harvester`, `moodle_100_percent`, `moodle_review_elimination`, `anomaly_demoted`, `amauoed`, `jennysonline`). |
+| `originType` | `string` | Assessment category (`quiz`, `exam`, etc.). |
+| `originLabel` | `string` | Human-readable assessment label (e.g., `Quiz`). |
+| `firstSeenAt` | `string` | ISO 8601 UTC timestamp when the question was first recorded. |
+| `lastVerifiedAt` | `string` | ISO 8601 UTC timestamp of the most recent verified confirmation. |
+| `lastEvidenceAt` | `string` | ISO 8601 UTC timestamp of the most recent elimination-only update. |
+| `conflictHistory` | `array[object]` | Bounded log of conflicting answer candidates (`rejectedAnswer`, `timestamp`, optional `reason`). |
+| `alternateAnswers` | `array[object]` | Candidate answers recorded prior to higher-confirmation consensus (`answer`, `timestamp`). |
 
----
+### Canonical Manifest (`data/manifest.json`)
 
-## 4. Normalization Rules
+Generated by `scripts/generate_manifest.py`, `data/manifest.json` serves as the single source of truth for totals across `Study-Tool/database` and the `Study-Tool/amaes` web portal:
 
-- **Question Deduplication**: Keys are normalized via `normalize_question_key` by stripping HTML, non-alphanumeric characters, and converting to lowercase.
-- **Answer Choices**: Choices are trimmed and normalized to avoid duplicate entries with minor spacing or casing variations.
-- **Distractor Elimination**: If an option previously listed in `wrongAnswers` is subsequently proven correct with official Moodle feedback, the conflict is resolved in favor of verified ground truth, and the wrong distractor record is purged.
+- `schemaVersion`: Manifest format version (`1`).
+- `generatedAt` / `latestCourseUpdatedAt`: ISO 8601 UTC timestamps.
+- `totals`: `{ courses, verifiedAnswers, totalEntries, studyGuideEntries, rawEntries }`.
+- `courses[]`: Per-course `{ code, title, dept, deptLabel, slug, canonicalPath, verifiedCount, totalEntries, studyGuideCount, rawCount, updatedAt, updatedDate, sha256 }`.

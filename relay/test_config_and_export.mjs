@@ -117,6 +117,35 @@ assert.equal(configData.links.mirror, "https://codeberg.org/amaes-toolkit-org/am
 assert.equal(configData.flags.autoQuiz, true);
 assert.equal(configData.selectors.quizForm, "#responseform");
 assert.equal(configData.rules.copyCardCollapseMinItems, 2);
+assert.deepEqual(configData.userscriptNotice, {
+  enabled: true,
+  standaloneTitle: "AMAES Toolkit userscript is discontinued",
+  standaloneBody: "Install the official MV3 browser extension for continued updates, verified answers, and AI assistance.",
+  standaloneCtaLabel: "Get Official Extension",
+  standaloneCtaUrl: "https://portal.amaes-toolkit.example/extension",
+  extensionActiveMode: "compact",
+  extensionActiveTitle: "Official MV3 Extension Active",
+  extensionActiveBody: "You can safely remove this discontinued userscript from your script manager.",
+  dismissible: true
+});
+
+// 1b-ii. Verify USERSCRIPT_NOTICE_JSON env override merges cleanly over DEFAULT_USERSCRIPT_NOTICE
+const envNoticeOverride = {
+  ...env,
+  USERSCRIPT_NOTICE_JSON: JSON.stringify({
+    standaloneTitle: "Custom Env Banner Title",
+    extensionActiveMode: "suppress"
+  })
+};
+const envNoticeRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/v1/config"), envNoticeOverride);
+assert.equal(envNoticeRes.status, 200);
+const envNoticeData = await envNoticeRes.json();
+assert.equal(envNoticeData.userscriptNotice.standaloneTitle, "Custom Env Banner Title");
+assert.equal(envNoticeData.userscriptNotice.extensionActiveMode, "suppress");
+assert.equal(envNoticeData.userscriptNotice.enabled, true);
+assert.equal(envNoticeData.userscriptNotice.dismissible, true);
+assert.equal(envNoticeData.userscriptNotice.standaloneCtaUrl, "https://portal.amaes-toolkit.example/extension");
+assert.equal(envNoticeData.userscriptNotice.extensionActiveTitle, "Official MV3 Extension Active");
 
 // 1c. Verify POST /admin/config stores D1 overrides returned by GET /v1/config without redeploy
 const adminRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/admin/config", {
@@ -129,6 +158,12 @@ const adminRes = await worker.fetch(new Request("https://api.amaes-toolkit.examp
     rules: { copyCardCollapseMinItems: 3, restrictedCourses: ["GE6301"] },
     themeVars: { "--amaes-embed-radius": "8px" },
     cssRules: { ".amaes-answer-copy-card": { "font-size": "13px" } },
+    userscriptNotice: {
+      standaloneTitle: "Remote D1 Userscript Notice",
+      extensionActiveTitle: "Extension Installed (D1)",
+      extensionActiveMode: "suppress",
+      dismissible: false
+    },
     announcement: "Hotfix live via remote config"
   })
 }), env);
@@ -138,7 +173,21 @@ assert.equal(adminConfig.rules.copyCardCollapseMinItems, 3);
 assert.deepEqual(adminConfig.rules.restrictedCourses, ["GE6301"]);
 assert.equal(adminConfig.themeVars["--amaes-embed-radius"], "8px");
 assert.equal(adminConfig.cssRules[".amaes-answer-copy-card"]["font-size"], "13px");
+assert.equal(adminConfig.userscriptNotice.standaloneTitle, "Remote D1 Userscript Notice");
+assert.equal(adminConfig.userscriptNotice.extensionActiveTitle, "Extension Installed (D1)");
+assert.equal(adminConfig.userscriptNotice.extensionActiveMode, "suppress");
+assert.equal(adminConfig.userscriptNotice.dismissible, false);
+assert.equal(adminConfig.userscriptNotice.enabled, true);
+assert.equal(adminConfig.userscriptNotice.standaloneCtaUrl, "https://portal.amaes-toolkit.example/extension");
 assert.equal(adminConfig.announcement, "Hotfix live via remote config");
+
+const reflectedConfigRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/v1/config"), envNoticeOverride);
+assert.equal(reflectedConfigRes.status, 200);
+const reflectedConfigData = await reflectedConfigRes.json();
+assert.equal(reflectedConfigData.userscriptNotice.standaloneTitle, "Remote D1 Userscript Notice");
+assert.equal(reflectedConfigData.userscriptNotice.extensionActiveTitle, "Extension Installed (D1)");
+assert.equal(reflectedConfigData.userscriptNotice.extensionActiveMode, "suppress");
+assert.equal(reflectedConfigData.userscriptNotice.dismissible, false);
 
 // 1b. Verify GET /version returns 200 with minimumVersion, latestVersion, and updateUrl
 const versionRes = await worker.fetch(new Request("https://api.amaes-toolkit.example/version"), env);

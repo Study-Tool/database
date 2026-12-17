@@ -21,6 +21,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -28,13 +33,13 @@ jobs:
 
       - name: Test refresh parsers
         run: |
-          python -m unittest discover -s tests -p 'test_refresh_study_guides.py'
+          python3 -B -m unittest discover -s tests -p 'test_refresh_study_guides.py'
           node relay/test_study_guide_refresh.mjs
           node relay/test_contributor_sharing.mjs
           node relay/test_course_reviewability.mjs
 
       - name: Refresh source snapshots
-        run: python scripts/refresh_study_guides.py
+        run: python3 scripts/refresh_study_guides.py
 
       - name: Commit changed source snapshots
         id: commit
@@ -51,8 +56,7 @@ jobs:
           GIT_AUTHOR_EMAIL="357379015+RealGoodStudent@users.noreply.github.com" \
           GIT_COMMITTER_NAME="RealGoodStudent" \
           GIT_COMMITTER_EMAIL="357379015+RealGoodStudent@users.noreply.github.com" \
-            git commit -m "Refresh study-guide source snapshots" \
-              -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+            git commit -m "Refresh study-guide source snapshots"
           test "$(git log -1 --format='%an <%ae>')" = "RealGoodStudent <357379015+RealGoodStudent@users.noreply.github.com>"
           test "$(git log -1 --format='%cn <%ce>')" = "RealGoodStudent <357379015+RealGoodStudent@users.noreply.github.com>"
           git push

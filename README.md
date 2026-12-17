@@ -12,14 +12,14 @@
 | Metric | Count / Status | Notes |
 | :--- | :--- | :--- |
 | **Active Subject Archives** | **54 Courses** | Primary structured JSON course databases in `data/` |
-| **Question Entries** | **11,431 Verified Answers (12,951 Total Entries)** | Canonical deduplicated answer-bearing counts from `data/manifest.json` (1,520 study-guide entries; 13,309 raw entries across `data/*.json`) |
+| **Question Entries** | **11,430 Verified Answers (12,950 Total Entries)** | Canonical deduplicated answer-bearing counts from `data/manifest.json` (1,520 study-guide entries; 13,308 raw entries across `data/*.json`) |
 | **AMAUOED Study Guides** | **43 Snapshots** | Monthly refreshed study-guide source snapshots (`data/amauoed/`) |
 | **Jenny's Online Guides** | **9 Snapshots** | Monthly refreshed study-guide source snapshots (`data/jennysonline/`) |
 | **Client Minimum Version** | **v0.1.0+ (Latest v0.1.10)** | Standalone MV3 Extension enforced via Cloudflare Serverless Relay |
 | **Serverless Relay** | `amaes-community-relay` | Cloudflare Worker + D1 SQL consensus engine |
 | **Web Portal &amp; Dashboard** | [study-tool-amaes.pages.dev](https://study-tool-amaes.pages.dev/) · [Answer Lookup](https://study-tool-amaes.pages.dev/dashboard) | Official web installer, relay health monitor, and subject question search |
 
-> The automated [`Course Archives`](#course-archives) table below reports canonical deduplicated counts from [`data/manifest.json`](data/manifest.json): **11,431 verified answers** and **12,951 total answer-bearing entries** across **54 courses** (13,309 raw records in `data/*.json`).
+> The automated [`Course Archives`](#course-archives) table below reports canonical deduplicated counts from [`data/manifest.json`](data/manifest.json): **11,430 verified answers** and **12,950 total answer-bearing entries** across **54 courses** (13,308 raw records in `data/*.json`).
 
 ---
 
@@ -64,32 +64,44 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 {
   "subjectCode": "CS6204",
   "subjectName": "Computer Architecture and Organization",
-  "updatedAt": "2026-10-16T12:00:00Z",
-  "totalQuestions": 177,
+  "updatedAt": "2026-12-11T04:58:03Z",
+  "totalQuestions": 189,
   "questions": [
     {
-      "question": "Which component of the CPU is responsible for arithmetic and logic operations?",
-      "type": "multichoice",
-      "answers": ["Arithmetic Logic Unit (ALU)"],
+      "question": "______ stores a bit of data using a transistor and capacitor pair.",
+      "answer": "DRAM",
       "choices": [
-        "Control Unit",
-        "Arithmetic Logic Unit (ALU)",
-        "Instruction Register",
-        "Memory Address Register"
+        "a. DRAM",
+        "b. SRAM",
+        "c. ROM",
+        "d. Semiconductor Memory"
       ],
+      "questionType": "multichoice",
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
       "verified": true,
-      "source": "review_key"
+      "isAiSuggestion": false,
+      "confirmations": 85,
+      "firstSeenAt": "2026-09-15T03:04:15Z",
+      "lastVerifiedAt": "2026-12-11T04:58:03Z",
+      "source": "review_screen",
+      "originType": "quiz",
+      "originLabel": "Quiz"
     }
   ]
 }
 ```
 
-### Supported Question Formats:
+### Supported Question Formats (`questionType`):
 * `multichoice`: Single-selection and multi-selection choices.
 * `truefalse`: Standard boolean evaluations.
 * `shortanswer`: Inline text answers with normalized casing.
 * `match`: Matching pairs (`{ "prompt": "Row label", "answer": "Matching item" }`).
 * `gapselect`: Dropdown cloze / fill-in selections.
+* `ddwtos`: Drag-and-drop into text placeholders.
+* `ddimageortext`: Drag-and-drop text or images onto background target regions.
+* `ddmarker`: Drag-and-drop marker coordinates onto an image.
+* `essay`: Long-form free-text prompts (stored for coverage/recognition without auto-graded answer injection).
 
 ---
 
@@ -120,7 +132,7 @@ Course databases are stored in [`data/`](data/) as structured JSON files named b
 | `CS6201` | Discrete Structures 2 | **0** | 98 | Active |
 | `CS6203` | Object-Oriented Programming | **215** | 215 | Active |
 | `CS6204` | Computer Architecture and Organization | **184** | 184 | Active |
-| `CS6205` | Automata Theory and Formal Languages | **322** | 322 | Active |
+| `CS6205` | Automata Theory and Formal Languages | **321** | 321 | Active |
 | `CS6206` | Principles of Operating Systems | **189** | 189 | Active |
 | `CS6207` | Programming Languages | **56** | 56 | Active |
 | `CS6209` | Software Engineering 1 | **220** | 220 | Active |
@@ -188,23 +200,26 @@ is stale too. AMAUOED and Jenny suggestions remain separate and equally
 unverified. Existing legacy AMAUOED tier files containing verified rows are
 preserved rather than replaced by fresh unverified candidates.
 
-The relay accepts only a course code plus a random installation identifier and
-opens a deduplicated refresh-request issue. It does not accept or store scraped
-questions from the browser. The
-[`refresh-requested-study-guide.yml`](.github/workflows/refresh-requested-study-guide.yml)
-workflow validates the request, fetches the public sources itself, and updates
-the separate source-tier snapshots. A 15-minute client retry cooldown plus
+The relay (`POST /study-guides/refresh`) accepts only a course code plus a
+random installation identifier and records deduplicated requests in the D1
+`study_guide_refresh_requests` table (`issue_number = NULL`). It does not accept
+or store scraped questions from the browser. Pending requests are exported for
+maintainer triage via `scripts/export-d1-triage.mjs` (`GET /v1/triage/export`
+and `POST /v1/triage/ack`) and executed via `workflow_dispatch` on
+[`refresh-requested-study-guide.yml`](.github/workflows/refresh-requested-study-guide.yml),
+which validates the request, fetches the public sources itself, and updates the
+separate source-tier snapshots. A 15-minute client retry cooldown plus
 per-installation and global relay rate limits reduce repeated requests. Failed
-source requests preserve existing snapshots and leave the issue available for
-retry.
+source requests preserve existing snapshots and leave the D1 request
+unacknowledged for retry.
 The updated `relay/worker.js` must be deployed to Cloudflare for on-access
-requests to reach this queue; until deployment, clients still perform source
+requests to reach this D1 queue; until deployment, clients still perform source
 lookups and cache results locally, but shared writes remain on the monthly job.
 
 Jenny discovery uses Blogger's feed endpoint, not the `/search` path disallowed
 by that site's `robots.txt`. Course requests are checked against existing
 primary course files; unsupported or unknown course codes are rejected by the
-refresh script. Manual monthly runs are available via `workflow_dispatch`.
+refresh script. Manual runs are available via `workflow_dispatch`.
 
 ---
 

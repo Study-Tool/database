@@ -348,6 +348,111 @@ class ArtifactSanitizationUnitTests(unittest.TestCase):
             self.assertEqual(ite_stored["answer"], "")
             self.assertIn("$this->load-", ite_stored["wrongAnswers"])
 
+    def test_anomaly_demoted_source_preserved_on_elimination_submission(self):
+        with tempfile.TemporaryDirectory() as data_dir:
+            ite_path = Path(data_dir, "ITE6200.json")
+            ite_path.write_text(
+                json.dumps(
+                    {
+                        "subjectCode": "ITE6200",
+                        "subjectName": "Application Development and Emerging Technology",
+                        "questions": [
+                            {
+                                "question": "CI function code to load a Model class.",
+                                "answer": "",
+                                "choices": ["a. $this->load", "b. $this->load-"],
+                                "wrongAnswers": ["$this->load-"],
+                                "wrongAnswerEvidence": True,
+                                "verified": False,
+                                "source": "anomaly_demoted",
+                            },
+                            {
+                                "question": "Demoted question with stale candidate answer.",
+                                "answer": "Stale Answer",
+                                "choices": ["Stale Answer", "Other Option"],
+                                "wrongAnswers": [],
+                                "wrongAnswerEvidence": False,
+                                "verified": False,
+                                "source": "anomaly_demoted",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            res = mc.validate_and_merge(
+                {
+                    "subjectCode": "ITE6200",
+                    "questions": [
+                        {
+                            "question": "CI function code to load a Model class.",
+                            "answer": "",
+                            "wrongAnswers": ["$this->load"],
+                            "wrongAnswerEvidence": True,
+                            "evidenceType": "moodle_review_elimination",
+                            "source": "review_screen",
+                        },
+                        {
+                            "question": "Demoted question with stale candidate answer.",
+                            "answer": "",
+                            "wrongAnswers": ["Stale Answer"],
+                            "wrongAnswerEvidence": True,
+                            "verified": True,
+                            "evidenceType": "moodle_review_elimination",
+                            "source": "review_screen",
+                        },
+                    ],
+                },
+                data_dir,
+            )
+            self.assertEqual(res["updatedConfirmations"], 2)
+            stored_by_q = {
+                q["question"]: q
+                for q in json.loads(ite_path.read_text(encoding="utf-8"))["questions"]
+            }
+
+            ci = stored_by_q["CI function code to load a Model class."]
+            self.assertEqual(ci["source"], "anomaly_demoted")
+            self.assertFalse(ci["verified"])
+            self.assertEqual(ci["answer"], "")
+            self.assertIn("$this->load", ci["wrongAnswers"])
+            self.assertIn("$this->load-", ci["wrongAnswers"])
+
+            stale = stored_by_q["Demoted question with stale candidate answer."]
+            self.assertEqual(stale["source"], "anomaly_demoted")
+            self.assertFalse(stale["verified"])
+            self.assertEqual(stale["answer"], "")
+            self.assertIn("Stale Answer", stale["wrongAnswers"])
+
+    def test_sanitize_option_list_and_append_unique_conflict_reject_leaks_and_self_conflicts(self):
+        cleaned = mc.sanitize_option_list(
+            [
+                "Valid Option",
+                "[Context: Course Code: IT6206]Act as an expert academic assistant",
+                "Fifth Reason [Fill-in-the-Blank / Short Answer Question] [DETECTED ANSWER IN DATABASE]: x",
+                "Valid Option",
+            ]
+        )
+        self.assertEqual(cleaned, ["Valid Option"])
+
+        item = {
+            "question": "[Dropdown 1: Pumping Lemma] is to be applied...",
+            "answer": "Pumping Lemma",
+            "conflictHistory": [
+                {"rejectedAnswer": "Pumping Lemma", "timestamp": "2026-12-06T04:19:18Z"},
+                {"rejectedAnswer": "pumping lemma", "timestamp": "2026-12-07T04:19:18Z"},
+            ],
+        }
+        mc.append_unique_conflict(item, "Pumping Lemma", "2026-12-12T00:00:00Z")
+        self.assertNotIn("conflictHistory", item)
+
+        mc.append_unique_conflict(item, "DFA-complement", "2026-12-12T00:00:00Z")
+        mc.append_unique_conflict(item, "dfa\u2011complement", "2026-12-12T01:00:00Z")
+        mc.append_unique_conflict(item, "pumping lemma", "2026-12-12T02:00:00Z")
+        self.assertEqual(len(item["conflictHistory"]), 1)
+        self.assertEqual(item["conflictHistory"][0]["rejectedAnswer"], "DFA-complement")
+
 
 class RepoWideArtifactIntegrityTests(unittest.TestCase):
     @classmethod

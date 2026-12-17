@@ -12,7 +12,7 @@
  *   PUBLIC_DATABASE_URL, PUBLIC_MIRROR_URL, PUBLIC_EXTENSION_URL, PUBLIC_DATABASE_RAW_URL
  */
 
-const LATEST_VERSION = "0.1.3";
+const LATEST_VERSION = "0.1.10";
 
 function getLatestVersion(env) {
   return env.LATEST_CLIENT_VERSION || LATEST_VERSION;
@@ -68,6 +68,98 @@ function jsonResponse(body, status, corsHeaders) {
   });
 }
 
+function timingSafeEqual(a, b) {
+  const enc = new TextEncoder();
+  const aBytes = enc.encode(String(a || ""));
+  const bBytes = enc.encode(String(b || ""));
+  const maxLen = Math.max(aBytes.length, bBytes.length);
+  let diff = aBytes.length ^ bBytes.length;
+  for (let i = 0; i < maxLen; i += 1) {
+    diff |= (aBytes[i] || 0) ^ (bBytes[i] || 0);
+  }
+  return diff === 0;
+}
+
+function rememberBounded(set, key, maxSize) {
+  if (set.has(key)) set.delete(key);
+  set.add(key);
+  while (set.size > maxSize) {
+    const oldest = set.values().next().value;
+    if (oldest === undefined) break;
+    set.delete(oldest);
+  }
+}
+
+const RATE_LIMIT_MAX_KEYS = 2000;
+const rateLimitMap = new Map();
+
+function getRateLimitKey(request, fallback = "anon") {
+  const ip = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "";
+  const installId = request.headers.get("X-AMAES-Installation") || "";
+  const raw = (ip || installId || fallback || "anon").split(",")[0].trim();
+  return raw.slice(0, 128) || "anon";
+}
+
+function checkRateLimit(bucket, key, limit = 60, windowMs = 60_000) {
+  const now = Date.now();
+  const mapKey = `${bucket}:${key}`;
+  if (rateLimitMap.size >= RATE_LIMIT_MAX_KEYS) {
+    for (const [k, entry] of rateLimitMap.entries()) {
+      if (now - entry.windowStart >= entry.windowMs) {
+        rateLimitMap.delete(k);
+      }
+    }
+    while (rateLimitMap.size >= RATE_LIMIT_MAX_KEYS) {
+      const oldestKey = rateLimitMap.keys().next().value;
+      if (oldestKey === undefined) break;
+      rateLimitMap.delete(oldestKey);
+    }
+  }
+  const existing = rateLimitMap.get(mapKey);
+  if (!existing || now - existing.windowStart >= windowMs) {
+    rateLimitMap.set(mapKey, { windowStart: now, windowMs, count: 1 });
+    return { allowed: true, remaining: limit - 1 };
+  }
+  if (existing.count >= limit) {
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: Math.max(1, Math.ceil((existing.windowStart + windowMs - now) / 1000))
+    };
+  }
+  existing.count += 1;
+  rateLimitMap.delete(mapKey);
+  rateLimitMap.set(mapKey, existing);
+  return { allowed: true, remaining: limit - existing.count };
+}
+
+function decodeUtf8(bytes) {
+  if (typeof TextDecoder === "function") {
+    return new TextDecoder().decode(bytes);
+  }
+  let out = "";
+  for (let i = 0; i < bytes.length; ) {
+    const b0 = bytes[i++];
+    if (b0 < 0x80) {
+      out += String.fromCharCode(b0);
+    } else if (b0 < 0xe0) {
+      const b1 = bytes[i++] & 0x3f;
+      out += String.fromCharCode(((b0 & 0x1f) << 6) | b1);
+    } else if (b0 < 0xf0) {
+      const b1 = bytes[i++] & 0x3f;
+      const b2 = bytes[i++] & 0x3f;
+      out += String.fromCharCode(((b0 & 0x0f) << 12) | (b1 << 6) | b2);
+    } else {
+      const b1 = bytes[i++] & 0x3f;
+      const b2 = bytes[i++] & 0x3f;
+      const b3 = bytes[i++] & 0x3f;
+      const cp = (((b0 & 0x07) << 18) | (b1 << 12) | (b2 << 6) | b3) - 0x10000;
+      out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+    }
+  }
+  return out;
+}
+
 async function readBoundedJson(request, maxBytes) {
   const contentLength = Number(request.headers.get("Content-Length") || 0);
   if (contentLength > maxBytes) return { tooLarge: true };
@@ -92,7 +184,7 @@ async function readBoundedJson(request, maxBytes) {
     offset += chunk.byteLength;
   }
   try {
-    return { payload: JSON.parse(new TextDecoder().decode(body)) };
+    return { payload: JSON.parse(decodeUtf8(body)) };
   } catch (_) {
     return { invalidJson: true };
   }
@@ -127,22 +219,6 @@ async function handleAccountTransfer(request, env, corsHeaders, action) {
     return jsonResponse({ error: "A valid anonymous installation ID is required" }, 400, corsHeaders);
   }
   try {
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS account_transfers (
-      lookup_hash TEXT PRIMARY KEY,
-      iv TEXT NOT NULL,
-      ciphertext TEXT NOT NULL
-    )`).run();
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS account_transfer_requests (
-      installation_hash TEXT NOT NULL,
-      action TEXT NOT NULL,
-      requested_at INTEGER NOT NULL
-    )`).run();
-    await env.DB.prepare(
-      "CREATE INDEX IF NOT EXISTS idx_account_transfer_requests_rate ON account_transfer_requests(installation_hash, action, requested_at)"
-    ).run();
-    await env.DB.prepare(
-      "CREATE INDEX IF NOT EXISTS idx_account_transfer_requests_expiry ON account_transfer_requests(requested_at)"
-    ).run();
     const installationHash = await hashOwnerToken(installationId);
     const limit = action === "create" ? 3 : 10;
     const windowMs = action === "create" ? 60 * 60 * 1000 : 60 * 1000;
@@ -968,12 +1044,22 @@ async function handleAiRequest(request, env, corsHeaders) {
 }
 
 async function handleJevProxyRequest(request, env, corsHeaders) {
-  let payload;
-  try {
-    payload = await request.json();
-  } catch (_) {
+  const rl = checkRateLimit("jev", getRateLimitKey(request), 60, 60_000);
+  if (!rl.allowed) {
+    return new Response(JSON.stringify({ error: "Too many requests. Please slow down." }), {
+      status: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfterSeconds || 60) }
+    });
+  }
+
+  const parsed = await readBoundedJson(request, 32_768);
+  if (parsed.tooLarge) {
+    return jsonResponse({ error: "Jev request is too large" }, 413, corsHeaders);
+  }
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
+  const payload = parsed.payload;
 
   const typesafeKey = (env.TYPESAFE_API_KEY || "").trim();
   if (typesafeKey) {
@@ -989,8 +1075,8 @@ async function handleJevProxyRequest(request, env, corsHeaders) {
       });
       const data = await response.json().catch(() => ({}));
       return jsonResponse(data, response.status, corsHeaders);
-    } catch (err) {
-      return jsonResponse({ error: "Jev provider unavailable", details: err ? err.message : "" }, 503, corsHeaders);
+    } catch (_) {
+      return jsonResponse({ error: "Jev provider unavailable" }, 503, corsHeaders);
     }
   }
 
@@ -998,8 +1084,8 @@ async function handleJevProxyRequest(request, env, corsHeaders) {
     try {
       const aiResult = await env.AI.run("typesafe/jev", payload);
       return jsonResponse(aiResult, 200, corsHeaders);
-    } catch (err) {
-      return jsonResponse({ error: "Workers AI Jev failure", details: err ? err.message : "" }, 503, corsHeaders);
+    } catch (_) {
+      return jsonResponse({ error: "Workers AI Jev failure" }, 503, corsHeaders);
     }
   }
 
@@ -1027,120 +1113,58 @@ const seenSignatures = new Set();
 
 async function handleUnknownQuestionTelemetry(request, env, corsHeaders) {
   try {
-    const payload = await request.json().catch(() => ({}));
-
-    const signature = String(payload.signature || 'unknown').slice(0, 120);
-    const subjectCode = String(payload.subjectCode || 'GENERAL').toUpperCase();
-    const snippet = String(payload.snippet || 'No text snippet').slice(0, 200);
-    const classes = Array.isArray(payload.classes) ? payload.classes.join(' ') : (payload.classes || '');
-    const inputsSummary = Array.isArray(payload.inputsSummary) ? payload.inputsSummary.join(', ') : (payload.inputsSummary || '');
-    const htmlSample = String(payload.htmlSample || '').slice(0, 800);
-
-    // Fast in-memory deduplication across concurrent requests
-    if (seenSignatures.has(signature)) {
-      return new Response(JSON.stringify({ success: true, duplicate: true, message: 'Already recorded in memory' }), {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
+    const rl = checkRateLimit("unknown", getRateLimitKey(request), 60, 60_000);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests. Please slow down." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfterSeconds || 60) }
       });
     }
 
-    // Persistent D1 database deduplication
+    const parsed = await readBoundedJson(request, 32_768);
+    if (parsed.tooLarge) {
+      return jsonResponse({ error: "Telemetry payload is too large" }, 413, corsHeaders);
+    }
+    if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+      return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+    }
+    const payload = parsed.payload;
+
+    const rawSignature = typeof payload.signature === "string" ? payload.signature.trim() : "";
+    if (!rawSignature) {
+      return jsonResponse({ error: "Missing required signature" }, 400, corsHeaders);
+    }
+    const signature = rawSignature.slice(0, 120);
+    const subjectCode = String(payload.subjectCode || "GENERAL").trim().toUpperCase().slice(0, 20) || "GENERAL";
+
+    if (seenSignatures.has(signature)) {
+      return jsonResponse({ success: true, duplicate: true, message: "Already recorded in memory" }, 200, corsHeaders);
+    }
+
     if (env.DB) {
       try {
-        await env.DB.prepare(`CREATE TABLE IF NOT EXISTS reported_unknown_signatures (
-          signature TEXT PRIMARY KEY,
-          subject_code TEXT,
-          reported_at TEXT
-        )`).run();
-        const existing = await env.DB.prepare(`SELECT signature FROM reported_unknown_signatures WHERE signature = ?`).bind(signature).first();
+        const existing = await env.DB.prepare(
+          "SELECT signature FROM reported_unknown_signatures WHERE signature = ?"
+        ).bind(signature).first();
         if (existing) {
-          seenSignatures.add(signature);
-          return new Response(JSON.stringify({ success: true, duplicate: true, message: 'Signature already reported to maintainer' }), {
-            status: 200,
-            headers: { ...corsHeaders, "Content-Type": "application/json" }
-          });
+          rememberBounded(seenSignatures, signature, 500);
+          return jsonResponse({ success: true, duplicate: true, message: "Signature already reported" }, 200, corsHeaders);
         }
+        await env.DB.prepare(
+          "INSERT OR REPLACE INTO reported_unknown_signatures (signature, subject_code, reported_at) VALUES (?, ?, ?)"
+        ).bind(signature, subjectCode, new Date().toISOString()).run();
+        rememberBounded(seenSignatures, signature, 500);
+        return jsonResponse({ success: true, stored: "d1", duplicate: false, subjectCode }, 200, corsHeaders);
       } catch (_) {
-        // D1 deduplication is best-effort
+        rememberBounded(seenSignatures, signature, 500);
+        return jsonResponse({ success: true, mode: "local_ack", message: "Telemetry received", subjectCode }, 200, corsHeaders);
       }
     }
 
-    seenSignatures.add(signature);
-    return new Response(JSON.stringify({ success: true, mode: 'local_ack', message: 'Telemetry received' }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-
-    const title = `New Question Format Detected — ${subjectCode} — ${signature.slice(0, 50)}`;
-    const body = [
-      `## Unknown / New Question Format Detected`,
-      ``,
-      `A user encountered an unhandled question structure in course **${subjectCode}**.`,
-      `The toolkit skipped processing this question cleanly without interrupting the quiz.`,
-      ``,
-      `### Question Metadata`,
-      `| Property | Value |`,
-      `| :--- | :--- |`,
-      `| **Subject Code** | \`${subjectCode}\` |`,
-      `| **Signature** | \`${signature}\` |`,
-      `| **DOM Classes** | \`${classes || 'None'}\` |`,
-      `| **Input Elements** | \`${inputsSummary || 'None'} (Total: ${payload.inputCount || 0})\` |`,
-      `| **Detected At** | ${new Date().toISOString()} |`,
-      ``,
-      `### Question Snippet`,
-      `> ${snippet.replace(/\r?\n/g, ' ')}`,
-      ``,
-      `<details>`,
-      `<summary><b>HTML Sample</b></summary>`,
-      ``,
-      `\`\`\`html`,
-      htmlSample,
-      `\`\`\``,
-      `</details>`,
-      ``,
-      `<details>`,
-      `<summary><b>Full Telemetry Payload</b></summary>`,
-      ``,
-      `\`\`\`json`,
-      JSON.stringify(payload, null, 2),
-      `\`\`\``,
-      `</details>`
-    ].join('\n');
-
-    // Telemetry logged internally; do not create GitHub issues for telemetry
-    return new Response(JSON.stringify({
-      success: true,
-      message: "Telemetry received",
-      subjectCode: subjectCode
-    }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-
-    seenSignatures.add(signature);
-    if (seenSignatures.size > 200) {
-      const first = seenSignatures.values().next().value;
-      seenSignatures.delete(first);
-    }
-    if (env.DB) {
-      try {
-        await env.DB.prepare(`INSERT OR REPLACE INTO reported_unknown_signatures (signature, subject_code, reported_at) VALUES (?, ?, ?)`).bind(signature, subjectCode, new Date().toISOString()).run();
-      } catch (_) {}
-    }
-
-    return new Response(JSON.stringify({
-      success: true,
-      issueNumber: issueData.number,
-      issueUrl: issueData.html_url
-    }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ success: false, error: err.message }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+    rememberBounded(seenSignatures, signature, 500);
+    return jsonResponse({ success: true, mode: "local_ack", message: "Telemetry received", subjectCode }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ success: false, error: "Internal server error" }, 500, corsHeaders);
   }
 }
 
@@ -1148,7 +1172,22 @@ const seenAnomalySignatures = new Set();
 
 async function handleAnomalyReport(request, env, corsHeaders) {
   try {
-    const payload = await request.json().catch(() => ({}));
+    const rl = checkRateLimit("anomaly", getRateLimitKey(request), 60, 60_000);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests. Please slow down." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfterSeconds || 60) }
+      });
+    }
+
+    const parsed = await readBoundedJson(request, 65_536);
+    if (parsed.tooLarge) {
+      return jsonResponse({ error: "Anomaly payload is too large" }, 413, corsHeaders);
+    }
+    if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+      return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+    }
+    const payload = parsed.payload;
 
     const anomalyType = String(payload.anomalyType || "UNKNOWN_ANOMALY").slice(0, 60);
     const subjectCode = String(payload.subjectCode || "GENERAL").toUpperCase().slice(0, 20);
@@ -1165,47 +1204,24 @@ async function handleAnomalyReport(request, env, corsHeaders) {
     const contributorId = String(payload.contributorId || "anon").slice(0, 64);
 
     if (!questionRaw) {
-      return new Response(JSON.stringify({ error: "Missing required questionRaw" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ error: "Missing required questionRaw" }, 400, corsHeaders);
     }
 
     const qShort = (questionNorm.length > 50 ? questionNorm.slice(0, 50) : questionRaw.slice(0, 50)).trim();
     const signature = `${subjectCode}:${anomalyType}:${qShort}`;
 
     if (seenAnomalySignatures.has(signature)) {
-      return new Response(JSON.stringify({ success: true, duplicate: true, message: "Anomaly already recorded in memory" }), {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ success: true, duplicate: true, message: "Anomaly already recorded in memory" }, 200, corsHeaders);
     }
 
     if (env.DB) {
       try {
-        await env.DB.prepare(`CREATE TABLE IF NOT EXISTS reported_quiz_anomalies (
-          signature TEXT PRIMARY KEY,
-          anomaly_type TEXT NOT NULL,
-          subject_code TEXT NOT NULL,
-          activity_title TEXT,
-          question_raw TEXT NOT NULL,
-          dom_type TEXT,
-          submitted_answer TEXT,
-          mark_scored REAL,
-          max_mark REAL,
-          db_candidate TEXT,
-          client_version TEXT,
-          contributor_id TEXT,
-          reported_at TEXT
-        )`).run();
-
-        const existing = await env.DB.prepare(`SELECT signature FROM reported_quiz_anomalies WHERE signature = ?`).bind(signature).first();
+        const existing = await env.DB.prepare(
+          "SELECT signature FROM reported_quiz_anomalies WHERE signature = ?"
+        ).bind(signature).first();
         if (existing) {
-          seenAnomalySignatures.add(signature);
-          return new Response(JSON.stringify({ success: true, duplicate: true, message: "Anomaly already logged in database" }), {
-            status: 200,
-            headers: { ...corsHeaders, "Content-Type": "application/json" }
-          });
+          rememberBounded(seenAnomalySignatures, signature, 500);
+          return jsonResponse({ success: true, duplicate: true, message: "Anomaly already logged in database" }, 200, corsHeaders);
         }
 
         await env.DB.prepare(`INSERT OR REPLACE INTO reported_quiz_anomalies (
@@ -1217,74 +1233,11 @@ async function handleAnomalyReport(request, env, corsHeaders) {
       } catch (_) {}
     }
 
-    seenAnomalySignatures.add(signature);
-    if (seenAnomalySignatures.size > 200) {
-      const first = seenAnomalySignatures.values().next().value;
-      seenAnomalySignatures.delete(first);
-    }
+    rememberBounded(seenAnomalySignatures, signature, 500);
 
     if (!env.DB) {
-      return new Response(JSON.stringify({ success: true, mode: "local_ack", message: "Anomaly telemetry received" }), {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ success: true, mode: "local_ack", message: "Anomaly telemetry received" }, 200, corsHeaders);
     }
-
-    const title = `[Anomaly: ${anomalyType}] ${subjectCode} — "${qShort.slice(0, 45)}..."`;
-    const candidateSection = dbCandidate
-      ? [
-          `- **DB Candidate Answer:** \`${dbCandidate.ansRaw || dbCandidate.answer || 'None'}\``,
-          `- **DB Question Type:** \`${dbCandidate.questionType || 'unknown'}\``,
-          `- **DB Verified Status:** \`${dbCandidate.verified ? 'true (CONFIRMED)' : 'false'}\``,
-          `- **DB Source:** \`${dbCandidate.source || 'unknown'}\``
-        ].join('\n')
-      : `*No direct matching candidate in active question cache.*`;
-
-    const historySection = attemptHistory.length > 0
-      ? [
-          `- **Prior Wrong Choices / Attempts:**`,
-          ...attemptHistory.map(h => `  - \`${h}\``)
-        ].join('\n')
-      : `*Single attempt recorded.*`;
-
-    const body = [
-      `## Automated Quiz Answer Anomaly Detected`,
-      ``,
-      `A live quiz attempt or review session detected an anomaly requiring attention in course **${subjectCode}**.`,
-      ``,
-      `### Incident Metadata`,
-      `| Property | Value |`,
-      `| :--- | :--- |`,
-      `| **Subject Code** | \`${subjectCode}\` |`,
-      `| **Anomaly Type** | \`${anomalyType}\` |`,
-      `| **Activity** | ${activityTitle ? `\`${activityTitle}\`` : '*Not specified*'} |`,
-      `| **DOM Question Type** | \`${domType}\` |`,
-      `| **Submitted Answer** | \`${submittedAnswer || 'None'}\` |`,
-      `| **Score / Mark** | **${markScored} / ${maxMark}** (FAILED) |`,
-      `| **Client Version** | \`v${clientVersion}\` |`,
-      `| **Detected At** | ${new Date().toISOString()} |`,
-      ``,
-      `### Question Prompt`,
-      `> ${questionRaw.replace(/\r?\n/g, ' ')}`,
-      ``,
-      `### Database Candidate State`,
-      candidateSection,
-      ``,
-      `### Attempt History`,
-      historySection,
-      ``,
-      `### Recommended Action`,
-      `Inspect and update \`data/verified/${subjectCode}.json\` to fix or verify the answer key.`
-    ].join('\n');
-
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS anomaly_reports (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      dedupe_key TEXT NOT NULL UNIQUE,
-      anomaly_type TEXT NOT NULL,
-      subject_code TEXT NOT NULL,
-      payload_json TEXT NOT NULL,
-      created_at INTEGER NOT NULL
-    )`).run();
 
     const storedPayload = {
       anomalyType,
@@ -1308,53 +1261,62 @@ async function handleAnomalyReport(request, env, corsHeaders) {
        VALUES (?, ?, ?, ?, ?)`
     ).bind(signature, anomalyType, subjectCode, JSON.stringify(storedPayload), Date.now()).run();
 
-    seenAnomalySignatures.add(signature);
-    if (seenAnomalySignatures.size > 500) {
-      seenAnomalySignatures.clear();
-    }
-
     const deduplicated = Number(insertRes?.meta?.changes || 0) === 0;
-    return new Response(JSON.stringify({
+    return jsonResponse({
       success: true,
       stored: "d1",
       duplicate: deduplicated
-    }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ success: false, error: err.message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+    }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ success: false, error: "Internal server error" }, 500, corsHeaders);
   }
 }
 
+const BUG_REPORT_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const BUG_REPORT_RATE_LIMIT_MAX_KEYS = 1000;
 const bugReportRateLimitMap = new Map();
 
 async function handleUserBugReport(request, env, corsHeaders) {
   try {
-    const payload = await request.json().catch(() => ({}));
+    const parsed = await readBoundedJson(request, 131_072);
+    if (parsed.tooLarge) {
+      return jsonResponse({ error: "Bug report payload is too large" }, 413, corsHeaders);
+    }
+    if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+      return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+    }
+    const payload = parsed.payload;
 
     const description = String(payload.description || "").trim();
     if (description.length < 10) {
-      return new Response(JSON.stringify({ error: "Bug description is too short (minimum 10 characters required)" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ error: "Bug description is too short (minimum 10 characters required)" }, 400, corsHeaders);
     }
 
     const contributorId = String(payload.contributorId || "anon").slice(0, 64);
     const now = Date.now();
+    if (bugReportRateLimitMap.size >= BUG_REPORT_RATE_LIMIT_MAX_KEYS) {
+      for (const [k, timestamps] of bugReportRateLimitMap.entries()) {
+        const active = timestamps.filter(ts => now - ts < BUG_REPORT_RATE_LIMIT_WINDOW_MS);
+        if (active.length === 0) {
+          bugReportRateLimitMap.delete(k);
+        } else {
+          bugReportRateLimitMap.set(k, active);
+        }
+      }
+      while (bugReportRateLimitMap.size >= BUG_REPORT_RATE_LIMIT_MAX_KEYS) {
+        const oldestKey = bugReportRateLimitMap.keys().next().value;
+        if (oldestKey === undefined) break;
+        bugReportRateLimitMap.delete(oldestKey);
+      }
+    }
+
     const userReports = bugReportRateLimitMap.get(contributorId) || [];
-    const recent = userReports.filter(ts => now - ts < 15 * 60 * 1000);
+    const recent = userReports.filter(ts => now - ts < BUG_REPORT_RATE_LIMIT_WINDOW_MS);
     if (recent.length >= 3) {
-      return new Response(JSON.stringify({ error: "Rate limit reached: Maximum 3 bug reports per 15 minutes. Please wait a bit." }), {
-        status: 429,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ error: "Rate limit reached: Maximum 3 bug reports per 15 minutes. Please wait a bit." }, 429, corsHeaders);
     }
     recent.push(now);
+    bugReportRateLimitMap.delete(contributorId);
     bugReportRateLimitMap.set(contributorId, recent);
 
     const subjectCode = String(payload.subjectCode || "GENERAL").toUpperCase().slice(0, 20);
@@ -1364,104 +1326,14 @@ async function handleUserBugReport(request, env, corsHeaders) {
     const logs = Array.isArray(payload.logs) ? payload.logs.slice(-40) : [];
     const breadcrumbs = Array.isArray(payload.breadcrumbs) ? payload.breadcrumbs.slice(-35) : [];
     const questionsSummary = Array.isArray(payload.questionsSummary) ? payload.questionsSummary.slice(0, 30) : [];
-    const settings = (payload.settings && typeof payload.settings === 'object') ? payload.settings : {};
+    const settings = (payload.settings && typeof payload.settings === "object" && !Array.isArray(payload.settings)) ? payload.settings : {};
 
-    const summaryLine = description.replace(/\r?\n/g, ' ').slice(0, 55);
-    const title = `Bug Report: [${subjectCode}] — ${summaryLine}${description.length > 55 ? '...' : ''}`;
-
-    const breadcrumbsSection = breadcrumbs.length > 0
-      ? [
-          `<details>`,
-          `<summary><b>User Action History & Reproduction Breadcrumbs (${breadcrumbs.length} actions)</b></summary>`,
-          ``,
-          `\`\`\`text`,
-          breadcrumbs.join('\n'),
-          `\`\`\``,
-          `</details>`
-        ].join('\n')
-      : `*No user actions recorded.*`;
-
-    const questionsSection = questionsSummary.length > 0
-      ? [
-          `<details>`,
-          `<summary><b>Active Page Questions Breakdown (${questionsSummary.length} detected)</b></summary>`,
-          ``,
-          `| Question | Type | Answered? | Grade / Score |`,
-          `| :--- | :--- | :--- | :--- |`,
-          ...questionsSummary.map(q => `| ${q.num || 'Q'} | \`${q.type || 'unknown'}\` | ${q.answered ? 'Yes' : 'No'} | ${q.grade || '—'} |`),
-          `</details>`
-        ].join('\n')
-      : `*No questions detected on this page.*`;
-
-    const logSection = logs.length > 0
-      ? [
-          `<details>`,
-          `<summary><b>Diagnostic Activity Logs (${logs.length} entries)</b></summary>`,
-          ``,
-          `\`\`\`text`,
-          logs.join('\n'),
-          `\`\`\``,
-          `</details>`
-        ].join('\n')
-      : `*No logs attached by user.*`;
-
-    const body = [
-      `## User-Submitted Bug Report`,
-      ``,
-      `A student reported an issue using the in-app reporting button.`,
-      ``,
-      `### Environment & System Info`,
-      `| Parameter | Value |`,
-      `| :--- | :--- |`,
-      `| **Subject Code** | \`${subjectCode}\` |`,
-      `| **Toolkit Version** | \`${clientVersion}\` |`,
-      `| **Page Type** | \`${pageType}\` |`,
-      `| **Browser / OS** | ${environment} |`,
-      `| **Reported At** | ${new Date().toISOString()} |`,
-      ``,
-      `### What Happened (User Description)`,
-      `> ${description.replace(/\r?\n/g, '\n> ')}`,
-      ``,
-      `### Active Toolkit Configuration`,
-      `| Setting | Value |`,
-      `| :--- | :--- |`,
-      `| **Auto-Quiz Mode** | ${settings.autoQuizMode ? 'Active / On' : 'Passive / Off'} |`,
-      `| **Auto-Pick Verified** | ${settings.autoPickQuiz !== false ? 'Enabled' : 'Disabled'} |`,
-      `| **Auto-Next when Answered** | ${settings.autoNextVerified !== false ? 'Enabled' : 'Disabled'} |`,
-      `| **Auto-Next on Manual** | ${settings.autoNextQuiz ? 'Enabled' : 'Disabled'} |`,
-      `| **Highlight Answers** | ${settings.autoHighlightQuiz !== false ? 'Enabled' : 'Disabled'} |`,
-      `| **Smart Skip Answered** | ${settings.smartSkipQuiz ? 'Enabled' : 'Disabled'} |`,
-      `| **Gemini AI Solver** | ${settings.aiQuizEnabled ? 'Enabled' : 'Disabled'} (Auto-Select: ${settings.aiAutoSelect ? 'Yes' : 'No'}) |`,
-      `| **Cloud Sync** | ${settings.cloudSync !== false ? 'Enabled' : 'Disabled'} |`,
-      `| **Cached DB Answers** | ${settings.cachedAnswersCount || 0} questions |`,
-      `| **Unknown Types** | ${settings.unknownTypesCount || 0} recorded |`,
-      ``,
-      `### User Action Timeline (What the user did)`,
-      breadcrumbsSection,
-      ``,
-      `### Page State & Question Inventory`,
-      questionsSection,
-      ``,
-      `### Diagnostic Logs`,
-      logSection,
-      ``,
-      `---`,
-      `*Submitted via AMAES Toolkit 1-Click Reporter.*`
-    ].join('\n');
+    const summaryLine = description.replace(/\r?\n/g, " ").slice(0, 55);
+    const title = `Bug Report: [${subjectCode}] — ${summaryLine}${description.length > 55 ? "..." : ""}`;
 
     if (!env.DB) {
-      return new Response(JSON.stringify({ error: "Report storage is not configured" }), {
-        status: 503,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ error: "Report storage is not configured" }, 503, corsHeaders);
     }
-
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS bug_reports (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      title TEXT NOT NULL,
-      payload_json TEXT NOT NULL,
-      created_at INTEGER NOT NULL
-    )`).run();
 
     await env.DB.prepare(
       `INSERT INTO bug_reports (title, payload_json, created_at) VALUES (?, ?, ?)`
@@ -1472,76 +1344,63 @@ async function handleUserBugReport(request, env, corsHeaders) {
       environment,
       description,
       logs,
-      breadcrumbs: Array.isArray(payload.breadcrumbs) ? payload.breadcrumbs.slice(-25) : [],
+      breadcrumbs,
+      questionsSummary,
+      settings,
       reportedAt: new Date().toISOString()
     }), Date.now()).run();
 
-    return new Response(JSON.stringify({
+    return jsonResponse({
       success: true,
       stored: "d1"
-    }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ error: "Internal server error", details: err.message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+    }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Internal server error" }, 500, corsHeaders);
   }
 }
 
 async function handleTelemetryUsage(request, env, corsHeaders) {
   try {
-    const data = await request.json();
-    const anonId = typeof data.anon_id === 'string' && data.anon_id.trim() ? data.anon_id.trim() : null;
-    const version = typeof data.version === 'string' && data.version.trim() ? data.version.trim().slice(0, 32) : 'unknown';
-    const event = typeof data.event === 'string' && data.event.trim() ? data.event.trim().slice(0, 64) : 'heartbeat';
+    const rl = checkRateLimit("telemetry", getRateLimitKey(request), 60, 60_000);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests. Please slow down." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfterSeconds || 60) }
+      });
+    }
+
+    const parsed = await readBoundedJson(request, 8_192);
+    if (parsed.tooLarge) {
+      return jsonResponse({ error: "Telemetry payload is too large" }, 413, corsHeaders);
+    }
+    if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+      return jsonResponse({ success: false, error: "Invalid JSON request" }, 400, corsHeaders);
+    }
+    const data = parsed.payload;
+    const anonId = typeof data.anon_id === "string" && data.anon_id.trim() ? data.anon_id.trim() : null;
+    const version = typeof data.version === "string" && data.version.trim() ? data.version.trim().slice(0, 32) : "unknown";
+    const event = typeof data.event === "string" && data.event.trim() ? data.event.trim().slice(0, 64) : "heartbeat";
     const sessionQuizzesSolved = Number.isInteger(data.session_quizzes_solved) ? Math.max(0, data.session_quizzes_solved) : 0;
     const fastModeEnabled = Boolean(data.fast_mode_enabled);
 
     if (!anonId) {
-      return new Response(JSON.stringify({ success: false, error: "Missing anon_id" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return jsonResponse({ success: false, error: "Missing anon_id" }, 400, corsHeaders);
     }
 
     if (env.DB) {
       try {
         await env.DB.prepare(`
-          CREATE TABLE IF NOT EXISTS telemetry_events (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            anon_id TEXT NOT NULL,
-            version TEXT NOT NULL,
-            event TEXT NOT NULL,
-            session_quizzes_solved INTEGER DEFAULT 0,
-            fast_mode_enabled INTEGER DEFAULT 0,
-            created_at TEXT NOT NULL
-          )
-        `).run();
-
-        await env.DB.prepare(`
           INSERT INTO telemetry_events (anon_id, version, event, session_quizzes_solved, fast_mode_enabled, created_at)
           VALUES (?, ?, ?, ?, ?, ?)
         `).bind(anonId, version, event, sessionQuizzesSolved, fastModeEnabled ? 1 : 0, new Date().toISOString()).run();
 
-        return new Response(JSON.stringify({ success: true, storage: "d1" }), {
-          status: 200,
-          headers: { ...corsHeaders, "Content-Type": "application/json" }
-        });
+        return jsonResponse({ success: true, storage: "d1" }, 200, corsHeaders);
       } catch (_) {}
     }
 
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ success: false, error: err.message }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+    return jsonResponse({ success: true }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ success: false, error: "Internal server error" }, 500, corsHeaders);
   }
 }
 
@@ -1656,11 +1515,8 @@ async function handleTelemetryStats(request, env, corsHeaders) {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" }
     });
-  } catch (err) {
-    return new Response(JSON.stringify({ success: false, error: err.message }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+  } catch (_) {
+    return jsonResponse({ success: false, error: "Internal server error" }, 500, corsHeaders);
   }
 }
 
@@ -1670,12 +1526,6 @@ const ANSWER_SHARING_DISABLED_COURSES = new Set();
 
 async function getCourseReviewabilityReportSummary(env, subjectCode) {
   if (!env.DB) throw new Error("Course reviewability database is not configured");
-  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS course_reviewability_reports (
-    installation_hash TEXT NOT NULL,
-    subject_code TEXT NOT NULL,
-    reported_at INTEGER NOT NULL,
-    PRIMARY KEY (installation_hash, subject_code)
-  )`).run();
   const result = await env.DB.prepare(`SELECT COUNT(*) AS report_count, MAX(reported_at) AS last_reported_at
     FROM course_reviewability_reports
     WHERE subject_code = ? AND reported_at >= ?`).bind(
@@ -1698,18 +1548,13 @@ async function handleCourseReviewabilityReport(request, env, corsHeaders) {
     return jsonResponse({ error: "Course reviewability reporting is not configured" }, 503, corsHeaders);
   }
 
-  let payload;
-  try {
-    const body = await request.text();
-    if (body.length > 1_024) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
-    payload = JSON.parse(body);
-  } catch (_) {
+  const parsed = await readBoundedJson(request, 1_024);
+  if (parsed.tooLarge) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
+  const payload = parsed.payload;
 
-  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
-    return jsonResponse({ error: "Invalid report payload" }, 400, corsHeaders);
-  }
   const subjectCode = String(payload.subjectCode || "").trim().toUpperCase();
   const installationId = request.headers.get("X-AMAES-Installation") || "";
   if (!/^[A-Z0-9_-]{2,16}$/.test(subjectCode) ||
@@ -1719,12 +1564,6 @@ async function handleCourseReviewabilityReport(request, env, corsHeaders) {
   }
 
   try {
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS course_reviewability_reports (
-      installation_hash TEXT NOT NULL,
-      subject_code TEXT NOT NULL,
-      reported_at INTEGER NOT NULL,
-      PRIMARY KEY (installation_hash, subject_code)
-    )`).run();
     const installationHash = await hashOwnerToken(installationId);
     const now = Date.now();
     await env.DB.prepare(`INSERT INTO course_reviewability_reports (installation_hash, subject_code, reported_at)
@@ -1772,17 +1611,12 @@ async function handleStudyGuideRefreshRequest(request, env, corsHeaders) {
   if (!env.DB) {
     return jsonResponse({ error: "Study-guide refresh queue is not configured" }, 503, corsHeaders);
   }
-  const contentLength = Number(request.headers.get("Content-Length") || 0);
-  if (contentLength > 1_024) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
-
-  let payload;
-  try {
-    const body = await request.text();
-    if (body.length > 1_024) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
-    payload = JSON.parse(body);
-  } catch (_) {
+  const parsed = await readBoundedJson(request, 1_024);
+  if (parsed.tooLarge) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
+  const payload = parsed.payload;
   const subjectCode = String(payload.subjectCode || "").trim().toUpperCase();
   const installationId = request.headers.get("X-AMAES-Installation") || "";
   if (!/^[A-Z0-9_-]{2,16}$/.test(subjectCode) ||
@@ -1801,13 +1635,6 @@ async function handleStudyGuideRefreshRequest(request, env, corsHeaders) {
       }
     }
 
-    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS study_guide_refresh_requests (
-      installation_hash TEXT NOT NULL,
-      subject_code TEXT NOT NULL,
-      requested_at INTEGER NOT NULL,
-      issue_number INTEGER,
-      PRIMARY KEY (installation_hash, subject_code)
-    )`).run();
     const installationHash = await hashOwnerToken(installationId);
     const now = Date.now();
     const recent = await env.DB.prepare(
@@ -1880,25 +1707,43 @@ async function resolveRemoteAnnouncement(env) {
   return announcement;
 }
 
+const DEFAULT_USERSCRIPT_NOTICE = {
+  enabled: true,
+  standaloneTitle: "AMAES Toolkit userscript is discontinued",
+  standaloneBody: "Install the official MV3 browser extension for continued updates, verified answers, and AI assistance.",
+  standaloneCtaLabel: "Get Official Extension",
+  standaloneCtaUrl: "https://study-tool-amaes.pages.dev/install",
+  extensionActiveMode: "compact",
+  extensionActiveTitle: "Official MV3 Extension Active",
+  extensionActiveBody: "You can safely remove this discontinued userscript from your script manager.",
+  dismissible: true
+};
+
 async function handlePublicConfig(env, corsHeaders) {
-  const [flags, selectors, rules, themeVars, cssRules, announcement] = await Promise.all([
+  const links = getPublicLinks(env);
+  const [flags, selectors, rules, themeVars, cssRules, userscriptNotice, announcement] = await Promise.all([
     resolveFeatureFlags(env),
     resolveRemoteConfigSection(env, "selectors", "MOODLE_SELECTORS_JSON"),
     resolveRemoteConfigSection(env, "rules", "REMOTE_RULES_JSON", { copyCardCollapseMinItems: 5 }),
     resolveRemoteConfigSection(env, "themeVars", "REMOTE_THEME_VARS_JSON"),
     resolveRemoteConfigSection(env, "cssRules", "REMOTE_CSS_RULES_JSON"),
+    resolveRemoteConfigSection(env, "userscriptNotice", "USERSCRIPT_NOTICE_JSON", {
+      ...DEFAULT_USERSCRIPT_NOTICE,
+      standaloneCtaUrl: links.extension
+    }),
     resolveRemoteAnnouncement(env)
   ]);
 
   return new Response(JSON.stringify({
     minVersion: env.MIN_CLIENT_VERSION || "0.1.0",
     latestVersion: getLatestVersion(env),
-    links: getPublicLinks(env),
+    links,
     flags,
     selectors,
     rules,
     themeVars,
     cssRules,
+    userscriptNotice,
     announcement,
     updatedAt: new Date().toISOString()
   }), {
@@ -1911,16 +1756,24 @@ async function handlePublicConfig(env, corsHeaders) {
   });
 }
 
-async function handleDatabaseExport(request, env, corsHeaders) {
-  const expectedSecret = env.EXPORT_SECRET || "";
+function verifyExportSecret(request, env) {
+  const expectedSecret = String(env.EXPORT_SECRET || "");
   if (!expectedSecret) {
-    return jsonResponse({ error: "Export endpoint is not configured" }, 503, corsHeaders);
+    return { ok: false, status: 503, error: "Export endpoint is not configured" };
   }
   const authHeader = request.headers.get("Authorization") || "";
   const headerSecret = request.headers.get("X-AMAES-Export-Secret") || "";
   const provided = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : headerSecret.trim();
-  if (!provided || provided !== expectedSecret) {
-    return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders);
+  if (!provided || !timingSafeEqual(provided, expectedSecret)) {
+    return { ok: false, status: 401, error: "Unauthorized" };
+  }
+  return { ok: true };
+}
+
+async function handleDatabaseExport(request, env, corsHeaders) {
+  const auth = verifyExportSecret(request, env);
+  if (!auth.ok) {
+    return jsonResponse({ error: auth.error }, auth.status, corsHeaders);
   }
   if (!env.DB) {
     return jsonResponse({ error: "Database binding is not configured" }, 503, corsHeaders);
@@ -1929,24 +1782,30 @@ async function handleDatabaseExport(request, env, corsHeaders) {
   const url = new URL(request.url);
   const includeAll = url.searchParams.get("all") === "1";
   const markExported = url.searchParams.get("markExported") === "1";
+  const rawAfterId = url.searchParams.get("afterId");
+  let afterId = 0;
+  if (rawAfterId !== null && rawAfterId !== "") {
+    const parsedAfterId = Number(rawAfterId);
+    if (!Number.isInteger(parsedAfterId) || parsedAfterId < 0) {
+      return jsonResponse({ error: "Invalid afterId parameter" }, 400, corsHeaders);
+    }
+    afterId = parsedAfterId;
+  }
 
-  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS community_submissions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    subject_code TEXT NOT NULL,
-    source TEXT NOT NULL,
-    evidence_type TEXT NOT NULL,
-    question_count INTEGER NOT NULL,
-    payload_json TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending',
-    created_at INTEGER NOT NULL,
-    exported_at INTEGER
-  )`).run();
+  let stmt;
+  if (afterId > 0) {
+    const query = includeAll
+      ? `SELECT id, subject_code, source, evidence_type, payload_json, created_at FROM community_submissions WHERE id > ? ORDER BY id ASC LIMIT 2001`
+      : `SELECT id, subject_code, source, evidence_type, payload_json, created_at FROM community_submissions WHERE status = 'pending' AND id > ? ORDER BY id ASC LIMIT 2001`;
+    stmt = env.DB.prepare(query).bind(afterId);
+  } else {
+    const query = includeAll
+      ? `SELECT id, subject_code, source, evidence_type, payload_json, created_at FROM community_submissions ORDER BY id ASC LIMIT 2001`
+      : `SELECT id, subject_code, source, evidence_type, payload_json, created_at FROM community_submissions WHERE status = 'pending' ORDER BY id ASC LIMIT 2001`;
+    stmt = env.DB.prepare(query);
+  }
 
-  const query = includeAll
-    ? `SELECT id, subject_code, source, evidence_type, payload_json, created_at FROM community_submissions ORDER BY id ASC LIMIT 2001`
-    : `SELECT id, subject_code, source, evidence_type, payload_json, created_at FROM community_submissions WHERE status = 'pending' ORDER BY id ASC LIMIT 2001`;
-
-  const result = await env.DB.prepare(query).all();
+  const result = await stmt.all();
   const allRows = Array.isArray(result?.results) ? result.results : [];
   const hasMore = allRows.length > 2000;
   const rows = hasMore ? allRows.slice(0, 2000) : allRows;
@@ -1989,24 +1848,22 @@ async function handleDatabaseExport(request, env, corsHeaders) {
 }
 
 async function handleDatabaseExportAck(request, env, corsHeaders) {
-  const expectedSecret = env.EXPORT_SECRET || "";
-  if (!expectedSecret) {
-    return jsonResponse({ error: "Export endpoint is not configured" }, 503, corsHeaders);
-  }
-  const authHeader = request.headers.get("Authorization") || "";
-  const headerSecret = request.headers.get("X-AMAES-Export-Secret") || "";
-  const provided = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : headerSecret.trim();
-  if (!provided || provided !== expectedSecret) {
-    return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders);
+  const auth = verifyExportSecret(request, env);
+  if (!auth.ok) {
+    return jsonResponse({ error: auth.error }, auth.status, corsHeaders);
   }
   if (!env.DB) {
     return jsonResponse({ error: "Database binding is not configured" }, 503, corsHeaders);
   }
 
-  let body = {};
-  try {
-    body = await request.json();
-  } catch (_) {}
+  const parsed = await readBoundedJson(request, 4_096);
+  if (parsed.tooLarge) {
+    return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
+  }
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const body = parsed.payload;
   const maxId = Number(body?.maxId || 0);
   if (!Number.isInteger(maxId) || maxId <= 0) {
     return jsonResponse({ error: "Valid maxId is required" }, 400, corsHeaders);
@@ -2021,6 +1878,247 @@ async function handleDatabaseExportAck(request, env, corsHeaders) {
     ackedMaxId: maxId,
     updatedRows: Number(res?.meta?.changes || 0)
   }, 200, corsHeaders);
+}
+
+function safeParseJsonObject(raw) {
+  if (!raw || typeof raw !== "string") return null;
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    return null;
+  }
+}
+
+async function handleTriageExport(request, env, corsHeaders) {
+  const auth = verifyExportSecret(request, env);
+  if (!auth.ok) {
+    return jsonResponse({ error: auth.error }, auth.status, corsHeaders);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Database binding is not configured" }, 503, corsHeaders);
+  }
+
+  const url = new URL(request.url);
+  const kind = String(url.searchParams.get("kind") || "all").trim();
+  const validKinds = new Set(["all", "bug_reports", "anomaly_reports", "unknown_signatures", "study_guide_refresh"]);
+  if (!validKinds.has(kind)) {
+    return jsonResponse({ error: "Invalid triage kind" }, 400, corsHeaders);
+  }
+
+  const rawLimit = url.searchParams.get("limit");
+  let limit = 100;
+  if (rawLimit !== null && rawLimit !== "") {
+    const parsedLimit = Number(rawLimit);
+    if (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 500) {
+      return jsonResponse({ error: "Invalid limit parameter (must be integer 1..500)" }, 400, corsHeaders);
+    }
+    limit = parsedLimit;
+  }
+
+  let cursorBugId = 0;
+  let cursorAnomalyId = 0;
+  let cursorUnknownAt = "";
+  let cursorRefreshAt = 0;
+
+  try {
+    const cursorRows = await env.DB.prepare(
+      "SELECT kind, cursor_text, cursor_int FROM triage_cursors"
+    ).all();
+    for (const row of cursorRows?.results || []) {
+      if (row.kind === "bug_reports" && Number.isInteger(Number(row.cursor_int))) {
+        cursorBugId = Math.max(0, Number(row.cursor_int));
+      } else if (row.kind === "anomaly_reports" && Number.isInteger(Number(row.cursor_int))) {
+        cursorAnomalyId = Math.max(0, Number(row.cursor_int));
+      } else if (row.kind === "unknown_signatures" && typeof row.cursor_text === "string") {
+        cursorUnknownAt = row.cursor_text;
+      } else if (row.kind === "study_guide_refresh" && Number.isInteger(Number(row.cursor_int))) {
+        cursorRefreshAt = Math.max(0, Number(row.cursor_int));
+      }
+    }
+  } catch (_) {
+    // Fallback cleanly to empty cursors
+  }
+
+  let hasMore = false;
+  let bugReports = [];
+  let anomalyReports = [];
+  let unknownSignatures = [];
+  let studyGuideRefreshRequests = [];
+
+  let maxBugId = cursorBugId;
+  let maxAnomalyId = cursorAnomalyId;
+  let latestUnknownAt = cursorUnknownAt;
+  let latestRefreshAt = cursorRefreshAt;
+
+  try {
+    if (kind === "all" || kind === "bug_reports") {
+      const res = await env.DB.prepare(
+        "SELECT id, title, payload_json, created_at FROM bug_reports WHERE id > ? ORDER BY id ASC LIMIT ?"
+      ).bind(cursorBugId, limit + 1).all();
+      const all = Array.isArray(res?.results) ? res.results : [];
+      if (all.length > limit) hasMore = true;
+      const rows = all.slice(0, limit);
+      bugReports = rows.map(row => {
+        const idNum = Number(row.id || 0);
+        if (idNum > maxBugId) maxBugId = idNum;
+        return {
+          id: row.id,
+          title: row.title,
+          payload: safeParseJsonObject(row.payload_json),
+          createdAt: row.created_at
+        };
+      });
+    }
+
+    if (kind === "all" || kind === "anomaly_reports") {
+      const res = await env.DB.prepare(
+        "SELECT id, dedupe_key, anomaly_type, subject_code, payload_json, created_at FROM anomaly_reports WHERE id > ? ORDER BY id ASC LIMIT ?"
+      ).bind(cursorAnomalyId, limit + 1).all();
+      const all = Array.isArray(res?.results) ? res.results : [];
+      if (all.length > limit) hasMore = true;
+      const rows = all.slice(0, limit);
+      anomalyReports = rows.map(row => {
+        const idNum = Number(row.id || 0);
+        if (idNum > maxAnomalyId) maxAnomalyId = idNum;
+        return {
+          id: row.id,
+          dedupeKey: row.dedupe_key,
+          anomalyType: row.anomaly_type,
+          subjectCode: row.subject_code,
+          payload: safeParseJsonObject(row.payload_json),
+          createdAt: row.created_at
+        };
+      });
+    }
+
+    if (kind === "all" || kind === "unknown_signatures") {
+      const res = await env.DB.prepare(
+        "SELECT signature, subject_code, reported_at FROM reported_unknown_signatures WHERE COALESCE(reported_at, '') > ? ORDER BY reported_at ASC, signature ASC LIMIT ?"
+      ).bind(cursorUnknownAt, limit + 1).all();
+      const all = Array.isArray(res?.results) ? res.results : [];
+      if (all.length > limit) hasMore = true;
+      const rows = all.slice(0, limit);
+      unknownSignatures = rows.map(row => {
+        const repAt = String(row.reported_at || "");
+        if (repAt > latestUnknownAt) latestUnknownAt = repAt;
+        return {
+          signature: row.signature,
+          subjectCode: row.subject_code,
+          reportedAt: row.reported_at
+        };
+      });
+    }
+
+    if (kind === "all" || kind === "study_guide_refresh") {
+      const res = await env.DB.prepare(
+        "SELECT subject_code, requested_at, issue_number FROM study_guide_refresh_requests WHERE requested_at > ? ORDER BY requested_at ASC LIMIT ?"
+      ).bind(cursorRefreshAt, limit + 1).all();
+      const all = Array.isArray(res?.results) ? res.results : [];
+      if (all.length > limit) hasMore = true;
+      const rows = all.slice(0, limit);
+      studyGuideRefreshRequests = rows.map(row => {
+        const reqAt = Number(row.requested_at || 0);
+        if (reqAt > latestRefreshAt) latestRefreshAt = reqAt;
+        return {
+          subjectCode: row.subject_code,
+          requestedAt: row.requested_at,
+          issueNumber: row.issue_number ?? null
+        };
+      });
+    }
+  } catch (_) {
+    return jsonResponse({ error: "Failed to query triage records" }, 500, corsHeaders);
+  }
+
+  return jsonResponse({
+    exportedAt: new Date().toISOString(),
+    bugReports,
+    anomalyReports,
+    unknownSignatures,
+    studyGuideRefreshRequests,
+    cursors: {
+      maxBugId,
+      maxAnomalyId,
+      latestUnknownAt,
+      latestRefreshAt
+    },
+    hasMore
+  }, 200, corsHeaders);
+}
+
+async function handleTriageAck(request, env, corsHeaders) {
+  const auth = verifyExportSecret(request, env);
+  if (!auth.ok) {
+    return jsonResponse({ error: auth.error }, auth.status, corsHeaders);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Database binding is not configured" }, 503, corsHeaders);
+  }
+
+  const parsed = await readBoundedJson(request, 4_096);
+  if (parsed.tooLarge) {
+    return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
+  }
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+
+  const body = parsed.payload;
+  const updates = [];
+  const acked = {};
+  const now = Date.now();
+
+  if (body.maxBugId !== undefined && body.maxBugId !== null) {
+    const val = Number(body.maxBugId);
+    if (!Number.isInteger(val) || val < 0) {
+      return jsonResponse({ error: "Invalid maxBugId" }, 400, corsHeaders);
+    }
+    updates.push(["bug_reports", null, val]);
+    acked.maxBugId = val;
+  }
+  if (body.maxAnomalyId !== undefined && body.maxAnomalyId !== null) {
+    const val = Number(body.maxAnomalyId);
+    if (!Number.isInteger(val) || val < 0) {
+      return jsonResponse({ error: "Invalid maxAnomalyId" }, 400, corsHeaders);
+    }
+    updates.push(["anomaly_reports", null, val]);
+    acked.maxAnomalyId = val;
+  }
+  if (body.latestUnknownAt !== undefined && body.latestUnknownAt !== null) {
+    if (typeof body.latestUnknownAt !== "string" || body.latestUnknownAt.length > 64) {
+      return jsonResponse({ error: "Invalid latestUnknownAt" }, 400, corsHeaders);
+    }
+    updates.push(["unknown_signatures", body.latestUnknownAt, null]);
+    acked.latestUnknownAt = body.latestUnknownAt;
+  }
+  if (body.latestRefreshAt !== undefined && body.latestRefreshAt !== null) {
+    const val = Number(body.latestRefreshAt);
+    if (!Number.isInteger(val) || val < 0) {
+      return jsonResponse({ error: "Invalid latestRefreshAt" }, 400, corsHeaders);
+    }
+    updates.push(["study_guide_refresh", null, val]);
+    acked.latestRefreshAt = val;
+  }
+
+  if (updates.length === 0) {
+    return jsonResponse({ error: "At least one triage cursor field is required" }, 400, corsHeaders);
+  }
+
+  try {
+    for (const [kind, cursorText, cursorInt] of updates) {
+      await env.DB.prepare(
+        `INSERT INTO triage_cursors (kind, cursor_text, cursor_int, updated_at)
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(kind) DO UPDATE SET
+           cursor_text = COALESCE(excluded.cursor_text, triage_cursors.cursor_text),
+           cursor_int = COALESCE(excluded.cursor_int, triage_cursors.cursor_int),
+           updated_at = excluded.updated_at`
+      ).bind(kind, cursorText, cursorInt, now).run();
+    }
+    return jsonResponse({ success: true, acked, updatedAt: now }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to acknowledge triage cursors" }, 500, corsHeaders);
+  }
 }
 
 async function handleRecentSubmissions(request, env, corsHeaders) {
@@ -2056,18 +2154,6 @@ async function handleRecentSubmissions(request, env, corsHeaders) {
   if (!env.DB) {
     return jsonResponse({ error: "Relay database binding is not configured" }, 503, corsHeaders);
   }
-
-  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS community_submissions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    subject_code TEXT NOT NULL,
-    source TEXT NOT NULL,
-    evidence_type TEXT NOT NULL,
-    question_count INTEGER NOT NULL,
-    payload_json TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending',
-    created_at INTEGER NOT NULL,
-    exported_at INTEGER
-  )`).run();
 
   const { results } = await env.DB.prepare(
     `SELECT id, source, evidence_type, payload_json, created_at
@@ -2251,13 +2337,23 @@ export default {
       "Access-Control-Allow-Headers": "Content-Type, X-AMAES-Client-Version, X-AMAES-Installation, X-AMAES-Owner-Token",
       "Access-Control-Max-Age": "86400",
     };
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders });
-    }
+    const adminCorsHeaders = {
+      "Cache-Control": "no-store",
+    };
 
     const url = new URL(request.url);
     const path = url.pathname;
+    const isPrivilegedPath =
+      path === "/v1/export" ||
+      path === "/export" ||
+      path === "/v1/export/ack" ||
+      path === "/export/ack" ||
+      path.startsWith("/v1/triage/") ||
+      path.startsWith("/admin/");
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: isPrivilegedPath ? adminCorsHeaders : corsHeaders });
+    }
 
     if (request.method === "POST" && (path === "/telemetry" || path === "/telemetry/usage")) {
       return handleTelemetryUsage(request, env, corsHeaders);
@@ -2280,11 +2376,19 @@ export default {
     }
 
     if (request.method === "GET" && (path === "/v1/export" || path === "/export")) {
-      return handleDatabaseExport(request, env, corsHeaders);
+      return handleDatabaseExport(request, env, adminCorsHeaders);
     }
 
     if (request.method === "POST" && (path === "/v1/export/ack" || path === "/export/ack")) {
-      return handleDatabaseExportAck(request, env, corsHeaders);
+      return handleDatabaseExportAck(request, env, adminCorsHeaders);
+    }
+
+    if (request.method === "GET" && path === "/v1/triage/export") {
+      return handleTriageExport(request, env, adminCorsHeaders);
+    }
+
+    if (request.method === "POST" && path === "/v1/triage/ack") {
+      return handleTriageAck(request, env, adminCorsHeaders);
     }
 
     if (request.method === "POST" && (path === "/unknown-question" || path === "/telemetry/unknown-question")) {
@@ -2353,31 +2457,24 @@ export default {
     if (request.method === "POST" && (path === "/admin/flags" || path === "/admin/killswitch" || path === "/admin/config")) {
       const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
       if (!adminKey) {
-        return jsonResponse({ error: "Admin endpoint is not configured" }, 503, corsHeaders);
+        return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
       }
       const authHeader = request.headers.get("Authorization") || "";
-      const secret = authHeader.replace(/^Bearer\s+/i, '').trim();
-      if (!secret || secret !== adminKey) {
-        return jsonResponse({ error: "Unauthorized: Invalid admin secret" }, 401, corsHeaders);
+      const secret = authHeader.replace(/^Bearer\s+/i, "").trim();
+      if (!secret || !timingSafeEqual(secret, adminKey)) {
+        return jsonResponse({ error: "Unauthorized: Invalid admin secret" }, 401, adminCorsHeaders);
       }
+      const parsed = await readBoundedJson(request, 65_536);
+      if (parsed.tooLarge) {
+        return jsonResponse({ error: "Admin request is too large" }, 413, adminCorsHeaders);
+      }
+      if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+        return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+      }
+      const body = parsed.payload;
       try {
-        const body = await request.json();
         if (env.DB) {
-          await env.DB.prepare(`
-            CREATE TABLE IF NOT EXISTS feature_flags (
-              key TEXT PRIMARY KEY,
-              value TEXT NOT NULL,
-              updated_at INTEGER
-            )
-          `).run();
-          await env.DB.prepare(`
-            CREATE TABLE IF NOT EXISTS remote_config_overrides (
-              key TEXT PRIMARY KEY,
-              value_json TEXT NOT NULL,
-              updated_at INTEGER
-            )
-          `).run();
-          if (body.flags && typeof body.flags === 'object') {
+          if (body.flags && typeof body.flags === "object" && !Array.isArray(body.flags)) {
             for (const [k, v] of Object.entries(body.flags)) {
               await env.DB.prepare(`
                 INSERT INTO feature_flags (key, value, updated_at)
@@ -2386,14 +2483,14 @@ export default {
               `).bind(k, String(v), Date.now()).run();
             }
           }
-          if (typeof body.killSwitch !== 'undefined') {
+          if (typeof body.killSwitch !== "undefined") {
             await env.DB.prepare(`
               INSERT INTO feature_flags (key, value, updated_at)
               VALUES ('killSwitch', ?, ?)
               ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
             `).bind(String(body.killSwitch), Date.now()).run();
           }
-          const configSections = ["selectors", "rules", "themeVars", "cssRules"];
+          const configSections = ["selectors", "rules", "themeVars", "cssRules", "userscriptNotice"];
           for (const section of configSections) {
             if (body[section] && typeof body[section] === "object" && !Array.isArray(body[section])) {
               await env.DB.prepare(`
@@ -2412,12 +2509,12 @@ export default {
           }
         }
         if (path === "/admin/config") {
-          return handlePublicConfig(env, corsHeaders);
+          return handlePublicConfig(env, adminCorsHeaders);
         }
         const updated = await resolveFeatureFlags(env);
-        return jsonResponse({ status: "ok", flags: updated }, 200, corsHeaders);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 400, corsHeaders);
+        return jsonResponse({ status: "ok", flags: updated }, 200, adminCorsHeaders);
+      } catch (_) {
+        return jsonResponse({ error: "Failed to apply admin configuration" }, 500, adminCorsHeaders);
       }
     }
 
@@ -2505,54 +2602,55 @@ export default {
     }
 
     if (request.method !== "POST") {
-      return new Response(JSON.stringify({ error: "Only POST requests are accepted for question submissions" }), {
-        status: 405,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      return jsonResponse({ error: "Only POST requests are accepted for question submissions" }, 405, corsHeaders);
+    }
+
+    const rl = checkRateLimit("submit", getRateLimitKey(request), 60, 60_000);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests. Please slow down." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfterSeconds || 60) }
       });
     }
 
+    const parsed = await readBoundedJson(request, 512 * 1024);
+    if (parsed.tooLarge) {
+      return jsonResponse({ error: "Submission payload is too large" }, 413, corsHeaders);
+    }
+    if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+      return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+    }
+    const payload = parsed.payload;
+
     try {
-      const payload = await request.json();
       const clientVersion = request.headers.get("X-AMAES-Client-Version") || payload.clientVersion;
       const minimumVersion = env.MIN_CLIENT_VERSION || "0.1.0";
       if (env.REQUIRE_CLIENT_VERSION === "true" &&
           (!clientVersion || !isSupportedVersion(clientVersion, minimumVersion))) {
-        return new Response(JSON.stringify({
+        return jsonResponse({
           error: "Client update required",
           minimumVersion,
           latestVersion: getLatestVersion(env),
           updateUrl: getUpdateUrl(env)
-        }), {
-          status: 426,
-          headers: { ...corsHeaders, "Content-Type": "application/json" }
-        });
+        }, 426, corsHeaders);
       }
 
-      const subjectCode = (payload.subjectCode || payload.subject || "").trim().toUpperCase();
+      const subjectCode = String(payload.subjectCode || payload.subject || "").trim().toUpperCase();
       if (!subjectCode || !/^[A-Z0-9_-]{2,16}$/.test(subjectCode)) {
-        return new Response(JSON.stringify({ error: "Invalid subject code format" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-        });
+        return jsonResponse({ error: "Invalid subject code format" }, 400, corsHeaders);
       }
 
       if (await isCourseAnswerSharingDisabled(env, subjectCode)) {
-        return new Response(JSON.stringify({
+        return jsonResponse({
           error: "Answer sharing is disabled for courses with restricted quiz review",
           subjectCode,
           code: "course_reviewability_restricted"
-        }), {
-          status: 403,
-          headers: { ...corsHeaders, "Content-Type": "application/json" }
-        });
+        }, 403, corsHeaders);
       }
 
       const questions = payload.questions;
       if (!Array.isArray(questions) || questions.length === 0) {
-        return new Response(JSON.stringify({ error: "Payload questions array cannot be empty" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-        });
+        return jsonResponse({ error: "Payload questions array cannot be empty" }, 400, corsHeaders);
       }
 
       const validQuestions = questions.filter(q => {
@@ -2569,17 +2667,11 @@ export default {
         return !isWrong;
       });
       if (validQuestions.length === 0) {
-        return new Response(JSON.stringify({ error: "No verified answers found in payload" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-        });
+        return jsonResponse({ error: "No verified answers found in payload" }, 400, corsHeaders);
       }
 
       if (!env.DB) {
-        return new Response(JSON.stringify({ error: "Relay database binding is not configured" }), {
-          status: 503,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+        return jsonResponse({ error: "Relay database binding is not configured" }, 503, corsHeaders);
       }
 
       const rawContributionId = typeof payload.contributionId === "string" ? payload.contributionId.trim() : "";
@@ -2587,22 +2679,14 @@ export default {
       if (contributionId) {
         const seenSet = getContributionDedupeSet(env.DB);
         if (seenSet && seenSet.has(contributionId)) {
-          return new Response(JSON.stringify({
+          return jsonResponse({
             success: true,
             stored: "d1",
             duplicate: true,
             count: validQuestions.length,
             subjectCode: subjectCode
-          }), {
-            status: 200,
-            headers: { ...corsHeaders, "Content-Type": "application/json" }
-          });
+          }, 200, corsHeaders);
         }
-
-        await env.DB.prepare(`CREATE TABLE IF NOT EXISTS community_submission_dedupe (
-          contribution_id TEXT PRIMARY KEY,
-          created_at INTEGER NOT NULL
-        )`).run();
 
         const selectStmt = env.DB.prepare(
           `SELECT contribution_id FROM community_submission_dedupe WHERE contribution_id = ? LIMIT 1`
@@ -2612,16 +2696,13 @@ export default {
           : null;
         if (existingDedupe && existingDedupe.contribution_id) {
           rememberContributionId(env.DB, contributionId);
-          return new Response(JSON.stringify({
+          return jsonResponse({
             success: true,
             stored: "d1",
             duplicate: true,
             count: validQuestions.length,
             subjectCode: subjectCode
-          }), {
-            status: 200,
-            headers: { ...corsHeaders, "Content-Type": "application/json" }
-          });
+          }, 200, corsHeaders);
         }
       }
 
@@ -2646,18 +2727,6 @@ export default {
         }))
       };
 
-      await env.DB.prepare(`CREATE TABLE IF NOT EXISTS community_submissions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        subject_code TEXT NOT NULL,
-        source TEXT NOT NULL,
-        evidence_type TEXT NOT NULL,
-        question_count INTEGER NOT NULL,
-        payload_json TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pending',
-        created_at INTEGER NOT NULL,
-        exported_at INTEGER
-      )`).run();
-
       await env.DB.prepare(
         `INSERT INTO community_submissions (subject_code, source, evidence_type, question_count, payload_json, status, created_at)
          VALUES (?, ?, ?, ?, ?, 'pending', ?)`
@@ -2678,45 +2747,75 @@ export default {
         rememberContributionId(env.DB, contributionId);
       }
 
-      return new Response(JSON.stringify({
+      return jsonResponse({
         success: true,
         stored: "d1",
         count: validQuestions.length,
         subjectCode: subjectCode
-      }), {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      }, 200, corsHeaders);
 
-    } catch (err) {
-      return new Response(JSON.stringify({ error: "Internal server error", details: err.message }), {
-        status: 500,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-      });
+    } catch (_) {
+      return jsonResponse({ error: "Internal server error" }, 500, corsHeaders);
     }
   },
 
   async scheduled(_controller, env) {
     if (!env.DB) return;
-    const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-    try {
-      await env.DB.prepare(
-        "DELETE FROM contributor_gemini_keys WHERE last_activity_at < ?"
-      ).bind(cutoff).run();
-      await env.DB.prepare(
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const cutoff30dIso = new Date(nowMs - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const cutoff90dIso = new Date(nowMs - 90 * 24 * 60 * 60 * 1000).toISOString();
+    const cutoff90dMs = nowMs - 90 * 24 * 60 * 60 * 1000;
+    const staleInFlightIso = new Date(nowMs - 5 * 60 * 1000).toISOString();
+    const safeRun = async (stmt) => {
+      try {
+        await stmt.run();
+      } catch (_) {
+        // Scheduled cleanup is best-effort; no key material or request data is logged.
+      }
+    };
+
+    await safeRun(
+      env.DB.prepare("DELETE FROM contributor_gemini_keys WHERE last_activity_at < ?").bind(cutoff30dIso)
+    );
+    await safeRun(
+      env.DB.prepare(
+        "UPDATE contributor_gemini_keys SET in_flight_count = 0, updated_at = ? WHERE in_flight_count > 0 AND updated_at < ?"
+      ).bind(nowIso, staleInFlightIso)
+    );
+    await safeRun(
+      env.DB.prepare(
         "DELETE FROM contributor_owner_usage WHERE owner_hash NOT IN (SELECT DISTINCT owner_hash FROM contributor_gemini_keys)"
-      ).run();
-      await env.DB.prepare(
-        "DELETE FROM account_transfer_requests WHERE requested_at < ?"
-      ).bind(Date.now() - 24 * 60 * 60 * 1000).run();
-      await env.DB.prepare(
+      )
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM account_transfer_requests WHERE requested_at < ?").bind(nowMs - 24 * 60 * 60 * 1000)
+    );
+    await safeRun(
+      env.DB.prepare(
         "DELETE FROM community_submissions WHERE status = 'exported' AND exported_at IS NOT NULL AND exported_at < ?"
-      ).bind(Date.now() - 7 * 24 * 60 * 60 * 1000).run();
-      await env.DB.prepare(
-        "DELETE FROM community_submission_dedupe WHERE created_at < ?"
-      ).bind(Date.now() - 30 * 24 * 60 * 60 * 1000).run();
-    } catch (_) {
-      // Scheduled cleanup is best-effort; no key material or request data is logged.
-    }
+      ).bind(nowMs - 7 * 24 * 60 * 60 * 1000)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM community_submission_dedupe WHERE created_at < ?").bind(nowMs - 30 * 24 * 60 * 60 * 1000)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM telemetry_events WHERE created_at < ?").bind(cutoff90dIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM reported_unknown_signatures WHERE reported_at < ?").bind(cutoff90dIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM bug_reports WHERE created_at < ?").bind(cutoff90dMs)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM anomaly_reports WHERE created_at < ?").bind(cutoff90dMs)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM course_reviewability_reports WHERE reported_at < ?").bind(cutoff90dMs)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM study_guide_refresh_requests WHERE requested_at < ?").bind(cutoff90dMs)
+    );
   }
 };

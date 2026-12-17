@@ -260,10 +260,10 @@ def sanitize_option_list(raw_items) -> list:
     for raw in raw_items or []:
         if not isinstance(raw, str):
             continue
-        if is_ui_artifact_choice(raw):
+        if contains_prompt_leak(raw) or is_ui_artifact_choice(raw):
             continue
         clean_val = clean_text(raw)
-        if not clean_val or is_ui_artifact_choice(clean_val):
+        if not clean_val or contains_prompt_leak(clean_val) or is_ui_artifact_choice(clean_val):
             continue
         if strip_ui_badge_suffixes(raw) != raw and re.match(r'^[a-d][.)]$', clean_val, re.I):
             continue
@@ -275,25 +275,30 @@ def sanitize_option_list(raw_items) -> list:
 
 
 def append_unique_conflict(existing_item: dict, rejected_answer: str, now_iso: str, reason: str = "") -> None:
-    """Append conflict note while preventing duplicate rejectedAnswer bloat."""
-    notes = existing_item.setdefault("conflictHistory", [])
+    """Append conflict note while preventing duplicate rejectedAnswer bloat and self-conflicts."""
     clean_rej = clean_text(rejected_answer)
     if not clean_rej or is_ui_artifact_choice(clean_rej):
         return
+    accepted_key = normalize_answer_key(existing_item.get("answer", ""))
+    rej_key = normalize_answer_key(clean_rej)
+    notes = existing_item.get("conflictHistory") or []
     deduped = []
     seen = set()
     for n in notes:
         if isinstance(n, dict):
-            key = clean_text(n.get("rejectedAnswer", "")).lower()
-            if key and key not in seen:
+            key = normalize_answer_key(n.get("rejectedAnswer", ""))
+            if key and (not accepted_key or key != accepted_key) and key not in seen:
                 seen.add(key)
                 deduped.append(n)
-    if clean_rej.lower() not in seen:
+    if rej_key and (not accepted_key or rej_key != accepted_key) and rej_key not in seen:
         entry = {"rejectedAnswer": clean_rej, "timestamp": now_iso}
         if reason:
             entry["reason"] = reason
         deduped.append(entry)
-    existing_item["conflictHistory"] = deduped[-5:]
+    if deduped:
+        existing_item["conflictHistory"] = deduped[-5:]
+    else:
+        existing_item.pop("conflictHistory", None)
 
 def normalize_answer_key(text: str) -> str:
     """Normalize answer/choice text for case- and Unicode-hyphen-insensitive comparison."""
@@ -572,22 +577,25 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
         if norm_key in existing_map:
             idx = existing_map[norm_key]
             existing_item = existing_data["questions"][idx]
-            curr_answer = clean_text(existing_item.get("answer", ""))
+            curr_q_clean = clean_text(existing_item.get("question") or existing_item.get("qText") or "")
+            curr_answer = unwrap_sentence_bracket_answers(clean_text(existing_item.get("answer", "")), curr_q_clean)
             curr_answer_key = normalize_answer_key(curr_answer)
 
             # Protect anomaly_demoted entries from being re-promoted by low-trust/cached replays
-            # or by re-submitting an answer already recorded in wrongAnswers.
+            # or by re-submitting an answer already recorded in wrongAnswers, while still allowing
+            # pure elimination evidence updates without overwriting source == "anomaly_demoted".
             if existing_item.get("source") == "anomaly_demoted":
                 existing_wrong_now = existing_item.get("wrongAnswers") or []
                 matches_demoted_wrong = bool(
                     clean_a and any(clean_a_key == normalize_answer_key(ew) for ew in existing_wrong_now)
                 )
-                if not is_verified_source or matches_demoted_wrong:
+                if not (is_review_elimination and not clean_a) and (not is_verified_source or matches_demoted_wrong):
                     rejected_count += 1
                     continue
 
-            # Merge wrong answers
-            existing_wrong = existing_item.setdefault("wrongAnswers", [])
+            # Merge wrong answers (sanitizing any pre-existing artifacts/leaks)
+            existing_wrong = sanitize_option_list(existing_item.get("wrongAnswers") or [])
+            existing_item["wrongAnswers"] = existing_wrong
             for w in incoming_wrong:
                 w_key = normalize_answer_key(w)
                 if not any(w_key == normalize_answer_key(ew) for ew in existing_wrong):
@@ -596,14 +604,16 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
                 existing_item["answer"] = ""
                 existing_item["verified"] = False
                 existing_item["isAiSuggestion"] = False
-                existing_item["source"] = "moodle_review_elimination"
+                if existing_item.get("source") != "anomaly_demoted":
+                    existing_item["source"] = "moodle_review_elimination"
                 curr_answer = ""
                 curr_answer_key = ""
             if has_review_wrong_evidence:
                 existing_item["wrongAnswerEvidence"] = True
 
             # Merge choices pool (future-proofing against Moodle updating choice pools)
-            existing_choices = existing_item.setdefault("choices", [])
+            existing_choices = sanitize_option_list(existing_item.get("choices") or [])
+            existing_item["choices"] = existing_choices
             for c in sanitized_choices:
                 c_key = normalize_answer_key(c)
                 if not any(c_key == normalize_answer_key(ec) for ec in existing_choices):
@@ -642,7 +652,9 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
                 continue
 
             if clean_a_key == curr_answer_key:
-                # Confirmed existing answer
+                # Confirmed existing answer (upgrade unwrapped/cleaned representation if needed)
+                if clean_a and existing_item.get("answer") != clean_a:
+                    existing_item["answer"] = clean_a
                 existing_item["confirmations"] = existing_item.get("confirmations", 1) + 1
                 existing_item["lastVerifiedAt"] = now_iso
                 if is_verified_source:

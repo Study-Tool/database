@@ -46,26 +46,54 @@ if (!fs.existsSync(mergeScript)) {
   process.exit(1);
 }
 
-const response = await fetch(`${relayBaseUrl}/v1/export`, {
-  headers: {
-    Authorization: `Bearer ${exportSecret}`,
-    Accept: "application/json"
-  }
-});
+const MAX_PAGES = 50;
+let afterId = 0;
+let overallMaxId = 0;
+let lastPayload = null;
+const subjects = {};
 
-if (!response.ok) {
-  const errText = await response.text();
-  console.error(`Export request failed (${response.status}): ${errText}`);
-  process.exit(1);
+for (let page = 0; page < MAX_PAGES; page += 1) {
+  const endpoint = `${relayBaseUrl}/v1/export?afterId=${afterId}`;
+  const response = await fetch(endpoint, {
+    headers: {
+      Authorization: `Bearer ${exportSecret}`,
+      Accept: "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    console.error(`Export request failed (${response.status}): ${errText}`);
+    process.exit(1);
+  }
+
+  const payload = await response.json();
+  lastPayload = payload;
+  const pageMaxId = Number(payload?.maxId || 0);
+  if (Number.isFinite(pageMaxId) && pageMaxId > overallMaxId) {
+    overallMaxId = pageMaxId;
+  }
+
+  const pageSubjects = payload?.subjects && typeof payload.subjects === "object" ? payload.subjects : {};
+  for (const [code, questions] of Object.entries(pageSubjects)) {
+    if (!Array.isArray(questions) || questions.length === 0) continue;
+    if (!subjects[code]) subjects[code] = [];
+    subjects[code].push(...questions);
+  }
+
+  if (!payload?.hasMore || pageMaxId <= afterId) {
+    break;
+  }
+  afterId = pageMaxId;
 }
 
-const payload = await response.json();
-const maxId = Number(payload?.maxId || 0);
-const subjects = payload?.subjects || {};
 const subjectCodes = Object.keys(subjects);
 
 if (process.env.GITHUB_OUTPUT) {
-  fs.appendFileSync(process.env.GITHUB_OUTPUT, `max_id=${maxId}\nhas_more=${Boolean(payload?.hasMore)}\n`);
+  fs.appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `max_id=${overallMaxId}\nhas_more=${Boolean(lastPayload?.hasMore)}\n`
+  );
 }
 
 if (subjectCodes.length === 0) {
@@ -84,14 +112,14 @@ for (const subjectCode of subjectCodes) {
   const mergePayload = JSON.stringify({
     subjectCode,
     source: "d1_daily_export",
-    questions
+    questions,
   });
 
   try {
     const out = execFileSync("python3", [mergeScript], {
       input: mergePayload,
       encoding: "utf8",
-      cwd: process.cwd()
+      cwd: process.cwd(),
     });
     const summary = JSON.parse(out);
     totalMerged += Number(summary.newMerged || 0);
@@ -102,4 +130,4 @@ for (const subjectCode of subjectCodes) {
   }
 }
 
-console.log(`Daily sync complete (maxId=${maxId}): +${totalMerged} new, ${totalConfirmations} confirmation updates.`);
+console.log(`Daily sync complete (maxId=${overallMaxId}): +${totalMerged} new, ${totalConfirmations} confirmation updates.`);

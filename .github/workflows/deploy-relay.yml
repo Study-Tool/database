@@ -1,0 +1,52 @@
+name: Deploy Cloudflare Relay
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "relay/**"
+      - "migrations/**"
+      - ".github/workflows/deploy-relay.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-relay
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Cloudflare Relay syntax and test suite
+        run: |
+          set -eu
+          node --check relay/worker.js
+          for t in relay/test_*.mjs; do
+            echo "Running $t"
+            node "$t"
+          done
+
+      - name: Apply D1 migrations and deploy Cloudflare Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "Skipping deploy: CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not set."
+            exit 0
+          fi
+          cd relay
+          npx --yes wrangler@latest d1 migrations apply amaes-community-relay --remote
+          npx --yes wrangler@latest deploy

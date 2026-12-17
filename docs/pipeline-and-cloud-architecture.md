@@ -1,35 +1,36 @@
 # Community Pipeline & Cloud Architecture
 
-This document describes the end-to-end serverless pipeline that powers the community-driven verified answer database for **AMAES Moodle Toolkit**.
+This document describes the end-to-end serverless pipeline that powers the community-driven verified answer database for **AMAES Toolkit** (`Study-Tool/amaes` and `Study-Tool/database`).
 
 ---
 
 ## 1. System Architecture Overview
 
-The system uses a completely serverless, zero-maintenance architecture combining **Cloudflare Workers**, **GitHub Issues**, and **GitHub Actions**:
+The pipeline replaces legacy direct-to-GitHub issue submission (which previously relied on a retired GitHub bot token) with a **Cloudflare Worker + Cloudflare D1** queue and scheduled **GitHub Actions** synchronization:
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Client as Student Userscript (Moodle)
-    participant CF as Cloudflare Worker Relay
-    participant GH_Issue as GitHub Issues (Acads-Tools/database)
-    participant GH_Action as GitHub Actions Runner
-    participant Repo as Git Repository (main branch)
+    participant Client as AMAES Toolkit Extension (Moodle)
+    participant Relay as Cloudflare Worker + D1 Relay
+    participant Sync as GitHub Actions (daily-sync.yml)
+    participant Repo as Study-Tool/database (main)
+    participant Portal as Study-Tool/amaes (deploy-portal.yml)
 
-    Client->>Client: Quiz submitted & reviewed (review.php)
-    Client->>Client: Harvest ground truth (full mark / checkmarks)
-    Client->>CF: POST / (JSON payload: subject, questions)
-    Note over CF: Validates payload format & sanitizes input
-    CF->>GH_Issue: POST /repos/Acads-Tools/database/issues<br/>(Bot token: AcademicContributor)
-    GH_Issue-->>CF: Issue #N created [community-contribution]
-    CF-->>Client: HTTP 200 { success: true, issueNumber: N }
-    Note over GH_Action: Event: issues.opened triggers workflow
-    GH_Action->>GH_Action: Run Python Anti-Sabotage Merge Engine
-    GH_Action->>Repo: git commit -m "Auto-merge contribution #N"
-    GH_Action->>Repo: git push origin main
-    GH_Action->>GH_Issue: Comment metrics & close issue as completed
-    Note over Client: Next session pulls updated data/verified/[CODE].json
+    Client->>Client: Quiz reviewed or 100% score confirmed
+    Client->>Relay: POST / (subjectCode, contributionId, questions)
+    Note over Relay: Validates payload, checks course reviewability,<br/>deduplicates via community_submission_dedupe,<br/>stores pending row in D1 community_submissions
+    Relay-->>Client: HTTP 200 { success: true, stored: "d1" }
+
+    Note over Sync: Scheduled daily cron (17 3 * * *) or manual dispatch
+    Sync->>Relay: GET /v1/export?afterId=... (paginated)
+    Relay-->>Sync: Pending batches (max 2,000 rows/page, maxId, hasMore)
+    Sync->>Sync: Run merge_contributions.py & generate_manifest.py
+    Sync->>Sync: Run Python unittest suite
+    Sync->>Repo: Commit & push updated data/*.json, manifest.json, README.md
+    Sync->>Relay: POST /v1/export/ack { maxId }
+    Sync->>Portal: repository_dispatch (database-updated)
+    Portal->>Portal: Run build-portal.mjs & deploy to study-tool-amaes.pages.dev
 ```
 
 ---
@@ -37,75 +38,49 @@ sequenceDiagram
 ## 2. Component Details
 
 ### A. Client-Side Contribution Dispatcher
-- **Location**: [`amaes-toolkit.user.js`](https://github.com/Acads-Tools/amaes-toolkit/blob/main/amaes-toolkit.user.js) (`dispatchCommunityContribution`)
-- **Privacy First**: Strips all user identifiers, Moodle session cookies, student numbers, and names. Only the subject code and sanitized question/answer pairs are sent.
-- **Opt-Out**: Can be toggled off at any time under the **Study Database** tab (*"Collect & Share Anonymously"*).
+- **Location**: [`extension/toolkit-src/sync/harvester.js`](https://github.com/Study-Tool/amaes/blob/main/extension/toolkit-src/sync/harvester.js)
+- **Privacy First**: Strips all student names, student IDs, emails, grades, and Moodle session cookies/tokens. Only the subject code, ephemeral deduplication `contributionId`, and sanitized question/answer/elimination evidence are sent.
+- **Opt-Out**: Can be toggled off anytime in the extension **Library** tab (`Auto-Share Reviews`, preference `amaes_auto_community_share`).
 
-### B. Cloudflare Serverless Worker Relay
-- **Endpoint**: `https://amaes-community-relay.acads-tools.workers.dev`
+### B. Cloudflare Worker & D1 Relay Queue
+- **Endpoint**: `https://amaes-community-relay.study-tool-amaes-relay.workers.dev`
 - **Source Code**: [`relay/worker.js`](../relay/worker.js)
-- **Role**: Serves as a secure API gateway between client browsers and GitHub.
-- **Security & Rate Limiting**:
-  - Validates `subjectCode` against format regex (`/^[A-Z0-9_-]{2,16}$/`).
-  - Disallows empty or non-array question payloads.
-  - Keeps the GitHub Bot Personal Access Token securely stored in Cloudflare environment secrets (`GITHUB_BOT_TOKEN`).
-- **Issue Creation**: Opens an issue titled `[Contribution] Auto-Sync for [SUBCODE] ([N] verified answers)` with labels:
-  - `community-contribution`
-  - `automated-sync`
+- **Role**: Receives anonymous submissions (`POST /`), validates subject codes (`/^[A-Z0-9_-]{2,16}$/`) and payload sizes (`readBoundedJson`), enforces sliding-window rate limits, blocks courses disabled via `/course-reviewability/report`, deduplicates using `community_submission_dedupe`, and queues pending payloads in Cloudflare D1 (`community_submissions`).
+- **Near-Real-Time Cache**: Clients can query `GET /v1/recent?subjectCode=<code>` for pending unmerged D1 submissions before the daily snapshot runs.
+- **Authenticated Export & Triage**:
+  - `GET /v1/export?afterId=<int>` exports pending `community_submissions` in paginated chunks of up to 2,000 rows (`hasMore`, `maxId`).
+  - `POST /v1/export/ack` marks exported rows (`status = 'exported'`, `exported_at`) up to `maxId`.
+  - `GET /v1/triage/export` and `POST /v1/triage/ack` export and acknowledge non-question triage items (`bug_reports`, `anomaly_reports`, `reported_unknown_signatures`, and `study_guide_refresh_requests`) via `scripts/export-d1-triage.mjs`.
 
-### C. GitHub Actions Automation
-- **Workflow File**: `.github/workflows/auto-merge-contributions.yml`
-- **Trigger**: Fired automatically on `issues: types: [opened]` when labels contain `community-contribution`.
-- **Permissions**: Scoped strictly to `contents: write` and `issues: write`.
-- **Concurrency**: Governed by concurrency group `community-database-merge` to prevent race conditions during simultaneous student submissions.
+### C. GitHub Actions Synchronization & Portal Dispatch
+- **Daily Sync Workflow**: [`.github/workflows/daily-sync.yml`](../.github/workflows/daily-sync.yml)
+  - Runs daily at `17 3 * * *` UTC (and on `workflow_dispatch`).
+  - Executes `scripts/import-d1-export.mjs`, which pages through `GET /v1/export?afterId=...` until `!hasMore`, merges each course via `scripts/merge_contributions.py`, regenerates `data/manifest.json` and `README.md` via `scripts/generate_manifest.py --fix-totals --update-readme`, and runs the Python `unittest` suite before committing.
+  - Commits snapshot changes under `github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>`, immediately acknowledges D1 via `node scripts/import-d1-export.mjs --ack <maxId>`, and triggers `repository_dispatch` (`event_type: database-updated`) on `Study-Tool/amaes` when `PORTAL_DISPATCH_TOKEN` is configured.
+- **Portal Rebuild**: [`deploy-portal.yml`](https://github.com/Study-Tool/amaes/blob/main/.github/workflows/deploy-portal.yml) in `Study-Tool/amaes` rebuilds static course pages, `portal/data/manifest.json`, and hashed assets via `extension/scripts/build-portal.mjs`, verifies parity, and deploys to `https://study-tool-amaes.pages.dev/`.
 
 ### D. Python Anti-Sabotage Merge Engine
-- **Engine Script**: `scripts/merge_contributions.py`
+- **Engine Script**: [`scripts/merge_contributions.py`](../scripts/merge_contributions.py)
 - **Responsibilities**:
-  1. **HTML/XSS Sanitization**: Strips HTML tags, `javascript:`, and protocol injection vectors.
-  2. **Question Key Normalization**: Fuzzy keying removes punctuation, whitespace variants, and casing to deduplicate questions.
-  3. **Consensus & Verification**:
-     - Updates question confirmation counters.
-     - Detects and isolates conflicting answers.
-     - Purges confirmed wrong distractors from choice pools.
-  4. **Multi-File Persistence**:
-     - Writes to `data/[SUBCODE].json` (unified archive).
-     - Writes to `data/community/[SUBCODE].json` (raw community pool).
-     - Writes to `data/verified/[SUBCODE].json` (high-consensus verified pool).
-     - Dynamically updates the statistics table in `README.md`.
-
-### E. Post-Merge Issue Lifecycle
-- The runner commits changes directly to `main` with `[skip ci]`.
-- Posts an informative comment on the issue with merge metrics:
-  - Subject code
-  - New questions added
-  - Existing confirmations updated
-  - Total verified questions in subject file
-- Automatically marks the issue as `closed` with reason `completed`.
+  1. **Sanitization & Leak Prevention**: Rejects AI prompt-leakage markers, strips HTML/XSS payloads, decodes safe quoted-printable sequences, strips echoed Cloze leaks and UI badges, and normalizes Unicode hyphens.
+  2. **Deduplication & Consensus**: Normalizes question keys, increments `confirmations`, protects `anomaly_demoted` entries, processes `moodle_review_elimination` wrong-answer evidence, and records/caps `conflictHistory`.
+  3. **Multi-File Persistence**: Writes `data/[SUBCODE].json`, `data/community/[SUBCODE].json`, `data/verified/[SUBCODE].json`, and `data/amauoed/[SUBCODE].json`, and updates `data/manifest.json` and `README.md` via `generate_manifest.py`.
 
 ---
 
 ## 3. Privacy & Identity Governance
 
-All automated commits and changes across the repositories strictly adhere to the project identity rules:
-
-| Attribute | Mandatory Value |
-| :--- | :--- |
-| **Git Author Name** | `RealGoodStudent` |
-| **Git Author Email** | `357379015+RealGoodStudent@users.noreply.github.com` |
-| **Committer Name** | `RealGoodStudent` |
-| **Committer Email** | `357379015+RealGoodStudent@users.noreply.github.com` |
-
-- **Local Git Hooks**: Enforced by an executable `.git/hooks/pre-commit` hook that blocks any commit where `user.name` or `user.email` deviates from the above identity.
-- **Workflow Automation**: GitHub Actions explicitly configures `git config user.name "RealGoodStudent"` and `git config user.email "357379015+RealGoodStudent@users.noreply.github.com"`.
-- **Zero Personal Linkage**: No personal usernames, emails, or personal accounts are ever attached to commits, issues, or releases.
+- **Maintainer & Contributor Commits**: All manual/maintainer commits in `Study-Tool/database` and `Study-Tool/amaes` must use:
+  - **Author/Committer Name:** `RealGoodStudent`
+  - **Author/Committer Email:** `357379015+RealGoodStudent@users.noreply.github.com`
+- **Automated CI Snapshot Exception**: Automated daily snapshot commits in `daily-sync.yml` may use `github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>` (permitted by `.github/workflows/privacy-check.yml`).
+- **Automated Guardrails**: Enforced by `.githooks/privacy-check`, `extension/scripts/check-identity.sh`, and `.github/workflows/privacy-check.yml`.
 
 ---
 
 ## 4. Client Sync Flow
 
 When a student opens a subject in Moodle:
-1. The userscript requests the raw verified JSON endpoint from GitHub Pages or the raw repository:
-   `https://raw.githubusercontent.com/Acads-Tools/database/main/data/verified/[SUBCODE].json`
-2. Received questions are merged into the student's local `localStorage` cache.
-3. The merge preserves existing local review data while adopting newly verified questions from peers.
+1. The extension requests the verified course bank from `https://raw.githubusercontent.com/Study-Tool/database/main/data/verified/[SUBCODE].json` (with fallback to `data/[SUBCODE].json` and `data/community/[SUBCODE].json`), plus pending entries from `GET /v1/recent?subjectCode=[SUBCODE]` on the Cloudflare relay.
+2. Received entries are merged into the student's local extension cache while preserving local review-screen ground truth and elimination evidence.
+3. Students can also browse any course directly on the web portal at [https://study-tool-amaes.pages.dev/courses/](https://study-tool-amaes.pages.dev/courses/) or the [Answer Lookup Dashboard](https://study-tool-amaes.pages.dev/dashboard).

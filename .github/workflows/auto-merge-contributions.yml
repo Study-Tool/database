@@ -1,8 +1,6 @@
-name: Daily Batch Community Contribution Auto-Merger
+name: Batch Community Contribution Auto-Merger
 
 on:
-  schedule:
-    - cron: '0 2 * * *' # Run once daily at 02:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -34,9 +32,9 @@ jobs:
       - name: Run test suite
         run: |
           set -e
-          python -m unittest discover -s tests -p 'test_restricted_course_sharing.py'
+          python3 -B -m unittest discover -s tests -p 'test_restricted_course_sharing.py'
 
-      - name: Process Open Contributions in Daily Batch
+      - name: Process Open Contributions
         id: batch_step
         uses: actions/github-script@v7
         with:
@@ -45,7 +43,6 @@ jobs:
             const fs = require('fs');
             const { execSync } = require('child_process');
 
-            // Find open community-contribution issues
             const issues = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -66,7 +63,6 @@ jobs:
 
             for (const issue of issues.data) {
               try {
-                // Collect issue body plus any appended comment payloads
                 const comments = await github.rest.issues.listComments({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
@@ -94,8 +90,7 @@ jobs:
                   } catch (_) {}
                 }
 
-                // Close issue with clean summary comment (Zero generic emojis)
-                const commentBody = `Contribution Validated and Merged\n\nThank you for contributing to the community study archive.\nAll verified changes from this issue have been consolidated into the daily batch merge.`;
+                const commentBody = `Contribution Validated and Merged\n\nThank you for contributing to the community study archive.\nAll verified changes from this issue have been consolidated into the batch merge.`;
 
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
@@ -121,7 +116,7 @@ jobs:
             core.setOutput('has_merged', processedIssues.length > 0 ? 'true' : 'false');
             core.setOutput('processed_count', String(processedIssues.length));
 
-      - name: Commit and push daily consolidated batch
+      - name: Commit and push consolidated batch
         if: steps.batch_step.outputs.has_merged == 'true'
         run: |
           set -e
@@ -132,7 +127,7 @@ jobs:
             echo "No file changes to commit."
           else
             GIT_COMMITTER_NAME="RealGoodStudent" GIT_COMMITTER_EMAIL="357379015+RealGoodStudent@users.noreply.github.com" \
-              git commit -m "chore(batch): merge daily community contributions [skip ci]"
+              git commit -m "chore(batch): merge community contributions [skip ci]"
             git pull --rebase origin main
             git push origin main
           fi

@@ -5,6 +5,8 @@ When staging, committing, or pushing changes in this repository (`Study-Tool/dat
 - **Git Author & Committer**: Must ALWAYS be strictly and exclusively:
   - **Name:** `RealGoodStudent`
   - **Email:** `357379015+RealGoodStudent@users.noreply.github.com`
+- **Automated CI Snapshot Exception**:
+  - Automated daily snapshot commits executed by `.github/workflows/daily-sync.yml` may use `github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>` (matching `.github/workflows/privacy-check.yml`). All maintainer and contributor commits must strictly use `RealGoodStudent`.
 - **Zero Personal Linkage**:
   - NEVER use personal names, personal email addresses, local system user accounts, or external usernames.
   - Commits MUST be made using `--author="RealGoodStudent <357379015+RealGoodStudent@users.noreply.github.com>"` and verified with `git config user.name "RealGoodStudent"` and `git config user.email "357379015+RealGoodStudent@users.noreply.github.com"`.
