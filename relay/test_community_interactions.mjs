@@ -58,6 +58,18 @@ function createCommunityMockDb() {
               if (normalized.startsWith("SELECT id, status, flag_count FROM course_requests WHERE id = ?")) {
                 return requests.get(args[0]) || null;
               }
+              if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE status = 'active')")) {
+                let total_comments = 0;
+                const activeSubjs = new Set();
+                for (const c of comments.values()) {
+                  if (c.status === "active") { total_comments += 1; activeSubjs.add(c.subject_code); }
+                }
+                let open_requests = 0;
+                for (const r of requests.values()) {
+                  if (r.status === "open") open_requests += 1;
+                }
+                return { total_comments, active_subjects: activeSubjs.size, open_requests };
+              }
               throw new Error(`Unexpected first() SQL: ${normalized}`);
             },
             async all() {
@@ -97,6 +109,12 @@ function createCommunityMockDb() {
                   if (vh === voterHash) out.push({ request_id: rid });
                 }
                 return { results: out };
+              }
+              if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_nickname, upvotes, flag_count, status, created_at FROM community_comments ORDER BY created_at DESC LIMIT ?")) {
+                return { results: Array.from(comments.values()).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, args[0]) };
+              }
+              if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, flag_count, status, created_at FROM course_requests ORDER BY created_at DESC LIMIT ?")) {
+                return { results: Array.from(requests.values()).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, args[0]) };
               }
               throw new Error(`Unexpected all() SQL: ${normalized}`);
             },
@@ -205,7 +223,39 @@ function createCommunityMockDb() {
             }
           };
         },
+        async first() {
+          if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE status = 'active')")) {
+            let total_comments = 0;
+            const activeSubjs = new Set();
+            for (const c of comments.values()) {
+              if (c.status === "active") { total_comments += 1; activeSubjs.add(c.subject_code); }
+            }
+            let open_requests = 0;
+            for (const r of requests.values()) {
+              if (r.status === "open") open_requests += 1;
+            }
+            return { total_comments, active_subjects: activeSubjs.size, open_requests };
+          }
+          throw new Error(`Unexpected unbound first() SQL: ${normalized}`);
+        },
         async all() {
+          if (normalized.includes("GROUP BY subject_code")) {
+            const counts = new Map();
+            for (const c of comments.values()) {
+              if (c.status !== "active") continue;
+              const prev = counts.get(c.subject_code) || { subject_code: c.subject_code, comment_count: 0, last_activity_at: "" };
+              prev.comment_count += 1;
+              if (c.created_at > prev.last_activity_at) prev.last_activity_at = c.created_at;
+              counts.set(c.subject_code, prev);
+            }
+            return { results: Array.from(counts.values()) };
+          }
+          if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_nickname, upvotes, created_at FROM community_comments WHERE status = 'active'")) {
+            return { results: Array.from(comments.values()).filter((c) => c.status === "active") };
+          }
+          if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at FROM course_requests WHERE status = 'open'")) {
+            return { results: Array.from(requests.values()).filter((r) => r.status === "open") };
+          }
           if (normalized.includes("FROM community_comments WHERE flag_count > 0")) {
             return { results: Array.from(comments.values()).filter((c) => c.flag_count > 0 || c.status === "hidden") };
           }
@@ -484,7 +534,22 @@ async function runTests() {
     assert.equal(reqList.requests[0].subjectCode, "IT6399");
     assert.equal(reqList.requests[0].votedByMe, true);
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, admin) tests PASSED");
+    // 10. Public summary + admin recent endpoints
+    const summaryRes = await worker.fetch(makeReq("/v1/community/summary"), env);
+    assert.equal(summaryRes.status, 200);
+    const summary = await summaryRes.json();
+    assert.equal(summary.counts.totalComments, 1);
+    assert.equal(summary.counts.openRequests, 1);
+    assert.equal(summary.mostActiveSubjects[0].subjectCode, "CS6301");
+    assert.equal(summary.topRequests[0].subjectCode, "IT6399");
+
+    const adminRecentUnauth = await worker.fetch(makeReq("/admin/community/recent"), env);
+    assert.equal(adminRecentUnauth.status, 401);
+    const adminRecent = await (await worker.fetch(makeReq("/admin/community/recent", { authHeader: "Bearer test-admin-secret" }), env)).json();
+    assert.ok(adminRecent.comments.length >= 1);
+    assert.equal(adminRecent.requests.length, 1);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }

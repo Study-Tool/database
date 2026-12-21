@@ -1637,6 +1637,7 @@ const PORTAL_PAGE_TYPES = new Set([
   "courses",
   "programs",
   "search",
+  "community",
   "requests",
   "install",
   "dashboard",
@@ -2634,6 +2635,109 @@ async function handleCommunityFlag(request, env) {
     return jsonResponse({ success: true, hidden }, 200, corsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Failed to submit report" }, 503, corsHeaders);
+  }
+}
+
+async function handleCommunitySummary(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (!env.DB) return jsonResponse({ error: "Community database is not configured" }, 503, corsHeaders);
+  try {
+    const activeSubjRes = await env.DB.prepare(
+      `SELECT subject_code, COUNT(*) AS comment_count, MAX(created_at) AS last_activity_at
+       FROM community_comments
+       WHERE status = 'active'
+       GROUP BY subject_code
+       ORDER BY comment_count DESC, last_activity_at DESC
+       LIMIT 8`
+    ).all();
+    const recentCommentsRes = await env.DB.prepare(
+      `SELECT id, subject_code, parent_id, body, guest_nickname, upvotes, created_at
+       FROM community_comments
+       WHERE status = 'active'
+       ORDER BY created_at DESC
+       LIMIT 20`
+    ).all();
+    const topReqRes = await env.DB.prepare(
+      `SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at
+       FROM course_requests
+       WHERE status = 'open'
+       ORDER BY upvotes DESC, created_at DESC
+       LIMIT 8`
+    ).all();
+    const countsRow = await env.DB.prepare(
+      `SELECT
+        (SELECT COUNT(*) FROM community_comments WHERE status = 'active') AS total_comments,
+        (SELECT COUNT(DISTINCT subject_code) FROM community_comments WHERE status = 'active') AS active_subjects,
+        (SELECT COUNT(*) FROM course_requests WHERE status = 'open') AS open_requests`
+    ).first();
+
+    return new Response(JSON.stringify({
+      generatedAt: new Date().toISOString(),
+      counts: {
+        totalComments: Number(countsRow?.total_comments || 0),
+        activeSubjects: Number(countsRow?.active_subjects || 0),
+        openRequests: Number(countsRow?.open_requests || 0)
+      },
+      mostActiveSubjects: (activeSubjRes?.results || []).map((r) => ({
+        subjectCode: r.subject_code,
+        commentCount: Number(r.comment_count || 0),
+        lastActivityAt: r.last_activity_at
+      })),
+      recentComments: (recentCommentsRes?.results || []).map((r) => ({
+        id: r.id,
+        subjectCode: r.subject_code,
+        isReply: Boolean(r.parent_id),
+        body: r.body,
+        nickname: r.guest_nickname,
+        upvotes: Number(r.upvotes || 0),
+        createdAt: r.created_at
+      })),
+      topRequests: (topReqRes?.results || []).map((r) => ({
+        id: r.id,
+        subjectCode: r.subject_code,
+        subjectTitle: r.subject_title,
+        note: r.note || "",
+        nickname: r.guest_nickname,
+        upvotes: Number(r.upvotes || 0),
+        status: r.status,
+        createdAt: r.created_at
+      }))
+    }), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60"
+      }
+    });
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load community summary" }, 503, corsHeaders);
+  }
+}
+
+async function handleAdminCommunityRecent(request, env, adminCorsHeaders) {
+  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
+  if (!adminKey) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!secret || !timingSafeEqual(secret, adminKey)) {
+    return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const url = new URL(request.url);
+  const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
+  try {
+    const commentsRes = await env.DB.prepare(
+      "SELECT id, subject_code, parent_id, body, guest_nickname, upvotes, flag_count, status, created_at FROM community_comments ORDER BY created_at DESC LIMIT ?"
+    ).bind(limit).all();
+    const requestsRes = await env.DB.prepare(
+      "SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, flag_count, status, created_at FROM course_requests ORDER BY created_at DESC LIMIT ?"
+    ).bind(limit).all();
+    return jsonResponse({
+      comments: commentsRes?.results || [],
+      requests: requestsRes?.results || []
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to query recent items" }, 503, adminCorsHeaders);
   }
 }
 
@@ -3768,7 +3872,8 @@ export default {
       path.startsWith("/v1/comments/") ||
       path === "/v1/requests" ||
       path.startsWith("/v1/requests/") ||
-      path === "/v1/community/flag";
+      path === "/v1/community/flag" ||
+      path === "/v1/community/summary";
 
     if (request.method === "OPTIONS" && isCommunityPath) {
       return new Response(null, { status: 204, headers: getCommunityCorsHeaders(env) });
@@ -3813,8 +3918,16 @@ export default {
       return handleVoteRequest(request, env, requestVoteMatch[1]);
     }
 
+    if (request.method === "GET" && path === "/v1/community/summary") {
+      return handleCommunitySummary(request, env);
+    }
+
     if (request.method === "POST" && path === "/v1/community/flag") {
       return handleCommunityFlag(request, env);
+    }
+
+    if (request.method === "GET" && path === "/admin/community/recent") {
+      return handleAdminCommunityRecent(request, env, adminCorsHeaders);
     }
 
     if (request.method === "GET" && path === "/admin/community/flagged") {
