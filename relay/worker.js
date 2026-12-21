@@ -1632,6 +1632,206 @@ async function handleTelemetryStats(request, env, corsHeaders) {
   }
 }
 
+const PORTAL_PAGE_TYPES = new Set([
+  "home",
+  "courses",
+  "programs",
+  "search",
+  "install",
+  "dashboard",
+  "course",
+  "program"
+]);
+const PORTAL_SUBJECT_CODE_RE = /^(?:[A-Z]{2,8}\d{3,5}[A-Z]?|UNCATEGORIZED)$/;
+const PORTAL_PROGRAM_SLUG_RE = /^[a-z0-9-]{2,64}$/;
+const PORTAL_BOT_UA_RE = /(bot|crawl|spider|slurp|headless|lighthouse|curl|wget|python|go-http|discordbot|telegrambot|facebookexternalhit|whatsapp|preview)/i;
+
+function getAllowedPortalOrigin(env) {
+  return env.PORTAL_ORIGIN || "https://study-tool-amaes.pages.dev";
+}
+
+async function handlePortalView(request, env) {
+  const allowedOrigin = getAllowedPortalOrigin(env);
+  const originHeaders = {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Vary": "Origin"
+  };
+
+  if (request.headers.get("Origin") !== allowedOrigin) {
+    return jsonResponse({ counted: false, error: "Forbidden origin" }, 403, originHeaders);
+  }
+
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
+    return jsonResponse({ counted: false, error: "Automated traffic is excluded" }, 403, originHeaders);
+  }
+
+  const ip = (request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "anon")
+    .split(",")[0]
+    .trim();
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  const utcDate = nowIso.slice(0, 10);
+  const month = nowIso.slice(0, 7);
+  const salt = String(env.PORTAL_VIEW_SALT || env.EXPORT_SECRET || env.ADMIN_KEY || "amaes-portal-view-salt");
+  const ipHash = (await hashOwnerToken(`${ip}|${utcDate}|${salt}`)).slice(0, 24);
+
+  const rl = checkRateLimit("portal_views", ipHash, 30, 60_000);
+  if (!rl.allowed) {
+    return new Response(JSON.stringify({ counted: false, error: "Too many requests. Please slow down." }), {
+      status: 429,
+      headers: {
+        ...originHeaders,
+        "Content-Type": "application/json",
+        "Retry-After": String(rl.retryAfterSeconds || 60)
+      }
+    });
+  }
+
+  const parsed = await readBoundedJson(request, 2048);
+  if (parsed.tooLarge) {
+    return jsonResponse({ counted: false, error: "Portal view payload is too large" }, 413, originHeaders);
+  }
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ counted: false, error: "Invalid JSON request" }, 400, originHeaders);
+  }
+
+  const payload = parsed.payload;
+  const pageType = typeof payload.pageType === "string" ? payload.pageType.trim() : "";
+  if (!PORTAL_PAGE_TYPES.has(pageType)) {
+    return jsonResponse({ counted: false, error: "Invalid pageType" }, 400, originHeaders);
+  }
+
+  if (payload.subjectCode !== undefined && payload.subjectCode !== null && typeof payload.subjectCode !== "string") {
+    return jsonResponse({ counted: false, error: "Invalid subjectCode" }, 400, originHeaders);
+  }
+  const rawSubjectCode = typeof payload.subjectCode === "string" ? payload.subjectCode.trim().toUpperCase() : "";
+  if (pageType === "course") {
+    if (!rawSubjectCode || !PORTAL_SUBJECT_CODE_RE.test(rawSubjectCode)) {
+      return jsonResponse({ counted: false, error: "Valid subjectCode is required for course views" }, 400, originHeaders);
+    }
+  } else if (rawSubjectCode !== "" && !PORTAL_SUBJECT_CODE_RE.test(rawSubjectCode)) {
+    return jsonResponse({ counted: false, error: "Invalid subjectCode" }, 400, originHeaders);
+  }
+  const subjectCode = pageType === "course" ? rawSubjectCode : "";
+
+  if (payload.programSlug !== undefined && payload.programSlug !== null && typeof payload.programSlug !== "string") {
+    return jsonResponse({ counted: false, error: "Invalid programSlug" }, 400, originHeaders);
+  }
+  const rawProgramSlug = typeof payload.programSlug === "string" ? payload.programSlug.trim() : "";
+  if (rawProgramSlug !== "" && !PORTAL_PROGRAM_SLUG_RE.test(rawProgramSlug)) {
+    return jsonResponse({ counted: false, error: "Invalid programSlug" }, 400, originHeaders);
+  }
+  const programSlug = pageType === "program" ? rawProgramSlug : "";
+
+  if (!env.DB) {
+    return jsonResponse({ error: "Portal view tracking is not configured" }, 503, originHeaders);
+  }
+
+  const bucket15m = Math.floor(nowMs / (15 * 60 * 1000));
+  const canonicalPath = pageType === "course"
+    ? `course:${subjectCode}`
+    : (pageType === "program" && programSlug ? `program:${programSlug}` : pageType);
+  const dedupeKey = await hashOwnerToken(`${ip}|${utcDate}|${salt}|${canonicalPath}|${bucket15m}`);
+  const expiresAt = (bucket15m + 1) * 15 * 60 * 1000;
+
+  try {
+    const dedupeRes = await env.DB.prepare(
+      "INSERT OR IGNORE INTO portal_view_dedupe (dedupe_key, expires_at) VALUES (?, ?)"
+    ).bind(dedupeKey, expiresAt).run();
+    if (Number(dedupeRes?.meta?.changes || 0) === 0) {
+      return jsonResponse({ success: true, counted: false, deduplicated: true }, 200, originHeaders);
+    }
+
+    await env.DB.prepare(
+      `INSERT INTO portal_monthly_stats (month, metric_type, metric_key, views, updated_at)
+       VALUES (?, 'page', ?, 1, ?)
+       ON CONFLICT(month, metric_type, metric_key)
+       DO UPDATE SET views = portal_monthly_stats.views + 1, updated_at = excluded.updated_at`
+    ).bind(month, pageType, nowIso).run();
+
+    if (pageType === "course" && subjectCode) {
+      await env.DB.prepare(
+        `INSERT INTO portal_monthly_stats (month, metric_type, metric_key, views, updated_at)
+         VALUES (?, 'subject', ?, 1, ?)
+         ON CONFLICT(month, metric_type, metric_key)
+         DO UPDATE SET views = portal_monthly_stats.views + 1, updated_at = excluded.updated_at`
+      ).bind(month, subjectCode, nowIso).run();
+    }
+
+    return jsonResponse({
+      success: true,
+      counted: true,
+      month,
+      pageType,
+      ...(subjectCode ? { subjectCode } : {})
+    }, 202, originHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Portal view tracking is temporarily unavailable" }, 503, originHeaders);
+  }
+}
+
+async function handlePortalStats(request, env, corsHeaders) {
+  if (!env.DB) {
+    return jsonResponse({ error: "Portal stats are not configured" }, 503, corsHeaders);
+  }
+
+  const url = new URL(request.url);
+  const rawMonth = url.searchParams.get("month");
+  let filterMonth = "";
+  if (rawMonth !== null && rawMonth !== "") {
+    const trimmed = rawMonth.trim();
+    if (!/^\d{4}-\d{2}$/.test(trimmed)) {
+      return jsonResponse({ error: "Invalid month parameter (expected YYYY-MM)" }, 400, corsHeaders);
+    }
+    filterMonth = trimmed;
+  }
+
+  try {
+    const stmt = filterMonth
+      ? env.DB.prepare(
+          "SELECT month, metric_type, metric_key, views FROM portal_monthly_stats WHERE month = ? ORDER BY month ASC, metric_type ASC, metric_key ASC"
+        ).bind(filterMonth)
+      : env.DB.prepare(
+          "SELECT month, metric_type, metric_key, views FROM portal_monthly_stats ORDER BY month ASC, metric_type ASC, metric_key ASC"
+        );
+    const res = await stmt.all();
+    const rows = Array.isArray(res?.results) ? res.results : [];
+    const months = {};
+    for (const row of rows) {
+      const m = String(row.month || "").trim();
+      const type = String(row.metric_type || "").trim();
+      const key = String(row.metric_key || "").trim();
+      const views = Number(row.views || 0);
+      if (!m || !key || !Number.isFinite(views) || views < 0) continue;
+      if (!months[m]) {
+        months[m] = { pageviews: 0, pages: {}, subjects: {} };
+      }
+      if (type === "page") {
+        months[m].pages[key] = (months[m].pages[key] || 0) + views;
+        months[m].pageviews += views;
+      } else if (type === "subject") {
+        months[m].subjects[key] = (months[m].subjects[key] || 0) + views;
+      }
+    }
+
+    return new Response(JSON.stringify({
+      schemaVersion: 1,
+      generatedAt: new Date().toISOString(),
+      months
+    }), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=3600"
+      }
+    });
+  } catch (_) {
+    return jsonResponse({ error: "Portal stats are temporarily unavailable" }, 503, corsHeaders);
+  }
+}
+
 const COURSE_REVIEWABILITY_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 const COURSE_REVIEWABILITY_MIN_REPORTS = 3;
 const ANSWER_SHARING_DISABLED_COURSES = new Set();
@@ -2682,8 +2882,30 @@ export default {
       path.startsWith("/v1/triage/") ||
       path.startsWith("/admin/");
 
+    if (request.method === "OPTIONS" && path === "/v1/portal-views") {
+      const allowedOrigin = getAllowedPortalOrigin(env);
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": allowedOrigin,
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Vary": "Origin",
+          "Access-Control-Max-Age": "86400"
+        }
+      });
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: isPrivilegedPath ? adminCorsHeaders : corsHeaders });
+    }
+
+    if (request.method === "POST" && path === "/v1/portal-views") {
+      return handlePortalView(request, env);
+    }
+
+    if (request.method === "GET" && path === "/v1/portal-stats") {
+      return handlePortalStats(request, env, corsHeaders);
     }
 
     if (request.method === "POST" && (path === "/telemetry" || path === "/telemetry/usage")) {
@@ -3164,6 +3386,9 @@ export default {
     );
     await safeRun(
       env.DB.prepare("DELETE FROM study_guide_refresh_requests WHERE requested_at < ?").bind(cutoff90dMs)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM portal_view_dedupe WHERE expires_at < ?").bind(nowMs)
     );
   }
 };

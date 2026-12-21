@@ -33,6 +33,7 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `0004_multiprovider_contributor_keys.sql` | Adds `provider`, `model_hint`, `base_url`, `paused_by_owner`, `cooldown_until`, and `idx_contributor_keys_provider_pool`. |
 | `0005_consolidate_runtime_tables.sql` | Consolidates all remaining runtime tables (`telemetry_events` + `created_at` index, `feature_flags`, `remote_config_overrides`, `course_reviewability_reports`, `study_guide_refresh_requests`, `community_submission_dedupe`, `reported_unknown_signatures`, `reported_quiz_anomalies`, and `triage_cursors`) so `worker.js` does not run hot-path DDL on live requests. |
 | `0006_contributor_pool_selection_index.sql` | Adds `idx_contributor_keys_community_pool` and `idx_contributor_keys_owner_active` for D1 pool selection and per-owner active key cap checks. |
+| `0007_portal_pageviews.sql` | Creates pre-aggregated `portal_monthly_stats` and ephemeral 15-minute `portal_view_dedupe` + `idx_portal_view_dedupe_expires_at` for cookieless portal pageview analytics. |
 
 ---
 
@@ -74,6 +75,8 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `GET` | `/course-reviewability` | Public | Returns 90-day restriction report count and whether answer sharing is disabled for `?subjectCode=CODE`. |
 | `POST` | `/transfer/create` | `X-AMAES-Installation` | Stores client-encrypted (`AES-GCM`) setup transfer `{ lookupHash, iv, ciphertext }` in `account_transfers` (rate-limited). |
 | `POST` | `/transfer/consume` | `X-AMAES-Installation` | Atomically fetches and deletes one-time transfer `{ iv, ciphertext }` by `lookupHash`. |
+| `POST` | `/v1/portal-views` | Strict `Origin` + Non-bot UA | Records cookieless, 15-minute hashed-IP deduplicated portal pageviews (`text/plain` `sendBeacon`) into pre-aggregated `portal_monthly_stats` (`page` and `course` `subject` counts). |
+| `GET` | `/v1/portal-stats` | Public | Returns cached (`max-age=3600`) monthly aggregated portal pageview and subject counts from `portal_monthly_stats` (optional `?month=YYYY-MM`). |
 
 ### AI Routing, Contributor Keys & Admin
 
@@ -109,6 +112,8 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `MOODLE_SELECTORS_JSON`, `REMOTE_RULES_JSON`, `REMOTE_THEME_VARS_JSON`, `REMOTE_CSS_RULES_JSON`, `USERSCRIPT_NOTICE_JSON` | Vars | Optional JSON strings overriding default `/v1/config` sections (merged with D1 `remote_config_overrides`). |
 | `GLOBAL_ANNOUNCEMENT` (alias `PUBLIC_ANNOUNCEMENT`) | Var | Optional announcement string or JSON payload served via `/version` and `/v1/config`. |
 | `PUBLIC_HOMEPAGE_URL`, `PUBLIC_SUPPORT_URL`, `PUBLIC_REPO_URL`, `PUBLIC_DATABASE_URL`, `PUBLIC_MIRROR_URL`, `PUBLIC_EXTENSION_URL`, `PUBLIC_LOGO_URL`, `PUBLIC_UPDATE_URL` | Vars | Public link metadata returned in `/v1/config`, `/version`, and `/` responses. |
+| `PORTAL_ORIGIN` | Var | Exact allowed `Origin` for `POST` / `OPTIONS /v1/portal-views` (`https://study-tool-amaes.pages.dev` by default). |
+| `PORTAL_VIEW_SALT` | Secret | Optional daily-salting secret used for ephemeral hashed-IP rate limiting and 15-minute `portal_view_dedupe` keys. |
 
 ---
 
@@ -165,7 +170,7 @@ Key sharing behavior:
 - A newly registered key starts with `last_activity_at = now` and is **not** available to community borrowers until the owner has been inactive for **30 minutes** (`CONTRIBUTOR_INACTIVITY_MS = 30 * 60 * 1000`).
 - Calling `POST /keys/activity` (with optional `paused: true` / `false`) or making an owner request (`mode: "private"` or `"contributor"`) on `POST /ai` immediately updates `last_activity_at` (and `paused_by_owner`), immediately excluding the key from the 30-minute idle community pool.
 - Calling `POST /keys/revoke` or `POST /keys/delete` with `X-AMAES-Owner-Token` immediately disables or removes the key.
-- Inactive keys older than 30 days (and stale `telemetry_events`, `anomaly_reports`, `bug_reports`, `course_reviewability_reports`, `study_guide_refresh_requests`, and `reported_unknown_signatures` older than 90 days) are cleaned up automatically by the scheduled cron handler (`47 3 * * *`).
+- Inactive keys older than 30 days (and stale `telemetry_events`, `anomaly_reports`, `bug_reports`, `course_reviewability_reports`, `study_guide_refresh_requests`, and `reported_unknown_signatures` older than 90 days, plus expired `portal_view_dedupe` rows) are cleaned up automatically by the scheduled cron handler (`47 3 * * *`).
 
 ### Unified `POST /ai` routing
 
