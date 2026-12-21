@@ -291,9 +291,9 @@ function createCommunityMockDb() {
                 return { meta: { changes: changed } };
               }
               if (normalized.startsWith("INSERT INTO community_comments") && normalized.includes("'maintainer_official'")) {
-                const [id, subject_code, parent_id, root_id, depth, body, created_at, updated_at, is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height] = args;
+                const [id, subject_code, parent_id, root_id, depth, title, flair, body, created_at, updated_at, is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height] = args;
                 comments.set(id, {
-                  id, subject_code, parent_id, root_id, depth, body,
+                  id, subject_code, parent_id, root_id, depth, title: title || "", flair: flair || "", body,
                   guest_hash: "maintainer_official",
                   guest_nickname: "AMAES Maintainer",
                   user_id: "maintainer_official",
@@ -306,9 +306,9 @@ function createCommunityMockDb() {
                 return { meta: { changes: 1 } };
               }
               if (normalized.startsWith("INSERT INTO community_comments")) {
-                const [id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, created_at, updated_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height] = args;
+                const [id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, created_at, updated_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height] = args;
                 comments.set(id, {
-                  id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname,
+                  id, subject_code, parent_id, root_id, depth, title: title || "", flair: flair || "", body, guest_hash, guest_nickname,
                   user_id: null, upvotes: 0, flag_count: 0, status: "active", created_at, updated_at,
                   is_pinned: 0, reviewed_at: null,
                   media_type: media_type || "", media_url: media_url || "", media_id: media_id || "",
@@ -575,7 +575,7 @@ function createCommunityMockDb() {
           if (normalized.startsWith("SELECT key, value FROM feature_flags")) {
             return { results: Array.from(featureFlags.entries()).map(([key, value]) => ({ key, value })) };
           }
-          if (normalized.startsWith("SELECT id, subject_code, parent_id, root_id, depth, body, guest_nickname, user_id, upvotes, status, is_pinned")) {
+          if (normalized.startsWith("SELECT id, subject_code, parent_id, root_id, depth, title, flair, body, guest_nickname, user_id, upvotes, status, is_pinned")) {
             return { results: Array.from(comments.values()).filter((c) => c.status !== "deleted") };
           }
           if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at, updated_at FROM course_requests WHERE status != 'deleted'")) {
@@ -597,7 +597,7 @@ function createCommunityMockDb() {
             }
             return { results: Array.from(counts.values()) };
           }
-          if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at") && normalized.includes("FROM community_comments WHERE status = 'active'")) {
+          if (normalized.startsWith("SELECT id, subject_code, parent_id, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, created_at") && normalized.includes("FROM community_comments WHERE status = 'active'")) {
             return { results: Array.from(comments.values()).filter((c) => c.status === "active") };
           }
           if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at FROM course_requests WHERE status = 'open'")) {
@@ -1358,7 +1358,63 @@ async function runTests() {
     assert.equal(autoPausedJson.communityReadOnly, true);
     assert.equal(autoPausedJson.autoPaused, true);
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, mod-feed, circuit breaker) tests PASSED");
+    // 19. Forum hierarchy: optional root title & topic flair (Megathread reserved for Maintainer)
+    db.dailyCounters.clear();
+    const g5 = await (await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.55",
+        body: { turnstileToken: "valid-ts-token-5555", guestToken: "guest-uuid-flair-5555" }
+      }),
+      env
+    )).json();
+
+    const guestMegaBlocked = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.55",
+        sessionToken: g5.sessionToken,
+        body: { subjectCode: "GENERAL", title: "Fake megathread", flair: "Megathread", body: "Trying to impersonate" }
+      }),
+      env
+    );
+    assert.equal(guestMegaBlocked.status, 400);
+
+    const guestFlairOk = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.55",
+        sessionToken: g5.sessionToken,
+        body: { subjectCode: "GENERAL", title: "Midterm Study Tips", flair: "Study Tip", body: "Review lab quizzes early." }
+      }),
+      env
+    );
+    assert.equal(guestFlairOk.status, 201);
+    const guestFlairPost = (await guestFlairOk.json()).comment;
+    assert.equal(guestFlairPost.title, "Midterm Study Tips");
+    assert.equal(guestFlairPost.flair, "Study Tip");
+
+    const megaPostRes = await worker.fetch(
+      makeReq("/admin/community/post", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: {
+          subjectCode: "GENERAL",
+          title: "Term Updates & Exam Tips",
+          flair: "Megathread",
+          pinned: true,
+          body: "Official pinned megathread."
+        }
+      }),
+      env
+    );
+    assert.equal(megaPostRes.status, 201);
+    const megaPost = (await megaPostRes.json()).comment;
+    assert.equal(megaPost.isPinned, true);
+    assert.equal(megaPost.flair, "Megathread");
+    assert.equal(megaPost.title, "Term Updates & Exam Tips");
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, mod-feed, circuit breaker) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }

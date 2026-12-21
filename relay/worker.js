@@ -1847,6 +1847,23 @@ const COMMUNITY_MEDIA_MAX_BYTES = 135_000; // ~132 KB hard ceiling for client-co
 const COMMUNITY_MEDIA_GLOBAL_CAP_BYTES = 300 * 1024 * 1024; // 300 MiB D1 media cap (never GitHub)
 const COMMUNITY_MEDIA_RETENTION_DAYS = 120; // Auto-purge media rows after 120 days
 const COMMUNITY_IMAGE_ALLOWED_MIMES = new Set(["image/webp", "image/jpeg", "image/png"]);
+const COMMUNITY_ALLOWED_FLAIRS = new Set([
+  "Megathread",
+  "Discussion",
+  "Question",
+  "Study Tip",
+  "Exam Alert",
+  "Bug Report",
+  "Feature Idea",
+  "Answer Key",
+  "Grade 11",
+  "Grade 12",
+  "STEM",
+  "ABM",
+  "HUMSS",
+  "GAS",
+  "TVL"
+]);
 const COMMUNITY_GIF_ALLOWED_HOSTS = new Set([
   "static.klipy.com",
   "media.klipy.com",
@@ -2083,6 +2100,31 @@ const COMMUNITY_BLOCKED_IMAGE_EXT_RE = /\.(?:svgz?|html?|xhtml|php|aspx?|jsp|js|
 const COMMUNITY_SHORTENER_HOSTS = new Set([
   "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "rb.gy", "is.gd", "cutt.ly", "shorturl.at", "grabify.link", "iplogger.org", "iplogger.com", "2no.co"
 ]);
+
+function sanitizeThreadTitleAndFlair(rawTitle, rawFlair, { isReply = false, isMaintainer = false } = {}) {
+  if (isReply) {
+    return { ok: true, title: "", flair: "" };
+  }
+  const cleanTitle = sanitizeCommunityText(rawTitle, {
+    minLen: 0,
+    maxLen: 100,
+    fieldName: "Thread title",
+    allowEmpty: true
+  });
+  if (!cleanTitle.ok) return cleanTitle;
+
+  const trimmedFlair = typeof rawFlair === "string" ? rawFlair.trim() : "";
+  if (!trimmedFlair) {
+    return { ok: true, title: cleanTitle.value, flair: "" };
+  }
+  if (!COMMUNITY_ALLOWED_FLAIRS.has(trimmedFlair)) {
+    return { ok: false, error: "Unsupported topic flair" };
+  }
+  if (trimmedFlair === "Megathread" && !isMaintainer) {
+    return { ok: false, error: "Megathread flair is reserved for official maintainer threads" };
+  }
+  return { ok: true, title: cleanTitle.value, flair: trimmedFlair };
+}
 
 function isSafeExternalImageUrl(rawUrl) {
   if (typeof rawUrl !== "string") return false;
@@ -2728,7 +2770,7 @@ async function handleGetComments(request, env) {
   try {
     const safety = await getCommunitySafetyState(env);
     const rowsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at,
+      `SELECT id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at,
               is_pinned, media_type, media_url, media_id, media_status, media_alt, media_width, media_height
        FROM community_comments
        WHERE subject_code = ? AND status IN ('active', 'hidden', 'deleted')
@@ -2790,6 +2832,8 @@ async function handleGetComments(request, env) {
         rootId: row.root_id || row.id,
         depth: Number(row.depth || 0),
         isPinned: Boolean(!isRemoved && Number(row.is_pinned || 0) === 1),
+        ...(!isRemoved && row.title ? { title: row.title } : {}),
+        ...(!isRemoved && row.flair ? { flair: row.flair } : {}),
         removed: isRemoved,
         body: isRemoved ? "[comment removed]" : row.body,
         ...(media ? { media } : {}),
@@ -2844,7 +2888,7 @@ async function handleCreateComment(request, env) {
   if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
-  const { subjectCode: rawCode, body: rawBody, parentId: rawParentId, website, media: rawMedia } = parsed.payload;
+  const { subjectCode: rawCode, title: rawTitle, flair: rawFlair, body: rawBody, parentId: rawParentId, website, media: rawMedia } = parsed.payload;
   if (typeof website === "string" && website.trim() !== "") {
     return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
   }
@@ -2853,12 +2897,18 @@ async function handleCreateComment(request, env) {
   if (!isValidCommunitySubject(subjectCode)) {
     return jsonResponse({ error: "Valid subjectCode is required" }, 400, corsHeaders);
   }
+  const isReply = typeof rawParentId === "string" && rawParentId.trim().length > 0;
+  const metaCheck = sanitizeThreadTitleAndFlair(rawTitle, rawFlair, { isReply, isMaintainer: false });
+  if (!metaCheck.ok) {
+    return jsonResponse({ error: metaCheck.error }, 400, corsHeaders);
+  }
   const hasMediaPayload = rawMedia !== undefined && rawMedia !== null;
+  const hasTitleText = Boolean(metaCheck.title);
   const cleanBody = sanitizeCommunityText(rawBody, {
-    minLen: hasMediaPayload ? 0 : 1,
+    minLen: (hasMediaPayload || hasTitleText) ? 0 : 1,
     maxLen: 600,
     fieldName: "Comment",
-    allowEmpty: hasMediaPayload
+    allowEmpty: hasMediaPayload || hasTitleText
   });
   if (!cleanBody.ok) {
     return jsonResponse({ error: cleanBody.error }, 400, corsHeaders);
@@ -2917,11 +2967,11 @@ async function handleCreateComment(request, env) {
 
     await env.DB.prepare(
       `INSERT INTO community_comments
-       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at,
+       (id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at,
         is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0, 'active', ?, ?, 0, NULL, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0, 'active', ?, ?, 0, NULL, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
-      id, subjectCode, parentId, rootId, depth, cleanBody.value, guest.guestHash, effectiveNickname, nowIso, nowIso,
+      id, subjectCode, parentId, rootId, depth, metaCheck.title, metaCheck.flair, cleanBody.value, guest.guestHash, effectiveNickname, nowIso, nowIso,
       media ? media.type : "",
       media ? media.url : "",
       media ? media.mediaId : "",
@@ -2979,6 +3029,8 @@ async function handleCreateComment(request, env) {
         rootId,
         depth,
         isPinned: false,
+        ...(metaCheck.title ? { title: metaCheck.title } : {}),
+        ...(metaCheck.flair ? { flair: metaCheck.flair } : {}),
         removed: false,
         body: cleanBody.value,
         ...(publicMedia ? { media: publicMedia } : {}),
@@ -3414,7 +3466,7 @@ async function handleCommunitySummary(request, env) {
        LIMIT 8`
     ).all();
     const recentCommentsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at,
+      `SELECT id, subject_code, parent_id, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, created_at,
               is_pinned, media_type, media_url, media_status, media_alt, media_width, media_height
        FROM community_comments
        WHERE status = 'active'
@@ -3456,6 +3508,8 @@ async function handleCommunitySummary(request, env) {
           subjectCode: r.subject_code,
           isReply: Boolean(r.parent_id),
           isPinned: Number(r.is_pinned || 0) === 1,
+          ...(r.title ? { title: r.title } : {}),
+          ...(r.flair ? { flair: r.flair } : {}),
           body: r.body,
           ...(media ? { media } : {}),
           nickname: r.guest_nickname,
@@ -3696,12 +3750,17 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
   if (!isValidCommunitySubject(subjectCode)) {
     return jsonResponse({ error: "Valid subjectCode (course code or GENERAL/TOOLKIT/SHS) is required" }, 400, adminCorsHeaders);
   }
+  const isReply = typeof parsed.payload.parentId === "string" && parsed.payload.parentId.trim().length > 0;
+  const metaCheck = sanitizeThreadTitleAndFlair(parsed.payload.title, parsed.payload.flair, { isReply, isMaintainer: true });
+  if (!metaCheck.ok) {
+    return jsonResponse({ error: metaCheck.error }, 400, adminCorsHeaders);
+  }
   const hasMediaPayload = parsed.payload.media !== undefined && parsed.payload.media !== null;
   const cleanBody = sanitizeCommunityText(parsed.payload.body, {
-    minLen: hasMediaPayload ? 0 : 1,
+    minLen: (hasMediaPayload || Boolean(metaCheck.title)) ? 0 : 1,
     maxLen: 1000,
     fieldName: "Comment",
-    allowEmpty: hasMediaPayload
+    allowEmpty: hasMediaPayload || Boolean(metaCheck.title)
   });
   if (!cleanBody.ok) {
     return jsonResponse({ error: cleanBody.error }, 400, adminCorsHeaders);
@@ -3743,11 +3802,11 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
 
     await env.DB.prepare(
       `INSERT INTO community_comments
-       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at,
+       (id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at,
         is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height)
-       VALUES (?, ?, ?, ?, ?, ?, 'maintainer_official', 'AMAES Maintainer', 'maintainer_official', 1, 0, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'maintainer_official', 'AMAES Maintainer', 'maintainer_official', 1, 0, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
-      id, subjectCode, parentId, rootId, depth, cleanBody.value, nowIso, nowIso,
+      id, subjectCode, parentId, rootId, depth, metaCheck.title, metaCheck.flair, cleanBody.value, nowIso, nowIso,
       isPinned, nowIso,
       media ? media.type : "",
       media ? media.url : "",
@@ -3793,6 +3852,8 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
         rootId,
         depth,
         isPinned: isPinned === 1,
+        ...(metaCheck.title ? { title: metaCheck.title } : {}),
+        ...(metaCheck.flair ? { flair: metaCheck.flair } : {}),
         removed: false,
         body: cleanBody.value,
         ...(publicMedia ? { media: publicMedia } : {}),
@@ -4088,7 +4149,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
       }
 
       const cRes = await env.DB.prepare(
-        `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id,
+        `SELECT id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, user_id,
                 upvotes, flag_count, status, is_pinned, reviewed_at,
                 media_type, media_url, media_id, media_status, media_alt, media_width, media_height, created_at
          FROM community_comments
@@ -4127,6 +4188,8 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
           depth: Number(row.depth || 0),
           parentPreview: row.parent_id ? (parentMap.get(row.parent_id) || null) : null,
           replyCount: replyCountMap.get(rid) || 0,
+          ...(row.title ? { title: row.title } : {}),
+          ...(row.flair ? { flair: row.flair } : {}),
           body: row.body,
           nickname: row.guest_nickname,
           authorRole: resolveCommentAuthorRole(row),
@@ -4270,7 +4333,7 @@ async function handleAdminCommunityBackup(request, env, adminCorsHeaders) {
     // Sanitized JSON-only backup: ZERO guest_hash, ZERO secrets, ZERO binary blobs.
     const [commentsRes, requestsRes, statsRes] = await Promise.all([
       env.DB.prepare(
-        `SELECT id, subject_code, parent_id, root_id, depth, body, guest_nickname, user_id, upvotes,
+        `SELECT id, subject_code, parent_id, root_id, depth, title, flair, body, guest_nickname, user_id, upvotes,
                 status, is_pinned, media_type, media_url, media_status, media_alt, created_at, updated_at
          FROM community_comments
          WHERE status != 'deleted'
@@ -4307,6 +4370,8 @@ async function handleAdminCommunityBackup(request, env, adminCorsHeaders) {
         parentId: r.parent_id || null,
         rootId: r.root_id || r.id,
         depth: Number(r.depth || 0),
+        title: r.title || "",
+        flair: r.flair || "",
         body: r.body,
         nickname: r.guest_nickname,
         authorRole: resolveCommentAuthorRole(r),
