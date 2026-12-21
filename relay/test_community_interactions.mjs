@@ -631,6 +631,22 @@ async function runTests() {
     );
     assert.equal(modConfigBlocked.status, 401);
 
+    // Failed auth attempts on /admin/community/* are rate-limited after 10 failures per IP
+    const attackerIp = "198.51.100.77";
+    for (let i = 0; i < 10; i += 1) {
+      const failRes = await worker.fetch(
+        makeReq("/admin/community/flagged", { ip: attackerIp, authHeader: "Bearer wrong-key" }),
+        env
+      );
+      assert.equal(failRes.status, 401);
+    }
+    const blockedRes = await worker.fetch(
+      makeReq("/admin/community/flagged", { ip: attackerIp, authHeader: "Bearer test-community-mod-secret" }),
+      env
+    );
+    assert.equal(blockedRes.status, 429);
+    assert.ok(Number(blockedRes.headers.get("Retry-After")) >= 1);
+
     console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;

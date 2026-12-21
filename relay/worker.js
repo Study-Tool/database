@@ -2839,22 +2839,73 @@ async function handleCommunitySummary(request, env) {
   }
 }
 
-function isCommunityModAuthorized(request, env) {
-  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+function isRateLimitBlocked(bucket, key, limit) {
+  const existing = rateLimitMap.get(`${bucket}:${key}`);
+  if (!existing) return { blocked: false, retryAfterSeconds: 0 };
+  const elapsed = Date.now() - existing.windowStart;
+  if (elapsed >= existing.windowMs) return { blocked: false, retryAfterSeconds: 0 };
+  if (existing.count >= limit) {
+    return {
+      blocked: true,
+      retryAfterSeconds: Math.max(1, Math.ceil((existing.windowMs - elapsed) / 1000))
+    };
+  }
+  return { blocked: false, retryAfterSeconds: 0 };
+}
+
+function authorizeCommunityModRequest(request, env, adminCorsHeaders) {
   const modKey = String(env.COMMUNITY_MOD_KEY || "").trim();
   const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
-  if (!modKey && !adminKey) return { configured: false, authorized: false };
-  if (!secret) return { configured: true, authorized: false };
-  const ok = (modKey && timingSafeEqual(secret, modKey)) || (adminKey && timingSafeEqual(secret, adminKey));
-  return { configured: true, authorized: Boolean(ok) };
+  if (!modKey && !adminKey) {
+    return { ok: false, response: jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders) };
+  }
+
+  const ip = getRateLimitKey(request, "anon");
+  const failStatus = isRateLimitBlocked("admin_community_fail", ip, 10);
+  if (failStatus.blocked) {
+    return {
+      ok: false,
+      response: new Response(JSON.stringify({ error: "Too many failed authorization attempts. Please wait." }), {
+        status: 429,
+        headers: {
+          ...adminCorsHeaders,
+          "Content-Type": "application/json",
+          "Retry-After": String(failStatus.retryAfterSeconds)
+        }
+      })
+    };
+  }
+
+  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  const valid = Boolean(
+    secret && ((modKey && timingSafeEqual(secret, modKey)) || (adminKey && timingSafeEqual(secret, adminKey)))
+  );
+  if (!valid) {
+    checkRateLimit("admin_community_fail", ip, 10, 15 * 60_000);
+    return { ok: false, response: jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders) };
+  }
+
+  const okRl = checkRateLimit("admin_community_ok", ip, 120, 60_000);
+  if (!okRl.allowed) {
+    return {
+      ok: false,
+      response: new Response(JSON.stringify({ error: "Moderation rate limit reached. Slow down." }), {
+        status: 429,
+        headers: {
+          ...adminCorsHeaders,
+          "Content-Type": "application/json",
+          "Retry-After": String(okRl.retryAfterSeconds || 60)
+        }
+      })
+    };
+  }
+
+  return { ok: true };
 }
 
 async function handleAdminCommunityRecent(request, env, adminCorsHeaders) {
-  const auth = isCommunityModAuthorized(request, env);
-  if (!auth.configured) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
-  if (!auth.authorized) {
-    return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
-  }
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
   const url = new URL(request.url);
   const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
@@ -2875,11 +2926,8 @@ async function handleAdminCommunityRecent(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
-  const auth = isCommunityModAuthorized(request, env);
-  if (!auth.configured) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
-  if (!auth.authorized) {
-    return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
-  }
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
   try {
     const commentsRes = await env.DB.prepare(
@@ -2898,11 +2946,8 @@ async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
-  const auth = isCommunityModAuthorized(request, env);
-  if (!auth.configured) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
-  if (!auth.authorized) {
-    return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
-  }
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
   const parsed = await readBoundedJson(request, 4096);
   if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
