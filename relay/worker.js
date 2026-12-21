@@ -1824,7 +1824,7 @@ async function handlePortalStats(request, env, corsHeaders) {
       headers: {
         ...corsHeaders,
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=3600"
+        "Cache-Control": "public, max-age=60, s-maxage=120"
       }
     });
   } catch (_) {

@@ -453,7 +453,7 @@ function makeViewRequest(bodyObj, opts = {}) {
 
   const allStatsRes = await worker.fetch(new Request("https://relay.example/v1/portal-stats"), env);
   assert.equal(allStatsRes.status, 200);
-  assert.equal(allStatsRes.headers.get("Cache-Control"), "public, max-age=3600");
+  assert.equal(allStatsRes.headers.get("Cache-Control"), "public, max-age=60, s-maxage=120");
   assert.match(allStatsRes.headers.get("Content-Type") || "", /application\/json/);
   const allStats = await allStatsRes.json();
   assert.equal(allStats.schemaVersion, 1);
