@@ -14,6 +14,7 @@ function createCommunityMockDb() {
   const dailyCounters = new Map();
   const messages = new Map();
   const ticketReplies = [];
+  const ticketFiles = [];
 
   return {
     comments,
@@ -28,6 +29,7 @@ function createCommunityMockDb() {
     dailyCounters,
     messages,
     ticketReplies,
+    ticketFiles,
     prepare(sql) {
       const normalized = sql.replace(/\s+/g, " ").trim();
       return {
@@ -277,6 +279,20 @@ function createCommunityMockDb() {
                   results: ticketReplies
                     .filter((r) => r.ticket_id === args[0])
                     .sort((a, b) => a.created_at.localeCompare(b.created_at))
+                };
+              }
+              if (normalized.startsWith("SELECT id, reply_id, file_name, mime_type, size_bytes, created_at FROM maintainer_ticket_files WHERE ticket_id = ?")) {
+                return {
+                  results: ticketFiles
+                    .filter((f) => f.ticket_id === args[0] && f.chunk_index === 0)
+                    .sort((a, b) => a.created_at.localeCompare(b.created_at))
+                };
+              }
+              if (normalized.startsWith("SELECT id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64 FROM maintainer_ticket_files WHERE ticket_id = ? AND id = ?")) {
+                return {
+                  results: ticketFiles
+                    .filter((f) => f.ticket_id === args[0] && f.id === args[1])
+                    .sort((a, b) => a.chunk_index - b.chunk_index)
                 };
               }
               throw new Error(`Unexpected all() SQL: ${normalized}`);
@@ -620,6 +636,20 @@ function createCommunityMockDb() {
                 m.status = "deleted"; m.reviewed_at = reviewed_at; m.updated_at = updated_at;
                 return { meta: { changes: 1 } };
               }
+              if (normalized.startsWith("INSERT INTO maintainer_ticket_files")) {
+                const [id, ticket_id, reply_id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64, created_at] = args;
+                ticketFiles.push({
+                  id, ticket_id, reply_id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64, created_at
+                });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("DELETE FROM maintainer_ticket_files WHERE ticket_id = ?")) {
+                const before = ticketFiles.length;
+                for (let i = ticketFiles.length - 1; i >= 0; i -= 1) {
+                  if (ticketFiles[i].ticket_id === args[0]) ticketFiles.splice(i, 1);
+                }
+                return { meta: { changes: before - ticketFiles.length } };
+              }
               throw new Error(`Unexpected run() SQL: ${normalized}`);
             }
           };
@@ -628,6 +658,11 @@ function createCommunityMockDb() {
           if (normalized.startsWith("SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM community_media")) {
             let total = 0;
             for (const m of media.values()) total += m.size_bytes;
+            return { total_bytes: total };
+          }
+          if (normalized.startsWith("SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM maintainer_ticket_files")) {
+            let total = 0;
+            for (const f of ticketFiles) if (f.chunk_index === 0) total += f.size_bytes;
             return { total_bytes: total };
           }
           if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM maintainer_messages WHERE status = 'unread')")) {
@@ -1755,7 +1790,88 @@ async function runTests() {
     );
     assert.equal(fastBotRes.status, 400);
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, private tickets, spam filter, mod-feed, circuit breaker) tests PASSED");
+    // 23. Ticket private image & document attachments
+    const tinyPdfB64 = Buffer.from("%PDF-1.4\n%test takedown document\n", "utf8").toString("base64");
+    const attTicketRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.80",
+        body: {
+          turnstileToken: "valid-ts-token-8001",
+          category: "takedown",
+          senderLabel: "DocOwner",
+          message: "Attached proof document for removal request.",
+          attachments: [
+            { fileName: "proof.pdf", mimeType: "application/pdf", dataBase64: tinyPdfB64 }
+          ]
+        }
+      }),
+      env
+    );
+    assert.equal(attTicketRes.status, 201);
+    const attTk = (await attTicketRes.json()).ticket;
+    assert.equal(attTk.messages[0].attachments.length, 1);
+    const ticketFileId = attTk.messages[0].attachments[0].fileId;
+    assert.ok(ticketFileId.startsWith("tf_"));
+
+    // Owner downloads file with token; wrong token fails
+    const badFileRes = await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${attTk.id}/files/${ticketFileId}`, {
+        method: "GET",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0",
+          "X-AMAES-Ticket-Token": "wrong-token-value-1234567890123456"
+        }
+      }),
+      env
+    );
+    assert.equal(badFileRes.status, 404);
+
+    const ownerFileRes = await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${attTk.id}/files/${ticketFileId}`, {
+        method: "GET",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0",
+          "X-AMAES-Ticket-Token": attTk.accessToken
+        }
+      }),
+      env
+    );
+    assert.equal(ownerFileRes.status, 200);
+    assert.equal((await ownerFileRes.json()).fileName, "proof.pdf");
+
+    // Maintainer downloads file in /mod
+    const modFileRes = await worker.fetch(
+      makeReq(`/admin/community/messages/${attTk.id}/files/${ticketFileId}`, {
+        method: "GET",
+        authHeader: "Bearer test-community-mod-secret"
+      }),
+      env
+    );
+    assert.equal(modFileRes.status, 200);
+    assert.equal((await modFileRes.json()).mimeType, "application/pdf");
+
+    // Spoofed magic bytes rejected
+    const badMagicRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.81",
+        body: {
+          turnstileToken: "valid-ts-token-8002",
+          category: "bug",
+          message: "Trying to upload fake PDF bytes.",
+          attachments: [
+            { fileName: "fake.pdf", mimeType: "application/pdf", dataBase64: Buffer.from("NOT_A_PDF_HEADER_12345").toString("base64") }
+          ]
+        }
+      }),
+      env
+    );
+    assert.equal(badMagicRes.status, 400);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, private tickets + attachments, spam filter, mod-feed, circuit breaker) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }

@@ -3895,6 +3895,9 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
           "UPDATE maintainer_messages SET status = 'deleted', reviewed_at = ?, updated_at = ? WHERE id = ?"
         ).bind(nowIso, nowIso, id).run();
         if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Message not found" }, 404, adminCorsHeaders);
+        try {
+          await env.DB.prepare("DELETE FROM maintainer_ticket_files WHERE ticket_id = ?").bind(id).run();
+        } catch (_) {}
         return jsonResponse({ success: true, targetType, targetId: id, action, status: "deleted", reviewedAt: nowIso }, 200, adminCorsHeaders);
       }
       return jsonResponse({ error: "Invalid moderation action for message" }, 400, adminCorsHeaders);
@@ -4606,16 +4609,36 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
         else if (filter === "archived") dmWhere = "status = 'archived'";
         else if (filter === "deleted") dmWhere = "status = 'deleted'";
         else if (filter === "all") dmWhere = "1 = 1";
+        const dmCursorClause = cursor ? " AND COALESCE(NULLIF(last_message_at, ''), created_at) < ?" : "";
         const dmRes = await env.DB.prepare(
           `SELECT id, category, sender_label, contact_hint, page_path, message, status,
                   reply_count, last_sender, last_message_at, reviewed_at, created_at, updated_at
            FROM maintainer_messages
-           WHERE ${dmWhere}${cursorClause}
+           WHERE ${dmWhere}${dmCursorClause}
            ORDER BY COALESCE(NULLIF(last_message_at, ''), created_at) DESC
            LIMIT ?`
         ).bind(...cursorBinds, limit).all();
         for (const row of dmRes?.results || []) {
           let replies = [];
+          let filesByOwner = new Map();
+          try {
+            const fRes = await env.DB.prepare(
+              `SELECT id, reply_id, file_name, mime_type, size_bytes, created_at
+               FROM maintainer_ticket_files
+               WHERE ticket_id = ? AND chunk_index = 0
+               ORDER BY created_at ASC`
+            ).bind(row.id).all();
+            for (const f of fRes?.results || []) {
+              const ownerKey = f.reply_id || row.id;
+              if (!filesByOwner.has(ownerKey)) filesByOwner.set(ownerKey, []);
+              filesByOwner.get(ownerKey).push({
+                fileId: f.id,
+                fileName: f.file_name,
+                mimeType: f.mime_type,
+                sizeBytes: Number(f.size_bytes || 0)
+              });
+            }
+          } catch (_) {}
           try {
             const repRes = await env.DB.prepare(
               `SELECT id, sender_role, sender_label, body, created_at
@@ -4629,6 +4652,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
               senderRole: rep.sender_role === "maintainer" ? "maintainer" : "user",
               senderLabel: rep.sender_label || (rep.sender_role === "maintainer" ? "AMAES Maintainer" : "User"),
               body: rep.body || "",
+              attachments: filesByOwner.get(rep.id) || [],
               createdAt: rep.created_at
             }));
           } catch (_) {}
@@ -4641,6 +4665,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
             contactHint: row.contact_hint || "",
             pagePath: row.page_path || "",
             body: row.message || "",
+            attachments: filesByOwner.get(row.id) || [],
             status: row.status,
             replyCount: Number(row.reply_count || replies.length),
             lastSender: row.last_sender || "user",
@@ -4894,6 +4919,143 @@ function sanitizeContactField(raw, { minLen = 0, maxLen = 1500, fieldName = "Mes
 }
 
 const CONTACT_MAX_REPLIES_PER_TICKET = 30;
+const CONTACT_MAX_ATTACHMENTS = 2;
+const CONTACT_MAX_FILE_BYTES = 1_200_000;
+const CONTACT_MAX_TOTAL_FILE_BYTES = 1_500_000;
+const CONTACT_GLOBAL_FILES_CAP_BYTES = 100 * 1024 * 1024;
+const CONTACT_ALLOWED_MIMES = new Set([
+  "image/webp",
+  "image/png",
+  "image/jpeg",
+  "application/pdf",
+  "text/plain",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+]);
+
+function verifyTicketAttachmentMagicBytes(bytes, mimeType) {
+  if (!bytes || bytes.length === 0) return false;
+  if (mimeType === "image/png" || mimeType === "image/jpeg" || mimeType === "image/webp" || mimeType === "application/pdf") {
+    return verifyAttachmentMagicBytes(bytes, mimeType);
+  }
+  if (mimeType === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+    return bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B && (bytes[2] === 0x03 || bytes[2] === 0x05);
+  }
+  if (mimeType === "text/plain") {
+    const sampleLen = Math.min(bytes.length, 4096);
+    for (let i = 0; i < sampleLen; i += 1) {
+      if (bytes[i] === 0x00) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+function decodeTicketAttachments(rawAttachments) {
+  const list = Array.isArray(rawAttachments) ? rawAttachments : [];
+  if (list.length > CONTACT_MAX_ATTACHMENTS) {
+    return { ok: false, status: 400, error: `Maximum ${CONTACT_MAX_ATTACHMENTS} attachments per message.` };
+  }
+  const decoded = [];
+  let totalBytes = 0;
+  for (const att of list) {
+    if (!att || typeof att !== "object" || Array.isArray(att)) {
+      return { ok: false, status: 400, error: "Invalid attachment entry" };
+    }
+    const mimeType = String(att.mimeType || "").trim().toLowerCase();
+    if (!CONTACT_ALLOWED_MIMES.has(mimeType)) {
+      return { ok: false, status: 400, error: "Only PNG, JPEG, WebP images, PDF, DOCX, and TXT documents are supported." };
+    }
+    const fileName = String(att.fileName || "attachment")
+      .replace(/[^a-zA-Z0-9._ -]/g, "_")
+      .trim()
+      .slice(0, 120) || "attachment";
+    const bytes = decodeBase64Strict(att.dataBase64);
+    if (!bytes || bytes.length === 0) {
+      return { ok: false, status: 400, error: `Attachment "${fileName}" is empty or invalid.` };
+    }
+    if (bytes.length > CONTACT_MAX_FILE_BYTES) {
+      return { ok: false, status: 413, error: `Attachment "${fileName}" exceeds the 1.2 MB per-file limit.` };
+    }
+    if (!verifyTicketAttachmentMagicBytes(bytes, mimeType)) {
+      return { ok: false, status: 400, error: `Attachment "${fileName}" does not match its declared file type.` };
+    }
+    totalBytes += bytes.length;
+    if (totalBytes > CONTACT_MAX_TOTAL_FILE_BYTES) {
+      return { ok: false, status: 413, error: "Total attachments exceed the 1.5 MB limit per message." };
+    }
+    decoded.push({ fileName, mimeType, bytes });
+  }
+  return { ok: true, decoded, totalBytes };
+}
+
+async function storeTicketAttachments(env, ticketId, replyId, decodedAttachments, nowIso) {
+  const savedMeta = [];
+  if (!decodedAttachments || decodedAttachments.length === 0) return savedMeta;
+  for (const att of decodedAttachments) {
+    const fileId = `tf_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
+    const totalChunks = Math.max(1, Math.ceil(att.bytes.length / SUBMISSION_CHUNK_BINARY_BYTES));
+    for (let c = 0; c < totalChunks; c += 1) {
+      const start = c * SUBMISSION_CHUNK_BINARY_BYTES;
+      const end = Math.min(att.bytes.length, start + SUBMISSION_CHUNK_BINARY_BYTES);
+      const chunkB64 = encodeBase64Bytes(att.bytes.subarray(start, end));
+      await env.DB.prepare(
+        `INSERT INTO maintainer_ticket_files
+         (id, ticket_id, reply_id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(
+        fileId,
+        ticketId,
+        replyId || "",
+        att.fileName,
+        att.mimeType,
+        att.bytes.length,
+        c,
+        totalChunks,
+        chunkB64,
+        nowIso
+      ).run();
+    }
+    savedMeta.push({
+      fileId,
+      fileName: att.fileName,
+      mimeType: att.mimeType,
+      sizeBytes: att.bytes.length
+    });
+  }
+  return savedMeta;
+}
+
+async function loadTicketFilePayload(env, ticketId, fileId) {
+  const fRes = await env.DB.prepare(
+    `SELECT id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64
+     FROM maintainer_ticket_files
+     WHERE ticket_id = ? AND id = ?
+     ORDER BY chunk_index ASC`
+  ).bind(ticketId, fileId).all();
+  const chunks = Array.isArray(fRes?.results) ? fRes.results : [];
+  if (chunks.length === 0) return null;
+  const parts = [];
+  let totalLen = 0;
+  for (const ch of chunks) {
+    const b = decodeBase64Strict(ch.data_base64);
+    if (!b) return null;
+    parts.push(b);
+    totalLen += b.length;
+  }
+  const merged = new Uint8Array(totalLen);
+  let offset = 0;
+  for (const p of parts) {
+    merged.set(p, offset);
+    offset += p.length;
+  }
+  return {
+    fileId: chunks[0].id,
+    fileName: chunks[0].file_name,
+    mimeType: chunks[0].mime_type,
+    sizeBytes: totalLen,
+    dataBase64: encodeBase64Bytes(merged)
+  };
+}
 const CONTACT_EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-zA-Z]{2,24}$/;
 const CONTACT_URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>()]+/gi;
 const CONTACT_SPAM_SHORTENER_RE = /\b(?:bit\.ly|tinyurl\.com|t\.me|wa\.me|shorturl\.at|cutt\.ly|rb\.gy)\//i;
@@ -5002,8 +5164,8 @@ async function handleCreateContactMessage(request, env) {
     return jsonResponse({ error: "Automated traffic is excluded" }, 403, corsHeaders);
   }
 
-  const parsed = await readBoundedJson(request, 12_288);
-  if (parsed.tooLarge) return jsonResponse({ error: "Message payload is too large" }, 413, corsHeaders);
+  const parsed = await readBoundedJson(request, 2_300_000);
+  if (parsed.tooLarge) return jsonResponse({ error: "Message with attachments is too large (max 1.5 MB total files)." }, 413, corsHeaders);
   if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
@@ -5050,6 +5212,11 @@ async function handleCreateContactMessage(request, env) {
     return jsonResponse({ error: spamCheck.reason, spamBlocked: true }, 400, corsHeaders);
   }
 
+  const attCheck = decodeTicketAttachments(payload.attachments);
+  if (!attCheck.ok) {
+    return jsonResponse({ error: attCheck.error }, attCheck.status, corsHeaders);
+  }
+
   let pagePath = "";
   if (typeof payload.pagePath === "string") {
     const rawPath = payload.pagePath.trim().slice(0, 200);
@@ -5078,6 +5245,15 @@ async function handleCreateContactMessage(request, env) {
   const nowIso = new Date().toISOString();
 
   try {
+    if (attCheck.totalBytes > 0) {
+      const capRow = await env.DB.prepare(
+        "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM maintainer_ticket_files WHERE chunk_index = 0"
+      ).first();
+      if (Number(capRow?.total_bytes || 0) + attCheck.totalBytes > CONTACT_GLOBAL_FILES_CAP_BYTES) {
+        return jsonResponse({ error: "Attachment storage is temporarily full. Send your message as text without files." }, 503, corsHeaders);
+      }
+    }
+
     await env.DB.prepare(
       `INSERT INTO maintainer_messages
        (id, token_hash, category, sender_label, contact_hint, page_path, message, guest_hash, status, reply_count, last_sender, last_message_at, reviewed_at, created_at, updated_at)
@@ -5096,7 +5272,8 @@ async function handleCreateContactMessage(request, env) {
       nowIso
     ).run();
 
-    await trackDailyWrite(env, 1);
+    const savedAttachments = await storeTicketAttachments(env, id, "", attCheck.decoded, nowIso);
+    await trackDailyWrite(env, 1 + savedAttachments.length);
 
     return jsonResponse({
       success: true,
@@ -5116,6 +5293,7 @@ async function handleCreateContactMessage(request, env) {
             senderRole: "user",
             senderLabel,
             body: cleanMessage.value,
+            attachments: savedAttachments,
             createdAt: nowIso
           }
         ]
@@ -5147,12 +5325,33 @@ async function handleGetContactTicket(request, env, ticketId) {
        LIMIT 40`
     ).bind(ticketId).all();
 
+    const filesByOwner = new Map();
+    try {
+      const fRes = await env.DB.prepare(
+        `SELECT id, reply_id, file_name, mime_type, size_bytes, created_at
+         FROM maintainer_ticket_files
+         WHERE ticket_id = ? AND chunk_index = 0
+         ORDER BY created_at ASC`
+      ).bind(ticketId).all();
+      for (const f of fRes?.results || []) {
+        const ownerKey = f.reply_id || row.id;
+        if (!filesByOwner.has(ownerKey)) filesByOwner.set(ownerKey, []);
+        filesByOwner.get(ownerKey).push({
+          fileId: f.id,
+          fileName: f.file_name,
+          mimeType: f.mime_type,
+          sizeBytes: Number(f.size_bytes || 0)
+        });
+      }
+    } catch (_) {}
+
     const messages = [
       {
         id: row.id,
         senderRole: "user",
         senderLabel: row.sender_label || "You",
         body: row.message || "",
+        attachments: filesByOwner.get(row.id) || [],
         createdAt: row.created_at
       },
       ...(repRes?.results || []).map((rep) => ({
@@ -5160,6 +5359,7 @@ async function handleGetContactTicket(request, env, ticketId) {
         senderRole: rep.sender_role === "maintainer" ? "maintainer" : "user",
         senderLabel: rep.sender_label || (rep.sender_role === "maintainer" ? "AMAES Maintainer" : "You"),
         body: rep.body || "",
+        attachments: filesByOwner.get(rep.id) || [],
         createdAt: rep.created_at
       }))
     ];
@@ -5197,21 +5397,28 @@ async function handleReplyContactTicket(request, env, ticketId) {
   }
 
   const rawToken = request.headers.get("X-AMAES-Ticket-Token") || "";
-  const parsed = await readBoundedJson(request, 8192);
-  if (parsed.tooLarge) return jsonResponse({ error: "Reply is too large" }, 413, corsHeaders);
+  const parsed = await readBoundedJson(request, 2_300_000);
+  if (parsed.tooLarge) return jsonResponse({ error: "Reply with attachments is too large (max 1.5 MB total files)." }, 413, corsHeaders);
   if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
-  const cleanBody = sanitizeContactField(parsed.payload.message, { minLen: 2, maxLen: 1500, fieldName: "Reply" });
+  const attCheck = decodeTicketAttachments(parsed.payload.attachments);
+  if (!attCheck.ok) {
+    return jsonResponse({ error: attCheck.error }, attCheck.status, corsHeaders);
+  }
+  const hasAtt = attCheck.decoded.length > 0;
+  const cleanBody = sanitizeContactField(parsed.payload.message, { minLen: hasAtt ? 0 : 2, maxLen: 1500, fieldName: "Reply", allowEmpty: hasAtt });
   if (!cleanBody.ok) return jsonResponse({ error: cleanBody.error }, 400, corsHeaders);
 
-  const replySpam = detectContactSpam(cleanBody.value);
-  if (replySpam.isSpam) {
-    return jsonResponse({ error: replySpam.reason, spamBlocked: true }, 400, corsHeaders);
+  if (cleanBody.value) {
+    const replySpam = detectContactSpam(cleanBody.value);
+    if (replySpam.isSpam) {
+      return jsonResponse({ error: replySpam.reason, spamBlocked: true }, 400, corsHeaders);
+    }
   }
 
   const ip = getRateLimitKey(request, "anon");
-  if (checkDuplicateContactMessage(`reply:${ticketId}:${ip}`, cleanBody.value)) {
+  if (cleanBody.value && !hasAtt && checkDuplicateContactMessage(`reply:${ticketId}:${ip}`, cleanBody.value)) {
     return jsonResponse({ error: "You already sent that exact reply recently." }, 429, corsHeaders);
   }
   const rlHour = checkRateLimit("contact_reply_hour", `${ticketId}:${ip}`, 8, 60 * 60_000);
@@ -5234,15 +5441,26 @@ async function handleReplyContactTicket(request, env, ticketId) {
     if (Number(row.reply_count || 0) >= CONTACT_MAX_REPLIES_PER_TICKET) {
       return jsonResponse({ error: `Ticket reply limit reached (${CONTACT_MAX_REPLIES_PER_TICKET}). Start a new ticket to continue.` }, 400, corsHeaders);
     }
+    if (attCheck.totalBytes > 0) {
+      const capRow = await env.DB.prepare(
+        "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM maintainer_ticket_files WHERE chunk_index = 0"
+      ).first();
+      if (Number(capRow?.total_bytes || 0) + attCheck.totalBytes > CONTACT_GLOBAL_FILES_CAP_BYTES) {
+        return jsonResponse({ error: "Attachment storage is temporarily full. Send your reply as text without files." }, 503, corsHeaders);
+      }
+    }
 
     const replyId = `tr_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
     const nowIso = new Date().toISOString();
     const senderLabel = row.sender_label || "Anonymous";
+    const bodyText = cleanBody.value || "[Attachment]";
 
     await env.DB.prepare(
       `INSERT INTO maintainer_ticket_replies (id, ticket_id, sender_role, sender_label, body, created_at)
        VALUES (?, ?, 'user', ?, ?, ?)`
-    ).bind(replyId, ticketId, senderLabel, cleanBody.value, nowIso).run();
+    ).bind(replyId, ticketId, senderLabel, bodyText, nowIso).run();
+
+    const savedAttachments = await storeTicketAttachments(env, ticketId, replyId, attCheck.decoded, nowIso);
 
     await env.DB.prepare(
       `UPDATE maintainer_messages
@@ -5251,7 +5469,7 @@ async function handleReplyContactTicket(request, env, ticketId) {
        WHERE id = ?`
     ).bind(nowIso, nowIso, ticketId).run();
 
-    await trackDailyWrite(env, 2);
+    await trackDailyWrite(env, 2 + savedAttachments.length);
 
     return jsonResponse({
       success: true,
@@ -5260,12 +5478,46 @@ async function handleReplyContactTicket(request, env, ticketId) {
         id: replyId,
         senderRole: "user",
         senderLabel,
-        body: cleanBody.value,
+        body: bodyText,
+        attachments: savedAttachments,
         createdAt: nowIso
       }
     }, 201, corsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Failed to send reply" }, 503, corsHeaders);
+  }
+}
+
+async function handleGetContactTicketFile(request, env, ticketId, fileId) {
+  const corsHeaders = { ...getCommunityCorsHeaders(env), "Cache-Control": "no-store" };
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Messaging database is not configured" }, 503, corsHeaders);
+  const rawToken = request.headers.get("X-AMAES-Ticket-Token") || "";
+  try {
+    const row = await verifyTicketAccess(env, ticketId, rawToken);
+    if (!row || row.status === "deleted") {
+      return jsonResponse({ error: "Ticket not found or invalid key" }, 404, corsHeaders);
+    }
+    const payload = await loadTicketFilePayload(env, ticketId, fileId);
+    if (!payload) return jsonResponse({ error: "Attachment not found or already purged" }, 404, corsHeaders);
+    return jsonResponse(payload, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load attachment" }, 503, corsHeaders);
+  }
+}
+
+async function handleAdminGetTicketFile(request, env, adminCorsHeaders, ticketId, fileId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const payload = await loadTicketFilePayload(env, ticketId, fileId);
+    if (!payload) return jsonResponse({ error: "Attachment not found or already purged" }, 404, adminCorsHeaders);
+    return jsonResponse(payload, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load attachment" }, 503, adminCorsHeaders);
   }
 }
 
@@ -6900,6 +7152,11 @@ export default {
       return handleCreateContactMessage(request, env);
     }
 
+    const contactFileMatch = path.match(/^\/v1\/contact\/(tk_[a-f0-9]{10,24})\/files\/(tf_[a-zA-Z0-9_-]{6,32})$/);
+    if (request.method === "GET" && contactFileMatch) {
+      return handleGetContactTicketFile(request, env, contactFileMatch[1], contactFileMatch[2]);
+    }
+
     const contactReplyMatch = path.match(/^\/v1\/contact\/(tk_[a-f0-9]{10,24})\/reply$/);
     if (request.method === "POST" && contactReplyMatch) {
       return handleReplyContactTicket(request, env, contactReplyMatch[1]);
@@ -6908,6 +7165,11 @@ export default {
     const contactGetMatch = path.match(/^\/v1\/contact\/(tk_[a-f0-9]{10,24})$/);
     if (request.method === "GET" && contactGetMatch) {
       return handleGetContactTicket(request, env, contactGetMatch[1]);
+    }
+
+    const adminTicketFileMatch = path.match(/^\/admin\/community\/messages\/(tk_[a-f0-9]{10,24})\/files\/(tf_[a-zA-Z0-9_-]{6,32})$/);
+    if (request.method === "GET" && adminTicketFileMatch) {
+      return handleAdminGetTicketFile(request, env, adminCommunityCorsHeaders, adminTicketFileMatch[1], adminTicketFileMatch[2]);
     }
 
     const adminTicketReplyMatch = path.match(/^\/admin\/community\/messages\/(tk_[a-f0-9]{10,24})\/reply$/);
@@ -7493,6 +7755,22 @@ export default {
     );
     await safeRun(
       env.DB.prepare("DELETE FROM relay_daily_counters WHERE day < ?").bind(cutoff30dDay)
+    );
+    const cutoff180dIso = new Date(nowMs - 180 * 24 * 60 * 60 * 1000).toISOString();
+    await safeRun(
+      env.DB.prepare("DELETE FROM maintainer_ticket_files WHERE created_at < ?").bind(cutoff30dIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM maintainer_messages WHERE status = 'deleted' AND updated_at < ?").bind(cutoff30dIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM maintainer_messages WHERE status = 'archived' AND updated_at < ?").bind(cutoff180dIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM maintainer_ticket_replies WHERE ticket_id NOT IN (SELECT id FROM maintainer_messages)")
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM maintainer_ticket_files WHERE ticket_id NOT IN (SELECT id FROM maintainer_messages)")
     );
   }
 };
