@@ -1837,6 +1837,14 @@ async function handlePortalStats(request, env, corsHeaders) {
 const COMMUNITY_GUEST_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 const COMMUNITY_MAX_COMMENT_DEPTH = 6;
 const COMMUNITY_FLAG_HIDE_THRESHOLD = 3;
+const SUBMISSION_MAX_ATTACHMENTS = 5;
+const SUBMISSION_MAX_FILE_BYTES = 1_572_864; // 1.5 MiB per file
+const SUBMISSION_MAX_TOTAL_FILE_BYTES = 1_887_436; // 1.8 MiB total per submission
+const SUBMISSION_CHUNK_BINARY_BYTES = 350_000; // ~467 KB base64 per D1 row (safe below 1 MB D1 limit)
+const SUBMISSION_GLOBAL_INBOX_CAP_BYTES = 250 * 1024 * 1024; // 250 MiB circuit breaker (5% of 5 GB D1 free tier)
+const SUBMISSION_ALLOWED_MIMES = new Set(["image/webp", "image/jpeg", "image/png", "application/pdf"]);
+const SUBMISSION_ALLOWED_LEVELS = new Set(["college", "shs11", "shs12"]);
+const SUBMISSION_ALLOWED_FORMATS = new Set(["moodle_html_parsed", "text_paste", "docx_text", "file_upload", "mixed"]);
 const COMMUNITY_NICK_ADJECTIVES = [
   "Bright", "Calm", "Clever", "Crisp", "Keen", "Kind", "Lucid", "Nimble",
   "Quick", "Quiet", "Sharp", "Steady", "Swift", "Vivid", "Warm", "Wise"
@@ -1970,6 +1978,14 @@ async function findLockedGuestNickname(env, guestHash) {
   if (requestRow && typeof requestRow.guest_nickname === "string" && COMMUNITY_NICK_RE.test(requestRow.guest_nickname)) {
     return requestRow.guest_nickname;
   }
+  try {
+    const subRow = await env.DB.prepare(
+      "SELECT guest_nickname FROM portal_answer_submissions WHERE guest_hash = ? ORDER BY created_at ASC LIMIT 1"
+    ).bind(guestHash).first();
+    if (subRow && typeof subRow.guest_nickname === "string" && COMMUNITY_NICK_RE.test(subRow.guest_nickname)) {
+      return subRow.guest_nickname;
+    }
+  } catch (_) {}
   return null;
 }
 
@@ -2975,6 +2991,487 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
     return jsonResponse({ success: true, targetType, targetId: targetId.trim(), status: nextStatus }, 200, adminCorsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Moderation update failed" }, 503, adminCorsHeaders);
+  }
+}
+
+function decodeBase64Strict(b64) {
+  if (typeof b64 !== "string") return null;
+  const clean = b64.replace(/\s+/g, "");
+  if (!clean || clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]+=*$/.test(clean)) return null;
+  try {
+    const bin = atob(clean);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  } catch (_) {
+    return null;
+  }
+}
+
+function encodeBase64Bytes(bytes) {
+  let bin = "";
+  const chunk = 8192;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    const slice = bytes.subarray(i, Math.min(bytes.length, i + chunk));
+    for (let j = 0; j < slice.length; j += 1) {
+      bin += String.fromCharCode(slice[j]);
+    }
+  }
+  return btoa(bin);
+}
+
+function verifyAttachmentMagicBytes(bytes, mimeType) {
+  if (!bytes || bytes.length < 12) return false;
+  if (mimeType === "image/png") {
+    return bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
+  }
+  if (mimeType === "image/jpeg") {
+    return bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
+  }
+  if (mimeType === "image/webp") {
+    return bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+      bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
+  }
+  if (mimeType === "application/pdf") {
+    return bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46 && bytes[4] === 0x2D;
+  }
+  return false;
+}
+
+function sanitizeSubmissionQaList(rawList) {
+  if (!Array.isArray(rawList) || rawList.length === 0) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of rawList) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const question = String(item.question || "")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 1500);
+    const answer = String(item.answer || "")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 500);
+    const choices = sanitizeRelayOptionList(item.choices, 12);
+    const wrongAnswers = sanitizeRelayOptionList(item.wrongAnswers, 12);
+    if (!question || question.length < 4) continue;
+    if (!answer && wrongAnswers.length === 0) continue;
+    if (RELAY_XSS_RE.test(question) || RELAY_XSS_RE.test(answer)) continue;
+    if (COMMUNITY_BANNED_BRAND_RE.test(question) || COMMUNITY_BANNED_BRAND_RE.test(answer)) continue;
+    const dedupeKey = `${question.toLowerCase()}\0${answer.toLowerCase()}`;
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    out.push({
+      question,
+      answer,
+      ...(choices.length > 0 ? { choices } : {}),
+      ...(wrongAnswers.length > 0 ? { wrongAnswers } : {}),
+      ...(item.verified === true && answer ? { verified: true } : {}),
+      evidenceType: item.evidenceType === "moodle_review_html" ? "moodle_review_html" : "portal_contribution"
+    });
+    if (out.length >= 250) break;
+  }
+  return out;
+}
+
+async function handleCreatePortalSubmission(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Submissions database is not configured" }, 503, corsHeaders);
+
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+
+  // Max body ~2.8 MiB JSON (1.8 MiB base64 binary attachments + JSON metadata/text)
+  const parsed = await readBoundedJson(request, 2_900_000);
+  if (parsed.tooLarge) return jsonResponse({ error: "Submission is too large (max 1.8 MB total attachments)." }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const payload = parsed.payload;
+  if (typeof payload.website === "string" && payload.website.trim() !== "") {
+    return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
+  }
+
+  const subjectCode = String(payload.subjectCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!/^[A-Z]{2,8}\d{3,5}[A-Z]?$/.test(subjectCode)) {
+    return jsonResponse({ error: "Enter a valid subject code (e.g. IT6205A, SHS1105)" }, 400, corsHeaders);
+  }
+  const cleanTitle = sanitizeCommunityText(payload.subjectTitle, { minLen: 3, maxLen: 120, fieldName: "Subject name" });
+  if (!cleanTitle.ok) return jsonResponse({ error: cleanTitle.error }, 400, corsHeaders);
+  const cleanNotes = sanitizeCommunityText(payload.notes, { minLen: 0, maxLen: 400, fieldName: "Note", allowEmpty: true });
+  if (!cleanNotes.ok) return jsonResponse({ error: cleanNotes.error }, 400, corsHeaders);
+
+  const level = SUBMISSION_ALLOWED_LEVELS.has(String(payload.level || "").trim())
+    ? String(payload.level).trim()
+    : "college";
+  const parsedQa = sanitizeSubmissionQaList(payload.parsedQa);
+
+  let rawText = "";
+  if (typeof payload.rawText === "string" && payload.rawText.trim()) {
+    rawText = payload.rawText
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      .replace(/\r\n/g, "\n")
+      .trim()
+      .slice(0, 50_000);
+    if (RELAY_XSS_RE.test(rawText) || COMMUNITY_BANNED_BRAND_RE.test(rawText)) {
+      return jsonResponse({ error: "Submitted text contains disallowed scripts or third-party references." }, 400, corsHeaders);
+    }
+  }
+
+  const rawAttachments = Array.isArray(payload.attachments) ? payload.attachments : [];
+  if (rawAttachments.length > SUBMISSION_MAX_ATTACHMENTS) {
+    return jsonResponse({ error: `Maximum ${SUBMISSION_MAX_ATTACHMENTS} file attachments per submission.` }, 400, corsHeaders);
+  }
+
+  const decodedAttachments = [];
+  let totalAttachmentBytes = 0;
+  for (const att of rawAttachments) {
+    if (!att || typeof att !== "object" || Array.isArray(att)) {
+      return jsonResponse({ error: "Invalid attachment entry" }, 400, corsHeaders);
+    }
+    const mimeType = String(att.mimeType || "").trim().toLowerCase();
+    if (!SUBMISSION_ALLOWED_MIMES.has(mimeType)) {
+      return jsonResponse({ error: "Only WebP, PNG, JPEG images and PDF files are accepted as binary uploads." }, 400, corsHeaders);
+    }
+    const fileName = String(att.fileName || "attachment")
+      .replace(/[^a-zA-Z0-9._ -]/g, "_")
+      .trim()
+      .slice(0, 120) || "attachment";
+    const bytes = decodeBase64Strict(att.dataBase64);
+    if (!bytes || bytes.length === 0) {
+      return jsonResponse({ error: `Attachment "${fileName}" is empty or invalid base64.` }, 400, corsHeaders);
+    }
+    if (bytes.length > SUBMISSION_MAX_FILE_BYTES) {
+      return jsonResponse({ error: `Attachment "${fileName}" exceeds the 1.5 MB per-file limit.` }, 413, corsHeaders);
+    }
+    if (!verifyAttachmentMagicBytes(bytes, mimeType)) {
+      return jsonResponse({ error: `Attachment "${fileName}" does not match its declared file type.` }, 400, corsHeaders);
+    }
+    totalAttachmentBytes += bytes.length;
+    if (totalAttachmentBytes > SUBMISSION_MAX_TOTAL_FILE_BYTES) {
+      return jsonResponse({ error: "Total attachments exceed the 1.8 MB per-submission limit." }, 413, corsHeaders);
+    }
+    decodedAttachments.push({ fileName, mimeType, bytes });
+  }
+
+  if (parsedQa.length === 0 && rawText.length < 20 && decodedAttachments.length === 0) {
+    return jsonResponse({ error: "Upload a Moodle review HTML/PDF/image/DOCX or paste at least 20 characters of Q&A text." }, 400, corsHeaders);
+  }
+
+  const ip = getRateLimitKey(request, "anon");
+  const rlAll = checkRateLimit("portal_submission_day", `${guest.guestHash}:${ip}`, 5, 24 * 60 * 60_000);
+  if (!rlAll.allowed) {
+    return jsonResponse({ error: "Daily submission limit reached (5 per day)." }, 429, corsHeaders);
+  }
+  if (decodedAttachments.length > 0) {
+    const rlFiles = checkRateLimit("portal_submission_files_day", `${guest.guestHash}:${ip}`, 3, 24 * 60 * 60_000);
+    if (!rlFiles.allowed) {
+      return jsonResponse({ error: "Daily file attachment limit reached (3 per day). You can still submit parsed HTML or text." }, 429, corsHeaders);
+    }
+  }
+
+  try {
+    if (totalAttachmentBytes > 0) {
+      const inboxRow = await env.DB.prepare(
+        "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM portal_submission_files WHERE chunk_index = 0"
+      ).first();
+      const currentInboxBytes = Number(inboxRow?.total_bytes || 0);
+      if (currentInboxBytes + totalAttachmentBytes > SUBMISSION_GLOBAL_INBOX_CAP_BYTES) {
+        return jsonResponse({
+          error: "File upload inbox is temporarily full while pending files are being reviewed. You can still submit parsed Moodle HTML or pasted text."
+        }, 503, corsHeaders);
+      }
+    }
+
+    const format = SUBMISSION_ALLOWED_FORMATS.has(String(payload.format || "").trim())
+      ? String(payload.format).trim()
+      : (decodedAttachments.length > 0 && (parsedQa.length > 0 || rawText) ? "mixed"
+        : decodedAttachments.length > 0 ? "file_upload"
+        : parsedQa.length > 0 ? "moodle_html_parsed"
+        : "text_paste");
+
+    const id = `s_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const nowIso = new Date().toISOString();
+    const lockedNick = await findLockedGuestNickname(env, guest.guestHash);
+    const effectiveNickname = lockedNick || guest.nickname;
+
+    await env.DB.prepare(
+      `INSERT INTO portal_answer_submissions
+       (id, subject_code, subject_title, level, format, parsed_qa_json, raw_text, notes, question_count, attachment_count, attachment_bytes, guest_hash, guest_nickname, status, review_note, created_at, reviewed_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', '', ?, NULL)`
+    ).bind(
+      id,
+      subjectCode,
+      cleanTitle.value,
+      level,
+      format,
+      JSON.stringify(parsedQa),
+      rawText,
+      cleanNotes.value,
+      parsedQa.length,
+      decodedAttachments.length,
+      totalAttachmentBytes,
+      guest.guestHash,
+      effectiveNickname,
+      nowIso
+    ).run();
+
+    for (const att of decodedAttachments) {
+      const fileId = `f_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
+      const totalChunks = Math.max(1, Math.ceil(att.bytes.length / SUBMISSION_CHUNK_BINARY_BYTES));
+      for (let c = 0; c < totalChunks; c += 1) {
+        const start = c * SUBMISSION_CHUNK_BINARY_BYTES;
+        const end = Math.min(att.bytes.length, start + SUBMISSION_CHUNK_BINARY_BYTES);
+        const chunkB64 = encodeBase64Bytes(att.bytes.subarray(start, end));
+        await env.DB.prepare(
+          `INSERT INTO portal_submission_files
+           (id, submission_id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(
+          fileId,
+          id,
+          att.fileName,
+          att.mimeType,
+          att.bytes.length,
+          c,
+          totalChunks,
+          chunkB64,
+          nowIso
+        ).run();
+      }
+    }
+
+    const lockedSessionToken = await signGuestSession(env, {
+      gh: guest.guestHash,
+      nick: effectiveNickname,
+      exp: guest.exp,
+      lk: true
+    });
+
+    return jsonResponse({
+      success: true,
+      guestSession: {
+        sessionToken: lockedSessionToken,
+        nickname: effectiveNickname,
+        locked: true,
+        expiresAt: new Date(guest.exp).toISOString()
+      },
+      submission: {
+        id,
+        subjectCode,
+        subjectTitle: cleanTitle.value,
+        level,
+        format,
+        questionCount: parsedQa.length,
+        attachmentCount: decodedAttachments.length,
+        attachmentBytes: totalAttachmentBytes,
+        status: "pending",
+        createdAt: nowIso
+      }
+    }, 201, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to save submission" }, 503, corsHeaders);
+  }
+}
+
+async function handleAdminListSubmissions(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const url = new URL(request.url);
+  const rawStatus = String(url.searchParams.get("status") || "pending").trim().toLowerCase();
+  const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit") || "30", 10) || 30));
+  const allowedFilter = rawStatus === "all" || rawStatus === "pending" || rawStatus === "approved" || rawStatus === "rejected" || rawStatus === "merged"
+    ? rawStatus
+    : "pending";
+  try {
+    const stmt = allowedFilter === "all"
+      ? env.DB.prepare(
+          `SELECT id, subject_code, subject_title, level, format, notes, question_count, attachment_count, attachment_bytes, guest_nickname, status, review_note, created_at, reviewed_at
+           FROM portal_answer_submissions
+           ORDER BY created_at DESC
+           LIMIT ?`
+        ).bind(limit)
+      : env.DB.prepare(
+          `SELECT id, subject_code, subject_title, level, format, notes, question_count, attachment_count, attachment_bytes, guest_nickname, status, review_note, created_at, reviewed_at
+           FROM portal_answer_submissions
+           WHERE status = ?
+           ORDER BY created_at DESC
+           LIMIT ?`
+        ).bind(allowedFilter, limit);
+    const res = await stmt.all();
+    const inboxRow = await env.DB.prepare(
+      "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM portal_submission_files WHERE chunk_index = 0"
+    ).first();
+    return jsonResponse({
+      statusFilter: allowedFilter,
+      pendingInboxBytes: Number(inboxRow?.total_bytes || 0),
+      inboxCapBytes: SUBMISSION_GLOBAL_INBOX_CAP_BYTES,
+      submissions: res?.results || []
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to list submissions" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminInspectSubmission(request, env, adminCorsHeaders, submissionId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const row = await env.DB.prepare(
+      `SELECT id, subject_code, subject_title, level, format, parsed_qa_json, raw_text, notes, question_count, attachment_count, attachment_bytes, guest_nickname, status, review_note, created_at, reviewed_at
+       FROM portal_answer_submissions
+       WHERE id = ?`
+    ).bind(submissionId).first();
+    if (!row) return jsonResponse({ error: "Submission not found" }, 404, adminCorsHeaders);
+
+    const filesRes = await env.DB.prepare(
+      `SELECT id, file_name, mime_type, size_bytes, total_chunks, created_at
+       FROM portal_submission_files
+       WHERE submission_id = ? AND chunk_index = 0
+       ORDER BY created_at ASC`
+    ).bind(submissionId).all();
+
+    let parsedQa = [];
+    try {
+      const parsed = JSON.parse(row.parsed_qa_json || "[]");
+      if (Array.isArray(parsed)) parsedQa = parsed;
+    } catch (_) {}
+
+    return jsonResponse({
+      submission: {
+        id: row.id,
+        subjectCode: row.subject_code,
+        subjectTitle: row.subject_title,
+        level: row.level,
+        format: row.format,
+        notes: row.notes,
+        questionCount: Number(row.question_count || 0),
+        attachmentCount: Number(row.attachment_count || 0),
+        attachmentBytes: Number(row.attachment_bytes || 0),
+        guestNickname: row.guest_nickname,
+        status: row.status,
+        reviewNote: row.review_note || "",
+        createdAt: row.created_at,
+        reviewedAt: row.reviewed_at || null,
+        parsedQa,
+        rawText: row.raw_text || "",
+        attachments: (filesRes?.results || []).map((f) => ({
+          fileId: f.id,
+          fileName: f.file_name,
+          mimeType: f.mime_type,
+          sizeBytes: Number(f.size_bytes || 0)
+        }))
+      }
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to inspect submission" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminDownloadSubmissionFile(request, env, adminCorsHeaders, submissionId, fileId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const chunksRes = await env.DB.prepare(
+      `SELECT id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64
+       FROM portal_submission_files
+       WHERE submission_id = ? AND id = ?
+       ORDER BY chunk_index ASC`
+    ).bind(submissionId, fileId).all();
+    const chunks = Array.isArray(chunksRes?.results) ? chunksRes.results : [];
+    if (chunks.length === 0) {
+      return jsonResponse({ error: "Attachment not found or already purged" }, 404, adminCorsHeaders);
+    }
+
+    const decodedParts = [];
+    let totalLen = 0;
+    for (const ch of chunks) {
+      const part = decodeBase64Strict(ch.data_base64);
+      if (!part) return jsonResponse({ error: "Corrupt attachment chunk" }, 500, adminCorsHeaders);
+      decodedParts.push(part);
+      totalLen += part.length;
+    }
+    const merged = new Uint8Array(totalLen);
+    let offset = 0;
+    for (const part of decodedParts) {
+      merged.set(part, offset);
+      offset += part.length;
+    }
+
+    return jsonResponse({
+      fileId: chunks[0].id,
+      submissionId,
+      fileName: chunks[0].file_name,
+      mimeType: chunks[0].mime_type,
+      sizeBytes: totalLen,
+      dataBase64: encodeBase64Bytes(merged)
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to download attachment" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminUpdateSubmissionStatus(request, env, adminCorsHeaders, submissionId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const parsed = await readBoundedJson(request, 4096);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+  const nextStatus = String(parsed.payload.status || "").trim().toLowerCase();
+  if (!["pending", "approved", "rejected", "merged"].includes(nextStatus)) {
+    return jsonResponse({ error: "status must be pending, approved, rejected, or merged" }, 400, adminCorsHeaders);
+  }
+  const reviewNote = typeof parsed.payload.reviewNote === "string"
+    ? parsed.payload.reviewNote.trim().slice(0, 300)
+    : "";
+  const shouldPurgeFiles = Boolean(parsed.payload.purgeFiles) || nextStatus === "merged" || nextStatus === "rejected";
+  const nowIso = new Date().toISOString();
+
+  try {
+    let purgedFiles = 0;
+    if (shouldPurgeFiles) {
+      const delRes = await env.DB.prepare(
+        "DELETE FROM portal_submission_files WHERE submission_id = ?"
+      ).bind(submissionId).run();
+      purgedFiles = Number(delRes?.meta?.changes || 0);
+    }
+
+    const res = shouldPurgeFiles
+      ? await env.DB.prepare(
+          `UPDATE portal_answer_submissions
+           SET status = ?, review_note = ?, reviewed_at = ?, attachment_bytes = 0
+           WHERE id = ?`
+        ).bind(nextStatus, reviewNote, nowIso, submissionId).run()
+      : await env.DB.prepare(
+          `UPDATE portal_answer_submissions
+           SET status = ?, review_note = ?, reviewed_at = ?
+           WHERE id = ?`
+        ).bind(nextStatus, reviewNote, nowIso, submissionId).run();
+
+    if (Number(res?.meta?.changes || 0) === 0) {
+      return jsonResponse({ error: "Submission not found" }, 404, adminCorsHeaders);
+    }
+    return jsonResponse({
+      success: true,
+      id: submissionId,
+      status: nextStatus,
+      purgedFileChunks: purgedFiles,
+      reviewedAt: nowIso
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to update submission status" }, 503, adminCorsHeaders);
   }
 }
 
@@ -4049,6 +4546,7 @@ export default {
       path.startsWith("/v1/comments/") ||
       path === "/v1/requests" ||
       path.startsWith("/v1/requests/") ||
+      path === "/v1/submissions" ||
       path === "/v1/community/flag" ||
       path === "/v1/community/summary";
 
@@ -4107,6 +4605,10 @@ export default {
       return handleCommunityFlag(request, env);
     }
 
+    if (request.method === "POST" && path === "/v1/submissions") {
+      return handleCreatePortalSubmission(request, env);
+    }
+
     if (request.method === "GET" && path === "/admin/community/recent") {
       return handleAdminCommunityRecent(request, env, adminCorsHeaders);
     }
@@ -4117,6 +4619,25 @@ export default {
 
     if (request.method === "POST" && path === "/admin/community/moderate") {
       return handleAdminCommunityModerate(request, env, adminCorsHeaders);
+    }
+
+    if (request.method === "GET" && path === "/admin/community/submissions") {
+      return handleAdminListSubmissions(request, env, adminCorsHeaders);
+    }
+
+    const subFileMatch = path.match(/^\/admin\/community\/submissions\/(s_[a-zA-Z0-9_-]{4,48})\/files\/(f_[a-zA-Z0-9_-]{4,48})$/);
+    if (request.method === "GET" && subFileMatch) {
+      return handleAdminDownloadSubmissionFile(request, env, adminCorsHeaders, subFileMatch[1], subFileMatch[2]);
+    }
+
+    const subStatusMatch = path.match(/^\/admin\/community\/submissions\/(s_[a-zA-Z0-9_-]{4,48})\/status$/);
+    if (request.method === "POST" && subStatusMatch) {
+      return handleAdminUpdateSubmissionStatus(request, env, adminCorsHeaders, subStatusMatch[1]);
+    }
+
+    const subInspectMatch = path.match(/^\/admin\/community\/submissions\/(s_[a-zA-Z0-9_-]{4,48})$/);
+    if (request.method === "GET" && subInspectMatch) {
+      return handleAdminInspectSubmission(request, env, adminCorsHeaders, subInspectMatch[1]);
     }
 
     if (request.method === "POST" && path === "/v1/portal-views") {
@@ -4608,6 +5129,9 @@ export default {
     );
     await safeRun(
       env.DB.prepare("DELETE FROM portal_view_dedupe WHERE expires_at < ?").bind(nowMs)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM portal_submission_files WHERE created_at < ?").bind(cutoff30dIso)
     );
   }
 };

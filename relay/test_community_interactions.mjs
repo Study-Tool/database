@@ -7,6 +7,8 @@ function createCommunityMockDb() {
   const requests = new Map();
   const requestVotes = new Set();
   const flags = new Set();
+  const submissions = new Map();
+  const submissionFiles = [];
 
   return {
     comments,
@@ -14,6 +16,8 @@ function createCommunityMockDb() {
     requests,
     requestVotes,
     flags,
+    submissions,
+    submissionFiles,
     prepare(sql) {
       const normalized = sql.replace(/\s+/g, " ").trim();
       return {
@@ -31,6 +35,15 @@ function createCommunityMockDb() {
                   .filter((r) => r.guest_hash === args[0])
                   .sort((a, b) => a.created_at.localeCompare(b.created_at));
                 return rows[0] ? { guest_nickname: rows[0].guest_nickname } : null;
+              }
+              if (normalized.startsWith("SELECT guest_nickname FROM portal_answer_submissions WHERE guest_hash = ?")) {
+                const rows = Array.from(submissions.values())
+                  .filter((s) => s.guest_hash === args[0])
+                  .sort((a, b) => a.created_at.localeCompare(b.created_at));
+                return rows[0] ? { guest_nickname: rows[0].guest_nickname } : null;
+              }
+              if (normalized.startsWith("SELECT id, subject_code, subject_title, level, format, parsed_qa_json")) {
+                return submissions.get(args[0]) || null;
               }
               if (normalized.startsWith("SELECT id, subject_code, root_id, depth, status FROM community_comments WHERE id = ?")) {
                 return comments.get(args[0]) || null;
@@ -127,6 +140,33 @@ function createCommunityMockDb() {
               }
               if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, flag_count, status, created_at FROM course_requests ORDER BY created_at DESC LIMIT ?")) {
                 return { results: Array.from(requests.values()).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, args[0]) };
+              }
+              if (normalized.startsWith("SELECT id, subject_code, subject_title, level, format, notes, question_count") && normalized.includes("WHERE status = ?")) {
+                return {
+                  results: Array.from(submissions.values())
+                    .filter((s) => s.status === args[0])
+                    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+                    .slice(0, args[1])
+                };
+              }
+              if (normalized.startsWith("SELECT id, subject_code, subject_title, level, format, notes, question_count")) {
+                return {
+                  results: Array.from(submissions.values())
+                    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+                    .slice(0, args[0])
+                };
+              }
+              if (normalized.startsWith("SELECT id, file_name, mime_type, size_bytes, total_chunks, created_at FROM portal_submission_files WHERE submission_id = ?")) {
+                return {
+                  results: submissionFiles.filter((f) => f.submission_id === args[0] && f.chunk_index === 0)
+                };
+              }
+              if (normalized.startsWith("SELECT id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64 FROM portal_submission_files WHERE submission_id = ? AND id = ?")) {
+                return {
+                  results: submissionFiles
+                    .filter((f) => f.submission_id === args[0] && f.id === args[1])
+                    .sort((a, b) => a.chunk_index - b.chunk_index)
+                };
               }
               throw new Error(`Unexpected all() SQL: ${normalized}`);
             },
@@ -231,11 +271,55 @@ function createCommunityMockDb() {
                 r.updated_at = updated_at;
                 return { meta: { changes: 1 } };
               }
+              if (normalized.startsWith("INSERT INTO portal_answer_submissions")) {
+                const [id, subject_code, subject_title, level, format, parsed_qa_json, raw_text, notes, question_count, attachment_count, attachment_bytes, guest_hash, guest_nickname, created_at] = args;
+                submissions.set(id, {
+                  id, subject_code, subject_title, level, format, parsed_qa_json, raw_text, notes,
+                  question_count, attachment_count, attachment_bytes, guest_hash, guest_nickname,
+                  status: "pending", review_note: "", created_at, reviewed_at: null
+                });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("INSERT INTO portal_submission_files")) {
+                const [id, submission_id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64, created_at] = args;
+                submissionFiles.push({
+                  id, submission_id, file_name, mime_type, size_bytes, chunk_index, total_chunks, data_base64, created_at
+                });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("DELETE FROM portal_submission_files WHERE submission_id = ?")) {
+                const before = submissionFiles.length;
+                for (let i = submissionFiles.length - 1; i >= 0; i -= 1) {
+                  if (submissionFiles[i].submission_id === args[0]) submissionFiles.splice(i, 1);
+                }
+                return { meta: { changes: before - submissionFiles.length } };
+              }
+              if (normalized.startsWith("UPDATE portal_answer_submissions SET status = ?, review_note = ?, reviewed_at = ?, attachment_bytes = 0 WHERE id = ?")) {
+                const [status, review_note, reviewed_at, id] = args;
+                const s = submissions.get(id);
+                if (!s) return { meta: { changes: 0 } };
+                s.status = status; s.review_note = review_note; s.reviewed_at = reviewed_at; s.attachment_bytes = 0;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE portal_answer_submissions SET status = ?, review_note = ?, reviewed_at = ? WHERE id = ?")) {
+                const [status, review_note, reviewed_at, id] = args;
+                const s = submissions.get(id);
+                if (!s) return { meta: { changes: 0 } };
+                s.status = status; s.review_note = review_note; s.reviewed_at = reviewed_at;
+                return { meta: { changes: 1 } };
+              }
               throw new Error(`Unexpected run() SQL: ${normalized}`);
             }
           };
         },
         async first() {
+          if (normalized.startsWith("SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM portal_submission_files")) {
+            let total = 0;
+            for (const f of submissionFiles) {
+              if (f.chunk_index === 0) total += f.size_bytes;
+            }
+            return { total_bytes: total };
+          }
           if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE status = 'active')")) {
             let total_comments = 0;
             const activeSubjs = new Set();
@@ -646,6 +730,78 @@ async function runTests() {
     );
     assert.equal(blockedRes.status, 429);
     assert.ok(Number(blockedRes.headers.get("Retry-After")) >= 1);
+
+    // 11. Portal Answer Submissions (Ctrl+S parsed HTML + magic-byte validated PDF/WebP + Inbox Zero purge)
+    // Reject spoofed file bytes (fake PDF header)
+    const fakePdfB64 = Buffer.from("<html><script>alert(1)</script></html>").toString("base64");
+    const spoofRes = await worker.fetch(
+      makeReq("/v1/submissions", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: {
+          subjectCode: "SHS1105",
+          subjectTitle: "General Mathematics",
+          level: "shs11",
+          attachments: [{ fileName: "fake.pdf", mimeType: "application/pdf", dataBase64: fakePdfB64 }]
+        }
+      }),
+      env
+    );
+    assert.equal(spoofRes.status, 400);
+
+    // Valid submission with parsed Moodle Q&A + real PDF bytes (>350KB chunked test via 400KB PDF)
+    const pdfPayload = Buffer.alloc(400_000, 0x41);
+    Buffer.from("%PDF-1.7\n").copy(pdfPayload, 0);
+    const subRes = await worker.fetch(
+      makeReq("/v1/submissions", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: {
+          subjectCode: "SHS1105",
+          subjectTitle: "General Mathematics",
+          level: "shs11",
+          notes: "Week 1-4 quiz review",
+          parsedQa: [
+            { question: "What is the domain of f(x) = 1/x?", answer: "All real numbers except 0", verified: true, evidenceType: "moodle_review_html" }
+          ],
+          attachments: [{ fileName: "genmath-notes.pdf", mimeType: "application/pdf", dataBase64: pdfPayload.toString("base64") }]
+        }
+      }),
+      env
+    );
+    assert.equal(subRes.status, 201);
+    const subBody = await subRes.json();
+    assert.equal(subBody.submission.subjectCode, "SHS1105");
+    assert.equal(subBody.submission.questionCount, 1);
+    assert.equal(subBody.submission.attachmentCount, 1);
+    assert.equal(subBody.submission.attachmentBytes, 400_000);
+    assert.equal(db.submissionFiles.length, 2); // 400KB split across 2 chunks (350KB + 50KB)
+
+    // Admin MCP list + inspect + download reassembly + merge auto-purge
+    const subList = await (await worker.fetch(makeReq("/admin/community/submissions?status=pending", { authHeader: "Bearer test-community-mod-secret" }), env)).json();
+    assert.equal(subList.submissions.length, 1);
+    assert.equal(subList.pendingInboxBytes, 400_000);
+
+    const subDetail = await (await worker.fetch(makeReq(`/admin/community/submissions/${subBody.submission.id}`, { authHeader: "Bearer test-community-mod-secret" }), env)).json();
+    assert.equal(subDetail.submission.parsedQa.length, 1);
+    assert.equal(subDetail.submission.attachments.length, 1);
+
+    const fileId = subDetail.submission.attachments[0].fileId;
+    const dlRes = await (await worker.fetch(makeReq(`/admin/community/submissions/${subBody.submission.id}/files/${fileId}`, { authHeader: "Bearer test-community-mod-secret" }), env)).json();
+    assert.equal(dlRes.sizeBytes, 400_000);
+    assert.equal(Buffer.from(dlRes.dataBase64, "base64").compare(pdfPayload), 0);
+
+    const mergeRes = await (await worker.fetch(
+      makeReq(`/admin/community/submissions/${subBody.submission.id}/status`, {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { status: "merged", reviewNote: "Merged into SHS1105" }
+      }),
+      env
+    )).json();
+    assert.equal(mergeRes.status, "merged");
+    assert.equal(mergeRes.purgedFileChunks, 2);
+    assert.equal(db.submissionFiles.length, 0); // Inbox Zero!
 
     console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
   } finally {
