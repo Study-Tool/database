@@ -9,6 +9,9 @@ function createCommunityMockDb() {
   const flags = new Set();
   const submissions = new Map();
   const submissionFiles = [];
+  const media = new Map();
+  const featureFlags = new Map();
+  const dailyCounters = new Map();
 
   return {
     comments,
@@ -18,12 +21,32 @@ function createCommunityMockDb() {
     flags,
     submissions,
     submissionFiles,
+    media,
+    featureFlags,
+    dailyCounters,
     prepare(sql) {
       const normalized = sql.replace(/\s+/g, " ").trim();
       return {
         bind(...args) {
           return {
             async first() {
+              if (normalized.startsWith("SELECT writes FROM relay_daily_counters WHERE day = ?")) {
+                const w = dailyCounters.get(args[0]);
+                return w !== undefined ? { writes: w } : null;
+              }
+              if (normalized.startsWith("SELECT id, mime_type, data_base64, status FROM community_media WHERE id = ?")) {
+                return media.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at FROM community_media WHERE id = ?")) {
+                return media.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, guest_nickname, body FROM community_comments WHERE id = ?")) {
+                return comments.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT COUNT(*) AS cnt FROM community_comments WHERE root_id = ? AND id != ?")) {
+                const cnt = Array.from(comments.values()).filter((c) => c.root_id === args[0] && c.id !== args[1] && c.status !== "deleted").length;
+                return { cnt };
+              }
               if (normalized.startsWith("SELECT guest_nickname FROM community_comments WHERE guest_hash = ?")) {
                 const rows = Array.from(comments.values())
                   .filter((c) => c.guest_hash === args[0])
@@ -98,6 +121,64 @@ function createCommunityMockDb() {
               throw new Error(`Unexpected first() SQL: ${normalized}`);
             },
             async all() {
+              if (normalized.startsWith("SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id") && normalized.includes("WHERE root_id = ? OR id = ?")) {
+                const [rootId] = args;
+                return {
+                  results: Array.from(comments.values())
+                    .filter((c) => c.root_id === rootId || c.id === rootId)
+                    .sort((a, b) => a.created_at.localeCompare(b.created_at))
+                };
+              }
+              if (normalized.includes("FROM community_comments WHERE ") && normalized.includes("ORDER BY created_at DESC LIMIT ?")) {
+                const limit = args[args.length - 1];
+                const hasCursor = normalized.includes("created_at < ?");
+                const cursor = hasCursor ? args[0] : "";
+                let rows = Array.from(comments.values()).filter((c) => c.status !== "deleted");
+                if (normalized.includes("media_status = 'pending'") && !normalized.includes("reviewed_at IS NULL")) {
+                  rows = rows.filter((c) => c.media_status === "pending");
+                } else if (normalized.includes("reviewed_at IS NOT NULL")) {
+                  rows = rows.filter((c) => c.reviewed_at && c.media_status !== "pending" && c.flag_count === 0);
+                } else if (normalized.includes("reviewed_at IS NULL")) {
+                  rows = rows.filter((c) => !c.reviewed_at || c.media_status === "pending" || c.flag_count > 0 || c.status === "hidden");
+                } else if (normalized.includes("flag_count > 0")) {
+                  rows = rows.filter((c) => c.flag_count > 0 || c.status === "hidden");
+                }
+                if (cursor) rows = rows.filter((c) => c.created_at < cursor);
+                rows.sort((a, b) => b.created_at.localeCompare(a.created_at));
+                return { results: rows.slice(0, limit) };
+              }
+              if (normalized.includes("FROM course_requests WHERE ") && normalized.includes("ORDER BY created_at DESC LIMIT ?")) {
+                const limit = args[args.length - 1];
+                const hasCursor = normalized.includes("created_at < ?");
+                const cursor = hasCursor ? args[0] : "";
+                let rows = Array.from(requests.values()).filter((r) => r.status !== "deleted");
+                if (normalized.includes("reviewed_at IS NOT NULL")) {
+                  rows = rows.filter((r) => r.reviewed_at && r.flag_count === 0);
+                } else if (normalized.includes("reviewed_at IS NULL")) {
+                  rows = rows.filter((r) => !r.reviewed_at || r.flag_count > 0 || r.status === "hidden");
+                } else if (normalized.includes("flag_count > 0")) {
+                  rows = rows.filter((r) => r.flag_count > 0 || r.status === "hidden");
+                }
+                if (cursor) rows = rows.filter((r) => r.created_at < cursor);
+                rows.sort((a, b) => b.created_at.localeCompare(a.created_at));
+                return { results: rows.slice(0, limit) };
+              }
+              if (normalized.includes("FROM portal_answer_submissions WHERE ") && normalized.includes("ORDER BY created_at DESC LIMIT ?")) {
+                const limit = args[args.length - 1];
+                const hasCursor = normalized.includes("created_at < ?");
+                const cursor = hasCursor ? args[0] : "";
+                let rows = Array.from(submissions.values());
+                if (normalized.includes("status = 'pending'")) rows = rows.filter((s) => s.status === "pending");
+                else if (normalized.includes("status IN ('approved'")) rows = rows.filter((s) => s.status !== "pending");
+                if (cursor) rows = rows.filter((s) => s.created_at < cursor);
+                rows.sort((a, b) => b.created_at.localeCompare(a.created_at));
+                return { results: rows.slice(0, limit) };
+              }
+              if (normalized.startsWith("SELECT id, file_name, mime_type, size_bytes FROM portal_submission_files WHERE submission_id = ?")) {
+                return {
+                  results: submissionFiles.filter((f) => f.submission_id === args[0] && f.chunk_index === 0)
+                };
+              }
               if (normalized.includes("FROM community_comments WHERE subject_code = ?")) {
                 const [subjectCode, limit] = args;
                 const rows = Array.from(comments.values())
@@ -171,23 +252,141 @@ function createCommunityMockDb() {
               throw new Error(`Unexpected all() SQL: ${normalized}`);
             },
             async run() {
+              if (normalized.startsWith("INSERT INTO feature_flags")) {
+                const key = normalized.includes("'communityReadOnly'") ? "communityReadOnly" : "communityPauseReason";
+                featureFlags.set(key, String(args[0]));
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("INSERT INTO relay_daily_counters")) {
+                const [day, writes] = args;
+                dailyCounters.set(day, (dailyCounters.get(day) || 0) + Number(writes || 0));
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("INSERT INTO community_media")) {
+                const [id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at] = args;
+                media.set(id, { id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_media SET status = 'approved' WHERE comment_id = ?")) {
+                let changed = 0;
+                for (const m of media.values()) {
+                  if (m.comment_id === args[0]) { m.status = "approved"; changed += 1; }
+                }
+                return { meta: { changes: changed } };
+              }
+              if (normalized.startsWith("DELETE FROM community_media WHERE comment_id = ?")) {
+                let changed = 0;
+                for (const [k, m] of media.entries()) {
+                  if (m.comment_id === args[0]) { media.delete(k); changed += 1; }
+                }
+                return { meta: { changes: changed } };
+              }
               if (normalized.startsWith("INSERT INTO community_comments") && normalized.includes("'maintainer_official'")) {
-                const [id, subject_code, parent_id, root_id, depth, body, created_at, updated_at] = args;
+                const [id, subject_code, parent_id, root_id, depth, body, created_at, updated_at, is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height] = args;
                 comments.set(id, {
                   id, subject_code, parent_id, root_id, depth, body,
                   guest_hash: "maintainer_official",
                   guest_nickname: "AMAES Maintainer",
                   user_id: "maintainer_official",
-                  upvotes: 1, flag_count: 0, status: "active", created_at, updated_at
+                  upvotes: 1, flag_count: 0, status: "active", created_at, updated_at,
+                  is_pinned: is_pinned || 0, reviewed_at: reviewed_at || null,
+                  media_type: media_type || "", media_url: media_url || "", media_id: media_id || "",
+                  media_status: media_status || "none", media_alt: media_alt || "",
+                  media_width: media_width || 0, media_height: media_height || 0
                 });
                 return { meta: { changes: 1 } };
               }
               if (normalized.startsWith("INSERT INTO community_comments")) {
-                const [id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, created_at, updated_at] = args;
+                const [id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, created_at, updated_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height] = args;
                 comments.set(id, {
                   id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname,
-                  user_id: null, upvotes: 0, flag_count: 0, status: "active", created_at, updated_at
+                  user_id: null, upvotes: 0, flag_count: 0, status: "active", created_at, updated_at,
+                  is_pinned: 0, reviewed_at: null,
+                  media_type: media_type || "", media_url: media_url || "", media_id: media_id || "",
+                  media_status: media_status || "none", media_alt: media_alt || "",
+                  media_width: media_width || 0, media_height: media_height || 0
                 });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET is_pinned = ?")) {
+                const [pinVal, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.is_pinned = pinVal; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET media_status = 'approved'")) {
+                const [reviewed_at, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.media_status = "approved"; c.reviewed_at = reviewed_at; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET media_status = 'rejected'")) {
+                const [reviewed_at, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.media_status = "rejected"; c.media_url = ""; c.reviewed_at = reviewed_at; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET flag_count = 0, reviewed_at = ?")) {
+                const [reviewed_at, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.flag_count = 0; c.reviewed_at = reviewed_at; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET flag_count = 0, reviewed_at = ?")) {
+                const [reviewed_at, updated_at, id] = args;
+                const r = requests.get(id);
+                if (!r) return { meta: { changes: 0 } };
+                r.flag_count = 0; r.reviewed_at = reviewed_at; r.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET reviewed_at = ?, updated_at = ? WHERE id = ? AND reviewed_at IS NULL")) {
+                const [reviewed_at, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c || c.reviewed_at || c.media_status === "pending" || c.flag_count !== 0 || c.status !== "active") {
+                  return { meta: { changes: 0 } };
+                }
+                c.reviewed_at = reviewed_at; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET reviewed_at = ?, updated_at = ? WHERE id = ? AND reviewed_at IS NULL")) {
+                const [reviewed_at, updated_at, id] = args;
+                const r = requests.get(id);
+                if (!r || r.reviewed_at || r.flag_count !== 0 || (r.status !== "open" && r.status !== "fulfilled")) {
+                  return { meta: { changes: 0 } };
+                }
+                r.reviewed_at = reviewed_at; r.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET reviewed_at = ?, updated_at = ? WHERE id = ?")) {
+                const [reviewed_at, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.reviewed_at = reviewed_at; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET reviewed_at = ?, updated_at = ? WHERE id = ?")) {
+                const [reviewed_at, updated_at, id] = args;
+                const r = requests.get(id);
+                if (!r) return { meta: { changes: 0 } };
+                r.reviewed_at = reviewed_at; r.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET status = ?, reviewed_at = ?, updated_at = ? WHERE id = ?")) {
+                const [status, reviewed_at, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.status = status; c.reviewed_at = reviewed_at; c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET status = ?, reviewed_at = ?, updated_at = ? WHERE id = ?")) {
+                const [status, reviewed_at, updated_at, id] = args;
+                const r = requests.get(id);
+                if (!r) return { meta: { changes: 0 } };
+                r.status = status; r.reviewed_at = reviewed_at; r.updated_at = updated_at;
                 return { meta: { changes: 1 } };
               }
               if (normalized.startsWith("UPDATE community_comments SET status = 'deleted'")) {
@@ -223,7 +422,7 @@ function createCommunityMockDb() {
                 const [id, subject_code, subject_title, note, guest_hash, guest_nickname, created_at, updated_at] = args;
                 requests.set(id, {
                   id, subject_code, subject_title, note, guest_hash, guest_nickname,
-                  user_id: null, upvotes: 1, flag_count: 0, status: "open", created_at, updated_at
+                  user_id: null, upvotes: 1, flag_count: 0, status: "open", reviewed_at: null, created_at, updated_at
                 });
                 return { meta: { changes: 1 } };
               }
@@ -324,6 +523,24 @@ function createCommunityMockDb() {
           };
         },
         async first() {
+          if (normalized.startsWith("SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM community_media")) {
+            let total = 0;
+            for (const m of media.values()) total += m.size_bytes;
+            return { total_bytes: total };
+          }
+          if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE media_status = 'pending'")) {
+            const cList = Array.from(comments.values());
+            const rList = Array.from(requests.values());
+            const sList = Array.from(submissions.values());
+            return {
+              pending_media: cList.filter((c) => c.media_status === "pending" && c.status !== "deleted").length,
+              flagged_comments: cList.filter((c) => (c.flag_count > 0 || c.status === "hidden") && c.status !== "deleted").length,
+              flagged_requests: rList.filter((r) => (r.flag_count > 0 || r.status === "hidden") && r.status !== "deleted").length,
+              unreviewed_comments: cList.filter((c) => !c.reviewed_at && c.status !== "deleted").length,
+              unreviewed_requests: rList.filter((r) => !r.reviewed_at && r.status !== "deleted").length,
+              pending_submissions: sList.filter((s) => s.status === "pending").length
+            };
+          }
           if (normalized.startsWith("SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM portal_submission_files")) {
             let total = 0;
             for (const f of submissionFiles) {
@@ -346,6 +563,18 @@ function createCommunityMockDb() {
           throw new Error(`Unexpected unbound first() SQL: ${normalized}`);
         },
         async all() {
+          if (normalized.startsWith("SELECT key, value FROM feature_flags")) {
+            return { results: Array.from(featureFlags.entries()).map(([key, value]) => ({ key, value })) };
+          }
+          if (normalized.startsWith("SELECT id, subject_code, parent_id, root_id, depth, body, guest_nickname, user_id, upvotes, status, is_pinned")) {
+            return { results: Array.from(comments.values()).filter((c) => c.status !== "deleted") };
+          }
+          if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at, updated_at FROM course_requests WHERE status != 'deleted'")) {
+            return { results: Array.from(requests.values()).filter((r) => r.status !== "deleted") };
+          }
+          if (normalized.startsWith("SELECT month, metric_type, metric_key, views, updated_at FROM portal_monthly_stats")) {
+            return { results: [] };
+          }
           if (normalized.includes("GROUP BY subject_code")) {
             const counts = new Map();
             const excludeForum = normalized.includes("NOT IN ('GENERAL', 'TOOLKIT', 'SHS')");
@@ -359,7 +588,7 @@ function createCommunityMockDb() {
             }
             return { results: Array.from(counts.values()) };
           }
-          if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at FROM community_comments WHERE status = 'active'")) {
+          if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at") && normalized.includes("FROM community_comments WHERE status = 'active'")) {
             return { results: Array.from(comments.values()).filter((c) => c.status === "active") };
           }
           if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at FROM course_requests WHERE status = 'open'")) {
@@ -855,7 +1084,215 @@ async function runTests() {
     assert.equal(maintainerRow.authorRole, "maintainer");
     assert.equal(guestRow.authorRole, "guest");
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
+    // 14. Pin & unpin discussion threads
+    const pinRes = await worker.fetch(
+      makeReq("/admin/community/moderate", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { targetType: "comment", targetId: mPost.id, action: "pin" }
+      }),
+      env
+    );
+    assert.equal(pinRes.status, 200);
+    assert.equal((await pinRes.json()).isPinned, true);
+    const pinnedList = await (await worker.fetch(makeReq("/v1/comments?subject=TOOLKIT"), env)).json();
+    assert.equal(pinnedList.comments.find((c) => c.id === mPost.id).isPinned, true);
+
+    // 15. Safe GIF picker + allowlisted GIF attachment (unapproved host rejected)
+    const gifUnconf = await (await worker.fetch(makeReq("/v1/gifs/trending"), env)).json();
+    assert.equal(gifUnconf.configured, false);
+
+    const g4 = await (await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.44",
+        body: { turnstileToken: "valid-ts-token-4444", guestToken: "guest-uuid-media-4444" }
+      }),
+      env
+    )).json();
+
+    const badGifRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.44",
+        sessionToken: g4.sessionToken,
+        body: {
+          subjectCode: "GENERAL",
+          body: "",
+          media: { type: "gif", url: "https://evil.example.com/tracker.gif" }
+        }
+      }),
+      env
+    );
+    assert.equal(badGifRes.status, 400);
+
+    const goodGifRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.44",
+        sessionToken: g4.sessionToken,
+        body: {
+          subjectCode: "GENERAL",
+          body: "",
+          media: { type: "gif", url: "https://static.klipy.com/ii/sample.gif", alt: "Nice study meme", width: 300, height: 200 }
+        }
+      }),
+      env
+    );
+    assert.equal(goodGifRes.status, 201);
+    const goodGifBody = await goodGifRes.json();
+    assert.equal(goodGifBody.comment.media.status, "approved");
+    assert.equal(goodGifBody.comment.media.url, "https://static.klipy.com/ii/sample.gif");
+
+    // 16. Guest WebP image upload requires moderator pre-approval before public display
+    const webpBytes = Buffer.from([0x52, 0x49, 0x46, 0x46, 0x10, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20]);
+    const imgPostRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.44",
+        sessionToken: g4.sessionToken,
+        body: {
+          subjectCode: "GENERAL",
+          body: "Check my circuit diagram note",
+          media: {
+            type: "image_upload",
+            mimeType: "image/webp",
+            dataBase64: webpBytes.toString("base64"),
+            width: 800,
+            height: 600
+          }
+        }
+      }),
+      env
+    );
+    assert.equal(imgPostRes.status, 201);
+    const imgPost = (await imgPostRes.json()).comment;
+    assert.equal(imgPost.media.status, "pending");
+    assert.equal(imgPost.media.url, undefined); // Pending image URL is NOT exposed publicly
+
+    const savedMediaId = db.comments.get(imgPost.id).media_id;
+    assert.ok(savedMediaId.startsWith("m_"));
+
+    // Public media endpoint returns 404 while pending
+    const pubPendingRes = await worker.fetch(makeReq(`/v1/media/${savedMediaId}`), env);
+    assert.equal(pubPendingRes.status, 404);
+
+    // Moderator can preview pending image via /admin/community/media/:id (and portal CORS header is set)
+    const modMediaRes = await worker.fetch(
+      makeReq(`/admin/community/media/${savedMediaId}`, { authHeader: "Bearer test-community-mod-secret" }),
+      env
+    );
+    assert.equal(modMediaRes.status, 200);
+    assert.equal(modMediaRes.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+
+    // Auto-archive review-ack refuses to archive pending-media comments
+    const ackBlocked = await (await worker.fetch(
+      makeReq("/admin/community/review-ack", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { items: [{ targetType: "comment", targetId: imgPost.id }] }
+      }),
+      env
+    )).json();
+    assert.equal(ackBlocked.archivedCount, 0);
+
+    // Approve media -> public GET /v1/media/:id serves image safely with sandbox CSP + nosniff
+    const approveMediaRes = await worker.fetch(
+      makeReq("/admin/community/moderate", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { targetType: "comment", targetId: imgPost.id, action: "approve_media" }
+      }),
+      env
+    );
+    assert.equal(approveMediaRes.status, 200);
+    const pubApprovedRes = await worker.fetch(makeReq(`/v1/media/${savedMediaId}`), env);
+    assert.equal(pubApprovedRes.status, 200);
+    assert.equal(pubApprovedRes.headers.get("Content-Type"), "image/webp");
+    assert.equal(pubApprovedRes.headers.get("X-Content-Type-Options"), "nosniff");
+    assert.ok(pubApprovedRes.headers.get("Content-Security-Policy").includes("sandbox"));
+
+    // 17. TikTok-style Moderation Deck feed + lazy thread replies + sanitized backup
+    const modFeed = await (await worker.fetch(
+      makeReq("/admin/community/mod-feed?filter=pending&limit=10", { authHeader: "Bearer test-community-mod-secret" }),
+      env
+    )).json();
+    assert.ok(Array.isArray(modFeed.items));
+    assert.ok(modFeed.safety && typeof modFeed.safety.dailyWriteCap === "number");
+
+    const threadRes = await (await worker.fetch(
+      makeReq(`/admin/community/thread/${mPost.id}`, { authHeader: "Bearer test-community-mod-secret" }),
+      env
+    )).json();
+    assert.equal(threadRes.rootId, mPost.id);
+    assert.ok(threadRes.comments.length >= 1);
+
+    const backupRes = await (await worker.fetch(
+      makeReq("/admin/community/backup", { authHeader: "Bearer test-community-mod-secret" }),
+      env
+    )).json();
+    assert.equal(backupRes.schemaVersion, 1);
+    assert.ok(backupRes.comments.length >= 1);
+    assert.equal("guest_hash" in backupRes.comments[0], false); // Zero PII hashes in backup
+
+    // 18. Emergency communityReadOnly kill-switch + automatic daily write circuit breaker
+    const pauseOn = await (await worker.fetch(
+      makeReq("/admin/community/pause", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { paused: true, reason: "Maintenance test pause" }
+      }),
+      env
+    )).json();
+    assert.equal(pauseOn.safety.communityReadOnly, true);
+
+    const blockedWrite = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.44",
+        sessionToken: g4.sessionToken,
+        body: { subjectCode: "GENERAL", body: "Should be paused right now" }
+      }),
+      env
+    );
+    assert.equal(blockedWrite.status, 503);
+    assert.equal((await blockedWrite.json()).communityReadOnly, true);
+
+    // Reading still works 100% while paused!
+    const readWhilePaused = await worker.fetch(makeReq("/v1/comments?subject=GENERAL"), env);
+    assert.equal(readWhilePaused.status, 200);
+    assert.equal((await readWhilePaused.json()).communityReadOnly, true);
+
+    // Resume community
+    const pauseOff = await (await worker.fetch(
+      makeReq("/admin/community/pause", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { paused: false }
+      }),
+      env
+    )).json();
+    assert.equal(pauseOff.safety.communityReadOnly, false);
+
+    // Automatic 70% daily write circuit breaker trips when writes >= DAILY_D1_WRITE_SOFT_CAP
+    const lowCapEnv = { ...env, DAILY_D1_WRITE_SOFT_CAP: "1", DAILY_D1_WRITE_FLUSH_EVERY: "1" };
+    const todayKey = new Date().toISOString().slice(0, 10);
+    db.dailyCounters.set(todayKey, 1);
+    const autoPausedRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.44",
+        sessionToken: g4.sessionToken,
+        body: { subjectCode: "GENERAL", body: "Should trip automatic daily write cap" }
+      }),
+      lowCapEnv
+    );
+    assert.equal(autoPausedRes.status, 503);
+    const autoPausedJson = await autoPausedRes.json();
+    assert.equal(autoPausedJson.communityReadOnly, true);
+    assert.equal(autoPausedJson.autoPaused, true);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, mod-feed, circuit breaker) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }

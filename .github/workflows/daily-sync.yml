@@ -38,8 +38,22 @@ jobs:
       - name: Run database test suite before committing
         run: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
 
+      - name: Repo size guard (500 MB soft ceiling)
+        id: size_guard
+        run: |
+          GIT_MB=$(du -sm .git | awk '{print $1}')
+          echo "git_mb=${GIT_MB}" >> "$GITHUB_OUTPUT"
+          if [ "$GIT_MB" -ge 500 ]; then
+            echo "::warning::Repository .git size is ${GIT_MB} MB (>= 500 MB soft ceiling). Pausing automated snapshot commits to stay well below GitHub's 1 GB guideline."
+            echo "allow_commit=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Repository .git size is ${GIT_MB} MB (< 500 MB soft ceiling)."
+            echo "allow_commit=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Commit and push daily snapshot if changed
         id: commit
+        if: steps.size_guard.outputs.allow_commit == 'true'
         run: |
           if [ -n "$(git status --porcelain data/ README.md)" ]; then
             git config user.name "github-actions[bot]"

@@ -1842,6 +1842,22 @@ async function handlePortalStats(request, env, corsHeaders) {
 const COMMUNITY_GUEST_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 const COMMUNITY_MAX_COMMENT_DEPTH = 6;
 const COMMUNITY_FLAG_HIDE_THRESHOLD = 3;
+const DAILY_D1_WRITE_SOFT_CAP_DEFAULT = 70_000; // 70% of Cloudflare D1's 100,000 free writes/day
+const COMMUNITY_MEDIA_MAX_BYTES = 135_000; // ~132 KB hard ceiling for client-compressed WebP
+const COMMUNITY_MEDIA_GLOBAL_CAP_BYTES = 300 * 1024 * 1024; // 300 MiB D1 media cap (never GitHub)
+const COMMUNITY_MEDIA_RETENTION_DAYS = 120; // Auto-purge media rows after 120 days
+const COMMUNITY_IMAGE_ALLOWED_MIMES = new Set(["image/webp", "image/jpeg", "image/png"]);
+const COMMUNITY_GIF_ALLOWED_HOSTS = new Set([
+  "static.klipy.com",
+  "media.klipy.com",
+  "media.giphy.com",
+  "media0.giphy.com",
+  "media1.giphy.com",
+  "media2.giphy.com",
+  "media3.giphy.com",
+  "media4.giphy.com",
+  "i.giphy.com"
+]);
 const SUBMISSION_MAX_ATTACHMENTS = 5;
 const SUBMISSION_MAX_FILE_BYTES = 1_572_864; // 1.5 MiB per file
 const SUBMISSION_MAX_TOTAL_FILE_BYTES = 1_887_436; // 1.8 MiB total per submission
@@ -1887,6 +1903,473 @@ function getCommunityCorsHeaders(env) {
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
+}
+
+function getAdminCommunityCorsHeaders(request, env) {
+  const base = {
+    "Cache-Control": "no-store",
+    "Vary": "Origin"
+  };
+  const origin = String(request.headers.get("Origin") || "").trim();
+  const allowedOrigin = getAllowedPortalOrigin(env);
+  const allowLocal = String(env.ALLOW_LOCAL_TURNSTILE || "") === "true" &&
+    /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(origin);
+  if (origin && (origin === allowedOrigin || allowLocal)) {
+    return {
+      ...base,
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      "Access-Control-Max-Age": "600"
+    };
+  }
+  return base;
+}
+
+const safetyStateByDb = new WeakMap();
+
+function getUtcDayKey(nowMs = Date.now()) {
+  return new Date(nowMs).toISOString().slice(0, 10);
+}
+
+function getDailyWriteSoftCap(env) {
+  const parsed = Number(env && env.DAILY_D1_WRITE_SOFT_CAP);
+  if (Number.isFinite(parsed) && parsed >= 1) return Math.floor(parsed);
+  return DAILY_D1_WRITE_SOFT_CAP_DEFAULT;
+}
+
+function invalidateCommunitySafetyCache(env) {
+  if (env && env.DB && (typeof env.DB === "object" || typeof env.DB === "function")) {
+    safetyStateByDb.delete(env.DB);
+  }
+}
+
+async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
+  const day = getUtcDayKey();
+  const dailyWriteCap = getDailyWriteSoftCap(env);
+  const envPaused = String(env && env.COMMUNITY_READ_ONLY || "").trim() === "true" ||
+    String(env && env.COMMUNITY_READ_ONLY || "").trim() === "1";
+
+  let cached = null;
+  if (env && env.DB && (typeof env.DB === "object" || typeof env.DB === "function")) {
+    cached = safetyStateByDb.get(env.DB) || null;
+  }
+
+  const now = Date.now();
+  if (!bypassCache && cached && cached.day === day && now - cached.fetchedAt < 15_000) {
+    const dailyWrites = cached.dbWrites + cached.pendingDelta;
+    const autoPaused = dailyWrites >= dailyWriteCap;
+    const manualPaused = envPaused || cached.manualPaused;
+    return {
+      day,
+      communityReadOnly: manualPaused || autoPaused,
+      manualPaused,
+      autoPaused,
+      pauseReason: manualPaused
+        ? (cached.pauseReason || "Community posting is temporarily paused by the maintainer.")
+        : (autoPaused ? "Daily free-tier safety limit reached; community posting resets at 00:00 UTC." : ""),
+      dailyWrites,
+      dailyWriteCap
+    };
+  }
+
+  let manualPaused = envPaused;
+  let pauseReason = "";
+  let dbWrites = cached && cached.day === day ? cached.dbWrites : 0;
+  const pendingDelta = cached && cached.day === day ? cached.pendingDelta : 0;
+
+  if (env && env.DB) {
+    try {
+      const flagRows = await env.DB.prepare(
+        "SELECT key, value FROM feature_flags WHERE key IN ('communityReadOnly', 'communityPauseReason')"
+      ).all();
+      for (const r of flagRows?.results || []) {
+        if (r.key === "communityReadOnly") {
+          manualPaused = envPaused || r.value === "1" || r.value === "true";
+        } else if (r.key === "communityPauseReason" && typeof r.value === "string") {
+          pauseReason = r.value.trim().slice(0, 200);
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const counterRow = await env.DB.prepare(
+        "SELECT writes FROM relay_daily_counters WHERE day = ?"
+      ).bind(day).first();
+      if (counterRow && Number.isFinite(Number(counterRow.writes))) {
+        dbWrites = Math.max(0, Number(counterRow.writes));
+      }
+    } catch (_) {}
+
+    safetyStateByDb.set(env.DB, {
+      day,
+      fetchedAt: now,
+      manualPaused,
+      pauseReason,
+      dbWrites,
+      pendingDelta
+    });
+  }
+
+  const dailyWrites = dbWrites + pendingDelta;
+  const autoPaused = dailyWrites >= dailyWriteCap;
+  return {
+    day,
+    communityReadOnly: manualPaused || autoPaused,
+    manualPaused,
+    autoPaused,
+    pauseReason: manualPaused
+      ? (pauseReason || "Community posting is temporarily paused by the maintainer.")
+      : (autoPaused ? "Daily free-tier safety limit reached; community posting resets at 00:00 UTC." : ""),
+    dailyWrites,
+    dailyWriteCap
+  };
+}
+
+async function trackDailyWrite(env, delta = 1) {
+  if (!env || !env.DB || !Number.isFinite(delta) || delta <= 0) return;
+  const day = getUtcDayKey();
+  const dailyWriteCap = getDailyWriteSoftCap(env);
+  const flushEvery = Math.max(1, Number(env.DAILY_D1_WRITE_FLUSH_EVERY || 10) || 10);
+  let state = safetyStateByDb.get(env.DB);
+  if (!state || state.day !== day) {
+    state = { day, fetchedAt: 0, manualPaused: false, pauseReason: "", dbWrites: 0, pendingDelta: 0 };
+    safetyStateByDb.set(env.DB, state);
+  }
+  state.pendingDelta += delta;
+  const shouldFlush =
+    state.pendingDelta >= flushEvery ||
+    (state.dbWrites + state.pendingDelta) >= Math.max(1, dailyWriteCap - 50);
+  if (!shouldFlush) return;
+
+  const toFlush = state.pendingDelta;
+  state.pendingDelta = 0;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO relay_daily_counters (day, writes, updated_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(day) DO UPDATE SET
+         writes = relay_daily_counters.writes + excluded.writes,
+         updated_at = excluded.updated_at`
+    ).bind(day, toFlush, new Date().toISOString()).run();
+    state.dbWrites += toFlush;
+  } catch (_) {
+    state.dbWrites += toFlush;
+  }
+}
+
+async function requireCommunityWritable(env, corsHeaders) {
+  const safety = await getCommunitySafetyState(env);
+  if (safety.communityReadOnly) {
+    return jsonResponse({
+      error: safety.pauseReason || "Community posting is temporarily paused — browsing all course answers still works 100%.",
+      communityReadOnly: true,
+      autoPaused: safety.autoPaused,
+      manualPaused: safety.manualPaused
+    }, 503, corsHeaders);
+  }
+  return null;
+}
+
+function isSafeExternalImageUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return false;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 500) return false;
+  if (COMMUNITY_BANNED_BRAND_RE.test(trimmed)) return false;
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch (_) {
+    return false;
+  }
+  if (parsed.protocol !== "https:") return false;
+  if (parsed.username || parsed.password) return false;
+  const host = parsed.hostname.toLowerCase();
+  if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return false;
+  if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(":")) return false;
+  return true;
+}
+
+function isSafeGifUrl(rawUrl) {
+  if (!isSafeExternalImageUrl(rawUrl)) return false;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return COMMUNITY_GIF_ALLOWED_HOSTS.has(parsed.hostname.toLowerCase());
+  } catch (_) {
+    return false;
+  }
+}
+
+async function validateAndPrepareCommentMedia(rawMedia, { autoApprove = false, env, request, guestHash }) {
+  if (rawMedia === undefined || rawMedia === null) {
+    return { ok: true, media: null };
+  }
+  if (typeof rawMedia !== "object" || Array.isArray(rawMedia)) {
+    return { ok: false, status: 400, error: "Invalid media attachment payload" };
+  }
+
+  const type = String(rawMedia.type || "").trim().toLowerCase();
+  const alt = String(rawMedia.alt || "")
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .trim()
+    .slice(0, 120);
+  if (alt && (COMMUNITY_HTML_TAG_RE.test(alt) || COMMUNITY_BANNED_BRAND_RE.test(alt))) {
+    return { ok: false, status: 400, error: "Invalid media caption" };
+  }
+  const width = Math.min(4096, Math.max(0, Math.floor(Number(rawMedia.width) || 0)));
+  const height = Math.min(4096, Math.max(0, Math.floor(Number(rawMedia.height) || 0)));
+
+  if (type === "gif") {
+    const url = String(rawMedia.url || "").trim();
+    if (!isSafeGifUrl(url)) {
+      return { ok: false, status: 400, error: "GIFs must be selected from the built-in safe GIF picker." };
+    }
+    return {
+      ok: true,
+      media: {
+        type: "gif",
+        url,
+        mediaId: "",
+        status: "approved",
+        alt,
+        width,
+        height,
+        uploadRecord: null
+      }
+    };
+  }
+
+  if (type === "image_link") {
+    const url = String(rawMedia.url || "").trim();
+    if (!isSafeExternalImageUrl(url)) {
+      return { ok: false, status: 400, error: "Image link must be a valid public HTTPS image URL." };
+    }
+    return {
+      ok: true,
+      media: {
+        type: "image_link",
+        url,
+        mediaId: "",
+        status: autoApprove ? "approved" : "pending",
+        alt,
+        width,
+        height,
+        uploadRecord: null
+      }
+    };
+  }
+
+  if (type === "image_upload") {
+    const mimeType = String(rawMedia.mimeType || "image/webp").trim().toLowerCase();
+    if (!COMMUNITY_IMAGE_ALLOWED_MIMES.has(mimeType)) {
+      return { ok: false, status: 400, error: "Only WebP, PNG, or JPEG static images are accepted." };
+    }
+    const bytes = decodeBase64Strict(rawMedia.dataBase64);
+    if (!bytes || bytes.length === 0) {
+      return { ok: false, status: 400, error: "Uploaded image is empty or invalid." };
+    }
+    if (bytes.length > COMMUNITY_MEDIA_MAX_BYTES) {
+      return { ok: false, status: 413, error: "Image exceeds the 120 KB optimized upload limit." };
+    }
+    if (!verifyAttachmentMagicBytes(bytes, mimeType)) {
+      return { ok: false, status: 400, error: "Image file signature does not match its declared type." };
+    }
+    if (!autoApprove) {
+      const ip = getRateLimitKey(request, "anon");
+      const rlImg = checkRateLimit("community_img_day", `${guestHash}:${ip}`, 3, 24 * 60 * 60_000);
+      if (!rlImg.allowed) {
+        return { ok: false, status: 429, error: "Daily image upload limit reached (3 per day)." };
+      }
+    }
+    const usageRow = await env.DB.prepare(
+      "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM community_media"
+    ).first();
+    const currentBytes = Number(usageRow?.total_bytes || 0);
+    if (currentBytes + bytes.length > COMMUNITY_MEDIA_GLOBAL_CAP_BYTES) {
+      return {
+        ok: false,
+        status: 503,
+        error: "Image storage limit reached temporarily. You can still post text comments or GIFs."
+      };
+    }
+    const mediaId = `m_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const status = autoApprove ? "approved" : "pending";
+    return {
+      ok: true,
+      media: {
+        type: "image_upload",
+        url: `/v1/media/${mediaId}`,
+        mediaId,
+        status,
+        alt,
+        width,
+        height,
+        uploadRecord: {
+          id: mediaId,
+          mimeType,
+          sizeBytes: bytes.length,
+          width,
+          height,
+          dataBase64: encodeBase64Bytes(bytes),
+          status
+        }
+      }
+    };
+  }
+
+  return { ok: false, status: 400, error: "Unsupported media attachment type" };
+}
+
+function formatPublicCommentMedia(row, { isOwn = false } = {}) {
+  const mType = String(row.media_type || "").trim();
+  const mStatus = String(row.media_status || "none").trim();
+  if (!mType || mStatus === "none") return null;
+  if (mStatus === "approved" && row.media_url) {
+    return {
+      type: mType,
+      url: row.media_url,
+      alt: row.media_alt || "",
+      width: Number(row.media_width || 0),
+      height: Number(row.media_height || 0),
+      status: "approved"
+    };
+  }
+  if (mStatus === "pending") {
+    return {
+      type: mType,
+      status: "pending"
+    };
+  }
+  if (isOwn && mStatus === "rejected") {
+    return {
+      type: mType,
+      status: "rejected"
+    };
+  }
+  return null;
+}
+
+async function handleGetPublicMedia(request, env, mediaId) {
+  if (!env.DB) return new Response("Not found", { status: 404 });
+  try {
+    const row = await env.DB.prepare(
+      "SELECT id, mime_type, data_base64, status FROM community_media WHERE id = ?"
+    ).bind(mediaId).first();
+    if (!row || row.status !== "approved") {
+      return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    }
+    const bytes = decodeBase64Strict(row.data_base64);
+    if (!bytes || !verifyAttachmentMagicBytes(bytes, row.mime_type)) {
+      return new Response("Not found", { status: 404 });
+    }
+    return new Response(bytes, {
+      status: 200,
+      headers: {
+        "Content-Type": row.mime_type,
+        "Cache-Control": "public, max-age=86400",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "Access-Control-Allow-Origin": "*"
+      }
+    });
+  } catch (_) {
+    return new Response("Unavailable", { status: 503 });
+  }
+}
+
+async function handleGifProxy(request, env, mode) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  const ip = getRateLimitKey(request, "anon");
+  const rl = checkRateLimit("gif_proxy_min", ip, 30, 60_000);
+  if (!rl.allowed) {
+    return jsonResponse({ error: "Too many GIF searches. Please wait a moment." }, 429, corsHeaders);
+  }
+
+  const klipyKey = String(env.KLIPY_API_KEY || "").trim();
+  const giphyKey = String(env.GIPHY_API_KEY || "").trim();
+  if (!klipyKey && !giphyKey) {
+    return new Response(JSON.stringify({
+      configured: false,
+      provider: null,
+      items: [],
+      message: "GIF picker activates automatically once KLIPY_API_KEY or GIPHY_API_KEY is configured."
+    }), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" }
+    });
+  }
+
+  const url = new URL(request.url);
+  const q = String(url.searchParams.get("q") || "").trim().slice(0, 64);
+  const limit = Math.min(24, Math.max(6, parseInt(url.searchParams.get("limit") || "16", 10) || 16));
+
+  try {
+    let items = [];
+    let provider = "";
+
+    if (klipyKey) {
+      provider = "klipy";
+      const base = `https://api.klipy.com/api/v1/${encodeURIComponent(klipyKey)}/gifs`;
+      const endpoint = mode === "search" && q
+        ? `${base}/search?q=${encodeURIComponent(q)}&per_page=${limit}&content_filter=high`
+        : `${base}/trending?per_page=${limit}&content_filter=high`;
+      const res = await fetch(endpoint, { headers: { Accept: "application/json" } });
+      if (!res.ok) return jsonResponse({ error: "GIF search temporarily unavailable" }, 502, corsHeaders);
+      const data = await res.json();
+      const rawList = Array.isArray(data?.data?.data) ? data.data.data : (Array.isArray(data?.data) ? data.data : []);
+      for (const g of rawList) {
+        const mf = g && (g.file || g.media_formats) || {};
+        const fullUrl = mf?.sm?.gif?.url || mf?.md?.gif?.url || mf?.gif?.url || mf?.tinygif?.url || "";
+        const previewUrl = mf?.xs?.gif?.url || mf?.sm?.gif?.url || mf?.tinygif?.url || fullUrl;
+        const dims = mf?.sm?.gif?.dims || mf?.gif?.dims || mf?.tinygif?.dims || [0, 0];
+        if (!isSafeGifUrl(fullUrl) || !isSafeGifUrl(previewUrl)) continue;
+        items.push({
+          id: String(g.id || g.slug || items.length),
+          title: String(g.title || g.content_description || "GIF").slice(0, 100),
+          url: fullUrl,
+          previewUrl,
+          width: Number(dims[0] || mf?.sm?.gif?.width || 0),
+          height: Number(dims[1] || mf?.sm?.gif?.height || 0)
+        });
+      }
+    } else if (giphyKey) {
+      provider = "giphy";
+      const endpoint = mode === "search" && q
+        ? `https://api.giphy.com/v1/gifs/search?api_key=${encodeURIComponent(giphyKey)}&q=${encodeURIComponent(q)}&limit=${limit}&rating=g&lang=en`
+        : `https://api.giphy.com/v1/gifs/trending?api_key=${encodeURIComponent(giphyKey)}&limit=${limit}&rating=g`;
+      const res = await fetch(endpoint, { headers: { Accept: "application/json" } });
+      if (!res.ok) return jsonResponse({ error: "GIF search temporarily unavailable" }, 502, corsHeaders);
+      const data = await res.json();
+      const rawList = Array.isArray(data?.data) ? data.data : [];
+      for (const g of rawList) {
+        const imgs = g && g.images || {};
+        const fullObj = imgs.fixed_height || imgs.downsized_medium || imgs.original || {};
+        const prevObj = imgs.fixed_width_small || imgs.fixed_height_small || fullObj;
+        const fullUrl = String(fullObj.url || "").split("?")[0];
+        const previewUrl = String(prevObj.url || fullUrl).split("?")[0];
+        if (!isSafeGifUrl(fullUrl) || !isSafeGifUrl(previewUrl)) continue;
+        items.push({
+          id: String(g.id || items.length),
+          title: String(g.title || "GIF").slice(0, 100),
+          url: fullUrl,
+          previewUrl,
+          width: Number(fullObj.width || 0),
+          height: Number(fullObj.height || 0)
+        });
+      }
+    }
+
+    return new Response(JSON.stringify({ configured: true, provider, items }), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=300"
+      }
+    });
+  } catch (_) {
+    return jsonResponse({ error: "GIF search temporarily unavailable" }, 502, corsHeaders);
+  }
 }
 
 function getTurnstileSiteKey(env) {
@@ -2074,6 +2557,8 @@ async function handleGuestVerify(request, env) {
   if (request.headers.get("Origin") !== allowedOrigin) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
   const ua = (request.headers.get("User-Agent") || "").trim();
   if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
     return jsonResponse({ error: "Automated traffic is excluded" }, 403, corsHeaders);
@@ -2132,6 +2617,8 @@ async function handleGuestReroll(request, env) {
   if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
     return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
@@ -2217,8 +2704,10 @@ async function handleGetComments(request, env) {
   const guest = await verifyGuestSessionHeader(request, env);
 
   try {
+    const safety = await getCommunitySafetyState(env);
     const rowsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at
+      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at,
+              is_pinned, media_type, media_url, media_id, media_status, media_alt, media_width, media_height
        FROM community_comments
        WHERE subject_code = ? AND status IN ('active', 'hidden', 'deleted')
        ORDER BY created_at ASC
@@ -2271,18 +2760,22 @@ async function handleGetComments(request, env) {
     const comments = visibleRows.map((row) => {
       const isRemoved = row.status !== "active";
       if (!isRemoved) activeCount += 1;
+      const isOwn = Boolean(!isRemoved && guest && row.guest_hash === guest.guestHash);
+      const media = isRemoved ? null : formatPublicCommentMedia(row, { isOwn });
       return {
         id: row.id,
         parentId: row.parent_id || null,
         rootId: row.root_id || row.id,
         depth: Number(row.depth || 0),
+        isPinned: Boolean(!isRemoved && Number(row.is_pinned || 0) === 1),
         removed: isRemoved,
         body: isRemoved ? "[comment removed]" : row.body,
+        ...(media ? { media } : {}),
         nickname: isRemoved ? "Guest" : row.guest_nickname,
         authorRole: isRemoved ? "guest" : resolveCommentAuthorRole(row),
         upvotes: isRemoved ? 0 : Number(row.upvotes || 0),
         createdAt: row.created_at,
-        isOwn: Boolean(!isRemoved && guest && row.guest_hash === guest.guestHash),
+        isOwn,
         votedByMe: Boolean(!isRemoved && guest && votedSet.has(row.id))
       };
     });
@@ -2292,6 +2785,9 @@ async function handleGetComments(request, env) {
       sort,
       total: activeCount,
       comments,
+      communityReadOnly: safety.communityReadOnly,
+      ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
+      gifPickerEnabled: Boolean(String(env.KLIPY_API_KEY || env.GIPHY_API_KEY || "").trim()),
       turnstileSiteKey: getTurnstileSiteKey(env)
     }), {
       status: 200,
@@ -2312,18 +2808,20 @@ async function handleCreateComment(request, env) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
 
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
     return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
   }
 
-  const parsed = await readBoundedJson(request, 8192);
-  if (parsed.tooLarge) return jsonResponse({ error: "Comment payload is too large" }, 413, corsHeaders);
+  const parsed = await readBoundedJson(request, 240_000);
+  if (parsed.tooLarge) return jsonResponse({ error: "Comment payload is too large (images must be under 120 KB WebP)" }, 413, corsHeaders);
   if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
   }
-  const { subjectCode: rawCode, body: rawBody, parentId: rawParentId, website } = parsed.payload;
+  const { subjectCode: rawCode, body: rawBody, parentId: rawParentId, website, media: rawMedia } = parsed.payload;
   if (typeof website === "string" && website.trim() !== "") {
     return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
   }
@@ -2332,7 +2830,13 @@ async function handleCreateComment(request, env) {
   if (!isValidCommunitySubject(subjectCode)) {
     return jsonResponse({ error: "Valid subjectCode is required" }, 400, corsHeaders);
   }
-  const cleanBody = sanitizeCommunityText(rawBody, { minLen: 5, maxLen: 600, fieldName: "Comment" });
+  const hasMediaPayload = rawMedia !== undefined && rawMedia !== null;
+  const cleanBody = sanitizeCommunityText(rawBody, {
+    minLen: hasMediaPayload ? 0 : 5,
+    maxLen: 600,
+    fieldName: "Comment",
+    allowEmpty: hasMediaPayload
+  });
   if (!cleanBody.ok) {
     return jsonResponse({ error: cleanBody.error }, 400, corsHeaders);
   }
@@ -2352,6 +2856,17 @@ async function handleCreateComment(request, env) {
   let depth = 0;
 
   try {
+    const mediaPrep = await validateAndPrepareCommentMedia(rawMedia, {
+      autoApprove: false,
+      env,
+      request,
+      guestHash: guest.guestHash
+    });
+    if (!mediaPrep.ok) {
+      return jsonResponse({ error: mediaPrep.error }, mediaPrep.status || 400, corsHeaders);
+    }
+    const media = mediaPrep.media;
+
     if (typeof rawParentId === "string" && rawParentId.trim()) {
       const cleanPid = rawParentId.trim();
       const parentRow = await env.DB.prepare(
@@ -2373,9 +2888,37 @@ async function handleCreateComment(request, env) {
 
     await env.DB.prepare(
       `INSERT INTO community_comments
-       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0, 'active', ?, ?)`
-    ).bind(id, subjectCode, parentId, rootId, depth, cleanBody.value, guest.guestHash, effectiveNickname, nowIso, nowIso).run();
+       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at,
+        is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0, 'active', ?, ?, 0, NULL, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      id, subjectCode, parentId, rootId, depth, cleanBody.value, guest.guestHash, effectiveNickname, nowIso, nowIso,
+      media ? media.type : "",
+      media ? media.url : "",
+      media ? media.mediaId : "",
+      media ? media.status : "none",
+      media ? media.alt : "",
+      media ? media.width : 0,
+      media ? media.height : 0
+    ).run();
+
+    if (media && media.uploadRecord) {
+      await env.DB.prepare(
+        `INSERT INTO community_media (id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(
+        media.uploadRecord.id,
+        id,
+        media.uploadRecord.mimeType,
+        media.uploadRecord.sizeBytes,
+        media.uploadRecord.width,
+        media.uploadRecord.height,
+        media.uploadRecord.dataBase64,
+        media.uploadRecord.status,
+        nowIso
+      ).run();
+    }
+    await trackDailyWrite(env, media && media.uploadRecord ? 2 : 1);
 
     const lockedSessionToken = await signGuestSession(env, {
       gh: guest.guestHash,
@@ -2383,6 +2926,15 @@ async function handleCreateComment(request, env) {
       exp: guest.exp,
       lk: true
     });
+
+    const publicMedia = media ? formatPublicCommentMedia({
+      media_type: media.type,
+      media_url: media.url,
+      media_status: media.status,
+      media_alt: media.alt,
+      media_width: media.width,
+      media_height: media.height
+    }, { isOwn: true }) : null;
 
     return jsonResponse({
       success: true,
@@ -2397,8 +2949,10 @@ async function handleCreateComment(request, env) {
         parentId,
         rootId,
         depth,
+        isPinned: false,
         removed: false,
         body: cleanBody.value,
+        ...(publicMedia ? { media: publicMedia } : {}),
         nickname: effectiveNickname,
         authorRole: "guest",
         upvotes: 0,
@@ -2418,6 +2972,8 @@ async function handleDeleteComment(request, env, commentId) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
     return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
@@ -2435,6 +2991,10 @@ async function handleDeleteComment(request, env, commentId) {
     await env.DB.prepare(
       "UPDATE community_comments SET status = 'deleted', updated_at = ? WHERE id = ?"
     ).bind(new Date().toISOString(), commentId).run();
+    try {
+      await env.DB.prepare("DELETE FROM community_media WHERE comment_id = ?").bind(commentId).run();
+    } catch (_) {}
+    await trackDailyWrite(env, 1);
     return jsonResponse({ success: true, id: commentId }, 200, corsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Failed to delete comment" }, 503, corsHeaders);
@@ -2447,6 +3007,8 @@ async function handleVoteComment(request, env, commentId) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
     return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
@@ -2489,6 +3051,7 @@ async function handleVoteComment(request, env, commentId) {
     const updated = await env.DB.prepare(
       "SELECT upvotes FROM community_comments WHERE id = ?"
     ).bind(commentId).first();
+    await trackDailyWrite(env, 2);
     return jsonResponse({
       success: true,
       id: commentId,
@@ -2567,6 +3130,8 @@ async function handleCreateRequest(request, env) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Requests database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
 
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
@@ -2644,6 +3209,7 @@ async function handleCreateRequest(request, env) {
     await env.DB.prepare(
       "INSERT OR IGNORE INTO course_request_votes (request_id, voter_hash, user_id, created_at) VALUES (?, ?, NULL, ?)"
     ).bind(id, guest.guestHash, nowIso).run();
+    await trackDailyWrite(env, 2);
 
     const lockedSessionToken = await signGuestSession(env, {
       gh: guest.guestHash,
@@ -2685,6 +3251,8 @@ async function handleVoteRequest(request, env, requestId) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Requests database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
     return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
@@ -2727,6 +3295,7 @@ async function handleVoteRequest(request, env, requestId) {
     const updated = await env.DB.prepare(
       "SELECT upvotes FROM course_requests WHERE id = ?"
     ).bind(requestId).first();
+    await trackDailyWrite(env, 2);
     return jsonResponse({
       success: true,
       id: requestId,
@@ -2744,6 +3313,8 @@ async function handleCommunityFlag(request, env) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Moderation database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
     return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
@@ -2787,6 +3358,7 @@ async function handleCommunityFlag(request, env) {
           `UPDATE ${table} SET flag_count = ?, updated_at = ? WHERE id = ?`
         ).bind(nextCount, nowIso, targetId).run();
       }
+      await trackDailyWrite(env, 2);
     }
     return jsonResponse({ success: true, hidden }, 200, corsHeaders);
   } catch (_) {
@@ -2798,6 +3370,7 @@ async function handleCommunitySummary(request, env) {
   const corsHeaders = getCommunityCorsHeaders(env);
   if (!env.DB) return jsonResponse({ error: "Community database is not configured" }, 503, corsHeaders);
   try {
+    const safety = await getCommunitySafetyState(env);
     const activeSubjRes = await env.DB.prepare(
       `SELECT subject_code, COUNT(*) AS comment_count, MAX(created_at) AS last_activity_at
        FROM community_comments
@@ -2807,7 +3380,8 @@ async function handleCommunitySummary(request, env) {
        LIMIT 8`
     ).all();
     const recentCommentsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at
+      `SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at,
+              is_pinned, media_type, media_url, media_status, media_alt, media_width, media_height
        FROM community_comments
        WHERE status = 'active'
        ORDER BY created_at DESC
@@ -2829,6 +3403,8 @@ async function handleCommunitySummary(request, env) {
 
     return new Response(JSON.stringify({
       generatedAt: new Date().toISOString(),
+      communityReadOnly: safety.communityReadOnly,
+      ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
       counts: {
         totalComments: Number(countsRow?.total_comments || 0),
         activeSubjects: Number(countsRow?.active_subjects || 0),
@@ -2839,16 +3415,21 @@ async function handleCommunitySummary(request, env) {
         commentCount: Number(r.comment_count || 0),
         lastActivityAt: r.last_activity_at
       })),
-      recentComments: (recentCommentsRes?.results || []).map((r) => ({
-        id: r.id,
-        subjectCode: r.subject_code,
-        isReply: Boolean(r.parent_id),
-        body: r.body,
-        nickname: r.guest_nickname,
-        authorRole: resolveCommentAuthorRole(r),
-        upvotes: Number(r.upvotes || 0),
-        createdAt: r.created_at
-      })),
+      recentComments: (recentCommentsRes?.results || []).map((r) => {
+        const media = formatPublicCommentMedia(r, { isOwn: false });
+        return {
+          id: r.id,
+          subjectCode: r.subject_code,
+          isReply: Boolean(r.parent_id),
+          isPinned: Number(r.is_pinned || 0) === 1,
+          body: r.body,
+          ...(media ? { media } : {}),
+          nickname: r.guest_nickname,
+          authorRole: resolveCommentAuthorRole(r),
+          upvotes: Number(r.upvotes || 0),
+          createdAt: r.created_at
+        };
+      }),
       topRequests: (topReqRes?.results || []).map((r) => ({
         id: r.id,
         subjectCode: r.subject_code,
@@ -2990,22 +3571,78 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
   if ((targetType !== "comment" && targetType !== "request") || typeof targetId !== "string" || !targetId.trim()) {
     return jsonResponse({ error: "Valid targetType and targetId are required" }, 400, adminCorsHeaders);
   }
+  const id = targetId.trim();
+  const nowIso = new Date().toISOString();
   const table = targetType === "comment" ? "community_comments" : "course_requests";
-  const nextStatus =
-    action === "restore" ? (targetType === "comment" ? "active" : "open") :
-    action === "hide" ? "hidden" :
-    action === "delete" ? "deleted" :
-    (action === "fulfill" && targetType === "request") ? "fulfilled" :
-    "";
-  if (!nextStatus) return jsonResponse({ error: "Invalid moderation action" }, 400, adminCorsHeaders);
+
   try {
+    if (action === "pin" || action === "unpin") {
+      if (targetType !== "comment") {
+        return jsonResponse({ error: "Only comments can be pinned" }, 400, adminCorsHeaders);
+      }
+      const pinVal = action === "pin" ? 1 : 0;
+      const res = await env.DB.prepare(
+        "UPDATE community_comments SET is_pinned = ?, updated_at = ? WHERE id = ?"
+      ).bind(pinVal, nowIso, id).run();
+      if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
+      return jsonResponse({ success: true, targetType, targetId: id, action, isPinned: pinVal === 1 }, 200, adminCorsHeaders);
+    }
+
+    if (action === "approve_media" || action === "reject_media") {
+      if (targetType !== "comment") {
+        return jsonResponse({ error: "Media approval is only valid for comments" }, 400, adminCorsHeaders);
+      }
+      const nextMediaStatus = action === "approve_media" ? "approved" : "rejected";
+      const res = nextMediaStatus === "approved"
+        ? await env.DB.prepare(
+            "UPDATE community_comments SET media_status = 'approved', reviewed_at = ?, updated_at = ? WHERE id = ?"
+          ).bind(nowIso, nowIso, id).run()
+        : await env.DB.prepare(
+            "UPDATE community_comments SET media_status = 'rejected', media_url = '', reviewed_at = ?, updated_at = ? WHERE id = ?"
+          ).bind(nowIso, nowIso, id).run();
+      if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
+      try {
+        if (nextMediaStatus === "approved") {
+          await env.DB.prepare("UPDATE community_media SET status = 'approved' WHERE comment_id = ?").bind(id).run();
+        } else {
+          await env.DB.prepare("DELETE FROM community_media WHERE comment_id = ?").bind(id).run();
+        }
+      } catch (_) {}
+      return jsonResponse({ success: true, targetType, targetId: id, action, mediaStatus: nextMediaStatus }, 200, adminCorsHeaders);
+    }
+
+    if (action === "archive" || action === "dismiss_flags") {
+      const res = action === "dismiss_flags"
+        ? await env.DB.prepare(
+            `UPDATE ${table} SET flag_count = 0, reviewed_at = ?, updated_at = ? WHERE id = ?`
+          ).bind(nowIso, nowIso, id).run()
+        : await env.DB.prepare(
+            `UPDATE ${table} SET reviewed_at = ?, updated_at = ? WHERE id = ?`
+          ).bind(nowIso, nowIso, id).run();
+      if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
+      return jsonResponse({ success: true, targetType, targetId: id, action, reviewedAt: nowIso }, 200, adminCorsHeaders);
+    }
+
+    const nextStatus =
+      action === "restore" ? (targetType === "comment" ? "active" : "open") :
+      action === "hide" ? "hidden" :
+      action === "delete" ? "deleted" :
+      (action === "fulfill" && targetType === "request") ? "fulfilled" :
+      "";
+    if (!nextStatus) return jsonResponse({ error: "Invalid moderation action" }, 400, adminCorsHeaders);
+
     const res = await env.DB.prepare(
-      `UPDATE ${table} SET status = ?, updated_at = ? WHERE id = ?`
-    ).bind(nextStatus, new Date().toISOString(), targetId.trim()).run();
+      `UPDATE ${table} SET status = ?, reviewed_at = ?, updated_at = ? WHERE id = ?`
+    ).bind(nextStatus, nowIso, nowIso, id).run();
     if (Number(res?.meta?.changes || 0) === 0) {
       return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
     }
-    return jsonResponse({ success: true, targetType, targetId: targetId.trim(), status: nextStatus }, 200, adminCorsHeaders);
+    if (targetType === "comment" && nextStatus === "deleted") {
+      try {
+        await env.DB.prepare("DELETE FROM community_media WHERE comment_id = ?").bind(id).run();
+      } catch (_) {}
+    }
+    return jsonResponse({ success: true, targetType, targetId: id, status: nextStatus }, 200, adminCorsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Moderation update failed" }, 503, adminCorsHeaders);
   }
@@ -3016,7 +3653,7 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
   if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
 
-  const parsed = await readBoundedJson(request, 8192);
+  const parsed = await readBoundedJson(request, 240_000);
   if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
   }
@@ -3025,7 +3662,13 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
   if (!isValidCommunitySubject(subjectCode)) {
     return jsonResponse({ error: "Valid subjectCode (course code or GENERAL/TOOLKIT/SHS) is required" }, 400, adminCorsHeaders);
   }
-  const cleanBody = sanitizeCommunityText(parsed.payload.body, { minLen: 5, maxLen: 1000, fieldName: "Comment" });
+  const hasMediaPayload = parsed.payload.media !== undefined && parsed.payload.media !== null;
+  const cleanBody = sanitizeCommunityText(parsed.payload.body, {
+    minLen: hasMediaPayload ? 0 : 5,
+    maxLen: 1000,
+    fieldName: "Comment",
+    allowEmpty: hasMediaPayload
+  });
   if (!cleanBody.ok) {
     return jsonResponse({ error: cleanBody.error }, 400, adminCorsHeaders);
   }
@@ -3035,6 +3678,17 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
   let depth = 0;
 
   try {
+    const mediaPrep = await validateAndPrepareCommentMedia(parsed.payload.media, {
+      autoApprove: true,
+      env,
+      request,
+      guestHash: "maintainer_official"
+    });
+    if (!mediaPrep.ok) {
+      return jsonResponse({ error: mediaPrep.error }, mediaPrep.status || 400, adminCorsHeaders);
+    }
+    const media = mediaPrep.media;
+
     if (typeof parsed.payload.parentId === "string" && parsed.payload.parentId.trim()) {
       const cleanPid = parsed.payload.parentId.trim();
       const parentRow = await env.DB.prepare(
@@ -3050,13 +3704,51 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
 
     const id = `c_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
     if (!rootId) rootId = id;
+    const isPinned = !parentId && Boolean(parsed.payload.pinned) ? 1 : 0;
     const nowIso = new Date().toISOString();
 
     await env.DB.prepare(
       `INSERT INTO community_comments
-       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'maintainer_official', 'AMAES Maintainer', 'maintainer_official', 1, 0, 'active', ?, ?)`
-    ).bind(id, subjectCode, parentId, rootId, depth, cleanBody.value, nowIso, nowIso).run();
+       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at,
+        is_pinned, reviewed_at, media_type, media_url, media_id, media_status, media_alt, media_width, media_height)
+       VALUES (?, ?, ?, ?, ?, ?, 'maintainer_official', 'AMAES Maintainer', 'maintainer_official', 1, 0, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      id, subjectCode, parentId, rootId, depth, cleanBody.value, nowIso, nowIso,
+      isPinned, nowIso,
+      media ? media.type : "",
+      media ? media.url : "",
+      media ? media.mediaId : "",
+      media ? media.status : "none",
+      media ? media.alt : "",
+      media ? media.width : 0,
+      media ? media.height : 0
+    ).run();
+
+    if (media && media.uploadRecord) {
+      await env.DB.prepare(
+        `INSERT INTO community_media (id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(
+        media.uploadRecord.id,
+        id,
+        media.uploadRecord.mimeType,
+        media.uploadRecord.sizeBytes,
+        media.uploadRecord.width,
+        media.uploadRecord.height,
+        media.uploadRecord.dataBase64,
+        media.uploadRecord.status,
+        nowIso
+      ).run();
+    }
+
+    const publicMedia = media ? formatPublicCommentMedia({
+      media_type: media.type,
+      media_url: media.url,
+      media_status: media.status,
+      media_alt: media.alt,
+      media_width: media.width,
+      media_height: media.height
+    }, { isOwn: true }) : null;
 
     return jsonResponse({
       success: true,
@@ -3066,8 +3758,10 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
         parentId,
         rootId,
         depth,
+        isPinned: isPinned === 1,
         removed: false,
         body: cleanBody.value,
+        ...(publicMedia ? { media: publicMedia } : {}),
         nickname: "AMAES Maintainer",
         authorRole: "maintainer",
         upvotes: 1,
@@ -3076,6 +3770,509 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
     }, 201, adminCorsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Failed to publish maintainer post" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminGetMedia(request, env, adminCorsHeaders, mediaId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const row = await env.DB.prepare(
+      "SELECT id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at FROM community_media WHERE id = ?"
+    ).bind(mediaId).first();
+    if (!row) return jsonResponse({ error: "Media not found" }, 404, adminCorsHeaders);
+    return jsonResponse({
+      id: row.id,
+      commentId: row.comment_id,
+      mimeType: row.mime_type,
+      sizeBytes: Number(row.size_bytes || 0),
+      width: Number(row.width || 0),
+      height: Number(row.height || 0),
+      status: row.status,
+      createdAt: row.created_at,
+      dataBase64: row.data_base64
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to fetch media" }, 503, adminCorsHeaders);
+  }
+}
+
+async function buildAdminSafetySnapshot(env) {
+  const safety = await getCommunitySafetyState(env, { bypassCache: true });
+  let mediaBytes = 0;
+  let inboxBytes = 0;
+  let pendingMediaCount = 0;
+  let flaggedCount = 0;
+  let unreviewedCommentsCount = 0;
+  let unreviewedRequestsCount = 0;
+  let pendingSubmissionsCount = 0;
+  try {
+    const mRow = await env.DB.prepare(
+      "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM community_media"
+    ).first();
+    mediaBytes = Number(mRow?.total_bytes || 0);
+  } catch (_) {}
+  try {
+    const iRow = await env.DB.prepare(
+      "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM portal_submission_files WHERE chunk_index = 0"
+    ).first();
+    inboxBytes = Number(iRow?.total_bytes || 0);
+  } catch (_) {}
+  try {
+    const cRow = await env.DB.prepare(
+      `SELECT
+        (SELECT COUNT(*) FROM community_comments WHERE media_status = 'pending' AND status != 'deleted') AS pending_media,
+        (SELECT COUNT(*) FROM community_comments WHERE (flag_count > 0 OR status = 'hidden') AND status != 'deleted') AS flagged_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE (flag_count > 0 OR status = 'hidden') AND status != 'deleted') AS flagged_requests,
+        (SELECT COUNT(*) FROM community_comments WHERE reviewed_at IS NULL AND status != 'deleted') AS unreviewed_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE reviewed_at IS NULL AND status != 'deleted') AS unreviewed_requests,
+        (SELECT COUNT(*) FROM portal_answer_submissions WHERE status = 'pending') AS pending_submissions`
+    ).first();
+    pendingMediaCount = Number(cRow?.pending_media || 0);
+    flaggedCount = Number(cRow?.flagged_comments || 0) + Number(cRow?.flagged_requests || 0);
+    unreviewedCommentsCount = Number(cRow?.unreviewed_comments || 0);
+    unreviewedRequestsCount = Number(cRow?.unreviewed_requests || 0);
+    pendingSubmissionsCount = Number(cRow?.pending_submissions || 0);
+  } catch (_) {}
+
+  return {
+    safety: {
+      day: safety.day,
+      communityReadOnly: safety.communityReadOnly,
+      manualPaused: safety.manualPaused,
+      autoPaused: safety.autoPaused,
+      pauseReason: safety.pauseReason,
+      dailyWrites: safety.dailyWrites,
+      dailyWriteCap: safety.dailyWriteCap,
+      mediaBytes,
+      mediaCapBytes: COMMUNITY_MEDIA_GLOBAL_CAP_BYTES,
+      inboxBytes,
+      inboxCapBytes: SUBMISSION_GLOBAL_INBOX_CAP_BYTES
+    },
+    counts: {
+      pendingMedia: pendingMediaCount,
+      flagged: flaggedCount,
+      unreviewedComments: unreviewedCommentsCount,
+      unreviewedRequests: unreviewedRequestsCount,
+      pendingSubmissions: pendingSubmissionsCount
+    }
+  };
+}
+
+async function handleAdminCommunityHealth(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const snapshot = await buildAdminSafetySnapshot(env);
+    return jsonResponse({
+      generatedAt: new Date().toISOString(),
+      ...snapshot
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to read safety status" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityPause(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const parsed = await readBoundedJson(request, 2048);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+  const paused = Boolean(parsed.payload.paused);
+  const reason = typeof parsed.payload.reason === "string"
+    ? parsed.payload.reason.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 200)
+    : "";
+  const now = Date.now();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO feature_flags (key, value, updated_at)
+       VALUES ('communityReadOnly', ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+    ).bind(paused ? "true" : "false", now).run();
+    await env.DB.prepare(
+      `INSERT INTO feature_flags (key, value, updated_at)
+       VALUES ('communityPauseReason', ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+    ).bind(paused ? reason : "", now).run();
+    invalidateCommunitySafetyCache(env);
+    const snapshot = await buildAdminSafetySnapshot(env);
+    return jsonResponse({ success: true, ...snapshot }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to update pause state" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityReviewAck(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+  const rawItems = Array.isArray(parsed.payload.items) ? parsed.payload.items.slice(0, 25) : [];
+  if (rawItems.length === 0) {
+    return jsonResponse({ error: "items array is required" }, 400, adminCorsHeaders);
+  }
+  const nowIso = new Date().toISOString();
+  let archivedCount = 0;
+  try {
+    for (const item of rawItems) {
+      if (!item || typeof item !== "object") continue;
+      const targetType = String(item.targetType || "").trim();
+      const targetId = String(item.targetId || "").trim();
+      if (!targetId) continue;
+      if (targetType === "comment") {
+        // Safety guard: never auto-archive comments that still have pending unapproved guest media or active flags
+        const res = await env.DB.prepare(
+          `UPDATE community_comments
+           SET reviewed_at = ?, updated_at = ?
+           WHERE id = ? AND reviewed_at IS NULL AND media_status != 'pending' AND flag_count = 0 AND status = 'active'`
+        ).bind(nowIso, nowIso, targetId).run();
+        archivedCount += Number(res?.meta?.changes || 0);
+      } else if (targetType === "request") {
+        const res = await env.DB.prepare(
+          `UPDATE course_requests
+           SET reviewed_at = ?, updated_at = ?
+           WHERE id = ? AND reviewed_at IS NULL AND flag_count = 0 AND status IN ('open', 'fulfilled')`
+        ).bind(nowIso, nowIso, targetId).run();
+        archivedCount += Number(res?.meta?.changes || 0);
+      }
+    }
+    return jsonResponse({ success: true, archivedCount, reviewedAt: nowIso }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to archive reviewed items" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityThread(request, env, adminCorsHeaders, rootId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const res = await env.DB.prepare(
+      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id,
+              upvotes, flag_count, status, is_pinned, reviewed_at,
+              media_type, media_url, media_id, media_status, media_alt, media_width, media_height, created_at
+       FROM community_comments
+       WHERE root_id = ? OR id = ?
+       ORDER BY created_at ASC
+       LIMIT 200`
+    ).bind(rootId, rootId).all();
+    const comments = (res?.results || []).map((row) => ({
+      id: row.id,
+      subjectCode: row.subject_code,
+      parentId: row.parent_id || null,
+      rootId: row.root_id || row.id,
+      depth: Number(row.depth || 0),
+      body: row.body,
+      nickname: row.guest_nickname,
+      authorRole: resolveCommentAuthorRole(row),
+      upvotes: Number(row.upvotes || 0),
+      flagCount: Number(row.flag_count || 0),
+      status: row.status,
+      isPinned: Number(row.is_pinned || 0) === 1,
+      reviewedAt: row.reviewed_at || null,
+      media: row.media_type ? {
+        type: row.media_type,
+        url: row.media_url || "",
+        mediaId: row.media_id || "",
+        status: row.media_status || "none",
+        alt: row.media_alt || "",
+        width: Number(row.media_width || 0),
+        height: Number(row.media_height || 0)
+      } : null,
+      createdAt: row.created_at
+    }));
+    return jsonResponse({ rootId, total: comments.length, comments }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load thread replies" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+
+  const url = new URL(request.url);
+  const rawFilter = String(url.searchParams.get("filter") || "pending").trim().toLowerCase();
+  const filter = ["pending", "media", "flagged", "submissions", "archived", "all"].includes(rawFilter)
+    ? rawFilter
+    : "pending";
+  const cursor = String(url.searchParams.get("cursor") || "").trim();
+  const limit = Math.min(30, Math.max(5, parseInt(url.searchParams.get("limit") || "12", 10) || 12));
+
+  try {
+    const items = [];
+    const cursorClause = cursor ? " AND created_at < ?" : "";
+    const cursorBinds = cursor ? [cursor] : [];
+
+    if (filter !== "submissions") {
+      let commentWhere = "status != 'deleted'";
+      if (filter === "pending") {
+        commentWhere = "status != 'deleted' AND (reviewed_at IS NULL OR media_status = 'pending' OR flag_count > 0 OR status = 'hidden')";
+      } else if (filter === "media") {
+        commentWhere = "status != 'deleted' AND media_status = 'pending'";
+      } else if (filter === "flagged") {
+        commentWhere = "status != 'deleted' AND (flag_count > 0 OR status = 'hidden')";
+      } else if (filter === "archived") {
+        commentWhere = "reviewed_at IS NOT NULL AND media_status != 'pending' AND flag_count = 0";
+      }
+
+      const cRes = await env.DB.prepare(
+        `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id,
+                upvotes, flag_count, status, is_pinned, reviewed_at,
+                media_type, media_url, media_id, media_status, media_alt, media_width, media_height, created_at
+         FROM community_comments
+         WHERE ${commentWhere}${cursorClause}
+         ORDER BY created_at DESC
+         LIMIT ?`
+      ).bind(...cursorBinds, limit).all();
+
+      const cRows = Array.isArray(cRes?.results) ? cRes.results : [];
+      const parentIds = Array.from(new Set(cRows.map((r) => r.parent_id).filter(Boolean)));
+      const rootIds = Array.from(new Set(cRows.map((r) => r.root_id || r.id).filter(Boolean)));
+
+      const parentMap = new Map();
+      for (const pid of parentIds) {
+        const pRow = await env.DB.prepare(
+          "SELECT id, guest_nickname, body FROM community_comments WHERE id = ?"
+        ).bind(pid).first();
+        if (pRow) parentMap.set(pid, { id: pRow.id, nickname: pRow.guest_nickname, body: String(pRow.body || "").slice(0, 160) });
+      }
+      const replyCountMap = new Map();
+      for (const rid of rootIds) {
+        const cntRow = await env.DB.prepare(
+          "SELECT COUNT(*) AS cnt FROM community_comments WHERE root_id = ? AND id != ? AND status != 'deleted'"
+        ).bind(rid, rid).first();
+        replyCountMap.set(rid, Number(cntRow?.cnt || 0));
+      }
+
+      for (const row of cRows) {
+        const rid = row.root_id || row.id;
+        items.push({
+          itemType: "comment",
+          id: row.id,
+          subjectCode: row.subject_code,
+          parentId: row.parent_id || null,
+          rootId: rid,
+          depth: Number(row.depth || 0),
+          parentPreview: row.parent_id ? (parentMap.get(row.parent_id) || null) : null,
+          replyCount: replyCountMap.get(rid) || 0,
+          body: row.body,
+          nickname: row.guest_nickname,
+          authorRole: resolveCommentAuthorRole(row),
+          upvotes: Number(row.upvotes || 0),
+          flagCount: Number(row.flag_count || 0),
+          status: row.status,
+          isPinned: Number(row.is_pinned || 0) === 1,
+          reviewedAt: row.reviewed_at || null,
+          canAutoArchive: row.status === "active" && row.media_status !== "pending" && Number(row.flag_count || 0) === 0 && !row.reviewed_at,
+          media: row.media_type ? {
+            type: row.media_type,
+            url: row.media_url || "",
+            mediaId: row.media_id || "",
+            status: row.media_status || "none",
+            alt: row.media_alt || "",
+            width: Number(row.media_width || 0),
+            height: Number(row.media_height || 0)
+          } : null,
+          createdAt: row.created_at
+        });
+      }
+    }
+
+    if (filter === "pending" || filter === "flagged" || filter === "archived" || filter === "all") {
+      let reqWhere = "status != 'deleted'";
+      if (filter === "pending") {
+        reqWhere = "status != 'deleted' AND (reviewed_at IS NULL OR flag_count > 0 OR status = 'hidden')";
+      } else if (filter === "flagged") {
+        reqWhere = "status != 'deleted' AND (flag_count > 0 OR status = 'hidden')";
+      } else if (filter === "archived") {
+        reqWhere = "reviewed_at IS NOT NULL AND flag_count = 0";
+      }
+      const rRes = await env.DB.prepare(
+        `SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, flag_count, status, reviewed_at, created_at
+         FROM course_requests
+         WHERE ${reqWhere}${cursorClause}
+         ORDER BY created_at DESC
+         LIMIT ?`
+      ).bind(...cursorBinds, limit).all();
+      for (const row of rRes?.results || []) {
+        items.push({
+          itemType: "request",
+          id: row.id,
+          subjectCode: row.subject_code,
+          subjectTitle: row.subject_title,
+          body: row.note || "",
+          nickname: row.guest_nickname,
+          upvotes: Number(row.upvotes || 0),
+          flagCount: Number(row.flag_count || 0),
+          status: row.status,
+          reviewedAt: row.reviewed_at || null,
+          canAutoArchive: (row.status === "open" || row.status === "fulfilled") && Number(row.flag_count || 0) === 0 && !row.reviewed_at,
+          createdAt: row.created_at
+        });
+      }
+    }
+
+    if (filter === "pending" || filter === "submissions" || filter === "archived" || filter === "all") {
+      let subWhere = "status = 'pending'";
+      if (filter === "archived") subWhere = "status IN ('approved', 'merged', 'rejected')";
+      else if (filter === "all") subWhere = "1 = 1";
+      const sRes = await env.DB.prepare(
+        `SELECT id, subject_code, subject_title, level, format, notes, question_count, attachment_count, attachment_bytes,
+                guest_nickname, status, review_note, raw_text, created_at, reviewed_at
+         FROM portal_answer_submissions
+         WHERE ${subWhere}${cursorClause}
+         ORDER BY created_at DESC
+         LIMIT ?`
+      ).bind(...cursorBinds, limit).all();
+      for (const row of sRes?.results || []) {
+        let attachments = [];
+        if (Number(row.attachment_count || 0) > 0 && Number(row.attachment_bytes || 0) > 0) {
+          const fRes = await env.DB.prepare(
+            "SELECT id, file_name, mime_type, size_bytes FROM portal_submission_files WHERE submission_id = ? AND chunk_index = 0 ORDER BY created_at ASC"
+          ).bind(row.id).all();
+          attachments = (fRes?.results || []).map((f) => ({
+            fileId: f.id,
+            fileName: f.file_name,
+            mimeType: f.mime_type,
+            sizeBytes: Number(f.size_bytes || 0)
+          }));
+        }
+        items.push({
+          itemType: "submission",
+          id: row.id,
+          subjectCode: row.subject_code,
+          subjectTitle: row.subject_title,
+          level: row.level,
+          format: row.format,
+          body: row.notes || "",
+          rawTextPreview: String(row.raw_text || "").slice(0, 600),
+          questionCount: Number(row.question_count || 0),
+          attachmentCount: Number(row.attachment_count || 0),
+          attachmentBytes: Number(row.attachment_bytes || 0),
+          attachments,
+          nickname: row.guest_nickname,
+          status: row.status,
+          reviewNote: row.review_note || "",
+          reviewedAt: row.reviewed_at || null,
+          canAutoArchive: false,
+          createdAt: row.created_at
+        });
+      }
+    }
+
+    // Prioritize pending guest images & flagged items on first page, then newest first
+    items.sort((a, b) => {
+      if (filter === "pending") {
+        const pa = (a.media && a.media.status === "pending") ? 3 : ((a.flagCount || 0) > 0 ? 2 : (a.itemType === "submission" ? 1 : 0));
+        const pb = (b.media && b.media.status === "pending") ? 3 : ((b.flagCount || 0) > 0 ? 2 : (b.itemType === "submission" ? 1 : 0));
+        if (pa !== pb) return pb - pa;
+      }
+      return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+    });
+
+    const pageItems = items.slice(0, limit);
+    const nextCursor = pageItems.length >= limit
+      ? pageItems[pageItems.length - 1].createdAt
+      : null;
+    const snapshot = await buildAdminSafetySnapshot(env);
+
+    return jsonResponse({
+      filter,
+      items: pageItems,
+      nextCursor,
+      ...snapshot
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load moderation feed" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityBackup(request, env, adminCorsHeaders) {
+  const exportAuth = verifyExportSecret(request, env);
+  if (!exportAuth.ok) {
+    const modAuth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+    if (!modAuth.ok) return modAuth.response;
+  }
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    // Sanitized JSON-only backup: ZERO guest_hash, ZERO secrets, ZERO binary blobs.
+    const [commentsRes, requestsRes, statsRes] = await Promise.all([
+      env.DB.prepare(
+        `SELECT id, subject_code, parent_id, root_id, depth, body, guest_nickname, user_id, upvotes,
+                status, is_pinned, media_type, media_url, media_status, media_alt, created_at, updated_at
+         FROM community_comments
+         WHERE status != 'deleted'
+         ORDER BY created_at ASC
+         LIMIT 5000`
+      ).all(),
+      env.DB.prepare(
+        `SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at, updated_at
+         FROM course_requests
+         WHERE status != 'deleted'
+         ORDER BY created_at ASC
+         LIMIT 2000`
+      ).all(),
+      env.DB.prepare(
+        `SELECT month, metric_type, metric_key, views, updated_at
+         FROM portal_monthly_stats
+         ORDER BY month ASC, metric_type ASC, metric_key ASC
+         LIMIT 10000`
+      ).all()
+    ]);
+
+    return jsonResponse({
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      privacyNote: "Sanitized community backup: contains no IP addresses, no guest_hash identifiers, no secrets, and no binary uploads.",
+      counts: {
+        comments: (commentsRes?.results || []).length,
+        requests: (requestsRes?.results || []).length,
+        portalStatsRows: (statsRes?.results || []).length
+      },
+      comments: (commentsRes?.results || []).map((r) => ({
+        id: r.id,
+        subjectCode: r.subject_code,
+        parentId: r.parent_id || null,
+        rootId: r.root_id || r.id,
+        depth: Number(r.depth || 0),
+        body: r.body,
+        nickname: r.guest_nickname,
+        authorRole: resolveCommentAuthorRole(r),
+        upvotes: Number(r.upvotes || 0),
+        status: r.status,
+        isPinned: Number(r.is_pinned || 0) === 1,
+        mediaType: r.media_type || "",
+        mediaUrl: r.media_status === "approved" ? (r.media_url || "") : "",
+        mediaStatus: r.media_status || "none",
+        mediaAlt: r.media_alt || "",
+        createdAt: r.created_at,
+        updatedAt: r.updated_at
+      })),
+      requests: (requestsRes?.results || []).map((r) => ({
+        id: r.id,
+        subjectCode: r.subject_code,
+        subjectTitle: r.subject_title,
+        note: r.note || "",
+        nickname: r.guest_nickname,
+        upvotes: Number(r.upvotes || 0),
+        status: r.status,
+        createdAt: r.created_at,
+        updatedAt: r.updated_at
+      })),
+      portalMonthlyStats: statsRes?.results || []
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to build community backup" }, 503, adminCorsHeaders);
   }
 }
 
@@ -3167,6 +4364,8 @@ async function handleCreatePortalSubmission(request, env) {
     return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Submissions database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
 
   const guest = await verifyGuestSessionHeader(request, env);
   if (!guest) {
@@ -3339,6 +4538,7 @@ async function handleCreatePortalSubmission(request, env) {
       exp: guest.exp,
       lk: true
     });
+    await trackDailyWrite(env, 1 + decodedAttachments.length);
 
     return jsonResponse({
       success: true,
@@ -4633,7 +5833,19 @@ export default {
       path.startsWith("/v1/requests/") ||
       path === "/v1/submissions" ||
       path === "/v1/community/flag" ||
-      path === "/v1/community/summary";
+      path === "/v1/community/summary" ||
+      path === "/v1/gifs/search" ||
+      path === "/v1/gifs/trending" ||
+      path.startsWith("/v1/media/");
+
+    const isAdminCommunityPath = path.startsWith("/admin/community/");
+    const adminCommunityCorsHeaders = isAdminCommunityPath
+      ? getAdminCommunityCorsHeaders(request, env)
+      : adminCorsHeaders;
+
+    if (request.method === "OPTIONS" && isAdminCommunityPath) {
+      return new Response(null, { status: 204, headers: adminCommunityCorsHeaders });
+    }
 
     if (request.method === "OPTIONS" && isCommunityPath) {
       return new Response(null, { status: 204, headers: getCommunityCorsHeaders(env) });
@@ -4641,6 +5853,19 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: isPrivilegedPath ? adminCorsHeaders : corsHeaders });
+    }
+
+    if (request.method === "GET" && path === "/v1/gifs/search") {
+      return handleGifProxy(request, env, "search");
+    }
+
+    if (request.method === "GET" && path === "/v1/gifs/trending") {
+      return handleGifProxy(request, env, "trending");
+    }
+
+    const publicMediaMatch = path.match(/^\/v1\/media\/(m_[a-zA-Z0-9_-]{4,48})$/);
+    if (request.method === "GET" && publicMediaMatch) {
+      return handleGetPublicMedia(request, env, publicMediaMatch[1]);
     }
 
     if (request.method === "POST" && path === "/v1/guest/verify") {
@@ -4695,38 +5920,68 @@ export default {
     }
 
     if (request.method === "GET" && path === "/admin/community/recent") {
-      return handleAdminCommunityRecent(request, env, adminCorsHeaders);
+      return handleAdminCommunityRecent(request, env, adminCommunityCorsHeaders);
     }
 
     if (request.method === "GET" && path === "/admin/community/flagged") {
-      return handleAdminCommunityFlagged(request, env, adminCorsHeaders);
+      return handleAdminCommunityFlagged(request, env, adminCommunityCorsHeaders);
     }
 
     if (request.method === "POST" && path === "/admin/community/moderate") {
-      return handleAdminCommunityModerate(request, env, adminCorsHeaders);
+      return handleAdminCommunityModerate(request, env, adminCommunityCorsHeaders);
     }
 
     if (request.method === "POST" && path === "/admin/community/post") {
-      return handleAdminCommunityPost(request, env, adminCorsHeaders);
+      return handleAdminCommunityPost(request, env, adminCommunityCorsHeaders);
+    }
+
+    if (request.method === "GET" && path === "/admin/community/mod-feed") {
+      return handleAdminCommunityModFeed(request, env, adminCommunityCorsHeaders);
+    }
+
+    const modThreadMatch = path.match(/^\/admin\/community\/thread\/(c_[a-zA-Z0-9_-]{4,48})$/);
+    if (request.method === "GET" && modThreadMatch) {
+      return handleAdminCommunityThread(request, env, adminCommunityCorsHeaders, modThreadMatch[1]);
+    }
+
+    if (request.method === "POST" && path === "/admin/community/review-ack") {
+      return handleAdminCommunityReviewAck(request, env, adminCommunityCorsHeaders);
+    }
+
+    const adminMediaMatch = path.match(/^\/admin\/community\/media\/(m_[a-zA-Z0-9_-]{4,48})$/);
+    if (request.method === "GET" && adminMediaMatch) {
+      return handleAdminGetMedia(request, env, adminCommunityCorsHeaders, adminMediaMatch[1]);
+    }
+
+    if (request.method === "GET" && path === "/admin/community/health") {
+      return handleAdminCommunityHealth(request, env, adminCommunityCorsHeaders);
+    }
+
+    if (request.method === "POST" && path === "/admin/community/pause") {
+      return handleAdminCommunityPause(request, env, adminCommunityCorsHeaders);
+    }
+
+    if (request.method === "GET" && path === "/admin/community/backup") {
+      return handleAdminCommunityBackup(request, env, adminCommunityCorsHeaders);
     }
 
     if (request.method === "GET" && path === "/admin/community/submissions") {
-      return handleAdminListSubmissions(request, env, adminCorsHeaders);
+      return handleAdminListSubmissions(request, env, adminCommunityCorsHeaders);
     }
 
     const subFileMatch = path.match(/^\/admin\/community\/submissions\/(s_[a-zA-Z0-9_-]{4,48})\/files\/(f_[a-zA-Z0-9_-]{4,48})$/);
     if (request.method === "GET" && subFileMatch) {
-      return handleAdminDownloadSubmissionFile(request, env, adminCorsHeaders, subFileMatch[1], subFileMatch[2]);
+      return handleAdminDownloadSubmissionFile(request, env, adminCommunityCorsHeaders, subFileMatch[1], subFileMatch[2]);
     }
 
     const subStatusMatch = path.match(/^\/admin\/community\/submissions\/(s_[a-zA-Z0-9_-]{4,48})\/status$/);
     if (request.method === "POST" && subStatusMatch) {
-      return handleAdminUpdateSubmissionStatus(request, env, adminCorsHeaders, subStatusMatch[1]);
+      return handleAdminUpdateSubmissionStatus(request, env, adminCommunityCorsHeaders, subStatusMatch[1]);
     }
 
     const subInspectMatch = path.match(/^\/admin\/community\/submissions\/(s_[a-zA-Z0-9_-]{4,48})$/);
     if (request.method === "GET" && subInspectMatch) {
-      return handleAdminInspectSubmission(request, env, adminCorsHeaders, subInspectMatch[1]);
+      return handleAdminInspectSubmission(request, env, adminCommunityCorsHeaders, subInspectMatch[1]);
     }
 
     if (request.method === "POST" && path === "/v1/portal-views") {
@@ -5221,6 +6476,23 @@ export default {
     );
     await safeRun(
       env.DB.prepare("DELETE FROM portal_submission_files WHERE created_at < ?").bind(cutoff30dIso)
+    );
+    const cutoffMediaIso = new Date(nowMs - COMMUNITY_MEDIA_RETENTION_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    const cutoff7dIso = new Date(nowMs - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const cutoff30dDay = getUtcDayKey(nowMs - 30 * 24 * 60 * 60 * 1000);
+    await safeRun(
+      env.DB.prepare(
+        "UPDATE community_comments SET media_status = 'expired', media_url = '' WHERE media_type = 'image_upload' AND created_at < ? AND media_status != 'expired'"
+      ).bind(cutoffMediaIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM community_media WHERE created_at < ?").bind(cutoffMediaIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM community_media WHERE status = 'rejected' AND created_at < ?").bind(cutoff7dIso)
+    );
+    await safeRun(
+      env.DB.prepare("DELETE FROM relay_daily_counters WHERE day < ?").bind(cutoff30dDay)
     );
   }
 };
