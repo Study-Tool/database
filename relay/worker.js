@@ -1949,6 +1949,8 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
   const dailyWriteCap = getDailyWriteSoftCap(env);
   const envPaused = String(env && env.COMMUNITY_READ_ONLY || "").trim() === "true" ||
     String(env && env.COMMUNITY_READ_ONLY || "").trim() === "1";
+  const envPreApprove = String(env && env.REQUIRE_IMAGE_PRE_APPROVAL || "").trim() === "true" ||
+    String(env && env.REQUIRE_IMAGE_PRE_APPROVAL || "").trim() === "1";
 
   let cached = null;
   if (env && env.DB && (typeof env.DB === "object" || typeof env.DB === "function")) {
@@ -1965,6 +1967,7 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
       communityReadOnly: manualPaused || autoPaused,
       manualPaused,
       autoPaused,
+      requireImagePreApproval: envPreApprove || cached.requireImagePreApproval,
       pauseReason: manualPaused
         ? (cached.pauseReason || "Community posting is temporarily paused by the maintainer.")
         : (autoPaused ? "Daily free-tier safety limit reached; community posting resets at 00:00 UTC." : ""),
@@ -1974,6 +1977,7 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
   }
 
   let manualPaused = envPaused;
+  let requireImagePreApproval = envPreApprove;
   let pauseReason = "";
   let dbWrites = cached && cached.day === day ? cached.dbWrites : 0;
   const pendingDelta = cached && cached.day === day ? cached.pendingDelta : 0;
@@ -1981,11 +1985,13 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
   if (env && env.DB) {
     try {
       const flagRows = await env.DB.prepare(
-        "SELECT key, value FROM feature_flags WHERE key IN ('communityReadOnly', 'communityPauseReason')"
+        "SELECT key, value FROM feature_flags WHERE key IN ('communityReadOnly', 'communityPauseReason', 'requireImagePreApproval')"
       ).all();
       for (const r of flagRows?.results || []) {
         if (r.key === "communityReadOnly") {
           manualPaused = envPaused || r.value === "1" || r.value === "true";
+        } else if (r.key === "requireImagePreApproval") {
+          requireImagePreApproval = envPreApprove || r.value === "1" || r.value === "true";
         } else if (r.key === "communityPauseReason" && typeof r.value === "string") {
           pauseReason = r.value.trim().slice(0, 200);
         }
@@ -2005,6 +2011,7 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
       day,
       fetchedAt: now,
       manualPaused,
+      requireImagePreApproval,
       pauseReason,
       dbWrites,
       pendingDelta
@@ -2018,6 +2025,7 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
     communityReadOnly: manualPaused || autoPaused,
     manualPaused,
     autoPaused,
+    requireImagePreApproval,
     pauseReason: manualPaused
       ? (pauseReason || "Community posting is temporarily paused by the maintainer.")
       : (autoPaused ? "Daily free-tier safety limit reached; community posting resets at 00:00 UTC." : ""),
@@ -2801,6 +2809,7 @@ async function handleGetComments(request, env) {
       comments,
       communityReadOnly: safety.communityReadOnly,
       ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
+      requireImagePreApproval: safety.requireImagePreApproval,
       gifPickerEnabled: Boolean(String(env.KLIPY_API_KEY || env.GIPHY_API_KEY || "").trim()),
       turnstileSiteKey: getTurnstileSiteKey(env)
     }), {
@@ -2866,8 +2875,9 @@ async function handleCreateComment(request, env) {
   let depth = 0;
 
   try {
+    const safety = await getCommunitySafetyState(env);
     const mediaPrep = await validateAndPrepareCommentMedia(rawMedia, {
-      autoApprove: false,
+      autoApprove: !safety.requireImagePreApproval,
       env,
       request,
       guestHash: guest.guestHash
@@ -3372,6 +3382,11 @@ async function handleCommunityFlag(request, env) {
         await env.DB.prepare(
           `UPDATE ${table} SET flag_count = ?, status = 'hidden', updated_at = ? WHERE id = ?`
         ).bind(nextCount, nowIso, targetId).run();
+        if (targetType === "comment") {
+          try {
+            await env.DB.prepare("UPDATE community_media SET status = 'pending' WHERE comment_id = ?").bind(targetId).run();
+          } catch (_) {}
+        }
       } else {
         await env.DB.prepare(
           `UPDATE ${table} SET flag_count = ?, updated_at = ? WHERE id = ?`
@@ -3861,6 +3876,7 @@ async function buildAdminSafetySnapshot(env) {
       communityReadOnly: safety.communityReadOnly,
       manualPaused: safety.manualPaused,
       autoPaused: safety.autoPaused,
+      requireImagePreApproval: safety.requireImagePreApproval,
       pauseReason: safety.pauseReason,
       dailyWrites: safety.dailyWrites,
       dailyWriteCap: safety.dailyWriteCap,
@@ -3923,6 +3939,33 @@ async function handleAdminCommunityPause(request, env, adminCorsHeaders) {
     return jsonResponse({ success: true, ...snapshot }, 200, adminCorsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Failed to update pause state" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunitySettings(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const parsed = await readBoundedJson(request, 2048);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+  const now = Date.now();
+  try {
+    if (typeof parsed.payload.requireImagePreApproval === "boolean") {
+      await env.DB.prepare(
+        `INSERT INTO feature_flags (key, value, updated_at)
+         VALUES ('requireImagePreApproval', ?, ?)
+         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+      ).bind(parsed.payload.requireImagePreApproval ? "true" : "false", now).run();
+    } else {
+      return jsonResponse({ error: "requireImagePreApproval boolean is required" }, 400, adminCorsHeaders);
+    }
+    invalidateCommunitySafetyCache(env);
+    const snapshot = await buildAdminSafetySnapshot(env);
+    return jsonResponse({ success: true, ...snapshot }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to update community settings" }, 503, adminCorsHeaders);
   }
 }
 
@@ -5978,6 +6021,10 @@ export default {
 
     if (request.method === "POST" && path === "/admin/community/pause") {
       return handleAdminCommunityPause(request, env, adminCommunityCorsHeaders);
+    }
+
+    if (request.method === "POST" && path === "/admin/community/settings") {
+      return handleAdminCommunitySettings(request, env, adminCommunityCorsHeaders);
     }
 
     if (request.method === "GET" && path === "/admin/community/backup") {

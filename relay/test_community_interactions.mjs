@@ -253,7 +253,9 @@ function createCommunityMockDb() {
             },
             async run() {
               if (normalized.startsWith("INSERT INTO feature_flags")) {
-                const key = normalized.includes("'communityReadOnly'") ? "communityReadOnly" : "communityPauseReason";
+                const key = normalized.includes("'communityReadOnly'")
+                  ? "communityReadOnly"
+                  : (normalized.includes("'requireImagePreApproval'") ? "requireImagePreApproval" : "communityPauseReason");
                 featureFlags.set(key, String(args[0]));
                 return { meta: { changes: 1 } };
               }
@@ -266,6 +268,13 @@ function createCommunityMockDb() {
                 const [id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at] = args;
                 media.set(id, { id, comment_id, mime_type, size_bytes, width, height, data_base64, status, created_at });
                 return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_media SET status = 'pending' WHERE comment_id = ?")) {
+                let changed = 0;
+                for (const m of media.values()) {
+                  if (m.comment_id === args[0]) { m.status = "pending"; changed += 1; }
+                }
+                return { meta: { changes: changed } };
               }
               if (normalized.startsWith("UPDATE community_media SET status = 'approved' WHERE comment_id = ?")) {
                 let changed = 0;
@@ -1163,8 +1172,46 @@ async function runTests() {
     assert.equal(goodGifBody.comment.media.status, "approved");
     assert.equal(goodGifBody.comment.media.url, "https://static.klipy.com/ii/sample.gif");
 
-    // 16. Guest WebP image upload requires moderator pre-approval before public display
+    // 16. Guest WebP image upload defaults to Auto-Show, and toggles to Pre-Approval via /admin/community/settings
     const webpBytes = Buffer.from([0x52, 0x49, 0x46, 0x46, 0x10, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20]);
+
+    // 16a. Default mode (requireImagePreApproval = false): auto-shows immediately
+    const autoImgRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        ip: "203.0.113.44",
+        sessionToken: g4.sessionToken,
+        body: {
+          subjectCode: "GENERAL",
+          body: "Auto-show study note diagram",
+          media: {
+            type: "image_upload",
+            mimeType: "image/webp",
+            dataBase64: webpBytes.toString("base64"),
+            width: 640,
+            height: 480
+          }
+        }
+      }),
+      env
+    );
+    assert.equal(autoImgRes.status, 201);
+    const autoImgPost = (await autoImgRes.json()).comment;
+    assert.equal(autoImgPost.media.status, "approved");
+    assert.ok(autoImgPost.media.url.startsWith("/v1/media/m_"));
+
+    // 16b. Toggle Pre-Approval ON via /admin/community/settings -> guest images wait for moderator approval
+    const toggleOnRes = await worker.fetch(
+      makeReq("/admin/community/settings", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { requireImagePreApproval: true }
+      }),
+      env
+    );
+    assert.equal(toggleOnRes.status, 200);
+    assert.equal((await toggleOnRes.json()).safety.requireImagePreApproval, true);
+
     const imgPostRes = await worker.fetch(
       makeReq("/v1/comments", {
         method: "POST",
