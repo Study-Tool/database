@@ -20,6 +20,18 @@ function createCommunityMockDb() {
         bind(...args) {
           return {
             async first() {
+              if (normalized.startsWith("SELECT guest_nickname FROM community_comments WHERE guest_hash = ?")) {
+                const rows = Array.from(comments.values())
+                  .filter((c) => c.guest_hash === args[0])
+                  .sort((a, b) => a.created_at.localeCompare(b.created_at));
+                return rows[0] ? { guest_nickname: rows[0].guest_nickname } : null;
+              }
+              if (normalized.startsWith("SELECT guest_nickname FROM course_requests WHERE guest_hash = ?")) {
+                const rows = Array.from(requests.values())
+                  .filter((r) => r.guest_hash === args[0])
+                  .sort((a, b) => a.created_at.localeCompare(b.created_at));
+                return rows[0] ? { guest_nickname: rows[0].guest_nickname } : null;
+              }
               if (normalized.startsWith("SELECT id, subject_code, root_id, depth, status FROM community_comments WHERE id = ?")) {
                 return comments.get(args[0]) || null;
               }
@@ -347,7 +359,36 @@ async function runTests() {
     assert.equal(verify1.status, 200);
     const g1 = await verify1.json();
     assert.equal(g1.nickname, "CalmOwl-4821");
+    assert.equal(g1.locked, false);
     assert.ok(g1.sessionToken.includes("."));
+
+    // 3b. Before posting, guest can reroll handle infinitely
+    const reroll1Res = await worker.fetch(
+      makeReq("/v1/guest/reroll", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: { preferredNickname: "BrightLynx-8101" }
+      }),
+      env
+    );
+    assert.equal(reroll1Res.status, 200);
+    const reroll1 = await reroll1Res.json();
+    assert.equal(reroll1.nickname, "BrightLynx-8101");
+    assert.equal(reroll1.locked, false);
+
+    const reroll2Res = await worker.fetch(
+      makeReq("/v1/guest/reroll", {
+        method: "POST",
+        sessionToken: reroll1.sessionToken,
+        body: { preferredNickname: "CalmOwl-4821" }
+      }),
+      env
+    );
+    assert.equal(reroll2Res.status, 200);
+    const reroll2 = await reroll2Res.json();
+    assert.equal(reroll2.nickname, "CalmOwl-4821");
+    assert.equal(reroll2.locked, false);
+    g1.sessionToken = reroll2.sessionToken;
 
     // Custom/arbitrary nickname is rejected and replaced with clean server-generated handle
     const verify2 = await worker.fetch(
@@ -420,9 +461,40 @@ async function runTests() {
       env
     );
     assert.equal(c1Res.status, 201);
-    const c1 = (await c1Res.json()).comment;
+    const c1Body = await c1Res.json();
+    const c1 = c1Body.comment;
     assert.equal(c1.depth, 0);
     assert.equal(c1.parentId, null);
+    assert.equal(c1Body.guestSession.locked, true);
+    assert.equal(c1Body.guestSession.nickname, "CalmOwl-4821");
+
+    // 6b. Once g1 has posted, reroll is rejected (409) and re-verifying with same guestToken restores locked handle
+    const lockedRerollRes = await worker.fetch(
+      makeReq("/v1/guest/reroll", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: { preferredNickname: "SwiftFox-9999" }
+      }),
+      env
+    );
+    assert.equal(lockedRerollRes.status, 409);
+    const lockedReroll = await lockedRerollRes.json();
+    assert.equal(lockedReroll.locked, true);
+    assert.equal(lockedReroll.nickname, "CalmOwl-4821");
+
+    const reverify1 = await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.14",
+        body: { turnstileToken: "valid-token-423456", guestToken: "guest-uuid-aaa-111111", preferredNickname: "SwiftFox-9999" }
+      }),
+      env
+    );
+    assert.equal(reverify1.status, 200);
+    const g1Again = await reverify1.json();
+    assert.equal(g1Again.locked, true);
+    assert.equal(g1Again.nickname, "CalmOwl-4821");
+    g1.sessionToken = g1Again.sessionToken;
 
     const c2Res = await worker.fetch(
       makeReq("/v1/comments", {

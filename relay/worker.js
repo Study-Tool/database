@@ -1950,10 +1950,27 @@ async function verifyGuestSessionHeader(request, env) {
     if (typeof parsed.gh !== "string" || !/^[a-f0-9]{16,64}$/i.test(parsed.gh)) return null;
     if (typeof parsed.nick !== "string" || !COMMUNITY_NICK_RE.test(parsed.nick)) return null;
     if (!Number.isFinite(parsed.exp) || parsed.exp <= Date.now()) return null;
-    return { guestHash: parsed.gh, nickname: parsed.nick, exp: parsed.exp };
+    return { guestHash: parsed.gh, nickname: parsed.nick, exp: parsed.exp, locked: Boolean(parsed.lk) };
   } catch (_) {
     return null;
   }
+}
+
+async function findLockedGuestNickname(env, guestHash) {
+  if (!env.DB || !guestHash) return null;
+  const commentRow = await env.DB.prepare(
+    "SELECT guest_nickname FROM community_comments WHERE guest_hash = ? ORDER BY created_at ASC LIMIT 1"
+  ).bind(guestHash).first();
+  if (commentRow && typeof commentRow.guest_nickname === "string" && COMMUNITY_NICK_RE.test(commentRow.guest_nickname)) {
+    return commentRow.guest_nickname;
+  }
+  const requestRow = await env.DB.prepare(
+    "SELECT guest_nickname FROM course_requests WHERE guest_hash = ? ORDER BY created_at ASC LIMIT 1"
+  ).bind(guestHash).first();
+  if (requestRow && typeof requestRow.guest_nickname === "string" && COMMUNITY_NICK_RE.test(requestRow.guest_nickname)) {
+    return requestRow.guest_nickname;
+  }
+  return null;
 }
 
 function sanitizeCommunityText(raw, { minLen, maxLen, fieldName, allowEmpty = false }) {
@@ -2065,17 +2082,94 @@ async function handleGuestVerify(request, env) {
     return jsonResponse({ error: "Guest sessions are not configured" }, 503, corsHeaders);
   }
   const guestHash = (await hashOwnerToken(`guest|${cleanGuestToken}|${pepper}`)).slice(0, 32);
-  const nickname = typeof preferredNickname === "string" && COMMUNITY_NICK_RE.test(preferredNickname.trim())
-    ? preferredNickname.trim()
-    : generateCommunityNickname();
+  let lockedNick = null;
+  try {
+    lockedNick = await findLockedGuestNickname(env, guestHash);
+  } catch (_) {
+    lockedNick = null;
+  }
+  const locked = Boolean(lockedNick);
+  const nickname = lockedNick || (
+    typeof preferredNickname === "string" && COMMUNITY_NICK_RE.test(preferredNickname.trim())
+      ? preferredNickname.trim()
+      : generateCommunityNickname()
+  );
   const exp = Date.now() + COMMUNITY_GUEST_SESSION_TTL_MS;
-  const sessionToken = await signGuestSession(env, { gh: guestHash, nick: nickname, exp });
+  const sessionToken = await signGuestSession(env, { gh: guestHash, nick: nickname, exp, lk: locked });
 
   return jsonResponse({
     success: true,
     sessionToken,
     nickname,
+    locked,
     expiresAt: new Date(exp).toISOString()
+  }, 200, corsHeaders);
+}
+
+async function handleGuestReroll(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+
+  let lockedNick = null;
+  try {
+    lockedNick = await findLockedGuestNickname(env, guest.guestHash);
+  } catch (_) {
+    return jsonResponse({ error: "Could not verify guest handle status" }, 503, corsHeaders);
+  }
+
+  if (lockedNick || guest.locked) {
+    const finalNick = lockedNick || guest.nickname;
+    const lockedSessionToken = await signGuestSession(env, {
+      gh: guest.guestHash,
+      nick: finalNick,
+      exp: guest.exp,
+      lk: true
+    });
+    return jsonResponse({
+      error: "Guest handle is locked after your first post.",
+      locked: true,
+      nickname: finalNick,
+      sessionToken: lockedSessionToken,
+      expiresAt: new Date(guest.exp).toISOString()
+    }, 409, corsHeaders);
+  }
+
+  let preferredNickname = "";
+  try {
+    const rawText = await request.text();
+    if (rawText && rawText.length <= 2048) {
+      const parsed = JSON.parse(rawText);
+      if (parsed && typeof parsed === "object" && typeof parsed.preferredNickname === "string") {
+        preferredNickname = parsed.preferredNickname.trim();
+      }
+    }
+  } catch (_) {}
+
+  let nextNick = COMMUNITY_NICK_RE.test(preferredNickname) && preferredNickname !== guest.nickname
+    ? preferredNickname
+    : generateCommunityNickname();
+  for (let i = 0; i < 3 && nextNick === guest.nickname; i += 1) {
+    nextNick = generateCommunityNickname();
+  }
+
+  const sessionToken = await signGuestSession(env, {
+    gh: guest.guestHash,
+    nick: nextNick,
+    exp: guest.exp,
+    lk: false
+  });
+  return jsonResponse({
+    success: true,
+    sessionToken,
+    nickname: nextNick,
+    locked: false,
+    expiresAt: new Date(guest.exp).toISOString()
   }, 200, corsHeaders);
 }
 
@@ -2243,15 +2337,30 @@ async function handleCreateComment(request, env) {
     const id = `c_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
     if (!rootId) rootId = id;
     const nowIso = new Date().toISOString();
+    const lockedNick = await findLockedGuestNickname(env, guest.guestHash);
+    const effectiveNickname = lockedNick || guest.nickname;
 
     await env.DB.prepare(
       `INSERT INTO community_comments
        (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0, 'active', ?, ?)`
-    ).bind(id, subjectCode, parentId, rootId, depth, cleanBody.value, guest.guestHash, guest.nickname, nowIso, nowIso).run();
+    ).bind(id, subjectCode, parentId, rootId, depth, cleanBody.value, guest.guestHash, effectiveNickname, nowIso, nowIso).run();
+
+    const lockedSessionToken = await signGuestSession(env, {
+      gh: guest.guestHash,
+      nick: effectiveNickname,
+      exp: guest.exp,
+      lk: true
+    });
 
     return jsonResponse({
       success: true,
+      guestSession: {
+        sessionToken: lockedSessionToken,
+        nickname: effectiveNickname,
+        locked: true,
+        expiresAt: new Date(guest.exp).toISOString()
+      },
       comment: {
         id,
         parentId,
@@ -2259,7 +2368,7 @@ async function handleCreateComment(request, env) {
         depth,
         removed: false,
         body: cleanBody.value,
-        nickname: guest.nickname,
+        nickname: effectiveNickname,
         upvotes: 0,
         createdAt: nowIso,
         isOwn: true,
@@ -2493,24 +2602,39 @@ async function handleCreateRequest(request, env) {
     }
 
     const id = `r_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const lockedNick = await findLockedGuestNickname(env, guest.guestHash);
+    const effectiveNickname = lockedNick || guest.nickname;
     await env.DB.prepare(
       `INSERT INTO course_requests
        (id, subject_code, subject_title, note, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, NULL, 1, 0, 'open', ?, ?)`
-    ).bind(id, subjectCode, cleanTitle.value, cleanNote.value, guest.guestHash, guest.nickname, nowIso, nowIso).run();
+    ).bind(id, subjectCode, cleanTitle.value, cleanNote.value, guest.guestHash, effectiveNickname, nowIso, nowIso).run();
     await env.DB.prepare(
       "INSERT OR IGNORE INTO course_request_votes (request_id, voter_hash, user_id, created_at) VALUES (?, ?, NULL, ?)"
     ).bind(id, guest.guestHash, nowIso).run();
 
+    const lockedSessionToken = await signGuestSession(env, {
+      gh: guest.guestHash,
+      nick: effectiveNickname,
+      exp: guest.exp,
+      lk: true
+    });
+
     return jsonResponse({
       success: true,
       merged: false,
+      guestSession: {
+        sessionToken: lockedSessionToken,
+        nickname: effectiveNickname,
+        locked: true,
+        expiresAt: new Date(guest.exp).toISOString()
+      },
       request: {
         id,
         subjectCode,
         subjectTitle: cleanTitle.value,
         note: cleanNote.value,
-        nickname: guest.nickname,
+        nickname: effectiveNickname,
         upvotes: 1,
         status: "open",
         createdAt: nowIso,
@@ -3868,6 +3992,7 @@ export default {
 
     const isCommunityPath =
       path === "/v1/guest/verify" ||
+      path === "/v1/guest/reroll" ||
       path === "/v1/comments" ||
       path.startsWith("/v1/comments/") ||
       path === "/v1/requests" ||
@@ -3885,6 +4010,10 @@ export default {
 
     if (request.method === "POST" && path === "/v1/guest/verify") {
       return handleGuestVerify(request, env);
+    }
+
+    if (request.method === "POST" && path === "/v1/guest/reroll") {
+      return handleGuestReroll(request, env);
     }
 
     if (request.method === "GET" && path === "/v1/comments") {
