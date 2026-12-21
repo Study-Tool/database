@@ -1645,6 +1645,11 @@ const PORTAL_PAGE_TYPES = new Set([
   "program"
 ]);
 const PORTAL_SUBJECT_CODE_RE = /^(?:[A-Z]{2,8}\d{3,5}[A-Z]?|UNCATEGORIZED)$/;
+const COMMUNITY_FORUM_CHANNELS = new Set(["GENERAL", "TOOLKIT", "SHS"]);
+
+function isValidCommunitySubject(code) {
+  return COMMUNITY_FORUM_CHANNELS.has(code) || PORTAL_SUBJECT_CODE_RE.test(code);
+}
 const PORTAL_PROGRAM_SLUG_RE = /^[a-z0-9-]{2,64}$/;
 const PORTAL_BOT_UA_RE = /(bot|crawl|spider|slurp|headless|lighthouse|curl|wget|python|go-http|discordbot|telegrambot|facebookexternalhit|whatsapp|preview)/i;
 
@@ -2195,7 +2200,7 @@ async function handleGetComments(request, env) {
 
   const url = new URL(request.url);
   const subjectCode = String(url.searchParams.get("subject") || "").trim().toUpperCase();
-  if (!PORTAL_SUBJECT_CODE_RE.test(subjectCode)) {
+  if (!isValidCommunitySubject(subjectCode)) {
     return jsonResponse({ error: "Valid subject code is required" }, 400, corsHeaders);
   }
   const sort = String(url.searchParams.get("sort") || "top").trim().toLowerCase() === "new" ? "new" : "top";
@@ -2314,7 +2319,7 @@ async function handleCreateComment(request, env) {
   }
 
   const subjectCode = String(rawCode || "").trim().toUpperCase();
-  if (!PORTAL_SUBJECT_CODE_RE.test(subjectCode)) {
+  if (!isValidCommunitySubject(subjectCode)) {
     return jsonResponse({ error: "Valid subjectCode is required" }, 400, corsHeaders);
   }
   const cleanBody = sanitizeCommunityText(rawBody, { minLen: 5, maxLen: 600, fieldName: "Comment" });
@@ -2785,7 +2790,7 @@ async function handleCommunitySummary(request, env) {
     const activeSubjRes = await env.DB.prepare(
       `SELECT subject_code, COUNT(*) AS comment_count, MAX(created_at) AS last_activity_at
        FROM community_comments
-       WHERE status = 'active'
+       WHERE status = 'active' AND subject_code NOT IN ('GENERAL', 'TOOLKIT', 'SHS')
        GROUP BY subject_code
        ORDER BY comment_count DESC, last_activity_at DESC
        LIMIT 8`

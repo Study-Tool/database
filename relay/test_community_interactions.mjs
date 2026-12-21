@@ -337,8 +337,10 @@ function createCommunityMockDb() {
         async all() {
           if (normalized.includes("GROUP BY subject_code")) {
             const counts = new Map();
+            const excludeForum = normalized.includes("NOT IN ('GENERAL', 'TOOLKIT', 'SHS')");
             for (const c of comments.values()) {
               if (c.status !== "active") continue;
+              if (excludeForum && (c.subject_code === "GENERAL" || c.subject_code === "TOOLKIT" || c.subject_code === "SHS")) continue;
               const prev = counts.get(c.subject_code) || { subject_code: c.subject_code, comment_count: 0, last_activity_at: "" };
               prev.comment_count += 1;
               if (c.created_at > prev.last_activity_at) prev.last_activity_at = c.created_at;
@@ -802,6 +804,25 @@ async function runTests() {
     assert.equal(mergeRes.status, "merged");
     assert.equal(mergeRes.purgedFileChunks, 2);
     assert.equal(db.submissionFiles.length, 0); // Inbox Zero!
+
+    // 12. Site Forum general channels (GENERAL, TOOLKIT, SHS)
+    for (const ch of ["GENERAL", "TOOLKIT", "SHS"]) {
+      const fPost = await worker.fetch(
+        makeReq("/v1/comments", {
+          method: "POST",
+          sessionToken: g3.sessionToken,
+          body: { subjectCode: ch, body: `Hello from ${ch} site forum channel!` }
+        }),
+        env
+      );
+      assert.equal(fPost.status, 201);
+      const fGet = await (await worker.fetch(makeReq(`/v1/comments?subject=${ch}`), env)).json();
+      assert.equal(fGet.total, 1);
+      assert.equal(fGet.subjectCode, ch);
+    }
+    // Forum channels do not pollute course-only mostActiveSubjects
+    const summaryAfterForum = await (await worker.fetch(makeReq("/v1/community/summary"), env)).json();
+    assert.ok(summaryAfterForum.mostActiveSubjects.every((s) => !["GENERAL", "TOOLKIT", "SHS"].includes(s.subjectCode)));
 
     console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
   } finally {
