@@ -1537,7 +1537,7 @@ async function runTests() {
           turnstileToken: "valid-ts-token-7777",
           category: "bug",
           senderLabel: "StudentAlex",
-          contactHint: "alex#1234",
+          email: "alex@example.com",
           pagePath: "/courses/computer-science/cs6205",
           message: "Question 14 answer looks outdated on the latest quiz."
         }
@@ -1665,7 +1665,97 @@ async function runTests() {
     );
     assert.equal(closedReply.status, 409);
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, private tickets, mod-feed, circuit breaker) tests PASSED");
+    // 22. Contact optional email validation & multi-layer spam filter
+    const badEmailRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.78",
+        body: {
+          turnstileToken: "valid-ts-token-7801",
+          category: "general",
+          email: "not-a-valid-email",
+          message: "This has a valid message body but bad email."
+        }
+      }),
+      env
+    );
+    assert.equal(badEmailRes.status, 400);
+
+    const spamKeywordRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.78",
+        body: {
+          turnstileToken: "valid-ts-token-7802",
+          category: "general",
+          message: "Buy followers and crypto signals now for guaranteed profit!"
+        }
+      }),
+      env
+    );
+    assert.equal(spamKeywordRes.status, 400);
+    assert.equal((await spamKeywordRes.json()).spamBlocked, true);
+
+    const spamLinksRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.78",
+        body: {
+          turnstileToken: "valid-ts-token-7803",
+          category: "general",
+          message: "Check https://a.example https://b.example https://c.example right now"
+        }
+      }),
+      env
+    );
+    assert.equal(spamLinksRes.status, 400);
+    assert.equal((await spamLinksRes.json()).spamBlocked, true);
+
+    const spamRepeatRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.78",
+        body: {
+          turnstileToken: "valid-ts-token-7804",
+          category: "general",
+          message: "hellooooooooooooooo spam flood test"
+        }
+      }),
+      env
+    );
+    assert.equal(spamRepeatRes.status, 400);
+    assert.equal((await spamRepeatRes.json()).spamBlocked, true);
+
+    const dupMsgRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.77",
+        body: {
+          turnstileToken: "valid-ts-token-7805",
+          category: "bug",
+          message: "Question 14 answer looks outdated on the latest quiz."
+        }
+      }),
+      env
+    );
+    assert.equal(dupMsgRes.status, 429);
+
+    const fastBotRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.79",
+        body: {
+          turnstileToken: "valid-ts-token-7806",
+          category: "general",
+          formOpenedAt: Date.now(),
+          message: "Automated instant form submit should be blocked."
+        }
+      }),
+      env
+    );
+    assert.equal(fastBotRes.status, 400);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, private tickets, spam filter, mod-feed, circuit breaker) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }

@@ -4894,6 +4894,80 @@ function sanitizeContactField(raw, { minLen = 0, maxLen = 1500, fieldName = "Mes
 }
 
 const CONTACT_MAX_REPLIES_PER_TICKET = 30;
+const CONTACT_EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-zA-Z]{2,24}$/;
+const CONTACT_URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>()]+/gi;
+const CONTACT_SPAM_SHORTENER_RE = /\b(?:bit\.ly|tinyurl\.com|t\.me|wa\.me|shorturl\.at|cutt\.ly|rb\.gy)\//i;
+const CONTACT_SPAM_PHRASE_RE = /\b(?:buy\s+followers|seo\s+services?|backlinks?|crypto\s+signals?|forex\s+profit|binary\s+options?|online\s+casino|slot\s+bonus|betting\s+tips?|double\s+your\s+btc|guaranteed\s+profit|whatsapp\s+me|dm\s+me\s+on\s+telegram|viagra|cialis|onlyfans|adult\s+dating|escort\s+services?|click\s+here\s+to\s+win|you\s+have\s+won|instant\s+loan\s+approved)\b/i;
+const CONTACT_REPEATED_CHAR_RE = /(.)\1{7,}/u;
+const CONTACT_RECENT_HASHES = new Map();
+
+function sanitizeOptionalEmail(raw) {
+  if (raw === undefined || raw === null) return { ok: true, value: "" };
+  if (typeof raw !== "string") return { ok: false, error: "Email must be plain text" };
+  const cleaned = raw.replace(/[\u0000-\u001F\u007F]/g, "").trim();
+  if (!cleaned) return { ok: true, value: "" };
+  if (cleaned.length > 120 || !CONTACT_EMAIL_RE.test(cleaned)) {
+    return { ok: false, error: "Enter a valid email address or leave the email field blank." };
+  }
+  return { ok: true, value: cleaned };
+}
+
+function detectContactSpam(messageText, senderLabel = "") {
+  const text = String(messageText || "").trim();
+  const combined = `${senderLabel || ""} ${text}`.trim();
+
+  const urls = combined.match(CONTACT_URL_RE) || [];
+  if (urls.length > 2) {
+    return { isSpam: true, reason: "Message contains too many links (maximum 2 links allowed)." };
+  }
+  if (CONTACT_SPAM_SHORTENER_RE.test(combined)) {
+    return { isSpam: true, reason: "Shortened or promotional redirect links are blocked by the spam filter." };
+  }
+  if (CONTACT_SPAM_PHRASE_RE.test(combined)) {
+    return { isSpam: true, reason: "Message was flagged by the spam filter. Remove promotional or spam keywords and try again." };
+  }
+  if (CONTACT_REPEATED_CHAR_RE.test(text)) {
+    return { isSpam: true, reason: "Message contains excessive repeated characters." };
+  }
+  const nonWs = text.replace(/\s+/g, "").toLowerCase();
+  if (nonWs.length >= 12) {
+    const uniq = new Set(nonWs);
+    if (uniq.size < 5) {
+      return { isSpam: true, reason: "Message appears to be repetitive or invalid text." };
+    }
+  }
+  const tokens = text.split(/\s+/);
+  for (const tok of tokens) {
+    if (tok.length > 55 && !/^https?:\/\//i.test(tok) && !/^www\./i.test(tok)) {
+      return { isSpam: true, reason: "Message contains an unusually long unbroken string." };
+    }
+  }
+  const letters = text.replace(/[^a-zA-Z]/g, "");
+  if (letters.length >= 40) {
+    const upper = letters.replace(/[^A-Z]/g, "").length;
+    if (upper / letters.length > 0.85) {
+      return { isSpam: true, reason: "Please avoid sending messages in all capital letters." };
+    }
+  }
+  return { isSpam: false, reason: "" };
+}
+
+function checkDuplicateContactMessage(scopeKey, text) {
+  const now = Date.now();
+  const ttlMs = 15 * 60_000;
+  for (const [k, exp] of CONTACT_RECENT_HASHES.entries()) {
+    if (exp <= now) CONTACT_RECENT_HASHES.delete(k);
+  }
+  const norm = String(text || "").toLowerCase().replace(/\s+/g, " ").trim();
+  const key = `${scopeKey}|${norm}`;
+  if (CONTACT_RECENT_HASHES.has(key)) return true;
+  if (CONTACT_RECENT_HASHES.size > 500) {
+    const firstKey = CONTACT_RECENT_HASHES.keys().next().value;
+    if (firstKey) CONTACT_RECENT_HASHES.delete(firstKey);
+  }
+  CONTACT_RECENT_HASHES.set(key, now + ttlMs);
+  return false;
+}
 
 async function hashTicketAccessToken(ticketId, accessToken) {
   return hashOwnerToken(`ticket|${ticketId}|${accessToken}`);
@@ -4937,6 +5011,12 @@ async function handleCreateContactMessage(request, env) {
   if (typeof payload.website === "string" && payload.website.trim() !== "") {
     return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
   }
+  if (payload.formOpenedAt !== undefined && payload.formOpenedAt !== null) {
+    const openedMs = Number(payload.formOpenedAt);
+    if (Number.isFinite(openedMs) && openedMs > 0 && (Date.now() - openedMs) < 1800) {
+      return jsonResponse({ error: "Please take a moment before submitting your message." }, 400, corsHeaders);
+    }
+  }
 
   const ip = getRateLimitKey(request, "anon");
   // Allow either an already-verified guest session OR a fresh Turnstile verification token
@@ -4961,8 +5041,14 @@ async function handleCreateContactMessage(request, env) {
   const cleanSender = sanitizeContactField(payload.senderLabel, { minLen: 0, maxLen: 60, fieldName: "Name or handle", allowEmpty: true });
   if (!cleanSender.ok) return jsonResponse({ error: cleanSender.error }, 400, corsHeaders);
 
-  const cleanContact = sanitizeContactField(payload.contactHint, { minLen: 0, maxLen: 120, fieldName: "Reply contact", allowEmpty: true });
-  if (!cleanContact.ok) return jsonResponse({ error: cleanContact.error }, 400, corsHeaders);
+  const rawEmail = payload.email !== undefined ? payload.email : payload.contactHint;
+  const cleanEmail = sanitizeOptionalEmail(rawEmail);
+  if (!cleanEmail.ok) return jsonResponse({ error: cleanEmail.error }, 400, corsHeaders);
+
+  const spamCheck = detectContactSpam(cleanMessage.value, cleanSender.value);
+  if (spamCheck.isSpam) {
+    return jsonResponse({ error: spamCheck.reason, spamBlocked: true }, 400, corsHeaders);
+  }
 
   let pagePath = "";
   if (typeof payload.pagePath === "string") {
@@ -4973,6 +5059,9 @@ async function handleCreateContactMessage(request, env) {
   }
 
   const rlKey = guest ? `${guest.guestHash}:${ip}` : ip;
+  if (checkDuplicateContactMessage(`new:${rlKey}`, cleanMessage.value)) {
+    return jsonResponse({ error: "A similar message was already sent recently. Please wait before resending." }, 429, corsHeaders);
+  }
   const rlHour = checkRateLimit("contact_msg_hour", rlKey, 3, 60 * 60_000);
   if (!rlHour.allowed) {
     return jsonResponse({ error: "You have opened several tickets recently. Please wait an hour or reply in an existing ticket." }, 429, corsHeaders);
@@ -4998,7 +5087,7 @@ async function handleCreateContactMessage(request, env) {
       tokenHash,
       category,
       senderLabel,
-      cleanContact.value,
+      cleanEmail.value,
       pagePath,
       cleanMessage.value,
       guest ? guest.guestHash : "",
@@ -5116,7 +5205,15 @@ async function handleReplyContactTicket(request, env, ticketId) {
   const cleanBody = sanitizeContactField(parsed.payload.message, { minLen: 2, maxLen: 1500, fieldName: "Reply" });
   if (!cleanBody.ok) return jsonResponse({ error: cleanBody.error }, 400, corsHeaders);
 
+  const replySpam = detectContactSpam(cleanBody.value);
+  if (replySpam.isSpam) {
+    return jsonResponse({ error: replySpam.reason, spamBlocked: true }, 400, corsHeaders);
+  }
+
   const ip = getRateLimitKey(request, "anon");
+  if (checkDuplicateContactMessage(`reply:${ticketId}:${ip}`, cleanBody.value)) {
+    return jsonResponse({ error: "You already sent that exact reply recently." }, 429, corsHeaders);
+  }
   const rlHour = checkRateLimit("contact_reply_hour", `${ticketId}:${ip}`, 8, 60 * 60_000);
   if (!rlHour.allowed) {
     return jsonResponse({ error: "Too many replies sent quickly. Please wait a bit before replying again." }, 429, corsHeaders);
@@ -5249,6 +5346,12 @@ async function handleCreatePortalSubmission(request, env) {
   const payload = parsed.payload;
   if (typeof payload.website === "string" && payload.website.trim() !== "") {
     return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
+  }
+  if (payload.formOpenedAt !== undefined && payload.formOpenedAt !== null) {
+    const openedMs = Number(payload.formOpenedAt);
+    if (Number.isFinite(openedMs) && openedMs > 0 && (Date.now() - openedMs) < 1800) {
+      return jsonResponse({ error: "Please take a moment before submitting your message." }, 400, corsHeaders);
+    }
   }
 
   const subjectCode = String(payload.subjectCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
