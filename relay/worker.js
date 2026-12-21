@@ -2364,12 +2364,15 @@ async function fetchCachedPortalJson(url, ttlMs = 30 * 60_000) {
 }
 
 async function handleDynamicOgImage(request, env) {
+  const isHead = request.method === "HEAD";
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
   const cacheKey = new Request(request.url, { method: "GET" });
   if (cache) {
     try {
       const hit = await cache.match(cacheKey);
-      if (hit) return hit;
+      if (hit) {
+        return isHead ? new Response(null, { status: hit.status, headers: hit.headers }) : hit;
+      }
     } catch (_) {}
   }
 
@@ -2535,6 +2538,7 @@ async function handleDynamicOgImage(request, env) {
       status: 200,
       headers: {
         "Content-Type": "image/png",
+        "Content-Length": String(png.byteLength),
         "Cache-Control": "public, max-age=3600, s-maxage=86400",
         "X-Content-Type-Options": "nosniff",
         "Access-Control-Allow-Origin": "*"
@@ -2543,7 +2547,7 @@ async function handleDynamicOgImage(request, env) {
     if (cache) {
       try { await cache.put(cacheKey, response.clone()); } catch (_) {}
     }
-    return response;
+    return isHead ? new Response(null, { status: response.status, headers: response.headers }) : response;
   } catch (_) {
     return new Response("OG image unavailable", { status: 503 });
   }
@@ -6190,7 +6194,7 @@ export default {
       return new Response(null, { status: 204, headers: isPrivilegedPath ? adminCorsHeaders : corsHeaders });
     }
 
-    if (request.method === "GET" && path === "/v1/og") {
+    if ((request.method === "GET" || request.method === "HEAD") && path === "/v1/og") {
       return handleDynamicOgImage(request, env);
     }
 
