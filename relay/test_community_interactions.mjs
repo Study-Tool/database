@@ -1126,6 +1126,25 @@ async function runTests() {
     );
     assert.equal(badGifRes.status, 400);
 
+    // Reject dangerous/non-image external links (.svg, URL shorteners, custom ports, private IPs)
+    for (const badLink of [
+      "https://example.com/payload.svg",
+      "https://bit.ly/fakeimg",
+      "https://i.imgur.com:8443/pic.png",
+      "https://127.0.0.1/local.png"
+    ]) {
+      const badLinkRes = await worker.fetch(
+        makeReq("/v1/comments", {
+          method: "POST",
+          ip: "203.0.113.44",
+          sessionToken: g4.sessionToken,
+          body: { subjectCode: "GENERAL", body: "test", media: { type: "image_link", url: badLink } }
+        }),
+        env
+      );
+      assert.equal(badLinkRes.status, 400, `Should reject unsafe image link: ${badLink}`);
+    }
+
     const goodGifRes = await worker.fetch(
       makeReq("/v1/comments", {
         method: "POST",

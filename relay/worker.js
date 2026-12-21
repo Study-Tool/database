@@ -2071,6 +2071,11 @@ async function requireCommunityWritable(env, corsHeaders) {
   return null;
 }
 
+const COMMUNITY_BLOCKED_IMAGE_EXT_RE = /\.(?:svgz?|html?|xhtml|php|aspx?|jsp|js|mjs|cjs|css|xml|json|txt|exe|msi|dmg|zip|rar|7z|pdf)$/i;
+const COMMUNITY_SHORTENER_HOSTS = new Set([
+  "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "rb.gy", "is.gd", "cutt.ly", "shorturl.at", "grabify.link", "iplogger.org", "iplogger.com", "2no.co"
+]);
+
 function isSafeExternalImageUrl(rawUrl) {
   if (typeof rawUrl !== "string") return false;
   const trimmed = rawUrl.trim();
@@ -2084,9 +2089,12 @@ function isSafeExternalImageUrl(rawUrl) {
   }
   if (parsed.protocol !== "https:") return false;
   if (parsed.username || parsed.password) return false;
+  if (parsed.port && parsed.port !== "443") return false;
   const host = parsed.hostname.toLowerCase();
-  if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return false;
+  if (!host || !host.includes(".") || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return false;
+  if (COMMUNITY_SHORTENER_HOSTS.has(host)) return false;
   if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(":")) return false;
+  if (COMMUNITY_BLOCKED_IMAGE_EXT_RE.test(parsed.pathname || "")) return false;
   return true;
 }
 
@@ -2238,6 +2246,12 @@ function formatPublicCommentMedia(row, { isOwn = false } = {}) {
     return {
       type: mType,
       status: "pending"
+    };
+  }
+  if (mStatus === "expired") {
+    return {
+      type: mType,
+      status: "expired"
     };
   }
   if (isOwn && mStatus === "rejected") {
@@ -2842,13 +2856,9 @@ async function handleCreateComment(request, env) {
   }
 
   const ip = getRateLimitKey(request, "anon");
-  const rl10m = checkRateLimit("comment_10m", guest.guestHash, 3, 10 * 60_000);
-  if (!rl10m.allowed) {
-    return jsonResponse({ error: "Posting too fast. Please wait a few minutes." }, 429, corsHeaders);
-  }
-  const rlDay = checkRateLimit("comment_day", `${guest.guestHash}:${ip}`, 15, 24 * 60 * 60_000);
-  if (!rlDay.allowed) {
-    return jsonResponse({ error: "Daily comment limit reached." }, 429, corsHeaders);
+  const rlBurst = checkRateLimit("comment_attempt_min", `${guest.guestHash}:${ip}`, 20, 60_000);
+  if (!rlBurst.allowed) {
+    return jsonResponse({ error: "Too many comment attempts. Please wait a minute." }, 429, corsHeaders);
   }
 
   let parentId = null;
@@ -2866,6 +2876,15 @@ async function handleCreateComment(request, env) {
       return jsonResponse({ error: mediaPrep.error }, mediaPrep.status || 400, corsHeaders);
     }
     const media = mediaPrep.media;
+
+    const rl10m = checkRateLimit("comment_10m", guest.guestHash, 3, 10 * 60_000);
+    if (!rl10m.allowed) {
+      return jsonResponse({ error: "Posting too fast. Please wait a few minutes." }, 429, corsHeaders);
+    }
+    const rlDay = checkRateLimit("comment_day", `${guest.guestHash}:${ip}`, 15, 24 * 60 * 60_000);
+    if (!rlDay.allowed) {
+      return jsonResponse({ error: "Daily comment limit reached." }, 429, corsHeaders);
+    }
 
     if (typeof rawParentId === "string" && rawParentId.trim()) {
       const cleanPid = rawParentId.trim();
