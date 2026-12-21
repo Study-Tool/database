@@ -2377,10 +2377,15 @@ async function handleRecentSubmissions(request, env, corsHeaders) {
 
   const deduped = new Map();
   let latestCreatedAt = 0;
+  let rowIndex = 0;
 
   for (const row of results || []) {
-    if (typeof row.created_at === "number" && row.created_at > latestCreatedAt) {
-      latestCreatedAt = row.created_at;
+    const currentRowIdx = rowIndex;
+    rowIndex += 1;
+    const rowId = Number(row.id || 0);
+    const createdAtMs = typeof row.created_at === "number" ? row.created_at : 0;
+    if (createdAtMs > latestCreatedAt) {
+      latestCreatedAt = createdAtMs;
     }
     let payload = null;
     try {
@@ -2388,38 +2393,113 @@ async function handleRecentSubmissions(request, env, corsHeaders) {
     } catch {
       payload = null;
     }
+    const rowContributor = typeof payload?.contributorDigest === "string" ? payload.contributorDigest.trim() : "";
     const questions = Array.isArray(payload?.questions) ? payload.questions : [];
     for (const q of questions) {
       if (!q) continue;
       const qText = String(q.question || q.qRaw || "").trim();
       const ansText = String(q.answer ?? q.ansRaw ?? "").trim();
       if (!qText) continue;
-      const key = `${qText.toLowerCase()}::${ansText.toLowerCase()}`;
+      const qTextNorm = qText.toLowerCase();
+      const ansTextNorm = ansText.toLowerCase();
+      const key = `${qTextNorm}::${ansTextNorm}`;
+      const qChoices = sanitizeRelayOptionList(q.choices, 20);
+      const qWrongAnswers = sanitizeRelayOptionList(q.wrongAnswers, 50);
+      const isVerifiedItem = Boolean(q.verified) && Boolean(ansText) && !Boolean(q.deduced);
+      const evType = q.evidenceType || row.evidence_type || "moodle_review";
+      const contribToken = (typeof q.contributorDigest === "string" && q.contributorDigest.trim())
+        || rowContributor
+        || `anon-row:${rowId || currentRowIdx}`;
       const existing = deduped.get(key);
       if (existing) {
         existing.confirmations = (existing.confirmations || 1) + 1;
-        if (q.verified) existing.verified = true;
+        existing.choices = mergeRelayOptionLists(existing.choices, qChoices, 20);
+        existing.wrongAnswers = mergeRelayOptionLists(existing.wrongAnswers, qWrongAnswers, 50);
+        existing.wrongAnswerEvidence = Boolean(existing.wrongAnswerEvidence || q.wrongAnswerEvidence);
+        if (isVerifiedItem) existing.verified = true;
+        existing._contributors.add(contribToken);
+        existing.distinctContributors = existing._contributors.size;
+        if (createdAtMs > existing._maxCreatedAt) existing._maxCreatedAt = createdAtMs;
+        if (rowId > existing._maxRowId) existing._maxRowId = rowId;
+        if (currentRowIdx < existing._minOrderIdx) existing._minOrderIdx = currentRowIdx;
+        if (isVerifiedItem && evType === "moodle_review") existing._hasLiveMoodleReview = true;
         continue;
       }
+      const contributors = new Set([contribToken]);
       deduped.set(key, {
         question: qText,
         answer: ansText,
-        choices: Array.isArray(q.choices) ? q.choices : [],
-        wrongAnswers: Array.isArray(q.wrongAnswers) ? q.wrongAnswers : [],
+        choices: qChoices,
+        wrongAnswers: qWrongAnswers,
         wrongAnswerEvidence: Boolean(q.wrongAnswerEvidence),
-        verified: Boolean(q.verified),
+        verified: isVerifiedItem,
         isAiSuggestion: Boolean(q.isAiSuggestion),
         source: q.source || row.source || "community_relay",
-        evidenceType: q.evidenceType || row.evidence_type || "moodle_review",
+        evidenceType: evType,
         originType: q.originType || "quiz",
         originLabel: q.originLabel || "Quiz",
         confirmations: 1,
-        submittedAt: payload?.submittedAt || new Date(row.created_at || Date.now()).toISOString(),
+        distinctContributors: contributors.size,
+        submittedAt: payload?.submittedAt || new Date(createdAtMs || Date.now()).toISOString(),
+        _contributors: contributors,
+        _qTextNorm: qTextNorm,
+        _maxCreatedAt: createdAtMs,
+        _maxRowId: rowId,
+        _minOrderIdx: currentRowIdx,
+        _hasLiveMoodleReview: isVerifiedItem && evType === "moodle_review",
       });
     }
   }
 
-  const questionsList = Array.from(deduped.values());
+  // Consensus-gated cross-record cleanup: when a newer moodle_review verified answer
+  // has >= 2 distinct contributors, strip that recovered answer from older unanswered
+  // rows' wrongAnswers for the same question.
+  const verifiedRecoveriesByQ = new Map();
+  for (const entry of deduped.values()) {
+    if (entry.verified && entry.answer && entry._hasLiveMoodleReview && entry.distinctContributors >= 2) {
+      let list = verifiedRecoveriesByQ.get(entry._qTextNorm);
+      if (!list) {
+        list = [];
+        verifiedRecoveriesByQ.set(entry._qTextNorm, list);
+      }
+      list.push(entry);
+    }
+  }
+
+  const questionsList = [];
+  for (const entry of deduped.values()) {
+    if (!entry.answer && entry.wrongAnswers.length > 0) {
+      const recoveries = verifiedRecoveriesByQ.get(entry._qTextNorm);
+      if (recoveries && recoveries.length > 0) {
+        const stripNorms = new Set();
+        for (const rec of recoveries) {
+          const isNewer =
+            (rec._maxRowId && entry._maxRowId && rec._maxRowId > entry._maxRowId) ||
+            (rec._maxCreatedAt && entry._maxCreatedAt && rec._maxCreatedAt > entry._maxCreatedAt) ||
+            (rec._maxRowId === entry._maxRowId && rec._maxCreatedAt === entry._maxCreatedAt && rec._minOrderIdx < entry._minOrderIdx);
+          if (isNewer) {
+            const norm = normalizeChoiceForContradiction(rec.answer);
+            if (norm) stripNorms.add(norm);
+          }
+        }
+        if (stripNorms.size > 0) {
+          entry.wrongAnswers = entry.wrongAnswers.filter(
+            (w) => !stripNorms.has(normalizeChoiceForContradiction(w))
+          );
+        }
+      }
+    }
+    const {
+      _contributors,
+      _qTextNorm,
+      _maxCreatedAt,
+      _maxRowId,
+      _minOrderIdx,
+      _hasLiveMoodleReview,
+      ...publicEntry
+    } = entry;
+    questionsList.push(publicEntry);
+  }
   return new Response(
     JSON.stringify({
       subjectCode,
@@ -2462,6 +2542,47 @@ function rememberContributionId(db, contributionId) {
     if (oldest !== undefined) set.delete(oldest);
   }
   set.add(contributionId);
+}
+
+const RELAY_PROMPT_LEAK_MARKERS = [
+  "[Context: Course Code:",
+  "Act as an expert academic assistant",
+  "[CONFIRMED WRONG ANSWERS",
+  "[DETECTED ANSWER IN DATABASE]",
+  "[Fill-in-the-Blank",
+  "Instructions: Answer ONLY",
+  "[Course:",
+];
+
+const RELAY_XSS_RE = /<\s*\/?\s*script\b|javascript:|vbscript:|on(?:load|error)\s*=/i;
+
+function sanitizeRelayOptionList(rawList, maxItems = 50) {
+  if (!Array.isArray(rawList) || rawList.length === 0) return [];
+  const out = [];
+  const seen = new Set();
+  for (const raw of rawList) {
+    let text = "";
+    if (typeof raw === "string") {
+      text = raw.trim();
+    } else if (raw && typeof raw === "object" && typeof raw.text === "string") {
+      text = raw.text.trim();
+    } else {
+      continue;
+    }
+    if (!text || text.length > 500) continue;
+    if (RELAY_XSS_RE.test(text)) continue;
+    if (RELAY_PROMPT_LEAK_MARKERS.some((marker) => text.includes(marker))) continue;
+    const key = text.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(text);
+    if (out.length >= maxItems) break;
+  }
+  return out;
+}
+
+function mergeRelayOptionLists(baseList, extraList, maxItems = 50) {
+  return sanitizeRelayOptionList([...(baseList || []), ...(extraList || [])], maxItems);
 }
 
 function normalizeChoiceForContradiction(raw) {
@@ -2863,19 +2984,27 @@ export default {
         return jsonResponse({ error: "Payload questions array cannot be empty" }, 400, corsHeaders);
       }
 
-      const validQuestions = questions.filter(q => {
-        if (!q) return false;
+      const validQuestions = [];
+      for (const q of questions) {
+        if (!q) continue;
         const ans = (q.answer || q.ansRaw || '').trim();
         const que = (q.question || q.qRaw || '').trim();
-        if (!que || que.length > 2_000 || ans.length > 500) return false;
-        const wrongList = Array.isArray(q.wrongAnswers) ? q.wrongAnswers : [];
+        if (!que || que.length > 2_000 || ans.length > 500) continue;
+        const sanitizedWrongAnswers = sanitizeRelayOptionList(q.wrongAnswers, 50);
+        const sanitizedChoices = sanitizeRelayOptionList(q.choices, 20);
         const isReviewElimination = payload.source === "review_screen" &&
           q.evidenceType === "moodle_review_elimination" &&
-          wrongList.length > 0 && wrongList.length <= 50;
-        if (!ans && !isReviewElimination) return false;
+          sanitizedWrongAnswers.length >= 1;
+        if (!ans && !isReviewElimination) continue;
         const isWrong = hasWrongAnswerContradiction(q, ans);
-        return !isWrong;
-      });
+        if (isWrong) continue;
+        validQuestions.push({
+          ...q,
+          _sanitizedAnswer: ans,
+          _sanitizedChoices: sanitizedChoices,
+          _sanitizedWrongAnswers: sanitizedWrongAnswers,
+        });
+      }
       if (validQuestions.length === 0) {
         return jsonResponse({ error: "No verified answers found in payload" }, 400, corsHeaders);
       }
@@ -2916,19 +3045,28 @@ export default {
         }
       }
 
+      const rawContributorId = String(
+        request.headers.get("X-AMAES-Installation") || payload.contributorId || ""
+      ).trim();
+      const contributorDigest = rawContributorId
+        ? (await hashOwnerToken(rawContributorId)).slice(0, 16)
+        : "";
+
       const submissionPayload = {
         subjectCode: subjectCode,
         totalQuestions: validQuestions.length,
         source: payload.source || "background_harvester",
         submittedAt: new Date().toISOString(),
+        ...(contributorDigest ? { contributorDigest } : {}),
+        ...(clientVersion ? { clientVersion: String(clientVersion).slice(0, 32) } : {}),
         questions: validQuestions.map(q => ({
           question: q.question || q.qRaw,
           answer: q.answer ?? q.ansRaw ?? "",
-          choices: q.choices || [],
-          questionType: q.questionType || (Array.isArray(q.choices) && q.choices.length > 0 ? "multichoice" : "shortanswer"),
-          wrongAnswers: q.wrongAnswers || [],
+          choices: q._sanitizedChoices,
+          questionType: q.questionType || (q._sanitizedChoices.length > 0 ? "multichoice" : "shortanswer"),
+          wrongAnswers: q._sanitizedWrongAnswers,
           wrongAnswerEvidence: Boolean(q.wrongAnswerEvidence || q.evidenceType === "moodle_review_elimination"),
-          verified: Boolean(q.verified),
+          verified: Boolean(q.verified) && Boolean(q._sanitizedAnswer) && !Boolean(q.deduced),
           isAiSuggestion: Boolean(q.isAiSuggestion || (q.source && String(q.source).toLowerCase().includes('gemini'))),
           source: q.source || payload.source || "community_contribution",
           evidenceType: q.evidenceType || payload.evidenceType || "community_report",

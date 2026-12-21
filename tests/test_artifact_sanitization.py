@@ -690,11 +690,7 @@ class RepoWideArtifactIntegrityTests(unittest.TestCase):
                 ver_data = json.loads(ver_path.read_text(encoding="utf-8"))
                 expected_verified = [
                     q for q in root_data.get("questions", [])
-                    if q.get("isAiSuggestion") is not True and (
-                        q.get("confirmations", 1) >= 2
-                        or q.get("source") in ["moodle_review", "official_review", "moodle_100_percent"]
-                        or q.get("verified") is True
-                    )
+                    if mc.is_verified_tier_entry(q)
                 ]
                 self.assertEqual(
                     ver_data.get("questions", []),
@@ -702,15 +698,62 @@ class RepoWideArtifactIntegrityTests(unittest.TestCase):
                     f"verified/{code}.json out of sync with data/{code}.json",
                 )
 
+                for q in ver_data.get("questions", []):
+                    self.assertTrue(
+                        bool((q.get("answer") or "").strip()),
+                        f"verified/{code}.json contains empty-answer entry",
+                    )
+                    self.assertNotEqual(
+                        q.get("deduced"),
+                        True,
+                        f"verified/{code}.json contains deduced entry",
+                    )
+                    self.assertNotEqual(
+                        q.get("source"),
+                        "anomaly_demoted",
+                        f"verified/{code}.json contains anomaly_demoted entry",
+                    )
+
                 for q in root_data.get("questions", []):
-                    ans = (q.get("answer") or "").strip().lower()
-                    wrongs = {w.strip().lower() for w in (q.get("wrongAnswers") or []) if isinstance(w, str)}
-                    if q.get("verified") is True and ans:
-                        self.assertNotIn(
-                            ans,
-                            wrongs,
-                            f"{code}: verified answer {ans!r} also present in wrongAnswers",
+                    ans = (q.get("answer") or "").strip()
+                    ans_key = mc._option_match_key(ans) if ans else ""
+                    wrongs = {
+                        mc._option_match_key(w)
+                        for w in (q.get("wrongAnswers") or [])
+                        if isinstance(w, str) and mc._option_match_key(w)
+                    }
+                    if not ans:
+                        self.assertFalse(
+                            q.get("verified"),
+                            f"{code}: empty-answer entry must have verified=False",
                         )
+                    if q.get("source") == "anomaly_demoted" or q.get("deduced") is True:
+                        self.assertFalse(
+                            q.get("verified"),
+                            f"{code}: anomaly_demoted/deduced entry must have verified=False",
+                        )
+                    if q.get("verified") is True and ans_key:
+                        self.assertNotIn(
+                            ans_key,
+                            wrongs,
+                            f"{code}: verified answer {ans!r} collides with wrongAnswers under normalize_option_comparison_key",
+                        )
+
+    def test_it6202_demoted_empty_answer_is_unverified_and_broken_keys_flagged(self):
+        it6202 = json.loads((self.data_dir / "IT6202.json").read_text(encoding="utf-8"))
+        demoted = [q for q in it6202["questions"] if q.get("source") == "anomaly_demoted"]
+        self.assertGreaterEqual(len(demoted), 1)
+        for q in demoted:
+            self.assertEqual(q.get("answer"), "")
+            self.assertFalse(q.get("verified"))
+
+        phyed6200 = json.loads((self.data_dir / "PHYED6200.json").read_text(encoding="utf-8"))
+        shot_clock = [
+            q for q in phyed6200["questions"]
+            if q.get("question") == "The team must make a point within ___ seconds"
+        ]
+        self.assertEqual(len(shot_clock), 1)
+        self.assertTrue(shot_clock[0].get("brokenKey"))
 
 
 if __name__ == "__main__":

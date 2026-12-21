@@ -2,7 +2,7 @@
   "subjectCode": "ITE6200",
   "subjectName": "Application Development and Emerging Technology",
   "updatedAt": "2026-12-11T04:58:03Z",
-  "totalQuestions": 714,
+  "totalQuestions": 710,
   "tier": "verified",
   "questions": [
     {
@@ -714,49 +714,6 @@
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-11T04:58:03Z"
-    },
-    {
-      "question": "A cart library method used to add item to the shopping cart.",
-      "answer": "",
-      "choices": [
-        "a. concat()",
-        "b. add()",
-        "c. input()",
-        "d. insert()",
-        "a. add()",
-        "b. concat()",
-        "c. insert()",
-        "d. input()",
-        "a. insert()",
-        "d. concat()",
-        "a. input()",
-        "c. concat()",
-        "b. insert()",
-        "d. add()"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "add()",
-        "insert()",
-        "concat()",
-        "input()"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 2,
-      "firstSeenAt": "2026-12-07T04:37:23Z",
-      "source": "moodle_review_elimination",
-      "originType": "exam",
-      "originLabel": "Final Exam",
-      "lastEvidenceAt": "2026-12-11T04:58:03Z",
-      "alternateAnswers": [
-        {
-          "answer": "input()",
-          "timestamp": "2026-12-11T04:58:03Z"
-        }
-      ],
       "lastVerifiedAt": "2026-12-11T04:58:03Z"
     },
     {
@@ -4460,43 +4417,6 @@
       "lastVerifiedAt": "2026-12-11T04:58:03Z"
     },
     {
-      "question": "CI function code to load a Model class.",
-      "answer": "",
-      "choices": [
-        "a. $this- b. $this->load- c. $this->load d. $this->load-",
-        "b. $this->load-",
-        "c. $this->load",
-        "d. $this->load-",
-        "a. $this->load-",
-        "b. $this->load",
-        "c. $this->load-",
-        "d. $this-",
-        "c. $this- d. $this->load",
-        "d. $this->load",
-        "a. $this->load",
-        "b. $this- c. $this->load d. $this->load-",
-        "c. $this- d. $this->load-",
-        "b. $this- c. $this->load- d. $this->load-"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "$this->load",
-        "$this->load-",
-        "$this- d. $this->load-",
-        "$this- c. $this->load- d. $this->load-"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 11,
-      "firstSeenAt": "2026-12-03T05:37:09Z",
-      "source": "anomaly_demoted",
-      "originType": "quiz",
-      "originLabel": "Quiz 2",
-      "lastVerifiedAt": "2026-12-07T04:37:23Z",
-      "lastEvidenceAt": "2026-12-11T04:58:03Z"
-    },
-    {
       "question": "CI function code to load the database class.",
       "answer": "$this->load->database();",
       "choices": [
@@ -6131,7 +6051,6 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "form_radio();;",
         "form_radio{",
         "form [Image: sad - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/sad] radio)"
       ],
@@ -8587,28 +8506,6 @@
       "originLabel": "Quiz 2"
     },
     {
-      "question": "IDENTIFICATION: JQuery method used to creates a sliding to the left transition within a given time on a selected element",
-      "answer": "",
-      "choices": [],
-      "questionType": "shortanswer",
-      "wrongAnswers": [
-        "slideLeft(interval)",
-        "animate",
-        "slideLeft",
-        "slideLeft()"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 2,
-      "firstSeenAt": "2026-10-05T20:34:54Z",
-      "source": "moodle_review_elimination",
-      "lastVerifiedAt": "2026-10-05T20:34:54Z",
-      "originType": "quiz",
-      "originLabel": "Quiz 2",
-      "lastEvidenceAt": "2026-12-06T04:19:16Z"
-    },
-    {
       "question": "IDENTIFICATION: JQuery method used to hide selected element(s)",
       "answer": ".hide()",
       "choices": [],
@@ -10610,43 +10507,6 @@
       "source": "Review",
       "originType": "exam",
       "originLabel": "Exam",
-      "lastVerifiedAt": "2026-12-11T04:58:03Z"
-    },
-    {
-      "question": "It is used creates a sliding down transition within a given time on a selected element",
-      "answer": "",
-      "choices": [
-        "a. //.slideDown(interval)",
-        "b. //.slideUp(interval)",
-        "c. //.slideRight(interval)",
-        "d. //.toggle()",
-        "a. //.slideUp(interval)",
-        "b. //.slideRight(interval)",
-        "c. //.toggle()",
-        "d. //.slideDown(interval)",
-        "b. //.toggle()",
-        "c. //.slideUp(interval)",
-        "d. //.slideRight(interval)",
-        "a. //.toggle()",
-        "b. //.slideDown(interval)",
-        "a. //.slideRight(interval)"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "//.slideDown(interval)",
-        "//.slideUp(interval)",
-        "//.slideRight(interval)",
-        "//.toggle()"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 2,
-      "firstSeenAt": "2026-12-06T04:19:16Z",
-      "source": "moodle_review_elimination",
-      "originType": "exam",
-      "originLabel": "Final Exam",
-      "lastEvidenceAt": "2026-12-11T04:58:03Z",
       "lastVerifiedAt": "2026-12-11T04:58:03Z"
     },
     {

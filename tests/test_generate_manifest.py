@@ -193,6 +193,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             self.assertEqual(cs["verifiedCount"], 1)
             self.assertEqual(cs["totalEntries"], 4)  # 2 root answer-bearing + 2 valid overlaid ama
             self.assertEqual(cs["studyGuideCount"], 3)
+            self.assertEqual(cs["unansweredKnownWrongCount"], 2)  # Demoted question? + Eliminated wrong answer question?
             self.assertEqual(cs["rawCount"], 10)  # 5 root + 5 ama
             self.assertEqual(cs["updatedAt"], "2026-12-17T13:10:01Z")
             self.assertEqual(cs["updatedDate"], "2026-12-17")
@@ -207,6 +208,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             self.assertEqual(actg["verifiedCount"], 0)
             self.assertEqual(actg["totalEntries"], 2)
             self.assertEqual(actg["studyGuideCount"], 2)
+            self.assertEqual(actg["unansweredKnownWrongCount"], 0)
             self.assertEqual(actg["rawCount"], 4)
             self.assertEqual(actg["rawPath"], "data/study-guides/ACTG6144.json")
             self.assertEqual(actg["sha256"], hashlib.sha256(ama_actg_bytes).hexdigest())
@@ -215,6 +217,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             self.assertEqual(bamm["verifiedCount"], 1)
             self.assertEqual(bamm["totalEntries"], 1)
             self.assertEqual(bamm["studyGuideCount"], 0)
+            self.assertEqual(bamm["unansweredKnownWrongCount"], 0)
             self.assertEqual(bamm["rawCount"], 1)
             self.assertEqual(bamm["rawPath"], "data/BAMM6301.json")
             self.assertEqual(bamm["sha256"], hashlib.sha256(root_bamm_bytes).hexdigest())
@@ -223,6 +226,7 @@ class GenerateManifestDualTierTests(unittest.TestCase):
             self.assertEqual(manifest["totals"]["verifiedAnswers"], 2)
             self.assertEqual(manifest["totals"]["totalEntries"], 7)
             self.assertEqual(manifest["totals"]["studyGuideEntries"], 5)
+            self.assertEqual(manifest["totals"]["unansweredKnownWrongEntries"], 2)
             self.assertEqual(manifest["totals"]["rawEntries"], 15)
 
             # Check update_readme updates Course Study Guides and Study Archive Guides snapshot counts

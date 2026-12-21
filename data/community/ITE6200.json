@@ -756,7 +756,8 @@
           "timestamp": "2026-12-11T04:58:03Z"
         }
       ],
-      "lastVerifiedAt": "2026-12-11T04:58:03Z"
+      "lastVerifiedAt": "2026-12-11T04:58:03Z",
+      "brokenKey": true
     },
     {
       "question": "A cart library method used to update the information of a specific cart item.",
@@ -6130,7 +6131,6 @@
       ],
       "questionType": "multichoice",
       "wrongAnswers": [
-        "form_radio();;",
         "form_radio{",
         "form [Image: sad - https://semestralexam.amaes.com/2612/theme/image.php/boost/core/1793023628/s/sad] radio)"
       ],
@@ -10886,7 +10886,8 @@
       "originType": "exam",
       "originLabel": "Final Exam",
       "lastEvidenceAt": "2026-12-11T04:58:03Z",
-      "lastVerifiedAt": "2026-12-11T04:58:03Z"
+      "lastVerifiedAt": "2026-12-11T04:58:03Z",
+      "brokenKey": true
     },
     {
       "question": "It is used creates a sliding to the left transition within a given time on a selected element",

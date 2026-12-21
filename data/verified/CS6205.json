@@ -2,7 +2,7 @@
   "subjectCode": "CS6205",
   "subjectName": "Automata Theory and Formal Languages",
   "updatedAt": "2026-12-14T05:07:00Z",
-  "totalQuestions": 325,
+  "totalQuestions": 321,
   "tier": "verified",
   "questions": [
     {
@@ -750,29 +750,6 @@
       "source": "review_screen",
       "originType": "exam",
       "originLabel": "Prelim Exam",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z"
-    },
-    {
-      "question": "A DFA is represented by digraphs called.",
-      "answer": "",
-      "choices": [
-        "State Diagram"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "final state",
-        "initial state",
-        "vertices",
-        "State Diagram"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 58,
-      "firstSeenAt": "2026-11-26T04:23:54Z",
-      "source": "anomaly_demoted",
-      "originType": "exam",
-      "originLabel": "Exam",
       "lastVerifiedAt": "2026-12-11T04:58:02Z"
     },
     {
@@ -4033,48 +4010,6 @@
       ]
     },
     {
-      "question": "Finite set of states",
-      "answer": "",
-      "choices": [
-        "Q",
-        "Γ",
-        "F",
-        "M",
-        "∑",
-        "δ",
-        "q0",
-        "∆"
-      ],
-      "questionType": "shortanswer",
-      "wrongAnswers": [
-        "F",
-        "∆",
-        "δ",
-        "Γ",
-        "M"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 3,
-      "firstSeenAt": "2026-10-11T18:45:32Z",
-      "source": "moodle_review_elimination",
-      "lastEvidenceAt": "2026-12-14T05:07:00Z",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z",
-      "originType": "exam",
-      "originLabel": "Exam",
-      "conflictHistory": [
-        {
-          "rejectedAnswer": "Q",
-          "timestamp": "2026-12-11T04:58:02Z"
-        },
-        {
-          "rejectedAnswer": "Q",
-          "timestamp": "2026-12-11T04:58:02Z"
-        }
-      ]
-    },
-    {
       "question": "For a regular expression 'a', we can construct the following FA:",
       "answer": "TRUE",
       "choices": [
@@ -5512,29 +5447,6 @@
       "originLabel": "Exam"
     },
     {
-      "question": "Left recursion:",
-      "answer": "",
-      "choices": [
-        "A ← a A",
-        "A → a A"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "A ← a A",
-        "A → a A"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 4,
-      "firstSeenAt": "2026-11-27T04:26:32Z",
-      "source": "moodle_review_elimination",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z",
-      "lastEvidenceAt": "2026-12-11T04:58:02Z"
-    },
-    {
       "question": "Leibniz introduced binary notation of calculation.",
       "answer": "False",
       "choices": [
@@ -6315,29 +6227,6 @@
       "questionType": "multichoice",
       "originType": "exam",
       "originLabel": "Exam"
-    },
-    {
-      "question": "Right recursion:",
-      "answer": "",
-      "choices": [
-        "A ← a A",
-        "A → a A"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "A ← a A",
-        "A → A a"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 2,
-      "firstSeenAt": "2026-11-27T04:26:32Z",
-      "source": "moodle_review_elimination",
-      "originType": "quiz",
-      "originLabel": "Quiz",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z",
-      "lastEvidenceAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "S → aAb, aA →aaAb, A→ε",

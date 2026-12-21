@@ -308,6 +308,129 @@ def normalize_answer_key(text: str) -> str:
     return normalize_unicode_hyphens(clean_text(text)).lower()
 
 
+CHOICE_PREFIX_RE = re.compile(r"^[a-z]\s*[.)]\s+", re.IGNORECASE)
+TRAILING_PUNCT_RE = re.compile(r"[.:?!;,]+$")
+
+
+def normalize_option_comparison_key(text: str) -> str:
+    """
+    Canonical choice/answer comparison key shared across merge, portal, and relay:
+    1. Trim whitespace
+    2. Strip leading choice-letter prefixes (e.g. 'a. ', 'b) ')
+    3. Normalize Unicode hyphens/dashes to '-'
+    4. Collapse internal whitespace and lowercase
+    5. Strip trailing sentence punctuation
+    """
+    if not isinstance(text, str):
+        text = str(text or "")
+    val = clean_text(text).strip()
+    if not val:
+        return ""
+    val = CHOICE_PREFIX_RE.sub("", val)
+    val = normalize_unicode_hyphens(val)
+    val = re.sub(r"\s+", " ", val).strip().lower()
+    val = TRAILING_PUNCT_RE.sub("", val).strip()
+    return val
+
+
+def _option_match_key(text: str) -> str:
+    key = normalize_option_comparison_key(text)
+    return key if key else normalize_answer_key(text)
+
+
+def is_verified_tier_entry(q: dict) -> bool:
+    """Strict predicate for data/verified/<CODE>.json inclusion."""
+    if not isinstance(q, dict):
+        return False
+    return (
+        q.get("isAiSuggestion") is not True
+        and q.get("deduced") is not True
+        and q.get("source") != "anomaly_demoted"
+        and bool(clean_text(str(q.get("answer") or "")))
+        and (
+            q.get("verified") is True
+            or q.get("source") in ["moodle_review", "official_review", "moodle_100_percent"]
+            or (q.get("confirmations", 1) >= 2 and q.get("verified") is not False)
+        )
+    )
+
+
+def _compute_broken_key(item: dict) -> bool:
+    """
+    Compute brokenKey strictly when answer is empty or unverified AND
+    either all >= 2 unique normalized choices match wrongAnswers,
+    or source == 'anomaly_demoted' covers all known choices with >= 2 wrongAnswers.
+    """
+    if not isinstance(item, dict):
+        return False
+    ans_clean = clean_text(str(item.get("answer") or ""))
+    if ans_clean and item.get("verified") is True:
+        return False
+
+    wrong_keys = {
+        _option_match_key(w)
+        for w in (item.get("wrongAnswers") or [])
+        if isinstance(w, str) and _option_match_key(w)
+    }
+    if not wrong_keys:
+        return False
+
+    choice_keys = {
+        _option_match_key(c)
+        for c in (item.get("choices") or [])
+        if isinstance(c, str) and _option_match_key(c)
+    }
+    if len(choice_keys) >= 2 and choice_keys.issubset(wrong_keys):
+        return True
+    if item.get("source") == "anomaly_demoted" and len(wrong_keys) >= 2 and (not choice_keys or choice_keys.issubset(wrong_keys)):
+        return True
+    return False
+
+
+def _append_key_history(item: dict, event: dict) -> None:
+    history = item.get("keyHistory")
+    if not isinstance(history, list):
+        history = []
+    history.append(event)
+    item["keyHistory"] = history[-5:]
+
+
+def _enforce_entry_invariants(item: dict) -> None:
+    if not isinstance(item, dict):
+        return
+    ans_clean = clean_text(str(item.get("answer") or ""))
+    if not ans_clean or item.get("deduced") is True or item.get("source") == "anomaly_demoted":
+        item["verified"] = False
+    elif item.get("verified") is True and ans_clean:
+        ans_key = _option_match_key(ans_clean)
+        if ans_key:
+            raw_wrongs = item.get("wrongAnswers")
+            if isinstance(raw_wrongs, list) and raw_wrongs:
+                filtered_wrongs = [
+                    w for w in raw_wrongs
+                    if not isinstance(w, str) or _option_match_key(w) != ans_key
+                ]
+                if len(filtered_wrongs) != len(raw_wrongs):
+                    item["wrongAnswers"] = filtered_wrongs
+                    if not filtered_wrongs and item.get("wrongAnswerEvidence"):
+                        item["wrongAnswerEvidence"] = False
+            counts = item.get("wrongAnswerCounts")
+            if isinstance(counts, dict) and counts:
+                cleaned_counts = {
+                    k: v for k, v in counts.items()
+                    if _option_match_key(str(k)) != ans_key
+                }
+                if cleaned_counts:
+                    item["wrongAnswerCounts"] = cleaned_counts
+                else:
+                    item.pop("wrongAnswerCounts", None)
+    is_broken = _compute_broken_key(item)
+    if is_broken:
+        item["brokenKey"] = True
+    elif "brokenKey" in item:
+        item["brokenKey"] = False
+
+
 def normalize_question_key(text: str) -> str:
     """Normalize question text for deduplication and comparison."""
     clean = normalize_unicode_hyphens(clean_text(text)).lower()
@@ -562,17 +685,25 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
         is_verified_source = bool(
             not is_ai_suggestion
             and not is_low_trust_or_cached_replay
+            and item.get("deduced") is not True
+            and str(item.get("source") or "").strip().lower() != "anomaly_demoted"
             and (
                 item_ev_l in ("moodle_review", "official_review", "moodle_100_percent")
                 or item.get("verified") is True
             )
         )
+        effective_source_l = item_source_l or payload_source_l
+        is_live_verified_review = bool(
+            is_verified_source
+            and item_ev_l in ("moodle_review", "official_review", "moodle_100_percent")
+            and effective_source_l in ("review", "review_screen", "moodle_review", "official_review", "moodle_100_percent")
+        )
 
         # Safety Guard: If answer is listed in wrongAnswers, it was PROVEN WRONG! Never accept it.
-        clean_a_key = normalize_answer_key(clean_a)
-        if clean_a and any(clean_a_key == normalize_answer_key(w) for w in incoming_wrong):
+        clean_a_key = _option_match_key(clean_a)
+        if clean_a and any(clean_a_key == _option_match_key(w) for w in incoming_wrong):
             if is_verified_source:
-                incoming_wrong = [w for w in incoming_wrong if normalize_answer_key(w) != clean_a_key]
+                incoming_wrong = [w for w in incoming_wrong if _option_match_key(w) != clean_a_key]
             else:
                 rejected_count += 1
                 continue
@@ -582,17 +713,19 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
             existing_item = existing_data["questions"][idx]
             curr_q_clean = clean_text(existing_item.get("question") or existing_item.get("qText") or "")
             curr_answer = unwrap_sentence_bracket_answers(clean_text(existing_item.get("answer", "")), curr_q_clean)
-            curr_answer_key = normalize_answer_key(curr_answer)
+            curr_answer_key = _option_match_key(curr_answer)
 
-            # Protect anomaly_demoted entries from being re-promoted by low-trust/cached replays
-            # or by re-submitting an answer already recorded in wrongAnswers, while still allowing
-            # pure elimination evidence updates without overwriting source == "anomaly_demoted".
-            if existing_item.get("source") == "anomaly_demoted":
-                existing_wrong_now = existing_item.get("wrongAnswers") or []
-                matches_demoted_wrong = bool(
-                    clean_a and any(clean_a_key == normalize_answer_key(ew) for ew in existing_wrong_now)
-                )
-                if not (is_review_elimination and not clean_a) and (not is_verified_source or matches_demoted_wrong):
+            is_existing_demoted_or_broken = (
+                existing_item.get("source") == "anomaly_demoted"
+                or existing_item.get("brokenKey") is True
+                or _compute_broken_key(existing_item)
+            )
+
+            # Protect anomaly_demoted / brokenKey entries from being re-promoted by low-trust/cached replays,
+            # non-live claims, or single-client poisoning. Require >= 2 distinct live review_screen
+            # confirmations (via pendingRecovery) or official_review / allowAnomalyRecovery.
+            if is_existing_demoted_or_broken and not (is_review_elimination and not clean_a):
+                if not is_live_verified_review or not clean_a:
                     rejected_count += 1
                     continue
 
@@ -600,10 +733,10 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
             existing_wrong = sanitize_option_list(existing_item.get("wrongAnswers") or [])
             existing_item["wrongAnswers"] = existing_wrong
             for w in incoming_wrong:
-                w_key = normalize_answer_key(w)
-                if not any(w_key == normalize_answer_key(ew) for ew in existing_wrong):
+                w_key = _option_match_key(w)
+                if not any(w_key == _option_match_key(ew) for ew in existing_wrong):
                     existing_wrong.append(w)
-            if curr_answer and any(curr_answer_key == normalize_answer_key(w) for w in incoming_wrong):
+            if curr_answer and any(curr_answer_key == _option_match_key(w) for w in incoming_wrong):
                 existing_item["answer"] = ""
                 existing_item["verified"] = False
                 existing_item["isAiSuggestion"] = False
@@ -618,8 +751,8 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
             existing_choices = sanitize_option_list(existing_item.get("choices") or [])
             existing_item["choices"] = existing_choices
             for c in sanitized_choices:
-                c_key = normalize_answer_key(c)
-                if not any(c_key == normalize_answer_key(ec) for ec in existing_choices):
+                c_key = _option_match_key(c)
+                if not any(c_key == _option_match_key(ec) for ec in existing_choices):
                     existing_choices.append(c)
 
             # Preserve/update questionType
@@ -633,24 +766,97 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
             if is_review_elimination and not clean_a:
                 existing_item["wrongAnswerEvidence"] = True
                 existing_item["lastEvidenceAt"] = now_iso
+                _enforce_entry_invariants(existing_item)
+                updated_count += 1
+                continue
+
+            if is_existing_demoted_or_broken:
+                is_official_or_explicit = (
+                    item_ev_l == "official_review"
+                    or payload.get("allowAnomalyRecovery") is True
+                )
+                pending = existing_item.get("pendingRecovery")
+                if (
+                    isinstance(pending, dict)
+                    and _option_match_key(pending.get("candidateAnswer", "")) == clean_a_key
+                ):
+                    contributors = [str(c) for c in (pending.get("contributors") or []) if str(c).strip()]
+                else:
+                    contributors = []
+                contrib_id = str(payload.get("contributorDigest") or item.get("contributorDigest") or "").strip()
+                if not contrib_id:
+                    contrib_id = f"anon:{len(contributors) + 1}"
+                if contrib_id not in contributors:
+                    contributors.append(contrib_id)
+
+                if not is_official_or_explicit and len(contributors) < 2:
+                    existing_item["pendingRecovery"] = {
+                        "candidateAnswer": clean_a,
+                        "contributors": contributors,
+                        "count": len(contributors),
+                        "lastSeenAt": now_iso,
+                    }
+                    existing_item["verified"] = False
+                    if not existing_item.get("source"):
+                        existing_item["source"] = "anomaly_demoted"
+                    _enforce_entry_invariants(existing_item)
+                    updated_count += 1
+                    continue
+
+                # Consensus reached (>= 2 distinct live reviews) or official_review: recover cleanly!
+                _append_key_history(
+                    existing_item,
+                    {
+                        "event": "recovered",
+                        "previousSource": existing_item.get("source") or "",
+                        "previousBrokenKey": bool(existing_item.get("brokenKey") or _compute_broken_key(existing_item)),
+                        "answer": clean_a,
+                        "contributors": len(contributors),
+                        "timestamp": now_iso,
+                    },
+                )
+                existing_wrong[:] = [ew for ew in existing_wrong if _option_match_key(ew) != clean_a_key]
+                existing_item.pop("pendingRecovery", None)
+                existing_item["answer"] = clean_a
+                existing_item["verified"] = True
+                existing_item["isAiSuggestion"] = False
+                existing_item["brokenKey"] = False
+                existing_item["source"] = item.get("source") or "moodle_review"
+                existing_item["confirmations"] = max(2, len(contributors)) if len(contributors) >= 2 else 1
+                existing_item["lastVerifiedAt"] = now_iso
+                _enforce_entry_invariants(existing_item)
                 updated_count += 1
                 continue
 
             # Safety Guard: If incoming answer matches any known wrong answer, reject
-            if clean_a and any(clean_a_key == normalize_answer_key(ew) for ew in existing_wrong):
+            if clean_a and any(clean_a_key == _option_match_key(ew) for ew in existing_wrong):
                 if is_verified_source:
-                    existing_wrong[:] = [ew for ew in existing_wrong if normalize_answer_key(ew) != clean_a_key]
+                    existing_wrong[:] = [ew for ew in existing_wrong if _option_match_key(ew) != clean_a_key]
                 else:
                     rejected_count += 1
                     continue
 
             if clean_a and not curr_answer and is_verified_source:
+                if existing_item.get("brokenKey") or existing_item.get("source") == "anomaly_demoted":
+                    _append_key_history(
+                        existing_item,
+                        {
+                            "event": "recovered",
+                            "previousSource": existing_item.get("source") or "",
+                            "previousBrokenKey": bool(existing_item.get("brokenKey")),
+                            "answer": clean_a,
+                            "timestamp": now_iso,
+                        },
+                    )
+                existing_item.pop("pendingRecovery", None)
                 existing_item["answer"] = clean_a
                 existing_item["verified"] = True
                 existing_item["isAiSuggestion"] = False
+                existing_item["brokenKey"] = False
                 existing_item["source"] = item.get("source") or "moodle_review"
                 existing_item["confirmations"] = 1
                 existing_item["lastVerifiedAt"] = now_iso
+                _enforce_entry_invariants(existing_item)
                 updated_count += 1
                 continue
 
@@ -663,19 +869,25 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
                 if is_verified_source:
                     existing_item["verified"] = True
                     existing_item["isAiSuggestion"] = False
+                    existing_item["brokenKey"] = False
+                    existing_item.pop("pendingRecovery", None)
                     existing_item["source"] = item.get("source") or "moodle_review"
+                _enforce_entry_invariants(existing_item)
                 updated_count += 1
             else:
                 # Conflict Detected!
-                # If existing was an unverified AI suggestion and incoming is a verified review:
-                if existing_item.get("isAiSuggestion") and is_verified_source:
-                    # Verified review promotes and supersedes the AI guess!
+                # If existing was unverified (AI suggestion, study_guide, or community_contribution) and incoming is a verified review:
+                if existing_item.get("verified") is not True and is_verified_source:
+                    # Verified review promotes and supersedes unverified entries!
+                    existing_item.pop("pendingRecovery", None)
                     existing_item["answer"] = clean_a
                     existing_item["verified"] = True
                     existing_item["isAiSuggestion"] = False
+                    existing_item["brokenKey"] = False
                     existing_item["source"] = item.get("source") or "moodle_review"
                     existing_item["confirmations"] = 1
                     existing_item["lastVerifiedAt"] = now_iso
+                    _enforce_entry_invariants(existing_item)
                     updated_count += 1
                 elif existing_item.get("verified") and is_ai_suggestion:
                     # Unverified AI suggestion CANNOT overwrite an already verified answer
@@ -694,6 +906,14 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
                         updated_count += 1
         else:
             # New Question Addition
+            new_source = "Google Gemini AI" if is_ai_suggestion else (item.get("source") or "community_contribution")
+            new_verified = bool(
+                clean_a
+                and not is_ai_suggestion
+                and is_verified_source
+                and item.get("deduced") is not True
+                and new_source != "anomaly_demoted"
+            )
             new_entry = {
                 "question": clean_q,
                 "answer": clean_a,
@@ -701,11 +921,11 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
                 "questionType": item.get("questionType") or ("multichoice" if sanitized_choices else "shortanswer"),
                 "wrongAnswers": incoming_wrong,
                 "wrongAnswerEvidence": has_review_wrong_evidence,
-                "verified": not is_ai_suggestion and is_verified_source,
+                "verified": new_verified,
                 "isAiSuggestion": is_ai_suggestion,
                 "confirmations": 1,
                 "firstSeenAt": now_iso,
-                "source": "Google Gemini AI" if is_ai_suggestion else (item.get("source") or "community_contribution"),
+                "source": new_source,
                 "originType": item.get("originType") or "quiz",
                 "originLabel": item.get("originLabel") or item.get("quizTitle") or "Quiz"
             }
@@ -713,9 +933,13 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
                 new_entry["lastVerifiedAt"] = now_iso
             else:
                 new_entry["lastEvidenceAt"] = now_iso
+            _enforce_entry_invariants(new_entry)
             existing_data["questions"].append(new_entry)
             existing_map[norm_key] = len(existing_data["questions"]) - 1
             merged_count += 1
+
+    for q in existing_data["questions"]:
+        _enforce_entry_invariants(q)
 
     existing_data["updatedAt"] = now_iso
     existing_data["totalQuestions"] = len(existing_data["questions"])
@@ -734,16 +958,12 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
     with open(comm_file, "w", encoding="utf-8") as f:
         json.dump(existing_data, f, indent=2, ensure_ascii=False)
 
-    # 3. Save Tier 1: Verified Gold Standard (confirmations >= 2 or direct verified moodle review)
+    # 3. Save Tier 1: Verified Gold Standard (strictly non-empty verified answers)
     verified_dir = os.path.join(data_dir, "verified")
     os.makedirs(verified_dir, exist_ok=True)
     verified_questions = [
         q for q in existing_data["questions"]
-        if q.get("isAiSuggestion") is not True and (
-            q.get("confirmations", 1) >= 2 or
-            q.get("source") in ["moodle_review", "official_review", "moodle_100_percent"] or
-            q.get("verified") is True
-        )
+        if is_verified_tier_entry(q)
     ]
     verified_data = {
         "subjectCode": subject_code,
@@ -808,6 +1028,109 @@ def validate_and_merge(payload: dict, data_dir: str = "data") -> dict:
         "totalStudyGuide": len(study_guide_questions)
     }
 
+def resync_all_tiers(data_dir: str = "data") -> dict:
+    """
+    Safely resync all course JSONs across data/*.json, data/community/*.json,
+    and data/verified/*.json:
+    - Force verified = False on empty-answer, deduced, or anomaly_demoted entries
+    - Recompute brokenKey via normalize_option_comparison_key()
+    - Sync community/*.json with data/*.json
+    - Filter verified/*.json strictly through is_verified_tier_entry()
+    - Refresh manifest.json and README.md when operating on the canonical data dir
+    """
+    from pathlib import Path
+
+    data_path = Path(data_dir)
+    community_dir = data_path / "community"
+    verified_dir = data_path / "verified"
+    community_dir.mkdir(parents=True, exist_ok=True)
+    verified_dir.mkdir(parents=True, exist_ok=True)
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    courses_scanned = 0
+    root_updated = 0
+    community_updated = 0
+    verified_updated = 0
+    purged_verified_count = 0
+    broken_key_count = 0
+
+    for root_file in sorted(data_path.glob("*.json")):
+        if root_file.name == "manifest.json":
+            continue
+        courses_scanned += 1
+        raw_text = root_file.read_text(encoding="utf-8")
+        root_data = json.loads(raw_text)
+        if not isinstance(root_data, dict) or not isinstance(root_data.get("questions"), list):
+            continue
+
+        subject_code = str(root_data.get("subjectCode") or root_file.stem).strip().upper()
+        before_root = json.loads(raw_text)
+
+        for q in root_data["questions"]:
+            if not isinstance(q, dict):
+                continue
+            _enforce_entry_invariants(q)
+            if q.get("brokenKey") is True:
+                broken_key_count += 1
+
+        root_data["totalQuestions"] = len(root_data["questions"])
+        if root_data != before_root:
+            root_file.write_text(json.dumps(root_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            root_updated += 1
+
+        comm_file = community_dir / f"{subject_code}.json"
+        comm_changed = True
+        if comm_file.exists():
+            try:
+                comm_changed = json.loads(comm_file.read_text(encoding="utf-8")) != root_data
+            except (OSError, json.JSONDecodeError):
+                comm_changed = True
+        if comm_changed:
+            comm_file.write_text(json.dumps(root_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            community_updated += 1
+
+        expected_verified = [q for q in root_data["questions"] if is_verified_tier_entry(q)]
+        ver_file = verified_dir / f"{subject_code}.json"
+        existing_ver = None
+        if ver_file.exists():
+            try:
+                existing_ver = json.loads(ver_file.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                existing_ver = None
+
+        prev_count = len(existing_ver.get("questions", [])) if isinstance(existing_ver, dict) else 0
+        if (
+            not isinstance(existing_ver, dict)
+            or existing_ver.get("questions") != expected_verified
+            or existing_ver.get("totalQuestions") != len(expected_verified)
+        ):
+            if prev_count > len(expected_verified):
+                purged_verified_count += (prev_count - len(expected_verified))
+            verified_data = {
+                "subjectCode": subject_code,
+                "subjectName": root_data.get("subjectName", subject_code),
+                "updatedAt": root_data.get("updatedAt") or now_iso,
+                "totalQuestions": len(expected_verified),
+                "tier": "verified",
+                "questions": expected_verified,
+            }
+            if "reviewabilityStatus" in root_data:
+                verified_data["reviewabilityStatus"] = root_data["reviewabilityStatus"]
+            ver_file.write_text(json.dumps(verified_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            verified_updated += 1
+
+    update_readme_table(str(data_path))
+
+    return {
+        "coursesScanned": courses_scanned,
+        "rootUpdated": root_updated,
+        "communityUpdated": community_updated,
+        "verifiedUpdated": verified_updated,
+        "purgedVerifiedEntries": purged_verified_count,
+        "brokenKeyEntries": broken_key_count,
+    }
+
+
 def update_readme_table(data_dir: str = "data"):
     """Regenerate canonical data/manifest.json and update README.md table."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -827,8 +1150,27 @@ def update_readme_table(data_dir: str = "data"):
     generate_manifest.update_readme(Path(repo_root), manifest)
 
 def main():
-    if len(sys.argv) > 1 and os.path.exists(sys.argv[1]):
-        with open(sys.argv[1], "r", encoding="utf-8") as f:
+    args = sys.argv[1:]
+    if "--resync-tiers" in args:
+        data_dir = "data"
+        if "--data-dir" in args:
+            idx = args.index("--data-dir")
+            if idx + 1 >= len(args):
+                print("Error: --data-dir requires a path argument.", file=sys.stderr)
+                sys.exit(1)
+            data_dir = args[idx + 1]
+        else:
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            repo_root = os.path.dirname(script_dir)
+            default_data = os.path.join(repo_root, "data")
+            if os.path.exists(default_data):
+                data_dir = default_data
+        result = resync_all_tiers(data_dir)
+        print(json.dumps(result, indent=2))
+        return
+
+    if len(args) > 0 and os.path.exists(args[0]):
+        with open(args[0], "r", encoding="utf-8") as f:
             raw = f.read()
     else:
         raw = sys.stdin.read()

@@ -2,7 +2,7 @@
   "subjectCode": "CS6301",
   "subjectName": "Logic Design and Digital Computer Circuits",
   "updatedAt": "2026-12-11T04:58:02Z",
-  "totalQuestions": 377,
+  "totalQuestions": 375,
   "tier": "verified",
   "questions": [
     {
@@ -2860,39 +2860,6 @@
       "originType": "quiz",
       "originLabel": "Quiz",
       "isAiSuggestion": false
-    },
-    {
-      "question": "How many NOT gates are required for the construction of a 4-to-1 multiplexer?",
-      "answer": "",
-      "choices": [
-        "a. 3",
-        "b. 5",
-        "c. 4",
-        "d. 3",
-        "b. 3",
-        "c. 5",
-        "d. 4",
-        "c. 3",
-        "a. 4",
-        "b. 4",
-        "d. 5"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "3",
-        "5",
-        "4"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": false,
-      "isAiSuggestion": false,
-      "confirmations": 4,
-      "firstSeenAt": "2026-12-03T05:37:10Z",
-      "source": "moodle_review_elimination",
-      "originType": "exam",
-      "originLabel": "Final Exam",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z",
-      "lastEvidenceAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "How many select lines are required for a 1-to-8 demultiplexer?",
@@ -7923,39 +7890,6 @@
       "questionType": "multichoice",
       "originType": "quiz",
       "originLabel": "Midterm Quiz 2"
-    },
-    {
-      "question": "The minterm of any expression is denoted by ___________",
-      "answer": "m",
-      "choices": [
-        "a. min",
-        "b. m",
-        "c. Mt",
-        "d. M",
-        "a. Mt",
-        "c. min",
-        "b. min",
-        "c. m",
-        "a. M",
-        "d. Mt",
-        "b. Mt",
-        "d. min"
-      ],
-      "verified": false,
-      "confirmations": 4,
-      "firstSeenAt": "2026-09-14T13:58:59Z",
-      "lastVerifiedAt": "2026-12-11T04:58:02Z",
-      "source": "moodle_review_elimination",
-      "wrongAnswers": [
-        "Mt",
-        "min"
-      ],
-      "isAiSuggestion": false,
-      "questionType": "multichoice",
-      "originType": "exam",
-      "originLabel": "Exam",
-      "wrongAnswerEvidence": true,
-      "lastEvidenceAt": "2026-12-11T04:58:02Z"
     },
     {
       "question": "The normalized representation of 0.0010110 * 2 ₉ is _______",

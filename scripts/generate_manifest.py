@@ -155,10 +155,16 @@ def compute_course_counts(raw_questions: list, ama_questions: list | None = None
         seen.add(dedupe_key)
         total_entries += 1
 
+    unanswered_known_wrong_count = sum(
+        1 for k, wrongs in wrong_answers_by_q.items()
+        if wrongs and k not in seen
+    )
+
     return {
         "verifiedCount": verified_count,
         "totalEntries": total_entries,
         "studyGuideCount": total_entries - verified_count,
+        "unansweredKnownWrongCount": unanswered_known_wrong_count,
         "rawCount": len(raw_questions) + len(ama_list),
     }
 
@@ -187,6 +193,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
     total_verified = 0
     total_entries = 0
     total_study_guide = 0
+    total_unanswered_known_wrong = 0
     total_raw = 0
     repaired_files = []
 
@@ -256,6 +263,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
             else []
         )
         counts = compute_course_counts(root_questions, sg_questions if sg_data is not None else None)
+        total_unanswered_known_wrong += counts["unansweredKnownWrongCount"]
         if counts["totalEntries"] == 0:
             continue
 
@@ -286,6 +294,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
             "verifiedCount": counts["verifiedCount"],
             "totalEntries": counts["totalEntries"],
             "studyGuideCount": counts["studyGuideCount"],
+            "unansweredKnownWrongCount": counts["unansweredKnownWrongCount"],
             "rawCount": counts["rawCount"],
             "updatedAt": updated_at,
             "updatedDate": updated_date,
@@ -341,6 +350,7 @@ def build_manifest(data_dir: Path, fix_totals: bool = False) -> tuple[dict, list
         "verifiedAnswers": total_verified,
         "totalEntries": total_entries,
         "studyGuideEntries": total_study_guide,
+        "unansweredKnownWrongEntries": total_unanswered_known_wrong,
         "rawEntries": total_raw,
     }
     if uncat_count > 0:

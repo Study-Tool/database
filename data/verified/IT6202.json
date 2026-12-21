@@ -2,7 +2,7 @@
   "subjectCode": "IT6202",
   "subjectName": "Data Structures and Algorithms",
   "updatedAt": "2026-12-12T04:50:09Z",
-  "totalQuestions": 296,
+  "totalQuestions": 295,
   "tier": "verified",
   "questions": [
     {
@@ -2243,10 +2243,8 @@
         "c. king,stevenhunold,alexanderErnst,brucelorentz,Diana"
       ],
       "questionType": "multichoice",
-      "wrongAnswers": [
-        "King’,’StevenHunold’,’AlexanderErnst’,’BruceLorentz’,’Diana"
-      ],
-      "wrongAnswerEvidence": true,
+      "wrongAnswers": [],
+      "wrongAnswerEvidence": false,
       "verified": true,
       "isAiSuggestion": false,
       "confirmations": 15,
@@ -10585,33 +10583,6 @@
           "timestamp": "2026-12-02T05:28:41Z"
         }
       ],
-      "lastEvidenceAt": "2026-12-08T04:27:40Z"
-    },
-    {
-      "question": "Which of the following is not part of other Comparison Operator?",
-      "answer": "",
-      "choices": [
-        "a. Between AND",
-        "b. IN",
-        "d. IS NUL",
-        "a.",
-        "b. Between AND",
-        "c. IS NUL",
-        "d. IN"
-      ],
-      "questionType": "multichoice",
-      "wrongAnswers": [
-        "IS NUL"
-      ],
-      "wrongAnswerEvidence": true,
-      "verified": true,
-      "isAiSuggestion": false,
-      "confirmations": 24,
-      "firstSeenAt": "2026-12-02T05:28:41Z",
-      "source": "anomaly_demoted",
-      "originType": "quiz",
-      "originLabel": "Quiz 1",
-      "lastVerifiedAt": "2026-12-12T04:50:09Z",
       "lastEvidenceAt": "2026-12-08T04:27:40Z"
     },
     {
