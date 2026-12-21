@@ -3888,22 +3888,31 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
       return jsonResponse({ success: true, targetType, targetId: id, action, isPinned: pinVal === 1 }, 200, adminCorsHeaders);
     }
 
-    if (action === "approve_media" || action === "reject_media") {
+    if (action === "approve_media" || action === "reject_media" || action === "unapprove_media") {
       if (targetType !== "comment") {
         return jsonResponse({ error: "Media approval is only valid for comments" }, 400, adminCorsHeaders);
       }
-      const nextMediaStatus = action === "approve_media" ? "approved" : "rejected";
+      const nextMediaStatus =
+        action === "approve_media" ? "approved" :
+        action === "unapprove_media" ? "unreviewed" :
+        "rejected";
       const res = nextMediaStatus === "approved"
         ? await env.DB.prepare(
             "UPDATE community_comments SET media_status = 'approved', reviewed_at = ?, updated_at = ? WHERE id = ?"
           ).bind(nowIso, nowIso, id).run()
-        : await env.DB.prepare(
-            "UPDATE community_comments SET media_status = 'rejected', media_url = '', reviewed_at = ?, updated_at = ? WHERE id = ?"
-          ).bind(nowIso, nowIso, id).run();
+        : nextMediaStatus === "unreviewed"
+          ? await env.DB.prepare(
+              "UPDATE community_comments SET media_status = 'unreviewed', reviewed_at = NULL, updated_at = ? WHERE id = ?"
+            ).bind(nowIso, id).run()
+          : await env.DB.prepare(
+              "UPDATE community_comments SET media_status = 'rejected', media_url = '', reviewed_at = ?, updated_at = ? WHERE id = ?"
+            ).bind(nowIso, nowIso, id).run();
       if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
       try {
         if (nextMediaStatus === "approved") {
           await env.DB.prepare("UPDATE community_media SET status = 'approved' WHERE comment_id = ?").bind(id).run();
+        } else if (nextMediaStatus === "unreviewed") {
+          await env.DB.prepare("UPDATE community_media SET status = 'unreviewed' WHERE comment_id = ?").bind(id).run();
         } else {
           await env.DB.prepare("DELETE FROM community_media WHERE comment_id = ?").bind(id).run();
         }
@@ -3911,16 +3920,20 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
       return jsonResponse({ success: true, targetType, targetId: id, action, mediaStatus: nextMediaStatus }, 200, adminCorsHeaders);
     }
 
-    if (action === "archive" || action === "dismiss_flags") {
+    if (action === "archive" || action === "unarchive" || action === "dismiss_flags") {
       const res = action === "dismiss_flags"
         ? await env.DB.prepare(
             `UPDATE ${table} SET flag_count = 0, reviewed_at = ?, updated_at = ? WHERE id = ?`
           ).bind(nowIso, nowIso, id).run()
-        : await env.DB.prepare(
-            `UPDATE ${table} SET reviewed_at = ?, updated_at = ? WHERE id = ?`
-          ).bind(nowIso, nowIso, id).run();
+        : action === "unarchive"
+          ? await env.DB.prepare(
+              `UPDATE ${table} SET reviewed_at = NULL, updated_at = ? WHERE id = ?`
+            ).bind(nowIso, id).run()
+          : await env.DB.prepare(
+              `UPDATE ${table} SET reviewed_at = ?, updated_at = ? WHERE id = ?`
+            ).bind(nowIso, nowIso, id).run();
       if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
-      return jsonResponse({ success: true, targetType, targetId: id, action, reviewedAt: nowIso }, 200, adminCorsHeaders);
+      return jsonResponse({ success: true, targetType, targetId: id, action, reviewedAt: action === "unarchive" ? null : nowIso }, 200, adminCorsHeaders);
     }
 
     const nextStatus =
@@ -4114,6 +4127,9 @@ async function buildAdminSafetySnapshot(env) {
   let unreviewedCommentsCount = 0;
   let unreviewedRequestsCount = 0;
   let pendingSubmissionsCount = 0;
+  let hiddenCount = 0;
+  let archivedCount = 0;
+  let deletedCount = 0;
   try {
     const mRow = await env.DB.prepare(
       "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM community_media"
@@ -4130,17 +4146,27 @@ async function buildAdminSafetySnapshot(env) {
     const cRow = await env.DB.prepare(
       `SELECT
         (SELECT COUNT(*) FROM community_comments WHERE media_status IN ('pending', 'unreviewed') AND status != 'deleted') AS pending_media,
-        (SELECT COUNT(*) FROM community_comments WHERE (flag_count > 0 OR status = 'hidden') AND status != 'deleted') AS flagged_comments,
-        (SELECT COUNT(*) FROM course_requests WHERE (flag_count > 0 OR status = 'hidden') AND status != 'deleted') AS flagged_requests,
-        (SELECT COUNT(*) FROM community_comments WHERE reviewed_at IS NULL AND status != 'deleted') AS unreviewed_comments,
-        (SELECT COUNT(*) FROM course_requests WHERE reviewed_at IS NULL AND status != 'deleted') AS unreviewed_requests,
-        (SELECT COUNT(*) FROM portal_answer_submissions WHERE status = 'pending') AS pending_submissions`
+        (SELECT COUNT(*) FROM community_comments WHERE flag_count > 0 AND status = 'active') AS flagged_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE flag_count > 0 AND status != 'deleted' AND status != 'hidden') AS flagged_requests,
+        (SELECT COUNT(*) FROM community_comments WHERE reviewed_at IS NULL AND status = 'active') AS unreviewed_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE reviewed_at IS NULL AND status != 'deleted' AND status != 'hidden') AS unreviewed_requests,
+        (SELECT COUNT(*) FROM portal_answer_submissions WHERE status = 'pending') AS pending_submissions,
+        (SELECT COUNT(*) FROM community_comments WHERE status = 'hidden') AS hidden_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE status = 'hidden') AS hidden_requests,
+        (SELECT COUNT(*) FROM community_comments WHERE status = 'active' AND reviewed_at IS NOT NULL AND media_status NOT IN ('pending', 'unreviewed') AND flag_count = 0) AS archived_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE status != 'deleted' AND status != 'hidden' AND reviewed_at IS NOT NULL AND flag_count = 0) AS archived_requests,
+        (SELECT COUNT(*) FROM portal_answer_submissions WHERE status IN ('approved', 'merged', 'rejected')) AS archived_submissions,
+        (SELECT COUNT(*) FROM community_comments WHERE status = 'deleted') AS deleted_comments,
+        (SELECT COUNT(*) FROM course_requests WHERE status = 'deleted') AS deleted_requests`
     ).first();
     pendingMediaCount = Number(cRow?.pending_media || 0);
     flaggedCount = Number(cRow?.flagged_comments || 0) + Number(cRow?.flagged_requests || 0);
     unreviewedCommentsCount = Number(cRow?.unreviewed_comments || 0);
     unreviewedRequestsCount = Number(cRow?.unreviewed_requests || 0);
     pendingSubmissionsCount = Number(cRow?.pending_submissions || 0);
+    hiddenCount = Number(cRow?.hidden_comments || 0) + Number(cRow?.hidden_requests || 0);
+    archivedCount = Number(cRow?.archived_comments || 0) + Number(cRow?.archived_requests || 0) + Number(cRow?.archived_submissions || 0);
+    deletedCount = Number(cRow?.deleted_comments || 0) + Number(cRow?.deleted_requests || 0);
   } catch (_) {}
 
   return {
@@ -4163,7 +4189,10 @@ async function buildAdminSafetySnapshot(env) {
       flagged: flaggedCount,
       unreviewedComments: unreviewedCommentsCount,
       unreviewedRequests: unreviewedRequestsCount,
-      pendingSubmissions: pendingSubmissionsCount
+      pendingSubmissions: pendingSubmissionsCount,
+      hidden: hiddenCount,
+      archived: archivedCount,
+      deleted: deletedCount
     }
   };
 }
@@ -4337,7 +4366,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
 
   const url = new URL(request.url);
   const rawFilter = String(url.searchParams.get("filter") || "pending").trim().toLowerCase();
-  const filter = ["pending", "media", "flagged", "submissions", "archived", "all"].includes(rawFilter)
+  const filter = ["pending", "media", "flagged", "submissions", "hidden", "archived", "deleted", "all"].includes(rawFilter)
     ? rawFilter
     : "pending";
   const cursor = String(url.searchParams.get("cursor") || "").trim();
@@ -4351,13 +4380,19 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
     if (filter !== "submissions") {
       let commentWhere = "status != 'deleted'";
       if (filter === "pending") {
-        commentWhere = "status != 'deleted' AND (reviewed_at IS NULL OR media_status IN ('pending', 'unreviewed') OR flag_count > 0 OR status = 'hidden')";
+        commentWhere = "status = 'active' AND (reviewed_at IS NULL OR media_status IN ('pending', 'unreviewed') OR flag_count > 0)";
       } else if (filter === "media") {
         commentWhere = "status != 'deleted' AND media_status IN ('pending', 'unreviewed')";
       } else if (filter === "flagged") {
-        commentWhere = "status != 'deleted' AND (flag_count > 0 OR status = 'hidden')";
+        commentWhere = "status = 'active' AND flag_count > 0";
+      } else if (filter === "hidden") {
+        commentWhere = "status = 'hidden'";
       } else if (filter === "archived") {
-        commentWhere = "reviewed_at IS NOT NULL AND media_status NOT IN ('pending', 'unreviewed') AND flag_count = 0";
+        commentWhere = "status = 'active' AND reviewed_at IS NOT NULL AND media_status NOT IN ('pending', 'unreviewed') AND flag_count = 0";
+      } else if (filter === "deleted") {
+        commentWhere = "status = 'deleted'";
+      } else if (filter === "all") {
+        commentWhere = "1 = 1";
       }
 
       const cRes = await env.DB.prepare(
@@ -4425,14 +4460,20 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
       }
     }
 
-    if (filter === "pending" || filter === "flagged" || filter === "archived" || filter === "all") {
+    if (filter === "pending" || filter === "flagged" || filter === "hidden" || filter === "archived" || filter === "deleted" || filter === "all") {
       let reqWhere = "status != 'deleted'";
       if (filter === "pending") {
-        reqWhere = "status != 'deleted' AND (reviewed_at IS NULL OR flag_count > 0 OR status = 'hidden')";
+        reqWhere = "status != 'deleted' AND status != 'hidden' AND (reviewed_at IS NULL OR flag_count > 0)";
       } else if (filter === "flagged") {
-        reqWhere = "status != 'deleted' AND (flag_count > 0 OR status = 'hidden')";
+        reqWhere = "status != 'deleted' AND status != 'hidden' AND flag_count > 0";
+      } else if (filter === "hidden") {
+        reqWhere = "status = 'hidden'";
       } else if (filter === "archived") {
-        reqWhere = "reviewed_at IS NOT NULL AND flag_count = 0";
+        reqWhere = "status != 'deleted' AND status != 'hidden' AND reviewed_at IS NOT NULL AND flag_count = 0";
+      } else if (filter === "deleted") {
+        reqWhere = "status = 'deleted'";
+      } else if (filter === "all") {
+        reqWhere = "1 = 1";
       }
       const rRes = await env.DB.prepare(
         `SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, flag_count, status, reviewed_at, created_at
