@@ -3419,7 +3419,7 @@ async function handleCommunitySummary(request, env) {
        FROM community_comments
        WHERE status = 'active'
        ORDER BY created_at DESC
-       LIMIT 20`
+       LIMIT 10`
     ).all();
     const topReqRes = await env.DB.prepare(
       `SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at
