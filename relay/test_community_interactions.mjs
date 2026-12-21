@@ -756,7 +756,7 @@ async function runTests() {
       "<b>bold</b> injection attempt",
       "Check out https://spam.example/free for keys",
       "Look at amauoed for more answers",
-      "hi"
+      "   "
     ]) {
       const badRes = await worker.fetch(
         makeReq("/v1/comments", {

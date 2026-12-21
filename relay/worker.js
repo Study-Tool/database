@@ -2846,7 +2846,7 @@ async function handleCreateComment(request, env) {
   }
   const hasMediaPayload = rawMedia !== undefined && rawMedia !== null;
   const cleanBody = sanitizeCommunityText(rawBody, {
-    minLen: hasMediaPayload ? 0 : 5,
+    minLen: hasMediaPayload ? 0 : 1,
     maxLen: 600,
     fieldName: "Comment",
     allowEmpty: hasMediaPayload
@@ -3683,7 +3683,7 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
   }
   const hasMediaPayload = parsed.payload.media !== undefined && parsed.payload.media !== null;
   const cleanBody = sanitizeCommunityText(parsed.payload.body, {
-    minLen: hasMediaPayload ? 0 : 5,
+    minLen: hasMediaPayload ? 0 : 1,
     maxLen: 1000,
     fieldName: "Comment",
     allowEmpty: hasMediaPayload
