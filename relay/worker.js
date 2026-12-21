@@ -1916,7 +1916,7 @@ function getCommunityCorsHeaders(env) {
   return {
     "Access-Control-Allow-Origin": getAllowedPortalOrigin(env),
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-AMAES-Guest-Session",
+    "Access-Control-Allow-Headers": "Content-Type, X-AMAES-Guest-Session, X-AMAES-Ticket-Token",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -3868,11 +3868,41 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
     return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
   }
   const { targetType, targetId, action } = parsed.payload;
-  if ((targetType !== "comment" && targetType !== "request") || typeof targetId !== "string" || !targetId.trim()) {
+  if ((targetType !== "comment" && targetType !== "request" && targetType !== "message") || typeof targetId !== "string" || !targetId.trim()) {
     return jsonResponse({ error: "Valid targetType and targetId are required" }, 400, adminCorsHeaders);
   }
   const id = targetId.trim();
   const nowIso = new Date().toISOString();
+
+  if (targetType === "message") {
+    try {
+      if (action === "archive") {
+        const res = await env.DB.prepare(
+          "UPDATE maintainer_messages SET status = 'archived', reviewed_at = ?, updated_at = ? WHERE id = ?"
+        ).bind(nowIso, nowIso, id).run();
+        if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Message not found" }, 404, adminCorsHeaders);
+        return jsonResponse({ success: true, targetType, targetId: id, action, status: "archived", reviewedAt: nowIso }, 200, adminCorsHeaders);
+      }
+      if (action === "unarchive" || action === "restore") {
+        const res = await env.DB.prepare(
+          "UPDATE maintainer_messages SET status = 'unread', reviewed_at = NULL, updated_at = ? WHERE id = ?"
+        ).bind(nowIso, id).run();
+        if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Message not found" }, 404, adminCorsHeaders);
+        return jsonResponse({ success: true, targetType, targetId: id, action, status: "unread", reviewedAt: null }, 200, adminCorsHeaders);
+      }
+      if (action === "delete") {
+        const res = await env.DB.prepare(
+          "UPDATE maintainer_messages SET status = 'deleted', reviewed_at = ?, updated_at = ? WHERE id = ?"
+        ).bind(nowIso, nowIso, id).run();
+        if (Number(res?.meta?.changes || 0) === 0) return jsonResponse({ error: "Message not found" }, 404, adminCorsHeaders);
+        return jsonResponse({ success: true, targetType, targetId: id, action, status: "deleted", reviewedAt: nowIso }, 200, adminCorsHeaders);
+      }
+      return jsonResponse({ error: "Invalid moderation action for message" }, 400, adminCorsHeaders);
+    } catch (_) {
+      return jsonResponse({ error: "Message moderation update failed" }, 503, adminCorsHeaders);
+    }
+  }
+
   const table = targetType === "comment" ? "community_comments" : "course_requests";
 
   try {
@@ -4130,6 +4160,7 @@ async function buildAdminSafetySnapshot(env) {
   let hiddenCount = 0;
   let archivedCount = 0;
   let deletedCount = 0;
+  let unreadMessagesCount = 0;
   try {
     const mRow = await env.DB.prepare(
       "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM community_media"
@@ -4168,6 +4199,18 @@ async function buildAdminSafetySnapshot(env) {
     archivedCount = Number(cRow?.archived_comments || 0) + Number(cRow?.archived_requests || 0) + Number(cRow?.archived_submissions || 0);
     deletedCount = Number(cRow?.deleted_comments || 0) + Number(cRow?.deleted_requests || 0);
   } catch (_) {}
+  try {
+    const dmRow = await env.DB.prepare(
+      `SELECT
+        (SELECT COUNT(*) FROM maintainer_messages WHERE status = 'unread') AS unread_messages,
+        (SELECT COUNT(*) FROM maintainer_messages WHERE status = 'replied') AS replied_messages,
+        (SELECT COUNT(*) FROM maintainer_messages WHERE status = 'archived') AS archived_messages,
+        (SELECT COUNT(*) FROM maintainer_messages WHERE status = 'deleted') AS deleted_messages`
+    ).first();
+    unreadMessagesCount = Number(dmRow?.unread_messages || 0);
+    archivedCount += Number(dmRow?.archived_messages || 0);
+    deletedCount += Number(dmRow?.deleted_messages || 0);
+  } catch (_) {}
 
   return {
     safety: {
@@ -4190,6 +4233,7 @@ async function buildAdminSafetySnapshot(env) {
       unreviewedComments: unreviewedCommentsCount,
       unreviewedRequests: unreviewedRequestsCount,
       pendingSubmissions: pendingSubmissionsCount,
+      unreadMessages: unreadMessagesCount,
       hidden: hiddenCount,
       archived: archivedCount,
       deleted: deletedCount
@@ -4306,6 +4350,13 @@ async function handleAdminCommunityReviewAck(request, env, adminCorsHeaders) {
            WHERE id = ? AND reviewed_at IS NULL AND flag_count = 0 AND status IN ('open', 'fulfilled')`
         ).bind(nowIso, nowIso, targetId).run();
         archivedCount += Number(res?.meta?.changes || 0);
+      } else if (targetType === "message") {
+        const res = await env.DB.prepare(
+          `UPDATE maintainer_messages
+           SET status = 'archived', reviewed_at = ?, updated_at = ?
+           WHERE id = ? AND status = 'unread'`
+        ).bind(nowIso, nowIso, targetId).run();
+        archivedCount += Number(res?.meta?.changes || 0);
       }
     }
     return jsonResponse({ success: true, archivedCount, reviewedAt: nowIso }, 200, adminCorsHeaders);
@@ -4366,7 +4417,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
 
   const url = new URL(request.url);
   const rawFilter = String(url.searchParams.get("filter") || "pending").trim().toLowerCase();
-  const filter = ["pending", "media", "flagged", "submissions", "hidden", "archived", "deleted", "all"].includes(rawFilter)
+  const filter = ["pending", "messages", "media", "flagged", "submissions", "hidden", "archived", "deleted", "all"].includes(rawFilter)
     ? rawFilter
     : "pending";
   const cursor = String(url.searchParams.get("cursor") || "").trim();
@@ -4377,7 +4428,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
     const cursorClause = cursor ? " AND created_at < ?" : "";
     const cursorBinds = cursor ? [cursor] : [];
 
-    if (filter !== "submissions") {
+    if (filter !== "submissions" && filter !== "messages") {
       let commentWhere = "status != 'deleted'";
       if (filter === "pending") {
         commentWhere = "status = 'active' AND (reviewed_at IS NULL OR media_status IN ('pending', 'unreviewed') OR flag_count > 0)";
@@ -4548,12 +4599,78 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
       }
     }
 
-    // Prioritize pending/unreviewed guest images & flagged items on first page, then newest first
+    if (filter === "messages" || filter === "pending" || filter === "archived" || filter === "deleted" || filter === "all") {
+      try {
+        let dmWhere = "status = 'unread'";
+        if (filter === "messages") dmWhere = "status IN ('unread', 'replied')";
+        else if (filter === "archived") dmWhere = "status = 'archived'";
+        else if (filter === "deleted") dmWhere = "status = 'deleted'";
+        else if (filter === "all") dmWhere = "1 = 1";
+        const dmRes = await env.DB.prepare(
+          `SELECT id, category, sender_label, contact_hint, page_path, message, status,
+                  reply_count, last_sender, last_message_at, reviewed_at, created_at, updated_at
+           FROM maintainer_messages
+           WHERE ${dmWhere}${cursorClause}
+           ORDER BY COALESCE(NULLIF(last_message_at, ''), created_at) DESC
+           LIMIT ?`
+        ).bind(...cursorBinds, limit).all();
+        for (const row of dmRes?.results || []) {
+          let replies = [];
+          try {
+            const repRes = await env.DB.prepare(
+              `SELECT id, sender_role, sender_label, body, created_at
+               FROM maintainer_ticket_replies
+               WHERE ticket_id = ?
+               ORDER BY created_at ASC
+               LIMIT 40`
+            ).bind(row.id).all();
+            replies = (repRes?.results || []).map((rep) => ({
+              id: rep.id,
+              senderRole: rep.sender_role === "maintainer" ? "maintainer" : "user",
+              senderLabel: rep.sender_label || (rep.sender_role === "maintainer" ? "AMAES Maintainer" : "User"),
+              body: rep.body || "",
+              createdAt: rep.created_at
+            }));
+          } catch (_) {}
+          items.push({
+            itemType: "message",
+            id: row.id,
+            subjectCode: "TICKET",
+            category: row.category || "general",
+            nickname: row.sender_label || "Anonymous",
+            contactHint: row.contact_hint || "",
+            pagePath: row.page_path || "",
+            body: row.message || "",
+            status: row.status,
+            replyCount: Number(row.reply_count || replies.length),
+            lastSender: row.last_sender || "user",
+            lastMessageAt: row.last_message_at || row.created_at,
+            replies,
+            reviewedAt: row.reviewed_at || null,
+            canAutoArchive: false,
+            createdAt: row.last_message_at || row.created_at,
+            openedAt: row.created_at
+          });
+        }
+      } catch (_) {}
+    }
+
+    // Prioritize pending/unreviewed guest images, unread takedown tickets & flagged items on first page, then newest first
     items.sort((a, b) => {
       if (filter === "pending") {
-        const pa = (a.media && (a.media.status === "pending" || a.media.status === "unreviewed")) ? 3 : ((a.flagCount || 0) > 0 ? 2 : (a.itemType === "submission" ? 1 : 0));
-        const pb = (b.media && (b.media.status === "pending" || b.media.status === "unreviewed")) ? 3 : ((b.flagCount || 0) > 0 ? 2 : (b.itemType === "submission" ? 1 : 0));
+        const pa = (a.media && (a.media.status === "pending" || a.media.status === "unreviewed")) ? 3
+          : (a.itemType === "message" && a.category === "takedown") ? 3
+          : ((a.flagCount || 0) > 0 || a.itemType === "message") ? 2
+          : (a.itemType === "submission" ? 1 : 0);
+        const pb = (b.media && (b.media.status === "pending" || b.media.status === "unreviewed")) ? 3
+          : (b.itemType === "message" && b.category === "takedown") ? 3
+          : ((b.flagCount || 0) > 0 || b.itemType === "message") ? 2
+          : (b.itemType === "submission" ? 1 : 0);
         if (pa !== pb) return pb - pa;
+      } else if (filter === "messages") {
+        const ua = a.status === "unread" ? 1 : 0;
+        const ub = b.status === "unread" ? 1 : 0;
+        if (ua !== ub) return ub - ua;
       }
       return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
     });
@@ -4736,6 +4853,377 @@ function sanitizeSubmissionQaList(rawList) {
     if (out.length >= 250) break;
   }
   return out;
+}
+
+const CONTACT_ALLOWED_CATEGORIES = new Set([
+  "general",
+  "bug",
+  "wrong_answer",
+  "takedown",
+  "feedback",
+  "other"
+]);
+
+function sanitizeContactField(raw, { minLen = 0, maxLen = 1500, fieldName = "Message", allowEmpty = false }) {
+  if (raw === undefined || raw === null) {
+    if (allowEmpty) return { ok: true, value: "" };
+    return { ok: false, error: `${fieldName} is required` };
+  }
+  if (typeof raw !== "string") {
+    return { ok: false, error: `${fieldName} must be plain text` };
+  }
+  const cleaned = raw
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (!cleaned) {
+    if (allowEmpty) return { ok: true, value: "" };
+    return { ok: false, error: `${fieldName} cannot be empty` };
+  }
+  if (cleaned.length < minLen) {
+    return { ok: false, error: `${fieldName} must be at least ${minLen} characters` };
+  }
+  if (cleaned.length > maxLen) {
+    return { ok: false, error: `${fieldName} must be at most ${maxLen} characters` };
+  }
+  if (COMMUNITY_HTML_TAG_RE.test(cleaned) || RELAY_XSS_RE.test(cleaned)) {
+    return { ok: false, error: `${fieldName} must be plain text without HTML or scripts` };
+  }
+  return { ok: true, value: cleaned };
+}
+
+const CONTACT_MAX_REPLIES_PER_TICKET = 30;
+
+async function hashTicketAccessToken(ticketId, accessToken) {
+  return hashOwnerToken(`ticket|${ticketId}|${accessToken}`);
+}
+
+async function verifyTicketAccess(env, ticketId, rawToken) {
+  const token = String(rawToken || "").trim();
+  if (!token || token.length < 24 || token.length > 160) return null;
+  const row = await env.DB.prepare(
+    `SELECT id, token_hash, category, sender_label, contact_hint, page_path, message, status,
+            reply_count, last_sender, last_message_at, reviewed_at, created_at, updated_at
+     FROM maintainer_messages
+     WHERE id = ?`
+  ).bind(ticketId).first();
+  if (!row || !row.token_hash) return null;
+  const expectedHash = await hashTicketAccessToken(ticketId, token);
+  if (!timingSafeEqual(expectedHash, String(row.token_hash))) return null;
+  return row;
+}
+
+async function handleCreateContactMessage(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Messaging database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
+
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
+    return jsonResponse({ error: "Automated traffic is excluded" }, 403, corsHeaders);
+  }
+
+  const parsed = await readBoundedJson(request, 12_288);
+  if (parsed.tooLarge) return jsonResponse({ error: "Message payload is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const payload = parsed.payload;
+  if (typeof payload.website === "string" && payload.website.trim() !== "") {
+    return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
+  }
+
+  const ip = getRateLimitKey(request, "anon");
+  // Allow either an already-verified guest session OR a fresh Turnstile verification token
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    const tsToken = typeof payload.turnstileToken === "string" ? payload.turnstileToken.trim() : "";
+    if (!tsToken) {
+      return jsonResponse({ error: "Please complete the quick human check before sending.", requiresVerification: true }, 401, corsHeaders);
+    }
+    const verifyRes = await verifyTurnstileToken(tsToken, ip, env);
+    if (!verifyRes.ok) {
+      return jsonResponse({ error: verifyRes.error }, verifyRes.status, corsHeaders);
+    }
+  }
+
+  const rawCategory = String(payload.category || "general").trim().toLowerCase();
+  const category = CONTACT_ALLOWED_CATEGORIES.has(rawCategory) ? rawCategory : "general";
+
+  const cleanMessage = sanitizeContactField(payload.message, { minLen: 10, maxLen: 1500, fieldName: "Message" });
+  if (!cleanMessage.ok) return jsonResponse({ error: cleanMessage.error }, 400, corsHeaders);
+
+  const cleanSender = sanitizeContactField(payload.senderLabel, { minLen: 0, maxLen: 60, fieldName: "Name or handle", allowEmpty: true });
+  if (!cleanSender.ok) return jsonResponse({ error: cleanSender.error }, 400, corsHeaders);
+
+  const cleanContact = sanitizeContactField(payload.contactHint, { minLen: 0, maxLen: 120, fieldName: "Reply contact", allowEmpty: true });
+  if (!cleanContact.ok) return jsonResponse({ error: cleanContact.error }, 400, corsHeaders);
+
+  let pagePath = "";
+  if (typeof payload.pagePath === "string") {
+    const rawPath = payload.pagePath.trim().slice(0, 200);
+    if (rawPath.startsWith("/") && !rawPath.startsWith("//") && !/[\r\n<>"]/.test(rawPath)) {
+      pagePath = rawPath;
+    }
+  }
+
+  const rlKey = guest ? `${guest.guestHash}:${ip}` : ip;
+  const rlHour = checkRateLimit("contact_msg_hour", rlKey, 3, 60 * 60_000);
+  if (!rlHour.allowed) {
+    return jsonResponse({ error: "You have opened several tickets recently. Please wait an hour or reply in an existing ticket." }, 429, corsHeaders);
+  }
+  const rlDay = checkRateLimit("contact_msg_day", rlKey, 6, 24 * 60 * 60_000);
+  if (!rlDay.allowed) {
+    return jsonResponse({ error: "Daily new-ticket limit reached (6 per day)." }, 429, corsHeaders);
+  }
+
+  const senderLabel = cleanSender.value || (guest ? guest.nickname : "Anonymous");
+  const id = `tk_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
+  const accessToken = `${crypto.randomUUID().replace(/-/g, "")}${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const tokenHash = await hashTicketAccessToken(id, accessToken);
+  const nowIso = new Date().toISOString();
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO maintainer_messages
+       (id, token_hash, category, sender_label, contact_hint, page_path, message, guest_hash, status, reply_count, last_sender, last_message_at, reviewed_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'unread', 0, 'user', ?, NULL, ?, ?)`
+    ).bind(
+      id,
+      tokenHash,
+      category,
+      senderLabel,
+      cleanContact.value,
+      pagePath,
+      cleanMessage.value,
+      guest ? guest.guestHash : "",
+      nowIso,
+      nowIso,
+      nowIso
+    ).run();
+
+    await trackDailyWrite(env, 1);
+
+    return jsonResponse({
+      success: true,
+      ticket: {
+        id,
+        accessToken,
+        category,
+        senderLabel,
+        status: "unread",
+        replyCount: 0,
+        lastSender: "user",
+        lastMessageAt: nowIso,
+        createdAt: nowIso,
+        messages: [
+          {
+            id,
+            senderRole: "user",
+            senderLabel,
+            body: cleanMessage.value,
+            createdAt: nowIso
+          }
+        ]
+      }
+    }, 201, { ...corsHeaders, "Cache-Control": "no-store" });
+  } catch (_) {
+    return jsonResponse({ error: "Failed to create ticket. Please try again later." }, 503, corsHeaders);
+  }
+}
+
+async function handleGetContactTicket(request, env, ticketId) {
+  const corsHeaders = { ...getCommunityCorsHeaders(env), "Cache-Control": "no-store" };
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Messaging database is not configured" }, 503, corsHeaders);
+
+  const rawToken = request.headers.get("X-AMAES-Ticket-Token") || "";
+  try {
+    const row = await verifyTicketAccess(env, ticketId, rawToken);
+    if (!row || row.status === "deleted") {
+      return jsonResponse({ error: "Ticket not found or invalid key" }, 404, corsHeaders);
+    }
+    const repRes = await env.DB.prepare(
+      `SELECT id, sender_role, sender_label, body, created_at
+       FROM maintainer_ticket_replies
+       WHERE ticket_id = ?
+       ORDER BY created_at ASC
+       LIMIT 40`
+    ).bind(ticketId).all();
+
+    const messages = [
+      {
+        id: row.id,
+        senderRole: "user",
+        senderLabel: row.sender_label || "You",
+        body: row.message || "",
+        createdAt: row.created_at
+      },
+      ...(repRes?.results || []).map((rep) => ({
+        id: rep.id,
+        senderRole: rep.sender_role === "maintainer" ? "maintainer" : "user",
+        senderLabel: rep.sender_label || (rep.sender_role === "maintainer" ? "AMAES Maintainer" : "You"),
+        body: rep.body || "",
+        createdAt: rep.created_at
+      }))
+    ];
+
+    return jsonResponse({
+      ticket: {
+        id: row.id,
+        category: row.category || "general",
+        senderLabel: row.sender_label || "Anonymous",
+        status: row.status,
+        replyCount: Number(row.reply_count || (messages.length - 1)),
+        lastSender: row.last_sender || "user",
+        lastMessageAt: row.last_message_at || row.created_at,
+        createdAt: row.created_at,
+        messages
+      }
+    }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load ticket" }, 503, corsHeaders);
+  }
+}
+
+async function handleReplyContactTicket(request, env, ticketId) {
+  const corsHeaders = { ...getCommunityCorsHeaders(env), "Cache-Control": "no-store" };
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Messaging database is not configured" }, 503, corsHeaders);
+  const pauseBlocked = await requireCommunityWritable(env, corsHeaders);
+  if (pauseBlocked) return pauseBlocked;
+
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
+    return jsonResponse({ error: "Automated traffic is excluded" }, 403, corsHeaders);
+  }
+
+  const rawToken = request.headers.get("X-AMAES-Ticket-Token") || "";
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge) return jsonResponse({ error: "Reply is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const cleanBody = sanitizeContactField(parsed.payload.message, { minLen: 2, maxLen: 1500, fieldName: "Reply" });
+  if (!cleanBody.ok) return jsonResponse({ error: cleanBody.error }, 400, corsHeaders);
+
+  const ip = getRateLimitKey(request, "anon");
+  const rlHour = checkRateLimit("contact_reply_hour", `${ticketId}:${ip}`, 8, 60 * 60_000);
+  if (!rlHour.allowed) {
+    return jsonResponse({ error: "Too many replies sent quickly. Please wait a bit before replying again." }, 429, corsHeaders);
+  }
+  const rlDay = checkRateLimit("contact_reply_day", `${ticketId}:${ip}`, 20, 24 * 60 * 60_000);
+  if (!rlDay.allowed) {
+    return jsonResponse({ error: "Daily reply limit reached for this ticket." }, 429, corsHeaders);
+  }
+
+  try {
+    const row = await verifyTicketAccess(env, ticketId, rawToken);
+    if (!row || row.status === "deleted") {
+      return jsonResponse({ error: "Ticket not found or invalid key" }, 404, corsHeaders);
+    }
+    if (row.status === "archived") {
+      return jsonResponse({ error: "This ticket has been closed. Start a new ticket if you still need help." }, 409, corsHeaders);
+    }
+    if (Number(row.reply_count || 0) >= CONTACT_MAX_REPLIES_PER_TICKET) {
+      return jsonResponse({ error: `Ticket reply limit reached (${CONTACT_MAX_REPLIES_PER_TICKET}). Start a new ticket to continue.` }, 400, corsHeaders);
+    }
+
+    const replyId = `tr_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
+    const nowIso = new Date().toISOString();
+    const senderLabel = row.sender_label || "Anonymous";
+
+    await env.DB.prepare(
+      `INSERT INTO maintainer_ticket_replies (id, ticket_id, sender_role, sender_label, body, created_at)
+       VALUES (?, ?, 'user', ?, ?, ?)`
+    ).bind(replyId, ticketId, senderLabel, cleanBody.value, nowIso).run();
+
+    await env.DB.prepare(
+      `UPDATE maintainer_messages
+       SET status = 'unread', reviewed_at = NULL, reply_count = reply_count + 1,
+           last_sender = 'user', last_message_at = ?, updated_at = ?
+       WHERE id = ?`
+    ).bind(nowIso, nowIso, ticketId).run();
+
+    await trackDailyWrite(env, 2);
+
+    return jsonResponse({
+      success: true,
+      status: "unread",
+      reply: {
+        id: replyId,
+        senderRole: "user",
+        senderLabel,
+        body: cleanBody.value,
+        createdAt: nowIso
+      }
+    }, 201, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to send reply" }, 503, corsHeaders);
+  }
+}
+
+async function handleAdminReplyContactTicket(request, env, adminCorsHeaders, ticketId) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+  const cleanBody = sanitizeContactField(parsed.payload.body, { minLen: 1, maxLen: 2000, fieldName: "Reply" });
+  if (!cleanBody.ok) return jsonResponse({ error: cleanBody.error }, 400, adminCorsHeaders);
+  const closeTicket = Boolean(parsed.payload.closeTicket);
+
+  try {
+    const existing = await env.DB.prepare(
+      "SELECT id, status FROM maintainer_messages WHERE id = ?"
+    ).bind(ticketId).first();
+    if (!existing || existing.status === "deleted") {
+      return jsonResponse({ error: "Ticket not found" }, 404, adminCorsHeaders);
+    }
+
+    const replyId = `tr_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
+    const nowIso = new Date().toISOString();
+    const nextStatus = closeTicket ? "archived" : "replied";
+
+    await env.DB.prepare(
+      `INSERT INTO maintainer_ticket_replies (id, ticket_id, sender_role, sender_label, body, created_at)
+       VALUES (?, ?, 'maintainer', 'AMAES Maintainer', ?, ?)`
+    ).bind(replyId, ticketId, cleanBody.value, nowIso).run();
+
+    await env.DB.prepare(
+      `UPDATE maintainer_messages
+       SET status = ?, reviewed_at = ?, reply_count = reply_count + 1,
+           last_sender = 'maintainer', last_message_at = ?, updated_at = ?
+       WHERE id = ?`
+    ).bind(nextStatus, nowIso, nowIso, nowIso, ticketId).run();
+
+    return jsonResponse({
+      success: true,
+      ticketId,
+      status: nextStatus,
+      reply: {
+        id: replyId,
+        senderRole: "maintainer",
+        senderLabel: "AMAES Maintainer",
+        body: cleanBody.value,
+        createdAt: nowIso
+      }
+    }, 201, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to save maintainer reply" }, 503, adminCorsHeaders);
+  }
 }
 
 async function handleCreatePortalSubmission(request, env) {
@@ -6212,6 +6700,8 @@ export default {
       path === "/v1/requests" ||
       path.startsWith("/v1/requests/") ||
       path === "/v1/submissions" ||
+      path === "/v1/contact" ||
+      path.startsWith("/v1/contact/") ||
       path === "/v1/community/flag" ||
       path === "/v1/community/summary" ||
       path === "/v1/gifs/search" ||
@@ -6301,6 +6791,25 @@ export default {
 
     if (request.method === "POST" && path === "/v1/submissions") {
       return handleCreatePortalSubmission(request, env);
+    }
+
+    if (request.method === "POST" && path === "/v1/contact") {
+      return handleCreateContactMessage(request, env);
+    }
+
+    const contactReplyMatch = path.match(/^\/v1\/contact\/(tk_[a-f0-9]{10,24})\/reply$/);
+    if (request.method === "POST" && contactReplyMatch) {
+      return handleReplyContactTicket(request, env, contactReplyMatch[1]);
+    }
+
+    const contactGetMatch = path.match(/^\/v1\/contact\/(tk_[a-f0-9]{10,24})$/);
+    if (request.method === "GET" && contactGetMatch) {
+      return handleGetContactTicket(request, env, contactGetMatch[1]);
+    }
+
+    const adminTicketReplyMatch = path.match(/^\/admin\/community\/messages\/(tk_[a-f0-9]{10,24})\/reply$/);
+    if (request.method === "POST" && adminTicketReplyMatch) {
+      return handleAdminReplyContactTicket(request, env, adminCommunityCorsHeaders, adminTicketReplyMatch[1]);
     }
 
     if (request.method === "GET" && path === "/admin/community/recent") {

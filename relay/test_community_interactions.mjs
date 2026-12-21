@@ -12,6 +12,8 @@ function createCommunityMockDb() {
   const media = new Map();
   const featureFlags = new Map();
   const dailyCounters = new Map();
+  const messages = new Map();
+  const ticketReplies = [];
 
   return {
     comments,
@@ -24,6 +26,8 @@ function createCommunityMockDb() {
     media,
     featureFlags,
     dailyCounters,
+    messages,
+    ticketReplies,
     prepare(sql) {
       const normalized = sql.replace(/\s+/g, " ").trim();
       return {
@@ -105,6 +109,12 @@ function createCommunityMockDb() {
               }
               if (normalized.startsWith("SELECT id, status, flag_count FROM course_requests WHERE id = ?")) {
                 return requests.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, token_hash, category, sender_label, contact_hint, page_path, message, status") && normalized.includes("FROM maintainer_messages WHERE id = ?")) {
+                return messages.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, status FROM maintainer_messages WHERE id = ?")) {
+                return messages.get(args[0]) || null;
               }
               if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE status = 'active')")) {
                 let total_comments = 0;
@@ -247,6 +257,26 @@ function createCommunityMockDb() {
                   results: submissionFiles
                     .filter((f) => f.submission_id === args[0] && f.id === args[1])
                     .sort((a, b) => a.chunk_index - b.chunk_index)
+                };
+              }
+              if (normalized.includes("FROM maintainer_messages WHERE ")) {
+                const limit = args[args.length - 1];
+                const hasCursor = normalized.includes("created_at < ?");
+                const cursor = hasCursor ? args[0] : "";
+                let rows = Array.from(messages.values());
+                if (normalized.includes("status = 'unread'")) rows = rows.filter((m) => m.status === "unread");
+                else if (normalized.includes("status IN ('unread', 'replied')")) rows = rows.filter((m) => m.status === "unread" || m.status === "replied");
+                else if (normalized.includes("status = 'archived'")) rows = rows.filter((m) => m.status === "archived");
+                else if (normalized.includes("status = 'deleted'")) rows = rows.filter((m) => m.status === "deleted");
+                if (cursor) rows = rows.filter((m) => m.created_at < cursor);
+                rows.sort((a, b) => (b.last_message_at || b.created_at).localeCompare(a.last_message_at || a.created_at));
+                return { results: rows.slice(0, limit) };
+              }
+              if (normalized.startsWith("SELECT id, sender_role, sender_label, body, created_at FROM maintainer_ticket_replies WHERE ticket_id = ?")) {
+                return {
+                  results: ticketReplies
+                    .filter((r) => r.ticket_id === args[0])
+                    .sort((a, b) => a.created_at.localeCompare(b.created_at))
                 };
               }
               throw new Error(`Unexpected all() SQL: ${normalized}`);
@@ -527,6 +557,69 @@ function createCommunityMockDb() {
                 s.status = status; s.review_note = review_note; s.reviewed_at = reviewed_at;
                 return { meta: { changes: 1 } };
               }
+              if (normalized.startsWith("INSERT INTO maintainer_messages")) {
+                const [id, token_hash, category, sender_label, contact_hint, page_path, message, guest_hash, last_message_at, created_at, updated_at] = args;
+                messages.set(id, {
+                  id, token_hash, category, sender_label, contact_hint, page_path, message, guest_hash,
+                  status: "unread", reply_count: 0, last_sender: "user", last_message_at,
+                  reviewed_at: null, created_at, updated_at
+                });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("INSERT INTO maintainer_ticket_replies")) {
+                if (normalized.includes("'user'")) {
+                  const [id, ticket_id, sender_label, body, created_at] = args;
+                  ticketReplies.push({ id, ticket_id, sender_role: "user", sender_label, body, created_at });
+                } else {
+                  const [id, ticket_id, body, created_at] = args;
+                  ticketReplies.push({ id, ticket_id, sender_role: "maintainer", sender_label: "AMAES Maintainer", body, created_at });
+                }
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE maintainer_messages SET status = 'unread', reviewed_at = NULL, reply_count = reply_count + 1")) {
+                const [last_message_at, updated_at, id] = args;
+                const m = messages.get(id);
+                if (!m) return { meta: { changes: 0 } };
+                m.status = "unread"; m.reviewed_at = null; m.reply_count += 1;
+                m.last_sender = "user"; m.last_message_at = last_message_at; m.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE maintainer_messages SET status = ?, reviewed_at = ?, reply_count = reply_count + 1")) {
+                const [status, reviewed_at, last_message_at, updated_at, id] = args;
+                const m = messages.get(id);
+                if (!m) return { meta: { changes: 0 } };
+                m.status = status; m.reviewed_at = reviewed_at; m.reply_count += 1;
+                m.last_sender = "maintainer"; m.last_message_at = last_message_at; m.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE maintainer_messages SET status = 'archived', reviewed_at = ?, updated_at = ? WHERE id = ? AND status = 'unread'")) {
+                const [reviewed_at, updated_at, id] = args;
+                const m = messages.get(id);
+                if (!m || m.status !== "unread") return { meta: { changes: 0 } };
+                m.status = "archived"; m.reviewed_at = reviewed_at; m.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE maintainer_messages SET status = 'archived', reviewed_at = ?, updated_at = ? WHERE id = ?")) {
+                const [reviewed_at, updated_at, id] = args;
+                const m = messages.get(id);
+                if (!m) return { meta: { changes: 0 } };
+                m.status = "archived"; m.reviewed_at = reviewed_at; m.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE maintainer_messages SET status = 'unread', reviewed_at = NULL, updated_at = ? WHERE id = ?")) {
+                const [updated_at, id] = args;
+                const m = messages.get(id);
+                if (!m) return { meta: { changes: 0 } };
+                m.status = "unread"; m.reviewed_at = null; m.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE maintainer_messages SET status = 'deleted', reviewed_at = ?, updated_at = ? WHERE id = ?")) {
+                const [reviewed_at, updated_at, id] = args;
+                const m = messages.get(id);
+                if (!m) return { meta: { changes: 0 } };
+                m.status = "deleted"; m.reviewed_at = reviewed_at; m.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
               throw new Error(`Unexpected run() SQL: ${normalized}`);
             }
           };
@@ -536,6 +629,15 @@ function createCommunityMockDb() {
             let total = 0;
             for (const m of media.values()) total += m.size_bytes;
             return { total_bytes: total };
+          }
+          if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM maintainer_messages WHERE status = 'unread')")) {
+            const mList = Array.from(messages.values());
+            return {
+              unread_messages: mList.filter((m) => m.status === "unread").length,
+              replied_messages: mList.filter((m) => m.status === "replied").length,
+              archived_messages: mList.filter((m) => m.status === "archived").length,
+              deleted_messages: mList.filter((m) => m.status === "deleted").length
+            };
           }
           if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE media_status IN ('pending', 'unreviewed')")) {
             const cList = Array.from(comments.values());
@@ -1426,7 +1528,144 @@ async function runTests() {
     assert.equal(ogBytes[3], 0x47);
     assert.ok(ogBytes.length > 5000);
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, mod-feed, circuit breaker) tests PASSED");
+    // 21. Private two-way Contact Maintainer tickets (/v1/contact + /mod inbox + replies)
+    const createTkRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.77",
+        body: {
+          turnstileToken: "valid-ts-token-7777",
+          category: "bug",
+          senderLabel: "StudentAlex",
+          contactHint: "alex#1234",
+          pagePath: "/courses/computer-science/cs6205",
+          message: "Question 14 answer looks outdated on the latest quiz."
+        }
+      }),
+      env
+    );
+    assert.equal(createTkRes.status, 201);
+    const createdTk = (await createTkRes.json()).ticket;
+    assert.ok(createdTk.id.startsWith("tk_"));
+    assert.ok(createdTk.accessToken.length >= 32);
+    assert.equal(createdTk.messages.length, 1);
+
+    // Wrong token cannot view ticket (404)
+    const badTkRes = await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${createdTk.id}`, {
+        method: "GET",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0 Test",
+          "X-AMAES-Ticket-Token": "wrong-token-value-1234567890123456"
+        }
+      }),
+      env
+    );
+    assert.equal(badTkRes.status, 404);
+
+    // Valid token reads ticket
+    const getTkRes = await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${createdTk.id}`, {
+        method: "GET",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0 Test",
+          "X-AMAES-Ticket-Token": createdTk.accessToken
+        }
+      }),
+      env
+    );
+    assert.equal(getTkRes.status, 200);
+    const loadedTk = (await getTkRes.json()).ticket;
+    assert.equal(loadedTk.id, createdTk.id);
+    assert.equal(loadedTk.messages.length, 1);
+
+    // Admin sees unread ticket in Messages tab
+    const modMsgFeed = await (await worker.fetch(
+      makeReq("/admin/community/mod-feed?filter=messages", {
+        method: "GET",
+        authHeader: "Bearer test-community-mod-secret"
+      }),
+      env
+    )).json();
+    assert.equal(modMsgFeed.counts.unreadMessages, 1);
+    assert.equal(modMsgFeed.items[0].itemType, "message");
+    assert.equal(modMsgFeed.items[0].id, createdTk.id);
+    assert.equal(modMsgFeed.items[0].pagePath, "/courses/computer-science/cs6205");
+
+    // Admin replies to ticket
+    const modReplyRes = await worker.fetch(
+      makeReq(`/admin/community/messages/${createdTk.id}/reply`, {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { body: "Thanks! Can you share which option was marked right?" }
+      }),
+      env
+    );
+    assert.equal(modReplyRes.status, 201);
+    const modReplyData = await modReplyRes.json();
+    assert.equal(modReplyData.status, "replied");
+
+    // User fetches ticket and sees Maintainer reply, then sends follow-up reply
+    const getAfterMod = await (await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${createdTk.id}`, {
+        method: "GET",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0 Test",
+          "X-AMAES-Ticket-Token": createdTk.accessToken
+        }
+      }),
+      env
+    )).json();
+    assert.equal(getAfterMod.ticket.messages.length, 2);
+    assert.equal(getAfterMod.ticket.messages[1].senderRole, "maintainer");
+
+    const userFollowUp = await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${createdTk.id}/reply`, {
+        method: "POST",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0 Test",
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": "203.0.113.77",
+          "X-AMAES-Ticket-Token": createdTk.accessToken
+        },
+        body: JSON.stringify({ message: "Option B was marked correct in our graded review." })
+      }),
+      env
+    );
+    assert.equal(userFollowUp.status, 201);
+    assert.equal((await userFollowUp.json()).status, "unread");
+
+    // Admin closes ticket -> user cannot reply anymore (409)
+    const closeTk = await worker.fetch(
+      makeReq("/admin/community/moderate", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { targetType: "message", targetId: createdTk.id, action: "archive" }
+      }),
+      env
+    );
+    assert.equal(closeTk.status, 200);
+    const closedReply = await worker.fetch(
+      new Request(`https://relay.example/v1/contact/${createdTk.id}/reply`, {
+        method: "POST",
+        headers: {
+          Origin: "https://study-tool-amaes.pages.dev",
+          "User-Agent": "Mozilla/5.0 Test",
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": "203.0.113.77",
+          "X-AMAES-Ticket-Token": createdTk.accessToken
+        },
+        body: JSON.stringify({ message: "Should be blocked because ticket is closed." })
+      }),
+      env
+    );
+    assert.equal(closedReply.status, 409);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, private tickets, mod-feed, circuit breaker) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }
