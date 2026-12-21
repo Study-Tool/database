@@ -115,6 +115,10 @@ function createCommunityMockDb() {
               if (normalized.startsWith("SELECT id, token_hash, category, sender_label, contact_hint, page_path, message, status") && normalized.includes("FROM maintainer_messages WHERE id = ?")) {
                 return messages.get(args[0]) || null;
               }
+              if (normalized.startsWith("SELECT COUNT(*) AS cnt FROM maintainer_ticket_files WHERE ticket_id = ?")) {
+                const cnt = ticketFiles.filter((f) => f.ticket_id === args[0] && f.chunk_index === 0).length;
+                return { cnt };
+              }
               if (normalized.startsWith("SELECT id, status FROM maintainer_messages WHERE id = ?")) {
                 return messages.get(args[0]) || null;
               }
@@ -1870,6 +1874,21 @@ async function runTests() {
       env
     );
     assert.equal(badMagicRes.status, 400);
+
+    // Fill-in-the-blank underscores & long portal path should NOT false-positive spam filter
+    const studentBlankRes = await worker.fetch(
+      makeReq("/v1/contact", {
+        method: "POST",
+        ip: "203.0.113.82",
+        body: {
+          turnstileToken: "valid-ts-token-8201",
+          category: "wrong_answer",
+          message: "Question says: The OSI transport layer uses ________ protocol on /courses/computer-science/audio-and-video-production-digital-imaging-cs6321#q-14"
+        }
+      }),
+      env
+    );
+    assert.equal(studentBlankRes.status, 201);
 
     console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, private tickets + attachments, spam filter, mod-feed, circuit breaker) tests PASSED");
   } finally {

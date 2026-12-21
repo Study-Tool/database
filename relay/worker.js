@@ -4919,6 +4919,7 @@ function sanitizeContactField(raw, { minLen = 0, maxLen = 1500, fieldName = "Mes
 }
 
 const CONTACT_MAX_REPLIES_PER_TICKET = 30;
+const CONTACT_MAX_FILES_PER_TICKET = 10;
 const CONTACT_MAX_ATTACHMENTS = 2;
 const CONTACT_MAX_FILE_BYTES = 1_200_000;
 const CONTACT_MAX_TOTAL_FILE_BYTES = 1_500_000;
@@ -5060,7 +5061,7 @@ const CONTACT_EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-zA-Z]
 const CONTACT_URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>()]+/gi;
 const CONTACT_SPAM_SHORTENER_RE = /\b(?:bit\.ly|tinyurl\.com|t\.me|wa\.me|shorturl\.at|cutt\.ly|rb\.gy)\//i;
 const CONTACT_SPAM_PHRASE_RE = /\b(?:buy\s+followers|seo\s+services?|backlinks?|crypto\s+signals?|forex\s+profit|binary\s+options?|online\s+casino|slot\s+bonus|betting\s+tips?|double\s+your\s+btc|guaranteed\s+profit|whatsapp\s+me|dm\s+me\s+on\s+telegram|viagra|cialis|onlyfans|adult\s+dating|escort\s+services?|click\s+here\s+to\s+win|you\s+have\s+won|instant\s+loan\s+approved)\b/i;
-const CONTACT_REPEATED_CHAR_RE = /(.)\1{7,}/u;
+const CONTACT_REPEATED_CHAR_RE = /([a-zA-Z0-9])\1{7,}/;
 const CONTACT_RECENT_HASHES = new Map();
 
 function sanitizeOptionalEmail(raw) {
@@ -5100,14 +5101,14 @@ function detectContactSpam(messageText, senderLabel = "") {
   }
   const tokens = text.split(/\s+/);
   for (const tok of tokens) {
-    if (tok.length > 55 && !/^https?:\/\//i.test(tok) && !/^www\./i.test(tok)) {
+    if (tok.length > 80 && !/^https?:\/\//i.test(tok) && !/^www\./i.test(tok) && !tok.includes("/")) {
       return { isSpam: true, reason: "Message contains an unusually long unbroken string." };
     }
   }
   const letters = text.replace(/[^a-zA-Z]/g, "");
-  if (letters.length >= 40) {
+  if (letters.length >= 120) {
     const upper = letters.replace(/[^A-Z]/g, "").length;
-    if (upper / letters.length > 0.85) {
+    if (upper / letters.length > 0.92) {
       return { isSpam: true, reason: "Please avoid sending messages in all capital letters." };
     }
   }
@@ -5236,6 +5237,12 @@ async function handleCreateContactMessage(request, env) {
   const rlDay = checkRateLimit("contact_msg_day", rlKey, 6, 24 * 60 * 60_000);
   if (!rlDay.allowed) {
     return jsonResponse({ error: "Daily new-ticket limit reached (6 per day)." }, 429, corsHeaders);
+  }
+  if (attCheck.decoded.length > 0) {
+    const rlFiles = checkRateLimit("contact_files_day", rlKey, 6, 24 * 60 * 60_000);
+    if (!rlFiles.allowed) {
+      return jsonResponse({ error: "Daily attachment limit reached (6 file uploads per day). You can still send text messages." }, 429, corsHeaders);
+    }
   }
 
   const senderLabel = cleanSender.value || (guest ? guest.nickname : "Anonymous");
@@ -5429,6 +5436,12 @@ async function handleReplyContactTicket(request, env, ticketId) {
   if (!rlDay.allowed) {
     return jsonResponse({ error: "Daily reply limit reached for this ticket." }, 429, corsHeaders);
   }
+  if (hasAtt) {
+    const rlFiles = checkRateLimit("contact_files_day", ip, 6, 24 * 60 * 60_000);
+    if (!rlFiles.allowed) {
+      return jsonResponse({ error: "Daily attachment limit reached (6 file uploads per day). You can still send text replies." }, 429, corsHeaders);
+    }
+  }
 
   try {
     const row = await verifyTicketAccess(env, ticketId, rawToken);
@@ -5442,6 +5455,12 @@ async function handleReplyContactTicket(request, env, ticketId) {
       return jsonResponse({ error: `Ticket reply limit reached (${CONTACT_MAX_REPLIES_PER_TICKET}). Start a new ticket to continue.` }, 400, corsHeaders);
     }
     if (attCheck.totalBytes > 0) {
+      const tkFileRow = await env.DB.prepare(
+        "SELECT COUNT(*) AS cnt FROM maintainer_ticket_files WHERE ticket_id = ? AND chunk_index = 0"
+      ).bind(ticketId).first();
+      if (Number(tkFileRow?.cnt || 0) + attCheck.decoded.length > CONTACT_MAX_FILES_PER_TICKET) {
+        return jsonResponse({ error: `Maximum ${CONTACT_MAX_FILES_PER_TICKET} files per ticket reached. Send text or open a new ticket.` }, 400, corsHeaders);
+      }
       const capRow = await env.DB.prepare(
         "SELECT COALESCE(SUM(size_bytes), 0) AS total_bytes FROM maintainer_ticket_files WHERE chunk_index = 0"
       ).first();
