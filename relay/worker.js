@@ -2194,6 +2194,15 @@ async function handleGuestReroll(request, env) {
   }, 200, corsHeaders);
 }
 
+function resolveCommentAuthorRole(row) {
+  if (!row || typeof row !== "object") return "guest";
+  const uid = typeof row.user_id === "string" ? row.user_id.trim() : "";
+  const gh = typeof row.guest_hash === "string" ? row.guest_hash.trim() : "";
+  if (uid === "maintainer_official" || gh === "maintainer_official") return "maintainer";
+  if (uid) return "member";
+  return "guest";
+}
+
 async function handleGetComments(request, env) {
   const corsHeaders = getCommunityCorsHeaders(env);
   if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
@@ -2209,7 +2218,7 @@ async function handleGetComments(request, env) {
 
   try {
     const rowsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, upvotes, status, created_at
+      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at
        FROM community_comments
        WHERE subject_code = ? AND status IN ('active', 'hidden', 'deleted')
        ORDER BY created_at ASC
@@ -2270,6 +2279,7 @@ async function handleGetComments(request, env) {
         removed: isRemoved,
         body: isRemoved ? "[comment removed]" : row.body,
         nickname: isRemoved ? "Guest" : row.guest_nickname,
+        authorRole: isRemoved ? "guest" : resolveCommentAuthorRole(row),
         upvotes: isRemoved ? 0 : Number(row.upvotes || 0),
         createdAt: row.created_at,
         isOwn: Boolean(!isRemoved && guest && row.guest_hash === guest.guestHash),
@@ -2390,6 +2400,7 @@ async function handleCreateComment(request, env) {
         removed: false,
         body: cleanBody.value,
         nickname: effectiveNickname,
+        authorRole: "guest",
         upvotes: 0,
         createdAt: nowIso,
         isOwn: true,
@@ -2796,7 +2807,7 @@ async function handleCommunitySummary(request, env) {
        LIMIT 8`
     ).all();
     const recentCommentsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, body, guest_nickname, upvotes, created_at
+      `SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at
        FROM community_comments
        WHERE status = 'active'
        ORDER BY created_at DESC
@@ -2834,6 +2845,7 @@ async function handleCommunitySummary(request, env) {
         isReply: Boolean(r.parent_id),
         body: r.body,
         nickname: r.guest_nickname,
+        authorRole: resolveCommentAuthorRole(r),
         upvotes: Number(r.upvotes || 0),
         createdAt: r.created_at
       })),
@@ -2996,6 +3008,74 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
     return jsonResponse({ success: true, targetType, targetId: targetId.trim(), status: nextStatus }, 200, adminCorsHeaders);
   } catch (_) {
     return jsonResponse({ error: "Moderation update failed" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
+  const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
+  if (!auth.ok) return auth.response;
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+
+  const subjectCode = String(parsed.payload.subjectCode || "").trim().toUpperCase();
+  if (!isValidCommunitySubject(subjectCode)) {
+    return jsonResponse({ error: "Valid subjectCode (course code or GENERAL/TOOLKIT/SHS) is required" }, 400, adminCorsHeaders);
+  }
+  const cleanBody = sanitizeCommunityText(parsed.payload.body, { minLen: 5, maxLen: 1000, fieldName: "Comment" });
+  if (!cleanBody.ok) {
+    return jsonResponse({ error: cleanBody.error }, 400, adminCorsHeaders);
+  }
+
+  let parentId = null;
+  let rootId = null;
+  let depth = 0;
+
+  try {
+    if (typeof parsed.payload.parentId === "string" && parsed.payload.parentId.trim()) {
+      const cleanPid = parsed.payload.parentId.trim();
+      const parentRow = await env.DB.prepare(
+        "SELECT id, subject_code, root_id, depth, status FROM community_comments WHERE id = ?"
+      ).bind(cleanPid).first();
+      if (!parentRow || parentRow.subject_code !== subjectCode || parentRow.status !== "active") {
+        return jsonResponse({ error: "Parent comment not found" }, 404, adminCorsHeaders);
+      }
+      parentId = parentRow.id;
+      rootId = parentRow.root_id || parentRow.id;
+      depth = Math.min(COMMUNITY_MAX_COMMENT_DEPTH, Number(parentRow.depth || 0) + 1);
+    }
+
+    const id = `c_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    if (!rootId) rootId = id;
+    const nowIso = new Date().toISOString();
+
+    await env.DB.prepare(
+      `INSERT INTO community_comments
+       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'maintainer_official', 'AMAES Maintainer', 'maintainer_official', 1, 0, 'active', ?, ?)`
+    ).bind(id, subjectCode, parentId, rootId, depth, cleanBody.value, nowIso, nowIso).run();
+
+    return jsonResponse({
+      success: true,
+      comment: {
+        id,
+        subjectCode,
+        parentId,
+        rootId,
+        depth,
+        removed: false,
+        body: cleanBody.value,
+        nickname: "AMAES Maintainer",
+        authorRole: "maintainer",
+        upvotes: 1,
+        createdAt: nowIso
+      }
+    }, 201, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to publish maintainer post" }, 503, adminCorsHeaders);
   }
 }
 
@@ -4624,6 +4704,10 @@ export default {
 
     if (request.method === "POST" && path === "/admin/community/moderate") {
       return handleAdminCommunityModerate(request, env, adminCorsHeaders);
+    }
+
+    if (request.method === "POST" && path === "/admin/community/post") {
+      return handleAdminCommunityPost(request, env, adminCorsHeaders);
     }
 
     if (request.method === "GET" && path === "/admin/community/submissions") {

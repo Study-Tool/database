@@ -171,6 +171,17 @@ function createCommunityMockDb() {
               throw new Error(`Unexpected all() SQL: ${normalized}`);
             },
             async run() {
+              if (normalized.startsWith("INSERT INTO community_comments") && normalized.includes("'maintainer_official'")) {
+                const [id, subject_code, parent_id, root_id, depth, body, created_at, updated_at] = args;
+                comments.set(id, {
+                  id, subject_code, parent_id, root_id, depth, body,
+                  guest_hash: "maintainer_official",
+                  guest_nickname: "AMAES Maintainer",
+                  user_id: "maintainer_official",
+                  upvotes: 1, flag_count: 0, status: "active", created_at, updated_at
+                });
+                return { meta: { changes: 1 } };
+              }
               if (normalized.startsWith("INSERT INTO community_comments")) {
                 const [id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, created_at, updated_at] = args;
                 comments.set(id, {
@@ -348,7 +359,7 @@ function createCommunityMockDb() {
             }
             return { results: Array.from(counts.values()) };
           }
-          if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_nickname, upvotes, created_at FROM community_comments WHERE status = 'active'")) {
+          if (normalized.startsWith("SELECT id, subject_code, parent_id, body, guest_hash, guest_nickname, user_id, upvotes, created_at FROM community_comments WHERE status = 'active'")) {
             return { results: Array.from(comments.values()).filter((c) => c.status === "active") };
           }
           if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at FROM course_requests WHERE status = 'open'")) {
@@ -823,6 +834,26 @@ async function runTests() {
     // Forum channels do not pollute course-only mostActiveSubjects
     const summaryAfterForum = await (await worker.fetch(makeReq("/v1/community/summary"), env)).json();
     assert.ok(summaryAfterForum.mostActiveSubjects.every((s) => !["GENERAL", "TOOLKIT", "SHS"].includes(s.subjectCode)));
+
+    // 13. Official Maintainer posting via /admin/community/post + authorRole badges
+    const mPostRes = await worker.fetch(
+      makeReq("/admin/community/post", {
+        method: "POST",
+        authHeader: "Bearer test-community-mod-secret",
+        body: { subjectCode: "TOOLKIT", body: "Official maintainer update: verified badge is live." }
+      }),
+      env
+    );
+    assert.equal(mPostRes.status, 201);
+    const mPost = (await mPostRes.json()).comment;
+    assert.equal(mPost.nickname, "AMAES Maintainer");
+    assert.equal(mPost.authorRole, "maintainer");
+
+    const toolkitList = await (await worker.fetch(makeReq("/v1/comments?subject=TOOLKIT"), env)).json();
+    const maintainerRow = toolkitList.comments.find((c) => c.id === mPost.id);
+    const guestRow = toolkitList.comments.find((c) => c.id !== mPost.id);
+    assert.equal(maintainerRow.authorRole, "maintainer");
+    assert.equal(guestRow.authorRole, "guest");
 
     console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
   } finally {
