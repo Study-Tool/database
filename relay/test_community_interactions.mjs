@@ -304,6 +304,7 @@ async function runTests() {
     TURNSTILE_SITE_KEY: "0x4AAAAAAG58psp-37RA4wRk",
     TURNSTILE_SECRET_KEY: "test-turnstile-secret",
     ADMIN_KEY: "test-admin-secret",
+    COMMUNITY_MOD_KEY: "test-community-mod-secret",
     EXPORT_SECRET: "test-export-secret"
   };
 
@@ -620,6 +621,15 @@ async function runTests() {
     const adminRecent = await (await worker.fetch(makeReq("/admin/community/recent", { authHeader: "Bearer test-admin-secret" }), env)).json();
     assert.ok(adminRecent.comments.length >= 1);
     assert.equal(adminRecent.requests.length, 1);
+
+    // Scoped COMMUNITY_MOD_KEY works for community moderation but is rejected on general admin endpoints
+    const modRecent = await worker.fetch(makeReq("/admin/community/recent", { authHeader: "Bearer test-community-mod-secret" }), env);
+    assert.equal(modRecent.status, 200);
+    const modConfigBlocked = await worker.fetch(
+      makeReq("/admin/config", { method: "POST", authHeader: "Bearer test-community-mod-secret", body: { killSwitch: true } }),
+      env
+    );
+    assert.equal(modConfigBlocked.status, 401);
 
     console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, summary, admin) tests PASSED");
   } finally {

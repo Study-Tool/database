@@ -2839,11 +2839,20 @@ async function handleCommunitySummary(request, env) {
   }
 }
 
-async function handleAdminCommunityRecent(request, env, adminCorsHeaders) {
-  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
-  if (!adminKey) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+function isCommunityModAuthorized(request, env) {
   const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  if (!secret || !timingSafeEqual(secret, adminKey)) {
+  const modKey = String(env.COMMUNITY_MOD_KEY || "").trim();
+  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
+  if (!modKey && !adminKey) return { configured: false, authorized: false };
+  if (!secret) return { configured: true, authorized: false };
+  const ok = (modKey && timingSafeEqual(secret, modKey)) || (adminKey && timingSafeEqual(secret, adminKey));
+  return { configured: true, authorized: Boolean(ok) };
+}
+
+async function handleAdminCommunityRecent(request, env, adminCorsHeaders) {
+  const auth = isCommunityModAuthorized(request, env);
+  if (!auth.configured) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+  if (!auth.authorized) {
     return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
@@ -2866,10 +2875,9 @@ async function handleAdminCommunityRecent(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
-  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
-  if (!adminKey) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
-  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  if (!secret || !timingSafeEqual(secret, adminKey)) {
+  const auth = isCommunityModAuthorized(request, env);
+  if (!auth.configured) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+  if (!auth.authorized) {
     return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
@@ -2890,10 +2898,9 @@ async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
-  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
-  if (!adminKey) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
-  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  if (!secret || !timingSafeEqual(secret, adminKey)) {
+  const auth = isCommunityModAuthorized(request, env);
+  if (!auth.configured) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+  if (!auth.authorized) {
     return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
   }
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
