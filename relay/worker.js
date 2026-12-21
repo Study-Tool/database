@@ -1637,6 +1637,7 @@ const PORTAL_PAGE_TYPES = new Set([
   "courses",
   "programs",
   "search",
+  "requests",
   "install",
   "dashboard",
   "course",
@@ -1829,6 +1830,871 @@ async function handlePortalStats(request, env, corsHeaders) {
     });
   } catch (_) {
     return jsonResponse({ error: "Portal stats are temporarily unavailable" }, 503, corsHeaders);
+  }
+}
+
+const COMMUNITY_GUEST_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+const COMMUNITY_MAX_COMMENT_DEPTH = 6;
+const COMMUNITY_FLAG_HIDE_THRESHOLD = 3;
+const COMMUNITY_NICK_ADJECTIVES = [
+  "Bright", "Calm", "Clever", "Crisp", "Keen", "Kind", "Lucid", "Nimble",
+  "Quick", "Quiet", "Sharp", "Steady", "Swift", "Vivid", "Warm", "Wise"
+];
+const COMMUNITY_NICK_NOUNS = [
+  "Badger", "Bear", "Crane", "Falcon", "Finch", "Fox", "Hawk", "Heron",
+  "Koala", "Lynx", "Otter", "Owl", "Panda", "Robin", "Tiger", "Wolf"
+];
+const COMMUNITY_NICK_RE = new RegExp(
+  `^(?:${COMMUNITY_NICK_ADJECTIVES.join("|")})(?:${COMMUNITY_NICK_NOUNS.join("|")})-\\d{4}$`
+);
+const COMMUNITY_EXTERNAL_URL_RE = /(?:https?:\/\/|www\.|t\.me\/|bit\.ly\/|tinyurl\.com\/|discord\.gg\/|discord\.com\/invite\/)/i;
+const COMMUNITY_HTML_TAG_RE = /<\/?[a-z][^>]*>/i;
+const COMMUNITY_BANNED_BRAND_RE = new RegExp(
+  [
+    ["ama", "uoed"].join(""),
+    ["jenny", "sonline"].join(""),
+    "jenny['\\u2019]?\\s*s\\s*online",
+    ["blog", "spot"].join(""),
+    ["docs\\.google\\.com", "spreadsheets"].join("/"),
+    ["source", "Url"].join(""),
+    ["sc", "rap(?:e|ed|es|ing|er|ers)"].join(""),
+    ["web[-_ ]?sc", "rap"].join(""),
+    ["auto[-_ ]?sc", "rap"].join("")
+  ].join("|"),
+  "i"
+);
+const COMMUNITY_UUID_RE = /^[a-zA-Z0-9_-]{12,128}$/;
+
+function getCommunityCorsHeaders(env) {
+  return {
+    "Access-Control-Allow-Origin": getAllowedPortalOrigin(env),
+    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-AMAES-Guest-Session",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+}
+
+function getTurnstileSiteKey(env) {
+  return String(env.TURNSTILE_SITE_KEY || "").trim();
+}
+
+function getGuestSessionSecret(env) {
+  return String(env.GUEST_SESSION_SECRET || env.TURNSTILE_SECRET_KEY || env.EXPORT_SECRET || env.ADMIN_KEY || "").trim();
+}
+
+function bytesToBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function base64UrlToBytes(b64url) {
+  const clean = String(b64url || "").replace(/-/g, "+").replace(/_/g, "/");
+  const pad = clean.length % 4 === 0 ? "" : "=".repeat(4 - (clean.length % 4));
+  const bin = atob(clean + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) {
+    out[i] = bin.charCodeAt(i);
+  }
+  return out;
+}
+
+async function hmacSha256Base64Url(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+  return bytesToBase64Url(new Uint8Array(sig));
+}
+
+function generateCommunityNickname() {
+  const buf = new Uint32Array(3);
+  crypto.getRandomValues(buf);
+  const adj = COMMUNITY_NICK_ADJECTIVES[buf[0] % COMMUNITY_NICK_ADJECTIVES.length];
+  const noun = COMMUNITY_NICK_NOUNS[buf[1] % COMMUNITY_NICK_NOUNS.length];
+  const num = 1000 + (buf[2] % 9000);
+  return `${adj}${noun}-${num}`;
+}
+
+async function signGuestSession(env, payloadObj) {
+  const secret = getGuestSessionSecret(env);
+  if (!secret) throw new Error("Guest session signing secret is not configured");
+  const enc = new TextEncoder();
+  const payloadB64 = bytesToBase64Url(enc.encode(JSON.stringify(payloadObj)));
+  const sigB64 = await hmacSha256Base64Url(secret, payloadB64);
+  return `${payloadB64}.${sigB64}`;
+}
+
+async function verifyGuestSessionHeader(request, env) {
+  const token = String(request.headers.get("X-AMAES-Guest-Session") || "").trim();
+  if (!token) return null;
+  const parts = token.split(".");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  const secret = getGuestSessionSecret(env);
+  if (!secret) return null;
+  try {
+    const expectedSig = await hmacSha256Base64Url(secret, parts[0]);
+    if (!timingSafeEqual(expectedSig, parts[1])) return null;
+    const rawJson = new TextDecoder().decode(base64UrlToBytes(parts[0]));
+    const parsed = JSON.parse(rawJson);
+    if (!parsed || typeof parsed !== "object") return null;
+    if (typeof parsed.gh !== "string" || !/^[a-f0-9]{16,64}$/i.test(parsed.gh)) return null;
+    if (typeof parsed.nick !== "string" || !COMMUNITY_NICK_RE.test(parsed.nick)) return null;
+    if (!Number.isFinite(parsed.exp) || parsed.exp <= Date.now()) return null;
+    return { guestHash: parsed.gh, nickname: parsed.nick, exp: parsed.exp };
+  } catch (_) {
+    return null;
+  }
+}
+
+function sanitizeCommunityText(raw, { minLen, maxLen, fieldName, allowEmpty = false }) {
+  if (raw === undefined || raw === null) {
+    if (allowEmpty) return { ok: true, value: "" };
+    return { ok: false, error: `${fieldName} is required` };
+  }
+  if (typeof raw !== "string") {
+    return { ok: false, error: `${fieldName} must be plain text` };
+  }
+  const cleaned = raw
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (!cleaned) {
+    if (allowEmpty) return { ok: true, value: "" };
+    return { ok: false, error: `${fieldName} cannot be empty` };
+  }
+  if (cleaned.length < minLen) {
+    return { ok: false, error: `${fieldName} must be at least ${minLen} characters` };
+  }
+  if (cleaned.length > maxLen) {
+    return { ok: false, error: `${fieldName} must be at most ${maxLen} characters` };
+  }
+  if (COMMUNITY_HTML_TAG_RE.test(cleaned)) {
+    return { ok: false, error: `${fieldName} must be plain text without HTML tags` };
+  }
+  if (COMMUNITY_EXTERNAL_URL_RE.test(cleaned)) {
+    return { ok: false, error: `External links are not allowed in ${fieldName.toLowerCase()}` };
+  }
+  if (COMMUNITY_BANNED_BRAND_RE.test(cleaned)) {
+    return { ok: false, error: `${fieldName} contains disallowed third-party references` };
+  }
+  return { ok: true, value: cleaned };
+}
+
+async function verifyTurnstileToken(token, remoteIp, env) {
+  const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (!secret) {
+    return { ok: false, status: 503, error: "Verification service is not configured" };
+  }
+  if (typeof token !== "string" || token.trim().length < 10 || token.trim().length > 4096) {
+    return { ok: false, status: 400, error: "Valid verification token is required" };
+  }
+  const verifyUrl = String(env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+  const form = new URLSearchParams();
+  form.set("secret", secret);
+  form.set("response", token.trim());
+  if (remoteIp && remoteIp !== "anon") {
+    form.set("remoteip", remoteIp);
+  }
+  try {
+    const res = await fetch(verifyUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString()
+    });
+    if (!res.ok) {
+      return { ok: false, status: 503, error: "Verification check temporarily unavailable" };
+    }
+    const data = await res.json();
+    if (!data || data.success !== true) {
+      return { ok: false, status: 403, error: "Human verification failed. Please retry the check." };
+    }
+    const expectedHost = new URL(getAllowedPortalOrigin(env)).hostname;
+    const allowLocalHost = String(env.ALLOW_LOCAL_TURNSTILE || "") === "true";
+    if (data.hostname && data.hostname !== expectedHost && !(allowLocalHost && (data.hostname === "localhost" || data.hostname === "127.0.0.1"))) {
+      return { ok: false, status: 403, error: "Verification hostname mismatch" };
+    }
+    return { ok: true };
+  } catch (_) {
+    return { ok: false, status: 503, error: "Verification check temporarily unavailable" };
+  }
+}
+
+async function handleGuestVerify(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  const allowedOrigin = getAllowedPortalOrigin(env);
+  if (request.headers.get("Origin") !== allowedOrigin) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
+    return jsonResponse({ error: "Automated traffic is excluded" }, 403, corsHeaders);
+  }
+  const ip = getRateLimitKey(request, "anon");
+  const ipRl = checkRateLimit("guest_verify_ip", ip, 12, 10 * 60_000);
+  if (!ipRl.allowed) {
+    return jsonResponse({ error: "Too many verification attempts. Please wait a few minutes." }, 429, corsHeaders);
+  }
+
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge) return jsonResponse({ error: "Request is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const { turnstileToken, guestToken, preferredNickname } = parsed.payload;
+  const verifyRes = await verifyTurnstileToken(turnstileToken, ip, env);
+  if (!verifyRes.ok) {
+    return jsonResponse({ error: verifyRes.error }, verifyRes.status, corsHeaders);
+  }
+
+  const cleanGuestToken = typeof guestToken === "string" && COMMUNITY_UUID_RE.test(guestToken.trim())
+    ? guestToken.trim()
+    : crypto.randomUUID();
+  const pepper = getGuestSessionSecret(env);
+  if (!pepper) {
+    return jsonResponse({ error: "Guest sessions are not configured" }, 503, corsHeaders);
+  }
+  const guestHash = (await hashOwnerToken(`guest|${cleanGuestToken}|${pepper}`)).slice(0, 32);
+  const nickname = typeof preferredNickname === "string" && COMMUNITY_NICK_RE.test(preferredNickname.trim())
+    ? preferredNickname.trim()
+    : generateCommunityNickname();
+  const exp = Date.now() + COMMUNITY_GUEST_SESSION_TTL_MS;
+  const sessionToken = await signGuestSession(env, { gh: guestHash, nick: nickname, exp });
+
+  return jsonResponse({
+    success: true,
+    sessionToken,
+    nickname,
+    expiresAt: new Date(exp).toISOString()
+  }, 200, corsHeaders);
+}
+
+async function handleGetComments(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+
+  const url = new URL(request.url);
+  const subjectCode = String(url.searchParams.get("subject") || "").trim().toUpperCase();
+  if (!PORTAL_SUBJECT_CODE_RE.test(subjectCode)) {
+    return jsonResponse({ error: "Valid subject code is required" }, 400, corsHeaders);
+  }
+  const sort = String(url.searchParams.get("sort") || "top").trim().toLowerCase() === "new" ? "new" : "top";
+  const limit = Math.min(200, Math.max(1, parseInt(url.searchParams.get("limit") || "120", 10) || 120));
+  const guest = await verifyGuestSessionHeader(request, env);
+
+  try {
+    const rowsRes = await env.DB.prepare(
+      `SELECT id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, upvotes, status, created_at
+       FROM community_comments
+       WHERE subject_code = ? AND status IN ('active', 'hidden', 'deleted')
+       ORDER BY created_at ASC
+       LIMIT ?`
+    ).bind(subjectCode, limit).all();
+    const rawRows = Array.isArray(rowsRes?.results) ? rowsRes.results : [];
+
+    // Keep deleted/hidden comments ONLY if they have at least one active descendant (tombstone preservation)
+    const byId = new Map();
+    const childrenByParent = new Map();
+    for (const row of rawRows) {
+      byId.set(row.id, row);
+      const pid = row.parent_id || "";
+      if (!childrenByParent.has(pid)) childrenByParent.set(pid, []);
+      childrenByParent.get(pid).push(row);
+    }
+    const activeMemo = new Map();
+    const hasActiveSubtree = (id) => {
+      if (activeMemo.has(id)) return activeMemo.get(id);
+      const node = byId.get(id);
+      if (!node) return false;
+      if (node.status === "active") {
+        activeMemo.set(id, true);
+        return true;
+      }
+      const kids = childrenByParent.get(id) || [];
+      for (const kid of kids) {
+        if (hasActiveSubtree(kid.id)) {
+          activeMemo.set(id, true);
+          return true;
+        }
+      }
+      activeMemo.set(id, false);
+      return false;
+    };
+
+    const visibleRows = rawRows.filter((r) => hasActiveSubtree(r.id));
+    let votedSet = new Set();
+    if (guest && visibleRows.length > 0) {
+      const voteRes = await env.DB.prepare(
+        `SELECT v.comment_id
+         FROM community_comment_votes v
+         INNER JOIN community_comments c ON c.id = v.comment_id
+         WHERE c.subject_code = ? AND v.voter_hash = ?`
+      ).bind(subjectCode, guest.guestHash).all();
+      votedSet = new Set((voteRes?.results || []).map((r) => r.comment_id));
+    }
+
+    let activeCount = 0;
+    const comments = visibleRows.map((row) => {
+      const isRemoved = row.status !== "active";
+      if (!isRemoved) activeCount += 1;
+      return {
+        id: row.id,
+        parentId: row.parent_id || null,
+        rootId: row.root_id || row.id,
+        depth: Number(row.depth || 0),
+        removed: isRemoved,
+        body: isRemoved ? "[comment removed]" : row.body,
+        nickname: isRemoved ? "Guest" : row.guest_nickname,
+        upvotes: isRemoved ? 0 : Number(row.upvotes || 0),
+        createdAt: row.created_at,
+        isOwn: Boolean(!isRemoved && guest && row.guest_hash === guest.guestHash),
+        votedByMe: Boolean(!isRemoved && guest && votedSet.has(row.id))
+      };
+    });
+
+    return new Response(JSON.stringify({
+      subjectCode,
+      sort,
+      total: activeCount,
+      comments,
+      turnstileSiteKey: getTurnstileSiteKey(env)
+    }), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": guest ? "private, no-store" : "public, max-age=30"
+      }
+    });
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load comments" }, 503, corsHeaders);
+  }
+}
+
+async function handleCreateComment(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge) return jsonResponse({ error: "Comment payload is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const { subjectCode: rawCode, body: rawBody, parentId: rawParentId, website } = parsed.payload;
+  if (typeof website === "string" && website.trim() !== "") {
+    return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
+  }
+
+  const subjectCode = String(rawCode || "").trim().toUpperCase();
+  if (!PORTAL_SUBJECT_CODE_RE.test(subjectCode)) {
+    return jsonResponse({ error: "Valid subjectCode is required" }, 400, corsHeaders);
+  }
+  const cleanBody = sanitizeCommunityText(rawBody, { minLen: 5, maxLen: 600, fieldName: "Comment" });
+  if (!cleanBody.ok) {
+    return jsonResponse({ error: cleanBody.error }, 400, corsHeaders);
+  }
+
+  const ip = getRateLimitKey(request, "anon");
+  const rl10m = checkRateLimit("comment_10m", guest.guestHash, 3, 10 * 60_000);
+  if (!rl10m.allowed) {
+    return jsonResponse({ error: "Posting too fast. Please wait a few minutes." }, 429, corsHeaders);
+  }
+  const rlDay = checkRateLimit("comment_day", `${guest.guestHash}:${ip}`, 15, 24 * 60 * 60_000);
+  if (!rlDay.allowed) {
+    return jsonResponse({ error: "Daily comment limit reached." }, 429, corsHeaders);
+  }
+
+  let parentId = null;
+  let rootId = null;
+  let depth = 0;
+
+  try {
+    if (typeof rawParentId === "string" && rawParentId.trim()) {
+      const cleanPid = rawParentId.trim();
+      const parentRow = await env.DB.prepare(
+        "SELECT id, subject_code, root_id, depth, status FROM community_comments WHERE id = ?"
+      ).bind(cleanPid).first();
+      if (!parentRow || parentRow.subject_code !== subjectCode || parentRow.status !== "active") {
+        return jsonResponse({ error: "Parent comment not found" }, 404, corsHeaders);
+      }
+      parentId = parentRow.id;
+      rootId = parentRow.root_id || parentRow.id;
+      depth = Math.min(COMMUNITY_MAX_COMMENT_DEPTH, Number(parentRow.depth || 0) + 1);
+    }
+
+    const id = `c_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    if (!rootId) rootId = id;
+    const nowIso = new Date().toISOString();
+
+    await env.DB.prepare(
+      `INSERT INTO community_comments
+       (id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0, 'active', ?, ?)`
+    ).bind(id, subjectCode, parentId, rootId, depth, cleanBody.value, guest.guestHash, guest.nickname, nowIso, nowIso).run();
+
+    return jsonResponse({
+      success: true,
+      comment: {
+        id,
+        parentId,
+        rootId,
+        depth,
+        removed: false,
+        body: cleanBody.value,
+        nickname: guest.nickname,
+        upvotes: 0,
+        createdAt: nowIso,
+        isOwn: true,
+        votedByMe: false
+      }
+    }, 201, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to save comment" }, 503, corsHeaders);
+  }
+}
+
+async function handleDeleteComment(request, env, commentId) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+  try {
+    const existing = await env.DB.prepare(
+      "SELECT id, guest_hash, status FROM community_comments WHERE id = ?"
+    ).bind(commentId).first();
+    if (!existing || existing.status === "deleted") {
+      return jsonResponse({ error: "Comment not found" }, 404, corsHeaders);
+    }
+    if (existing.guest_hash !== guest.guestHash) {
+      return jsonResponse({ error: "You can only delete your own comment" }, 403, corsHeaders);
+    }
+    await env.DB.prepare(
+      "UPDATE community_comments SET status = 'deleted', updated_at = ? WHERE id = ?"
+    ).bind(new Date().toISOString(), commentId).run();
+    return jsonResponse({ success: true, id: commentId }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to delete comment" }, 503, corsHeaders);
+  }
+}
+
+async function handleVoteComment(request, env, commentId) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Comments database is not configured" }, 503, corsHeaders);
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+  const rl = checkRateLimit("community_vote", guest.guestHash, 40, 60 * 60_000);
+  if (!rl.allowed) {
+    return jsonResponse({ error: "Vote rate limit reached. Try again later." }, 429, corsHeaders);
+  }
+  try {
+    const comment = await env.DB.prepare(
+      "SELECT id, status, upvotes FROM community_comments WHERE id = ?"
+    ).bind(commentId).first();
+    if (!comment || comment.status !== "active") {
+      return jsonResponse({ error: "Comment not found" }, 404, corsHeaders);
+    }
+    const existingVote = await env.DB.prepare(
+      "SELECT comment_id FROM community_comment_votes WHERE comment_id = ? AND voter_hash = ?"
+    ).bind(commentId, guest.guestHash).first();
+    const nowIso = new Date().toISOString();
+    let voted = false;
+    if (existingVote) {
+      await env.DB.prepare(
+        "DELETE FROM community_comment_votes WHERE comment_id = ? AND voter_hash = ?"
+      ).bind(commentId, guest.guestHash).run();
+      await env.DB.prepare(
+        "UPDATE community_comments SET upvotes = MAX(0, upvotes - 1), updated_at = ? WHERE id = ?"
+      ).bind(nowIso, commentId).run();
+      voted = false;
+    } else {
+      const ins = await env.DB.prepare(
+        "INSERT OR IGNORE INTO community_comment_votes (comment_id, voter_hash, user_id, created_at) VALUES (?, ?, NULL, ?)"
+      ).bind(commentId, guest.guestHash, nowIso).run();
+      if (Number(ins?.meta?.changes || 0) > 0) {
+        await env.DB.prepare(
+          "UPDATE community_comments SET upvotes = upvotes + 1, updated_at = ? WHERE id = ?"
+        ).bind(nowIso, commentId).run();
+      }
+      voted = true;
+    }
+    const updated = await env.DB.prepare(
+      "SELECT upvotes FROM community_comments WHERE id = ?"
+    ).bind(commentId).first();
+    return jsonResponse({
+      success: true,
+      id: commentId,
+      voted,
+      upvotes: Number(updated?.upvotes || 0)
+    }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to update vote" }, 503, corsHeaders);
+  }
+}
+
+async function handleGetRequests(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (!env.DB) return jsonResponse({ error: "Requests database is not configured" }, 503, corsHeaders);
+
+  const url = new URL(request.url);
+  const sort = String(url.searchParams.get("sort") || "top").trim().toLowerCase() === "new" ? "new" : "top";
+  const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit") || "60", 10) || 60));
+  const guest = await verifyGuestSessionHeader(request, env);
+
+  try {
+    const orderSql = sort === "new"
+      ? "ORDER BY created_at DESC"
+      : "ORDER BY upvotes DESC, created_at DESC";
+    const rowsRes = await env.DB.prepare(
+      `SELECT id, subject_code, subject_title, note, guest_hash, guest_nickname, upvotes, status, created_at
+       FROM course_requests
+       WHERE status IN ('open', 'fulfilled')
+       ${orderSql}
+       LIMIT ?`
+    ).bind(limit).all();
+    const rows = Array.isArray(rowsRes?.results) ? rowsRes.results : [];
+
+    let votedSet = new Set();
+    if (guest && rows.length > 0) {
+      const voteRes = await env.DB.prepare(
+        "SELECT request_id FROM course_request_votes WHERE voter_hash = ?"
+      ).bind(guest.guestHash).all();
+      votedSet = new Set((voteRes?.results || []).map((r) => r.request_id));
+    }
+
+    const requests = rows.map((row) => ({
+      id: row.id,
+      subjectCode: row.subject_code,
+      subjectTitle: row.subject_title,
+      note: row.note || "",
+      nickname: row.guest_nickname,
+      upvotes: Number(row.upvotes || 0),
+      status: row.status,
+      createdAt: row.created_at,
+      isOwn: Boolean(guest && row.guest_hash === guest.guestHash),
+      votedByMe: Boolean(guest && votedSet.has(row.id))
+    }));
+
+    return new Response(JSON.stringify({
+      sort,
+      total: requests.length,
+      requests,
+      turnstileSiteKey: getTurnstileSiteKey(env)
+    }), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": guest ? "private, no-store" : "public, max-age=30"
+      }
+    });
+  } catch (_) {
+    return jsonResponse({ error: "Failed to load requests" }, 503, corsHeaders);
+  }
+}
+
+async function handleCreateRequest(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Requests database is not configured" }, 503, corsHeaders);
+
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+
+  const parsed = await readBoundedJson(request, 8192);
+  if (parsed.tooLarge) return jsonResponse({ error: "Request payload is too large" }, 413, corsHeaders);
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, corsHeaders);
+  }
+  const { subjectCode: rawCode, subjectTitle: rawTitle, note: rawNote, website } = parsed.payload;
+  if (typeof website === "string" && website.trim() !== "") {
+    return jsonResponse({ error: "Invalid submission" }, 400, corsHeaders);
+  }
+
+  const subjectCode = String(rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!/^[A-Z]{2,8}\d{3,5}[A-Z]?$/.test(subjectCode)) {
+    return jsonResponse({ error: "Enter a valid subject code (e.g. IT6205A, GE6116)" }, 400, corsHeaders);
+  }
+  const cleanTitle = sanitizeCommunityText(rawTitle, { minLen: 3, maxLen: 120, fieldName: "Subject title" });
+  if (!cleanTitle.ok) return jsonResponse({ error: cleanTitle.error }, 400, corsHeaders);
+  const cleanNote = sanitizeCommunityText(rawNote, { minLen: 0, maxLen: 400, fieldName: "Note", allowEmpty: true });
+  if (!cleanNote.ok) return jsonResponse({ error: cleanNote.error }, 400, corsHeaders);
+
+  const ip = getRateLimitKey(request, "anon");
+  const rl = checkRateLimit("course_request_day", `${guest.guestHash}:${ip}`, 5, 24 * 60 * 60_000);
+  if (!rl.allowed) {
+    return jsonResponse({ error: "Daily request limit reached." }, 429, corsHeaders);
+  }
+
+  const nowIso = new Date().toISOString();
+  try {
+    // Smart duplicate handling: if this subject code is already requested, upvote it instead of failing
+    const existing = await env.DB.prepare(
+      "SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at FROM course_requests WHERE subject_code = ? AND status IN ('open', 'fulfilled')"
+    ).bind(subjectCode).first();
+    if (existing) {
+      const ins = await env.DB.prepare(
+        "INSERT OR IGNORE INTO course_request_votes (request_id, voter_hash, user_id, created_at) VALUES (?, ?, NULL, ?)"
+      ).bind(existing.id, guest.guestHash, nowIso).run();
+      let upvotes = Number(existing.upvotes || 0);
+      if (Number(ins?.meta?.changes || 0) > 0) {
+        await env.DB.prepare(
+          "UPDATE course_requests SET upvotes = upvotes + 1, updated_at = ? WHERE id = ?"
+        ).bind(nowIso, existing.id).run();
+        upvotes += 1;
+      }
+      return jsonResponse({
+        success: true,
+        merged: true,
+        request: {
+          id: existing.id,
+          subjectCode: existing.subject_code,
+          subjectTitle: existing.subject_title,
+          note: existing.note || "",
+          nickname: existing.guest_nickname,
+          upvotes,
+          status: existing.status,
+          createdAt: existing.created_at,
+          isOwn: false,
+          votedByMe: true
+        }
+      }, 200, corsHeaders);
+    }
+
+    const id = `r_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    await env.DB.prepare(
+      `INSERT INTO course_requests
+       (id, subject_code, subject_title, note, guest_hash, guest_nickname, user_id, upvotes, flag_count, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, NULL, 1, 0, 'open', ?, ?)`
+    ).bind(id, subjectCode, cleanTitle.value, cleanNote.value, guest.guestHash, guest.nickname, nowIso, nowIso).run();
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO course_request_votes (request_id, voter_hash, user_id, created_at) VALUES (?, ?, NULL, ?)"
+    ).bind(id, guest.guestHash, nowIso).run();
+
+    return jsonResponse({
+      success: true,
+      merged: false,
+      request: {
+        id,
+        subjectCode,
+        subjectTitle: cleanTitle.value,
+        note: cleanNote.value,
+        nickname: guest.nickname,
+        upvotes: 1,
+        status: "open",
+        createdAt: nowIso,
+        isOwn: true,
+        votedByMe: true
+      }
+    }, 201, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to save request" }, 503, corsHeaders);
+  }
+}
+
+async function handleVoteRequest(request, env, requestId) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Requests database is not configured" }, 503, corsHeaders);
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+  const rl = checkRateLimit("community_vote", guest.guestHash, 40, 60 * 60_000);
+  if (!rl.allowed) {
+    return jsonResponse({ error: "Vote rate limit reached. Try again later." }, 429, corsHeaders);
+  }
+  try {
+    const item = await env.DB.prepare(
+      "SELECT id, status, upvotes FROM course_requests WHERE id = ?"
+    ).bind(requestId).first();
+    if (!item || (item.status !== "open" && item.status !== "fulfilled")) {
+      return jsonResponse({ error: "Request not found" }, 404, corsHeaders);
+    }
+    const existingVote = await env.DB.prepare(
+      "SELECT request_id FROM course_request_votes WHERE request_id = ? AND voter_hash = ?"
+    ).bind(requestId, guest.guestHash).first();
+    const nowIso = new Date().toISOString();
+    let voted = false;
+    if (existingVote) {
+      await env.DB.prepare(
+        "DELETE FROM course_request_votes WHERE request_id = ? AND voter_hash = ?"
+      ).bind(requestId, guest.guestHash).run();
+      await env.DB.prepare(
+        "UPDATE course_requests SET upvotes = MAX(0, upvotes - 1), updated_at = ? WHERE id = ?"
+      ).bind(nowIso, requestId).run();
+      voted = false;
+    } else {
+      const ins = await env.DB.prepare(
+        "INSERT OR IGNORE INTO course_request_votes (request_id, voter_hash, user_id, created_at) VALUES (?, ?, NULL, ?)"
+      ).bind(requestId, guest.guestHash, nowIso).run();
+      if (Number(ins?.meta?.changes || 0) > 0) {
+        await env.DB.prepare(
+          "UPDATE course_requests SET upvotes = upvotes + 1, updated_at = ? WHERE id = ?"
+        ).bind(nowIso, requestId).run();
+      }
+      voted = true;
+    }
+    const updated = await env.DB.prepare(
+      "SELECT upvotes FROM course_requests WHERE id = ?"
+    ).bind(requestId).first();
+    return jsonResponse({
+      success: true,
+      id: requestId,
+      voted,
+      upvotes: Number(updated?.upvotes || 0)
+    }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to update vote" }, 503, corsHeaders);
+  }
+}
+
+async function handleCommunityFlag(request, env) {
+  const corsHeaders = getCommunityCorsHeaders(env);
+  if (request.headers.get("Origin") !== getAllowedPortalOrigin(env)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403, corsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Moderation database is not configured" }, 503, corsHeaders);
+  const guest = await verifyGuestSessionHeader(request, env);
+  if (!guest) {
+    return jsonResponse({ error: "Guest verification required", requiresVerification: true }, 401, corsHeaders);
+  }
+  const rl = checkRateLimit("community_flag", guest.guestHash, 15, 60 * 60_000);
+  if (!rl.allowed) {
+    return jsonResponse({ error: "Too many reports. Please wait." }, 429, corsHeaders);
+  }
+
+  const parsed = await readBoundedJson(request, 4096);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid report payload" }, 400, corsHeaders);
+  }
+  const targetType = String(parsed.payload.targetType || "").trim();
+  const targetId = String(parsed.payload.targetId || "").trim();
+  const reason = String(parsed.payload.reason || "spam").trim().slice(0, 40) || "spam";
+  if ((targetType !== "comment" && targetType !== "request") || !targetId || targetId.length > 64) {
+    return jsonResponse({ error: "Valid targetType and targetId are required" }, 400, corsHeaders);
+  }
+  const table = targetType === "comment" ? "community_comments" : "course_requests";
+  const nowIso = new Date().toISOString();
+
+  try {
+    const target = await env.DB.prepare(`SELECT id, status, flag_count FROM ${table} WHERE id = ?`).bind(targetId).first();
+    if (!target || target.status === "deleted") {
+      return jsonResponse({ error: "Item not found" }, 404, corsHeaders);
+    }
+    const ins = await env.DB.prepare(
+      "INSERT OR IGNORE INTO community_flags (target_type, target_id, reporter_hash, reason, created_at) VALUES (?, ?, ?, ?, ?)"
+    ).bind(targetType, targetId, guest.guestHash, reason, nowIso).run();
+    let hidden = target.status === "hidden";
+    if (Number(ins?.meta?.changes || 0) > 0) {
+      const nextCount = Number(target.flag_count || 0) + 1;
+      if (nextCount >= COMMUNITY_FLAG_HIDE_THRESHOLD) {
+        hidden = true;
+        await env.DB.prepare(
+          `UPDATE ${table} SET flag_count = ?, status = 'hidden', updated_at = ? WHERE id = ?`
+        ).bind(nextCount, nowIso, targetId).run();
+      } else {
+        await env.DB.prepare(
+          `UPDATE ${table} SET flag_count = ?, updated_at = ? WHERE id = ?`
+        ).bind(nextCount, nowIso, targetId).run();
+      }
+    }
+    return jsonResponse({ success: true, hidden }, 200, corsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to submit report" }, 503, corsHeaders);
+  }
+}
+
+async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
+  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
+  if (!adminKey) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!secret || !timingSafeEqual(secret, adminKey)) {
+    return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  try {
+    const commentsRes = await env.DB.prepare(
+      "SELECT id, subject_code, body, guest_nickname, flag_count, status, created_at FROM community_comments WHERE flag_count > 0 OR status = 'hidden' ORDER BY flag_count DESC, created_at DESC LIMIT 50"
+    ).all();
+    const requestsRes = await env.DB.prepare(
+      "SELECT id, subject_code, subject_title, note, guest_nickname, flag_count, status, created_at FROM course_requests WHERE flag_count > 0 OR status = 'hidden' ORDER BY flag_count DESC, created_at DESC LIMIT 50"
+    ).all();
+    return jsonResponse({
+      comments: commentsRes?.results || [],
+      requests: requestsRes?.results || []
+    }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Failed to query flagged items" }, 503, adminCorsHeaders);
+  }
+}
+
+async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
+  const adminKey = String(env.ADMIN_KEY || env.ADMIN_SECRET || "").trim();
+  if (!adminKey) return jsonResponse({ error: "Admin endpoint is not configured" }, 503, adminCorsHeaders);
+  const secret = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!secret || !timingSafeEqual(secret, adminKey)) {
+    return jsonResponse({ error: "Unauthorized" }, 401, adminCorsHeaders);
+  }
+  if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
+  const parsed = await readBoundedJson(request, 4096);
+  if (parsed.tooLarge || parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object") {
+    return jsonResponse({ error: "Invalid JSON request" }, 400, adminCorsHeaders);
+  }
+  const { targetType, targetId, action } = parsed.payload;
+  if ((targetType !== "comment" && targetType !== "request") || typeof targetId !== "string" || !targetId.trim()) {
+    return jsonResponse({ error: "Valid targetType and targetId are required" }, 400, adminCorsHeaders);
+  }
+  const table = targetType === "comment" ? "community_comments" : "course_requests";
+  const nextStatus =
+    action === "restore" ? (targetType === "comment" ? "active" : "open") :
+    action === "hide" ? "hidden" :
+    action === "delete" ? "deleted" :
+    (action === "fulfill" && targetType === "request") ? "fulfilled" :
+    "";
+  if (!nextStatus) return jsonResponse({ error: "Invalid moderation action" }, 400, adminCorsHeaders);
+  try {
+    const res = await env.DB.prepare(
+      `UPDATE ${table} SET status = ?, updated_at = ? WHERE id = ?`
+    ).bind(nextStatus, new Date().toISOString(), targetId.trim()).run();
+    if (Number(res?.meta?.changes || 0) === 0) {
+      return jsonResponse({ error: "Item not found" }, 404, adminCorsHeaders);
+    }
+    return jsonResponse({ success: true, targetType, targetId: targetId.trim(), status: nextStatus }, 200, adminCorsHeaders);
+  } catch (_) {
+    return jsonResponse({ error: "Moderation update failed" }, 503, adminCorsHeaders);
   }
 }
 
@@ -2896,8 +3762,67 @@ export default {
       });
     }
 
+    const isCommunityPath =
+      path === "/v1/guest/verify" ||
+      path === "/v1/comments" ||
+      path.startsWith("/v1/comments/") ||
+      path === "/v1/requests" ||
+      path.startsWith("/v1/requests/") ||
+      path === "/v1/community/flag";
+
+    if (request.method === "OPTIONS" && isCommunityPath) {
+      return new Response(null, { status: 204, headers: getCommunityCorsHeaders(env) });
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: isPrivilegedPath ? adminCorsHeaders : corsHeaders });
+    }
+
+    if (request.method === "POST" && path === "/v1/guest/verify") {
+      return handleGuestVerify(request, env);
+    }
+
+    if (request.method === "GET" && path === "/v1/comments") {
+      return handleGetComments(request, env);
+    }
+
+    if (request.method === "POST" && path === "/v1/comments") {
+      return handleCreateComment(request, env);
+    }
+
+    const commentVoteMatch = path.match(/^\/v1\/comments\/([a-zA-Z0-9_-]{4,64})\/vote$/);
+    if (request.method === "POST" && commentVoteMatch) {
+      return handleVoteComment(request, env, commentVoteMatch[1]);
+    }
+
+    const commentIdMatch = path.match(/^\/v1\/comments\/([a-zA-Z0-9_-]{4,64})$/);
+    if (request.method === "DELETE" && commentIdMatch) {
+      return handleDeleteComment(request, env, commentIdMatch[1]);
+    }
+
+    if (request.method === "GET" && path === "/v1/requests") {
+      return handleGetRequests(request, env);
+    }
+
+    if (request.method === "POST" && path === "/v1/requests") {
+      return handleCreateRequest(request, env);
+    }
+
+    const requestVoteMatch = path.match(/^\/v1\/requests\/([a-zA-Z0-9_-]{4,64})\/vote$/);
+    if (request.method === "POST" && requestVoteMatch) {
+      return handleVoteRequest(request, env, requestVoteMatch[1]);
+    }
+
+    if (request.method === "POST" && path === "/v1/community/flag") {
+      return handleCommunityFlag(request, env);
+    }
+
+    if (request.method === "GET" && path === "/admin/community/flagged") {
+      return handleAdminCommunityFlagged(request, env, adminCorsHeaders);
+    }
+
+    if (request.method === "POST" && path === "/admin/community/moderate") {
+      return handleAdminCommunityModerate(request, env, adminCorsHeaders);
     }
 
     if (request.method === "POST" && path === "/v1/portal-views") {

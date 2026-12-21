@@ -1,0 +1,496 @@
+import assert from "node:assert/strict";
+import worker from "./worker.js";
+
+function createCommunityMockDb() {
+  const comments = new Map();
+  const commentVotes = new Set();
+  const requests = new Map();
+  const requestVotes = new Set();
+  const flags = new Set();
+
+  return {
+    comments,
+    commentVotes,
+    requests,
+    requestVotes,
+    flags,
+    prepare(sql) {
+      const normalized = sql.replace(/\s+/g, " ").trim();
+      return {
+        bind(...args) {
+          return {
+            async first() {
+              if (normalized.startsWith("SELECT id, subject_code, root_id, depth, status FROM community_comments WHERE id = ?")) {
+                return comments.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, guest_hash, status FROM community_comments WHERE id = ?")) {
+                return comments.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, status, upvotes FROM community_comments WHERE id = ?")) {
+                return comments.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT upvotes FROM community_comments WHERE id = ?")) {
+                const c = comments.get(args[0]);
+                return c ? { upvotes: c.upvotes } : null;
+              }
+              if (normalized.startsWith("SELECT comment_id FROM community_comment_votes WHERE comment_id = ? AND voter_hash = ?")) {
+                return commentVotes.has(`${args[0]}::${args[1]}`) ? { comment_id: args[0] } : null;
+              }
+              if (normalized.startsWith("SELECT id, subject_code, subject_title, note, guest_nickname, upvotes, status, created_at FROM course_requests WHERE subject_code = ?")) {
+                for (const r of requests.values()) {
+                  if (r.subject_code === args[0] && (r.status === "open" || r.status === "fulfilled")) return r;
+                }
+                return null;
+              }
+              if (normalized.startsWith("SELECT id, status, upvotes FROM course_requests WHERE id = ?")) {
+                return requests.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT upvotes FROM course_requests WHERE id = ?")) {
+                const r = requests.get(args[0]);
+                return r ? { upvotes: r.upvotes } : null;
+              }
+              if (normalized.startsWith("SELECT request_id FROM course_request_votes WHERE request_id = ? AND voter_hash = ?")) {
+                return requestVotes.has(`${args[0]}::${args[1]}`) ? { request_id: args[0] } : null;
+              }
+              if (normalized.startsWith("SELECT id, status, flag_count FROM community_comments WHERE id = ?")) {
+                return comments.get(args[0]) || null;
+              }
+              if (normalized.startsWith("SELECT id, status, flag_count FROM course_requests WHERE id = ?")) {
+                return requests.get(args[0]) || null;
+              }
+              throw new Error(`Unexpected first() SQL: ${normalized}`);
+            },
+            async all() {
+              if (normalized.includes("FROM community_comments WHERE subject_code = ?")) {
+                const [subjectCode, limit] = args;
+                const rows = Array.from(comments.values())
+                  .filter((c) => c.subject_code === subjectCode)
+                  .sort((a, b) => a.created_at.localeCompare(b.created_at))
+                  .slice(0, limit);
+                return { results: rows };
+              }
+              if (normalized.includes("FROM community_comment_votes v")) {
+                const [subjectCode, voterHash] = args;
+                const out = [];
+                for (const k of commentVotes) {
+                  const [cid, vh] = k.split("::");
+                  const c = comments.get(cid);
+                  if (c && c.subject_code === subjectCode && vh === voterHash) {
+                    out.push({ comment_id: cid });
+                  }
+                }
+                return { results: out };
+              }
+              if (normalized.includes("FROM course_requests WHERE status IN ('open', 'fulfilled')")) {
+                const [limit] = args;
+                const rows = Array.from(requests.values())
+                  .filter((r) => r.status === "open" || r.status === "fulfilled")
+                  .sort((a, b) => b.upvotes - a.upvotes || b.created_at.localeCompare(a.created_at))
+                  .slice(0, limit);
+                return { results: rows };
+              }
+              if (normalized.startsWith("SELECT request_id FROM course_request_votes WHERE voter_hash = ?")) {
+                const [voterHash] = args;
+                const out = [];
+                for (const k of requestVotes) {
+                  const [rid, vh] = k.split("::");
+                  if (vh === voterHash) out.push({ request_id: rid });
+                }
+                return { results: out };
+              }
+              throw new Error(`Unexpected all() SQL: ${normalized}`);
+            },
+            async run() {
+              if (normalized.startsWith("INSERT INTO community_comments")) {
+                const [id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname, created_at, updated_at] = args;
+                comments.set(id, {
+                  id, subject_code, parent_id, root_id, depth, body, guest_hash, guest_nickname,
+                  user_id: null, upvotes: 0, flag_count: 0, status: "active", created_at, updated_at
+                });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET status = 'deleted'")) {
+                const [updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.status = "deleted";
+                c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("INSERT OR IGNORE INTO community_comment_votes")) {
+                const key = `${args[0]}::${args[1]}`;
+                if (commentVotes.has(key)) return { meta: { changes: 0 } };
+                commentVotes.add(key);
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("DELETE FROM community_comment_votes")) {
+                const key = `${args[0]}::${args[1]}`;
+                const existed = commentVotes.delete(key);
+                return { meta: { changes: existed ? 1 : 0 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET upvotes = upvotes + 1")) {
+                const c = comments.get(args[1]);
+                if (c) c.upvotes += 1;
+                return { meta: { changes: c ? 1 : 0 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET upvotes = MAX(0, upvotes - 1)")) {
+                const c = comments.get(args[1]);
+                if (c) c.upvotes = Math.max(0, c.upvotes - 1);
+                return { meta: { changes: c ? 1 : 0 } };
+              }
+              if (normalized.startsWith("INSERT INTO course_requests")) {
+                const [id, subject_code, subject_title, note, guest_hash, guest_nickname, created_at, updated_at] = args;
+                requests.set(id, {
+                  id, subject_code, subject_title, note, guest_hash, guest_nickname,
+                  user_id: null, upvotes: 1, flag_count: 0, status: "open", created_at, updated_at
+                });
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("INSERT OR IGNORE INTO course_request_votes")) {
+                const key = `${args[0]}::${args[1]}`;
+                if (requestVotes.has(key)) return { meta: { changes: 0 } };
+                requestVotes.add(key);
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("DELETE FROM course_request_votes")) {
+                const key = `${args[0]}::${args[1]}`;
+                const existed = requestVotes.delete(key);
+                return { meta: { changes: existed ? 1 : 0 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET upvotes = upvotes + 1")) {
+                const r = requests.get(args[1]);
+                if (r) r.upvotes += 1;
+                return { meta: { changes: r ? 1 : 0 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET upvotes = MAX(0, upvotes - 1)")) {
+                const r = requests.get(args[1]);
+                if (r) r.upvotes = Math.max(0, r.upvotes - 1);
+                return { meta: { changes: r ? 1 : 0 } };
+              }
+              if (normalized.startsWith("INSERT OR IGNORE INTO community_flags")) {
+                const key = `${args[0]}::${args[1]}::${args[2]}`;
+                if (flags.has(key)) return { meta: { changes: 0 } };
+                flags.add(key);
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET flag_count = ?, status = 'hidden'")) {
+                const [count, updated_at, id] = args;
+                const c = comments.get(id);
+                if (c) { c.flag_count = count; c.status = "hidden"; c.updated_at = updated_at; }
+                return { meta: { changes: c ? 1 : 0 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET flag_count = ?, updated_at = ?")) {
+                const [count, updated_at, id] = args;
+                const c = comments.get(id);
+                if (c) { c.flag_count = count; c.updated_at = updated_at; }
+                return { meta: { changes: c ? 1 : 0 } };
+              }
+              if (normalized.startsWith("UPDATE community_comments SET status = ?, updated_at = ? WHERE id = ?")) {
+                const [status, updated_at, id] = args;
+                const c = comments.get(id);
+                if (!c) return { meta: { changes: 0 } };
+                c.status = status;
+                c.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              if (normalized.startsWith("UPDATE course_requests SET status = ?, updated_at = ? WHERE id = ?")) {
+                const [status, updated_at, id] = args;
+                const r = requests.get(id);
+                if (!r) return { meta: { changes: 0 } };
+                r.status = status;
+                r.updated_at = updated_at;
+                return { meta: { changes: 1 } };
+              }
+              throw new Error(`Unexpected run() SQL: ${normalized}`);
+            }
+          };
+        },
+        async all() {
+          if (normalized.includes("FROM community_comments WHERE flag_count > 0")) {
+            return { results: Array.from(comments.values()).filter((c) => c.flag_count > 0 || c.status === "hidden") };
+          }
+          if (normalized.includes("FROM course_requests WHERE flag_count > 0")) {
+            return { results: Array.from(requests.values()).filter((r) => r.flag_count > 0 || r.status === "hidden") };
+          }
+          throw new Error(`Unexpected unbound all() SQL: ${normalized}`);
+        }
+      };
+    }
+  };
+}
+
+const ORIGIN = "https://study-tool-amaes.pages.dev";
+const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36";
+
+function makeReq(path, { method = "GET", body, sessionToken, ip = "203.0.113.10", origin = ORIGIN, authHeader } = {}) {
+  const headers = { "User-Agent": UA, "CF-Connecting-IP": ip };
+  if (origin) headers.Origin = origin;
+  if (sessionToken) headers["X-AMAES-Guest-Session"] = sessionToken;
+  if (authHeader) headers.Authorization = authHeader;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  return new Request(`https://relay.example${path}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+}
+
+async function runTests() {
+  const db = createCommunityMockDb();
+  const env = {
+    DB: db,
+    TURNSTILE_SITE_KEY: "0x4AAAAAAG58psp-37RA4wRk",
+    TURNSTILE_SECRET_KEY: "test-turnstile-secret",
+    ADMIN_KEY: "test-admin-secret",
+    EXPORT_SECRET: "test-export-secret"
+  };
+
+  // Mock global fetch for Turnstile siteverify
+  const origFetch = globalThis.fetch;
+  let turnstileResult = { success: true, hostname: "study-tool-amaes.pages.dev" };
+  globalThis.fetch = async (url) => {
+    assert.ok(String(url).includes("turnstile/v0/siteverify"));
+    return new Response(JSON.stringify(turnstileResult), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  };
+
+  try {
+    // 1. CORS OPTIONS preflight for community paths
+    const optRes = await worker.fetch(makeReq("/v1/comments", { method: "OPTIONS" }), env);
+    assert.equal(optRes.status, 204);
+    assert.equal(optRes.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+    assert.ok(optRes.headers.get("Access-Control-Allow-Methods").includes("DELETE"));
+
+    // 2. Guest verify fails on bad origin, bot, or failed Turnstile
+    const badOrigin = await worker.fetch(
+      makeReq("/v1/guest/verify", { method: "POST", origin: "https://evil.example", body: { turnstileToken: "token-1234567890" } }),
+      env
+    );
+    assert.equal(badOrigin.status, 403);
+
+    turnstileResult = { success: false };
+    const failedTs = await worker.fetch(
+      makeReq("/v1/guest/verify", { method: "POST", body: { turnstileToken: "token-1234567890" } }),
+      env
+    );
+    assert.equal(failedTs.status, 403);
+
+    turnstileResult = { success: true, hostname: "wrong-host.example" };
+    const wrongHostTs = await worker.fetch(
+      makeReq("/v1/guest/verify", { method: "POST", body: { turnstileToken: "token-1234567890" } }),
+      env
+    );
+    assert.equal(wrongHostTs.status, 403);
+
+    // 3. Valid Guest Check-In issues signed 24h session & clean nickname
+    turnstileResult = { success: true, hostname: "study-tool-amaes.pages.dev" };
+    const verify1 = await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.11",
+        body: { turnstileToken: "valid-token-123456", guestToken: "guest-uuid-aaa-111111", preferredNickname: "CalmOwl-4821" }
+      }),
+      env
+    );
+    assert.equal(verify1.status, 200);
+    const g1 = await verify1.json();
+    assert.equal(g1.nickname, "CalmOwl-4821");
+    assert.ok(g1.sessionToken.includes("."));
+
+    // Custom/arbitrary nickname is rejected and replaced with clean server-generated handle
+    const verify2 = await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.12",
+        body: { turnstileToken: "valid-token-223456", guestToken: "guest-uuid-bbb-222222", preferredNickname: "AdminOfficial" }
+      }),
+      env
+    );
+    const g2 = await verify2.json();
+    assert.notEqual(g2.nickname, "AdminOfficial");
+    assert.match(g2.nickname, /^[A-Z][a-z]+[A-Z][a-z]+-\d{4}$/);
+
+    const verify3 = await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.13",
+        body: { turnstileToken: "valid-token-323456", guestToken: "guest-uuid-ccc-333333" }
+      }),
+      env
+    );
+    const g3 = await verify3.json();
+
+    // 4. Tampered session token rejected
+    const tamperedRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        sessionToken: `${g1.sessionToken}tampered`,
+        body: { subjectCode: "CS6301", body: "This should be rejected" }
+      }),
+      env
+    );
+    assert.equal(tamperedRes.status, 401);
+
+    // 5. Security/content filters reject HTML, external links, banned brand terms, and honeypot
+    for (const badBody of [
+      "<b>bold</b> injection attempt",
+      "Check out https://spam.example/free for keys",
+      "Look at amauoed for more answers",
+      "hi"
+    ]) {
+      const badRes = await worker.fetch(
+        makeReq("/v1/comments", {
+          method: "POST",
+          sessionToken: g1.sessionToken,
+          body: { subjectCode: "CS6301", body: badBody }
+        }),
+        env
+      );
+      assert.equal(badRes.status, 400, `Expected 400 for body: ${badBody}`);
+    }
+    const honeyRes = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: { subjectCode: "CS6301", body: "Legit study note here", website: "http://bot.example" }
+      }),
+      env
+    );
+    assert.equal(honeyRes.status, 400);
+
+    // 6. Create root comment + nested reply + upvote toggle + tombstone preservation on parent delete
+    const c1Res = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: { subjectCode: "CS6301", body: "Midterm quiz focuses heavily on Karnaugh maps and flip-flops." }
+      }),
+      env
+    );
+    assert.equal(c1Res.status, 201);
+    const c1 = (await c1Res.json()).comment;
+    assert.equal(c1.depth, 0);
+    assert.equal(c1.parentId, null);
+
+    const c2Res = await worker.fetch(
+      makeReq("/v1/comments", {
+        method: "POST",
+        sessionToken: g2.sessionToken,
+        body: { subjectCode: "CS6301", parentId: c1.id, body: "Thanks! Also review two's complement arithmetic." }
+      }),
+      env
+    );
+    assert.equal(c2Res.status, 201);
+    const c2 = (await c2Res.json()).comment;
+    assert.equal(c2.depth, 1);
+    assert.equal(c2.parentId, c1.id);
+    assert.equal(c2.rootId, c1.id);
+
+    // Upvote + toggle off + upvote again
+    const v1 = await (await worker.fetch(makeReq(`/v1/comments/${c2.id}/vote`, { method: "POST", sessionToken: g1.sessionToken }), env)).json();
+    assert.equal(v1.voted, true);
+    assert.equal(v1.upvotes, 1);
+    const v2 = await (await worker.fetch(makeReq(`/v1/comments/${c2.id}/vote`, { method: "POST", sessionToken: g1.sessionToken }), env)).json();
+    assert.equal(v2.voted, false);
+    assert.equal(v2.upvotes, 0);
+    const v3 = await (await worker.fetch(makeReq(`/v1/comments/${c2.id}/vote`, { method: "POST", sessionToken: g1.sessionToken }), env)).json();
+    assert.equal(v3.voted, true);
+    assert.equal(v3.upvotes, 1);
+
+    // Non-owner cannot delete c1
+    const nonOwnerDel = await worker.fetch(makeReq(`/v1/comments/${c1.id}`, { method: "DELETE", sessionToken: g2.sessionToken }), env);
+    assert.equal(nonOwnerDel.status, 403);
+
+    // Owner deletes c1 -> because c2 is active child, GET returns c1 as removed tombstone preserving tree
+    const ownerDel = await worker.fetch(makeReq(`/v1/comments/${c1.id}`, { method: "DELETE", sessionToken: g1.sessionToken }), env);
+    assert.equal(ownerDel.status, 200);
+
+    const listAfterDel = await (await worker.fetch(makeReq("/v1/comments?subject=CS6301", { sessionToken: g1.sessionToken }), env)).json();
+    assert.equal(listAfterDel.total, 1); // only 1 active comment
+    assert.equal(listAfterDel.comments.length, 2); // tombstone parent + active reply
+    assert.equal(listAfterDel.comments[0].removed, true);
+    assert.equal(listAfterDel.comments[0].body, "[comment removed]");
+    assert.equal(listAfterDel.comments[1].id, c2.id);
+    assert.equal(listAfterDel.comments[1].votedByMe, true);
+
+    // 7. Flag-to-hide at 3 distinct reporters
+    const f1 = await (await worker.fetch(makeReq("/v1/community/flag", { method: "POST", sessionToken: g1.sessionToken, body: { targetType: "comment", targetId: c2.id } }), env)).json();
+    assert.equal(f1.hidden, false);
+    const f1Dup = await (await worker.fetch(makeReq("/v1/community/flag", { method: "POST", sessionToken: g1.sessionToken, body: { targetType: "comment", targetId: c2.id } }), env)).json();
+    assert.equal(f1Dup.hidden, false);
+    const f2 = await (await worker.fetch(makeReq("/v1/community/flag", { method: "POST", sessionToken: g2.sessionToken, body: { targetType: "comment", targetId: c2.id } }), env)).json();
+    assert.equal(f2.hidden, false);
+    const f3 = await (await worker.fetch(makeReq("/v1/community/flag", { method: "POST", sessionToken: g3.sessionToken, body: { targetType: "comment", targetId: c2.id } }), env)).json();
+    assert.equal(f3.hidden, true);
+
+    // Once c2 is also hidden, neither c1 nor c2 has active subtree -> list is empty
+    const listAfterHide = await (await worker.fetch(makeReq("/v1/comments?subject=CS6301"), env)).json();
+    assert.equal(listAfterHide.comments.length, 0);
+
+    // 8. Admin flagged list + restore
+    const unauthAdmin = await worker.fetch(makeReq("/admin/community/flagged"), env);
+    assert.equal(unauthAdmin.status, 401);
+    const flaggedList = await (await worker.fetch(makeReq("/admin/community/flagged", { authHeader: "Bearer test-admin-secret" }), env)).json();
+    assert.equal(flaggedList.comments.length, 1);
+
+    const restoreRes = await worker.fetch(
+      makeReq("/admin/community/moderate", {
+        method: "POST",
+        authHeader: "Bearer test-admin-secret",
+        body: { targetType: "comment", targetId: c2.id, action: "restore" }
+      }),
+      env
+    );
+    assert.equal(restoreRes.status, 200);
+
+    // 9. Course Requests: create, smart duplicate merge + upvote, and vote toggle
+    const r1Res = await worker.fetch(
+      makeReq("/v1/requests", {
+        method: "POST",
+        sessionToken: g1.sessionToken,
+        body: { subjectCode: "IT6399", subjectTitle: "Capstone Project 2", note: "Need prelim and midterm quiz bank" }
+      }),
+      env
+    );
+    assert.equal(r1Res.status, 201);
+    const r1Body = await r1Res.json();
+    assert.equal(r1Body.merged, false);
+    assert.equal(r1Body.request.upvotes, 1);
+
+    // Duplicate request from g2 merges into an upvote on existing IT6399 request
+    const r2Res = await worker.fetch(
+      makeReq("/v1/requests", {
+        method: "POST",
+        sessionToken: g2.sessionToken,
+        body: { subjectCode: "it-6399", subjectTitle: "Capstone 2", note: "Me too" }
+      }),
+      env
+    );
+    assert.equal(r2Res.status, 200);
+    const r2Body = await r2Res.json();
+    assert.equal(r2Body.merged, true);
+    assert.equal(r2Body.request.id, r1Body.request.id);
+    assert.equal(r2Body.request.upvotes, 2);
+
+    // Vote toggle on request
+    const rvOff = await (await worker.fetch(makeReq(`/v1/requests/${r1Body.request.id}/vote`, { method: "POST", sessionToken: g2.sessionToken }), env)).json();
+    assert.equal(rvOff.voted, false);
+    assert.equal(rvOff.upvotes, 1);
+
+    const reqList = await (await worker.fetch(makeReq("/v1/requests?sort=top", { sessionToken: g1.sessionToken }), env)).json();
+    assert.equal(reqList.requests.length, 1);
+    assert.equal(reqList.requests[0].subjectCode, "IT6399");
+    assert.equal(reqList.requests[0].votedByMe, true);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, admin) tests PASSED");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
+
+runTests().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
