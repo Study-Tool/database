@@ -2202,13 +2202,16 @@ async function validateAndPrepareCommentMedia(rawMedia, { autoApprove = false, e
     if (!isSafeExternalImageUrl(url)) {
       return { ok: false, status: 400, error: "Image link must be a valid public HTTPS image URL." };
     }
+    const status = autoApprove === "approved"
+      ? "approved"
+      : (autoApprove === "unreviewed" ? "unreviewed" : "pending");
     return {
       ok: true,
       media: {
         type: "image_link",
         url,
         mediaId: "",
-        status: autoApprove ? "approved" : "pending",
+        status,
         alt,
         width,
         height,
@@ -2232,7 +2235,7 @@ async function validateAndPrepareCommentMedia(rawMedia, { autoApprove = false, e
     if (!verifyAttachmentMagicBytes(bytes, mimeType)) {
       return { ok: false, status: 400, error: "Image file signature does not match its declared type." };
     }
-    if (!autoApprove) {
+    if (autoApprove !== "approved") {
       const ip = getRateLimitKey(request, "anon");
       const rlImg = checkRateLimit("community_img_day", `${guestHash}:${ip}`, 3, 24 * 60 * 60_000);
       if (!rlImg.allowed) {
@@ -2251,7 +2254,9 @@ async function validateAndPrepareCommentMedia(rawMedia, { autoApprove = false, e
       };
     }
     const mediaId = `m_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
-    const status = autoApprove ? "approved" : "pending";
+    const status = autoApprove === "approved"
+      ? "approved"
+      : (autoApprove === "unreviewed" ? "unreviewed" : "pending");
     return {
       ok: true,
       media: {
@@ -2282,14 +2287,14 @@ function formatPublicCommentMedia(row, { isOwn = false } = {}) {
   const mType = String(row.media_type || "").trim();
   const mStatus = String(row.media_status || "none").trim();
   if (!mType || mStatus === "none") return null;
-  if (mStatus === "approved" && row.media_url) {
+  if ((mStatus === "approved" || mStatus === "unreviewed") && row.media_url) {
     return {
       type: mType,
       url: row.media_url,
       alt: row.media_alt || "",
       width: Number(row.media_width || 0),
       height: Number(row.media_height || 0),
-      status: "approved"
+      status: mStatus
     };
   }
   if (mStatus === "pending") {
@@ -2319,7 +2324,7 @@ async function handleGetPublicMedia(request, env, mediaId) {
     const row = await env.DB.prepare(
       "SELECT id, mime_type, data_base64, status FROM community_media WHERE id = ?"
     ).bind(mediaId).first();
-    if (!row || row.status !== "approved") {
+    if (!row || (row.status !== "approved" && row.status !== "unreviewed")) {
       return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
     const bytes = decodeBase64Strict(row.data_base64);
@@ -2330,7 +2335,7 @@ async function handleGetPublicMedia(request, env, mediaId) {
       status: 200,
       headers: {
         "Content-Type": row.mime_type,
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": row.status === "approved" ? "public, max-age=86400" : "public, max-age=300",
         "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "default-src 'none'; sandbox",
         "Access-Control-Allow-Origin": "*"
@@ -2338,6 +2343,209 @@ async function handleGetPublicMedia(request, env, mediaId) {
     });
   } catch (_) {
     return new Response("Unavailable", { status: 503 });
+  }
+}
+
+const ogJsonCache = new Map();
+
+async function fetchCachedPortalJson(url, ttlMs = 30 * 60_000) {
+  const now = Date.now();
+  const cached = ogJsonCache.get(url);
+  if (cached && now - cached.at < ttlMs) return cached.data;
+  try {
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!res.ok) return cached ? cached.data : null;
+    const data = await res.json();
+    ogJsonCache.set(url, { at: now, data });
+    return data;
+  } catch (_) {
+    return cached ? cached.data : null;
+  }
+}
+
+async function handleDynamicOgImage(request, env) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const cacheKey = new Request(request.url, { method: "GET" });
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+    } catch (_) {}
+  }
+
+  const url = new URL(request.url);
+  const courseParam = String(url.searchParams.get("course") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24);
+  const programParam = String(url.searchParams.get("program") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 48);
+  const pageParam = String(url.searchParams.get("page") || "home").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
+
+  const portalBase = getAllowedPortalOrigin(env).replace(/\/+$/, "");
+  const manifest = await fetchCachedPortalJson(`${portalBase}/data/manifest.json`);
+  const totals = manifest && manifest.totals ? manifest.totals : {};
+  const coursesCount = Number(totals.courses || 134).toLocaleString("en-US");
+  const verifiedCount = Number(totals.verifiedAnswers || 11430).toLocaleString("en-US");
+  const allQuestionsCount = (
+    Number(totals.globalTotalEntries || totals.totalEntries || 35870) +
+    Number(totals.unansweredKnownWrongEntries || 0)
+  ).toLocaleString("en-US");
+
+  let spec = {
+    kicker: "FREE STUDY ARCHIVE  ·  BROWSER EXTENSION",
+    badge: "",
+    title: "AMAES Toolkit",
+    subtitle: "Verified quiz answers, searchable course archive, and student discussions for AMAOEd & AMAES Moodle.",
+    pills: [`${coursesCount} Courses`, `${verifiedCount} Verified`, "Zero Login", "Chrome & Firefox"]
+  };
+
+  if (courseParam) {
+    if (courseParam === "UNCATEGORIZED") {
+      const uncatEntries = Number(manifest?.uncategorized?.totalEntries || totals.uncategorizedEntries || 7233).toLocaleString("en-US");
+      spec = {
+        kicker: "COURSE ARCHIVE  ·  UNCATEGORIZED BANK",
+        badge: "ARCHIVE",
+        title: "Uncategorized Study Archive",
+        subtitle: "Browse additional student-contributed quiz items and study guide entries awaiting course classification.",
+        pills: [`${uncatEntries} Entries`, "Instant Search", "1-Click Copy", "Free Access"]
+      };
+    } else {
+      const coursesList = Array.isArray(manifest?.courses) ? manifest.courses : [];
+      const found = coursesList.find((c) => String(c.code || "").toUpperCase() === courseParam);
+      if (found) {
+        const deptMap = {
+          it: "INFORMATION TECHNOLOGY",
+          cs: "COMPUTER SCIENCE",
+          ge: "GENERAL EDUCATION",
+          math: "MATH & SCIENCES",
+          other: "COURSE ARCHIVE"
+        };
+        const deptLabel = deptMap[String(found.dept || "other").toLowerCase()] || "COURSE ARCHIVE";
+        const vCnt = Number(found.verifiedCount || 0).toLocaleString("en-US");
+        const tCnt = Number(found.totalEntries || 0).toLocaleString("en-US");
+        spec = {
+          kicker: `${deptLabel}  ·  ANSWERS & DISCUSSION`,
+          badge: found.code,
+          title: found.title || found.code,
+          subtitle: `Search verified quiz answers, copy responses in 1 click, and join the ${found.code} course discussion.`,
+          pills: [`${vCnt} Verified`, `${tCnt} Total Items`, "Course Discussion", "Free Access"]
+        };
+      } else {
+        spec = {
+          kicker: "COURSE ARCHIVE  ·  ANSWERS & DISCUSSION",
+          badge: "COURSES",
+          title: "Course Answers & Discussions",
+          subtitle: "Browse verified quiz answers, search questions by keyword, and join per-subject student threads.",
+          pills: [`${coursesCount} Courses`, `${verifiedCount} Verified`, "Course Discussions"]
+        };
+      }
+    }
+  } else if (programParam) {
+    const programsData = await fetchCachedPortalJson(`${portalBase}/data/programs.json`);
+    const programsList = Array.isArray(programsData?.programs) ? programsData.programs : [];
+    const prog = programsList.find((p) => String(p.slug || "").toLowerCase() === programParam);
+    if (prog) {
+      spec = {
+        kicker: "ACADEMIC PROGRAM  ·  COURSE TRACK",
+        badge: String(prog.shortName || prog.slug || "PROGRAM").toUpperCase().slice(0, 14),
+        title: prog.name || "Academic Program",
+        subtitle: prog.description || "Browse verified quiz answers and study discussions grouped for this degree track.",
+        pills: [`${coursesCount} Portal Courses`, `${verifiedCount} Verified`, "Free Access"]
+      };
+    }
+  } else if (pageParam === "shs") {
+    const shsData = await fetchCachedPortalJson(`${portalBase}/data/shs-catalog.json`);
+    const subjCount = Array.isArray(shsData?.subjects) ? shsData.subjects.length : 53;
+    spec = {
+      kicker: "AMA SENIOR HIGH SCHOOL  ·  GRADE 11 & 12",
+      badge: "SHS",
+      title: "Senior High School — Grade 11 & 12",
+      subtitle: "Explore shared subjects across STEM, ABM, HUMSS, GAS, TVL-ICT, TVL-HE, Arts & Design, and Sports tracks.",
+      pills: [`${subjCount} SHS Subjects`, "Grade 11", "Grade 12", "Request & Contribute"]
+    };
+  } else if (pageParam === "courses") {
+    spec = {
+      kicker: "COURSE DIRECTORY  ·  VERIFIED ANSWER BANK",
+      badge: `${coursesCount} COURSES`,
+      title: "All Course Answers & Discussions",
+      subtitle: "Browse every synced AMAOEd & AMAES subject by code, title, department, or program with instant filtering.",
+      pills: [`${verifiedCount} Verified`, `${allQuestionsCount} Questions`, "Course Discussions"]
+    };
+  } else if (pageParam === "programs") {
+    spec = {
+      kicker: "COLLEGE TRACKS  ·  SENIOR HIGH SCHOOL",
+      badge: "PROGRAMS",
+      title: "Academic Programs & SHS Strands",
+      subtitle: "Find subjects grouped by BSIT, BSCS, Engineering, Business, General Education, and Grade 11 & 12 tracks.",
+      pills: ["BSIT & BSCS", "Engineering & Business", "Grade 11 & 12", "Free Access"]
+    };
+  } else if (pageParam === "forum") {
+    let totalComments = 0;
+    let openRequests = 0;
+    if (env.DB) {
+      try {
+        const cRow = await env.DB.prepare(
+          `SELECT
+            (SELECT COUNT(*) FROM community_comments WHERE status = 'active') AS c_cnt,
+            (SELECT COUNT(*) FROM course_requests WHERE status = 'open') AS r_cnt`
+        ).first();
+        totalComments = Number(cRow?.c_cnt || 0);
+        openRequests = Number(cRow?.r_cnt || 0);
+      } catch (_) {}
+    }
+    spec = {
+      kicker: "COMMUNITY HUB  ·  FORUM & CONTRIBUTIONS",
+      badge: "FORUM",
+      title: "Forum, Requests & Contribute",
+      subtitle: "Join General, Help & Feedback, and Senior High megathreads, upvote missing subjects, or contribute answers.",
+      pills: [
+        totalComments > 0 ? `${totalComments.toLocaleString("en-US")} Posts` : "Pinned Megathreads",
+        openRequests > 0 ? `${openRequests.toLocaleString("en-US")} Open Requests` : "Course Requests",
+        "Contribute Answers",
+        "GIF & Images"
+      ]
+    };
+  } else if (pageParam === "search") {
+    spec = {
+      kicker: "INSTANT FULL-ARCHIVE LOOKUP",
+      badge: "SEARCH",
+      title: "Search All Questions",
+      subtitle: "Search across verified answers, study guides, uncategorized items, and known-wrong options in milliseconds.",
+      pills: [`${allQuestionsCount} Questions`, `${verifiedCount} Verified`, "Mobile Friendly"]
+    };
+  } else if (pageParam === "install") {
+    spec = {
+      kicker: "3-STEP SETUP  ·  CHROME, EDGE, BRAVE & FIREFOX",
+      badge: `v${getLatestVersion(env)}`,
+      title: "Get AMAES Toolkit Extension",
+      subtitle: "Highlight verified quiz answers automatically on AMAOEd and AMAES Moodle — free, open-source, zero login.",
+      pills: ["60-Second Setup", "Never Auto-Submits", "Chrome & Firefox"]
+    };
+  } else if (pageParam === "dashboard") {
+    spec = {
+      kicker: "LIVE METRICS  ·  SERVICE STATUS",
+      badge: "STATUS",
+      title: "Dashboard & Live Service Status",
+      subtitle: "Check live relay health, synced database counts, 6-month portal traffic trends, and popular subjects.",
+      pills: [`${coursesCount} Courses`, `${verifiedCount} Verified`, "Live Diagnostics"]
+    };
+  }
+
+  try {
+    const { renderDynamicOgPng } = await import("./og_renderer.js");
+    const png = await renderDynamicOgPng(spec);
+    const response = new Response(png, {
+      status: 200,
+      headers: {
+        "Content-Type": "image/png",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400",
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "*"
+      }
+    });
+    if (cache) {
+      try { await cache.put(cacheKey, response.clone()); } catch (_) {}
+    }
+    return response;
+  } catch (_) {
+    return new Response("OG image unavailable", { status: 503 });
   }
 }
 
@@ -2927,7 +3135,7 @@ async function handleCreateComment(request, env) {
   try {
     const safety = await getCommunitySafetyState(env);
     const mediaPrep = await validateAndPrepareCommentMedia(rawMedia, {
-      autoApprove: !safety.requireImagePreApproval,
+      autoApprove: safety.requireImagePreApproval ? "pending" : "unreviewed",
       env,
       request,
       guestHash: guest.guestHash
@@ -3772,7 +3980,7 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
 
   try {
     const mediaPrep = await validateAndPrepareCommentMedia(parsed.payload.media, {
-      autoApprove: true,
+      autoApprove: "approved",
       env,
       request,
       guestHash: "maintainer_official"
@@ -3917,7 +4125,7 @@ async function buildAdminSafetySnapshot(env) {
   try {
     const cRow = await env.DB.prepare(
       `SELECT
-        (SELECT COUNT(*) FROM community_comments WHERE media_status = 'pending' AND status != 'deleted') AS pending_media,
+        (SELECT COUNT(*) FROM community_comments WHERE media_status IN ('pending', 'unreviewed') AND status != 'deleted') AS pending_media,
         (SELECT COUNT(*) FROM community_comments WHERE (flag_count > 0 OR status = 'hidden') AND status != 'deleted') AS flagged_comments,
         (SELECT COUNT(*) FROM course_requests WHERE (flag_count > 0 OR status = 'hidden') AND status != 'deleted') AS flagged_requests,
         (SELECT COUNT(*) FROM community_comments WHERE reviewed_at IS NULL AND status != 'deleted') AS unreviewed_comments,
@@ -4051,11 +4259,11 @@ async function handleAdminCommunityReviewAck(request, env, adminCorsHeaders) {
       const targetId = String(item.targetId || "").trim();
       if (!targetId) continue;
       if (targetType === "comment") {
-        // Safety guard: never auto-archive comments that still have pending unapproved guest media or active flags
+        // Safety guard: never auto-archive comments that still have pending/unreviewed guest media or active flags
         const res = await env.DB.prepare(
           `UPDATE community_comments
            SET reviewed_at = ?, updated_at = ?
-           WHERE id = ? AND reviewed_at IS NULL AND media_status != 'pending' AND flag_count = 0 AND status = 'active'`
+           WHERE id = ? AND reviewed_at IS NULL AND media_status NOT IN ('pending', 'unreviewed') AND flag_count = 0 AND status = 'active'`
         ).bind(nowIso, nowIso, targetId).run();
         archivedCount += Number(res?.meta?.changes || 0);
       } else if (targetType === "request") {
@@ -4139,13 +4347,13 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
     if (filter !== "submissions") {
       let commentWhere = "status != 'deleted'";
       if (filter === "pending") {
-        commentWhere = "status != 'deleted' AND (reviewed_at IS NULL OR media_status = 'pending' OR flag_count > 0 OR status = 'hidden')";
+        commentWhere = "status != 'deleted' AND (reviewed_at IS NULL OR media_status IN ('pending', 'unreviewed') OR flag_count > 0 OR status = 'hidden')";
       } else if (filter === "media") {
-        commentWhere = "status != 'deleted' AND media_status = 'pending'";
+        commentWhere = "status != 'deleted' AND media_status IN ('pending', 'unreviewed')";
       } else if (filter === "flagged") {
         commentWhere = "status != 'deleted' AND (flag_count > 0 OR status = 'hidden')";
       } else if (filter === "archived") {
-        commentWhere = "reviewed_at IS NOT NULL AND media_status != 'pending' AND flag_count = 0";
+        commentWhere = "reviewed_at IS NOT NULL AND media_status NOT IN ('pending', 'unreviewed') AND flag_count = 0";
       }
 
       const cRes = await env.DB.prepare(
@@ -4198,7 +4406,7 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
           status: row.status,
           isPinned: Number(row.is_pinned || 0) === 1,
           reviewedAt: row.reviewed_at || null,
-          canAutoArchive: row.status === "active" && row.media_status !== "pending" && Number(row.flag_count || 0) === 0 && !row.reviewed_at,
+          canAutoArchive: row.status === "active" && row.media_status !== "pending" && row.media_status !== "unreviewed" && Number(row.flag_count || 0) === 0 && !row.reviewed_at,
           media: row.media_type ? {
             type: row.media_type,
             url: row.media_url || "",
@@ -4295,11 +4503,11 @@ async function handleAdminCommunityModFeed(request, env, adminCorsHeaders) {
       }
     }
 
-    // Prioritize pending guest images & flagged items on first page, then newest first
+    // Prioritize pending/unreviewed guest images & flagged items on first page, then newest first
     items.sort((a, b) => {
       if (filter === "pending") {
-        const pa = (a.media && a.media.status === "pending") ? 3 : ((a.flagCount || 0) > 0 ? 2 : (a.itemType === "submission" ? 1 : 0));
-        const pb = (b.media && b.media.status === "pending") ? 3 : ((b.flagCount || 0) > 0 ? 2 : (b.itemType === "submission" ? 1 : 0));
+        const pa = (a.media && (a.media.status === "pending" || a.media.status === "unreviewed")) ? 3 : ((a.flagCount || 0) > 0 ? 2 : (a.itemType === "submission" ? 1 : 0));
+        const pb = (b.media && (b.media.status === "pending" || b.media.status === "unreviewed")) ? 3 : ((b.flagCount || 0) > 0 ? 2 : (b.itemType === "submission" ? 1 : 0));
         if (pa !== pb) return pb - pa;
       }
       return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
@@ -5980,6 +6188,10 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: isPrivilegedPath ? adminCorsHeaders : corsHeaders });
+    }
+
+    if (request.method === "GET" && path === "/v1/og") {
+      return handleDynamicOgImage(request, env);
     }
 
     if (request.method === "GET" && path === "/v1/gifs/search") {

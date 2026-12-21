@@ -134,12 +134,12 @@ function createCommunityMockDb() {
                 const hasCursor = normalized.includes("created_at < ?");
                 const cursor = hasCursor ? args[0] : "";
                 let rows = Array.from(comments.values()).filter((c) => c.status !== "deleted");
-                if (normalized.includes("media_status = 'pending'") && !normalized.includes("reviewed_at IS NULL")) {
-                  rows = rows.filter((c) => c.media_status === "pending");
+                if (normalized.includes("media_status IN ('pending', 'unreviewed')") && !normalized.includes("reviewed_at IS NULL")) {
+                  rows = rows.filter((c) => c.media_status === "pending" || c.media_status === "unreviewed");
                 } else if (normalized.includes("reviewed_at IS NOT NULL")) {
-                  rows = rows.filter((c) => c.reviewed_at && c.media_status !== "pending" && c.flag_count === 0);
+                  rows = rows.filter((c) => c.reviewed_at && c.media_status !== "pending" && c.media_status !== "unreviewed" && c.flag_count === 0);
                 } else if (normalized.includes("reviewed_at IS NULL")) {
-                  rows = rows.filter((c) => !c.reviewed_at || c.media_status === "pending" || c.flag_count > 0 || c.status === "hidden");
+                  rows = rows.filter((c) => !c.reviewed_at || c.media_status === "pending" || c.media_status === "unreviewed" || c.flag_count > 0 || c.status === "hidden");
                 } else if (normalized.includes("flag_count > 0")) {
                   rows = rows.filter((c) => c.flag_count > 0 || c.status === "hidden");
                 }
@@ -355,7 +355,7 @@ function createCommunityMockDb() {
               if (normalized.startsWith("UPDATE community_comments SET reviewed_at = ?, updated_at = ? WHERE id = ? AND reviewed_at IS NULL")) {
                 const [reviewed_at, updated_at, id] = args;
                 const c = comments.get(id);
-                if (!c || c.reviewed_at || c.media_status === "pending" || c.flag_count !== 0 || c.status !== "active") {
+                if (!c || c.reviewed_at || c.media_status === "pending" || c.media_status === "unreviewed" || c.flag_count !== 0 || c.status !== "active") {
                   return { meta: { changes: 0 } };
                 }
                 c.reviewed_at = reviewed_at; c.updated_at = updated_at;
@@ -537,12 +537,12 @@ function createCommunityMockDb() {
             for (const m of media.values()) total += m.size_bytes;
             return { total_bytes: total };
           }
-          if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE media_status = 'pending'")) {
+          if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE media_status IN ('pending', 'unreviewed')")) {
             const cList = Array.from(comments.values());
             const rList = Array.from(requests.values());
             const sList = Array.from(submissions.values());
             return {
-              pending_media: cList.filter((c) => c.media_status === "pending" && c.status !== "deleted").length,
+              pending_media: cList.filter((c) => (c.media_status === "pending" || c.media_status === "unreviewed") && c.status !== "deleted").length,
               flagged_comments: cList.filter((c) => (c.flag_count > 0 || c.status === "hidden") && c.status !== "deleted").length,
               flagged_requests: rList.filter((r) => (r.flag_count > 0 || r.status === "hidden") && r.status !== "deleted").length,
               unreviewed_comments: cList.filter((c) => !c.reviewed_at && c.status !== "deleted").length,
@@ -1197,7 +1197,7 @@ async function runTests() {
     );
     assert.equal(autoImgRes.status, 201);
     const autoImgPost = (await autoImgRes.json()).comment;
-    assert.equal(autoImgPost.media.status, "approved");
+    assert.equal(autoImgPost.media.status, "unreviewed");
     assert.ok(autoImgPost.media.url.startsWith("/v1/media/m_"));
 
     // 16b. Toggle Pre-Approval ON via /admin/community/settings -> guest images wait for moderator approval
@@ -1414,7 +1414,19 @@ async function runTests() {
     assert.equal(megaPost.flair, "Megathread");
     assert.equal(megaPost.title, "Term Updates & Exam Tips");
 
-    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, mod-feed, circuit breaker) tests PASSED");
+    // 20. Dynamic Edge Open Graph PNG renderer (/v1/og) returns valid 1200x630 PNG
+    const ogRes = await worker.fetch(makeReq("/v1/og?page=forum"), env);
+    assert.equal(ogRes.status, 200);
+    assert.equal(ogRes.headers.get("Content-Type"), "image/png");
+    const ogBytes = new Uint8Array(await ogRes.arrayBuffer());
+    // PNG magic header: 89 50 4E 47 0D 0A 1A 0A
+    assert.equal(ogBytes[0], 0x89);
+    assert.equal(ogBytes[1], 0x50);
+    assert.equal(ogBytes[2], 0x4e);
+    assert.equal(ogBytes[3], 0x47);
+    assert.ok(ogBytes.length > 5000);
+
+    console.log("Community interactions (Turnstile, guest sessions, nested comments, requests, votes, flags, media, pinning, hierarchy, dynamic OG, mod-feed, circuit breaker) tests PASSED");
   } finally {
     globalThis.fetch = origFetch;
   }
