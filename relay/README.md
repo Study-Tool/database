@@ -34,6 +34,15 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `0005_consolidate_runtime_tables.sql` | Consolidates all remaining runtime tables (`telemetry_events` + `created_at` index, `feature_flags`, `remote_config_overrides`, `course_reviewability_reports`, `study_guide_refresh_requests`, `community_submission_dedupe`, `reported_unknown_signatures`, `reported_quiz_anomalies`, and `triage_cursors`) so `worker.js` does not run hot-path DDL on live requests. |
 | `0006_contributor_pool_selection_index.sql` | Adds `idx_contributor_keys_community_pool` and `idx_contributor_keys_owner_active` for D1 pool selection and per-owner active key cap checks. |
 | `0007_portal_pageviews.sql` | Creates pre-aggregated `portal_monthly_stats` and ephemeral 15-minute `portal_view_dedupe` + `idx_portal_view_dedupe_expires_at` for cookieless portal pageview analytics. |
+| `0008_community_interactions.sql` | Creates community forum comments, votes, course requests, flags, and guest session tables. |
+| `0009_portal_answer_submissions.sql` | Creates portal community answer submission queue tables. |
+| `0010_future_proofing_and_media.sql` | Adds moderation audit/safety controls and bounded D1 community media tables. |
+| `0011_forum_hierarchy_threads.sql` | Adds nested thread hierarchy columns and indexes for forum discussions. |
+| `0012_maintainer_messages.sql` | Creates private contact-maintainer support ticket and reply tables. |
+| `0013_ticket_attachments.sql` | Adds bounded attachment storage for private maintainer tickets. |
+| `0014_portal_ratings.sql` | Creates aggregate-only `portal_site_ratings` and `portal_course_usefulness` tables (zero PII, zero individual submission rows). |
+
+> **Historical `0002_` Prefix Safety Note:** Do **not** rename `0002_account_transfers.sql` or `0002_contributor_quota_reservations.sql` after they have been recorded in production D1's `d1_migrations` table. Both migrations touch disjoint tables (`account_transfers*` vs `contributor_*`), and renaming an already-applied file causes Wrangler to treat it as unapplied and re-run `ALTER TABLE ADD COLUMN`.
 
 ---
 
@@ -49,6 +58,9 @@ Enables zero-friction, background submission of verified answers, anomaly teleme
 | `GET` / `HEAD` | `/version` or `/flags` | Public | Returns `minimumVersion`, `latestVersion`, `updateUrl`, `flags`, and `announcement`. |
 | `GET` / `HEAD` | `/favicon.ico` or `/favicon.png` | Public | Proxies or redirects to `PUBLIC_LOGO_URL`. |
 | `GET` | `/v1/config` (alias `/config`) | Public | Returns `minVersion`, `latestVersion`, `links`, `flags`, `selectors`, `rules`, `themeVars`, `cssRules`, `userscriptNotice`, `announcement`, and `updatedAt`. |
+| `POST` | `/v1/portal/site-rating` | Portal Origin | Records an anonymous aggregate 1–5 site rating (`{ score }`) in `portal_site_ratings` (no PII or per-user rows). |
+| `POST` | `/v1/portal/course-usefulness` | Portal Origin | Records an anonymous aggregate per-course usefulness vote (`{ subjectCode, useful }`) in `portal_course_usefulness`. |
+| `GET` | `/v1/portal/ratings-summary` | Public | Returns aggregate site rating count/average/breakdown and per-course usefulness counts. |
 
 ### Community Submissions, Export & Triage
 
