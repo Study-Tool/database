@@ -2121,30 +2121,49 @@ const SUBMISSION_ALLOWED_MIMES = new Set(["image/webp", "image/jpeg", "image/png
 const SUBMISSION_ALLOWED_LEVELS = new Set(["college", "shs11", "shs12"]);
 const SUBMISSION_ALLOWED_FORMATS = new Set(["moodle_html_parsed", "text_paste", "docx_text", "file_upload", "mixed"]);
 const COMMUNITY_NICK_ADJECTIVES = [
-  "Astig", "Bibo", "Bongga", "Charot", "Chill", "Dasurv", "Gising", "Kalma",
-  "Lodi", "Lutang", "Mabait", "Mabilis", "Mainit", "Maliksi", "Masipag",
-  "Matalino", "Petmalu", "Presko", "Puyat", "Sabaw", "Sakto", "SanaAll",
-  "Sigla", "Sipag", "Solid", "Sulit", "Swabe", "Swerte", "Werpa"
+  "Abala", "Alerto", "Aligaga", "Antok", "Astig", "Bagets", "Bibo", "Bida",
+  "Bigatin", "Bongga", "Busog", "Charot", "Chika", "Chill", "Dalisay", "Dasurv",
+  "Diskarte", "EdiWow", "Forda", "Galing", "Ganado", "Gising", "Goods", "Gutom",
+  "Handa", "Hataw", "Hirit", "Jolly", "Kabado", "Kalma", "Kaya", "Kikay",
+  "Kilig", "Kulit", "Kuwela", "Laban", "Lakas", "Lamig", "Laro", "Legit",
+  "Likas", "Lodi", "Lutang", "Mabait", "Mabilis", "Mabisa", "Mabuhay", "Magaling",
+  "Magiting", "Mahinahon", "Mahusay", "Mainit", "Maingat", "Malakas", "Malamig", "Malaya",
+  "Maliksi", "Malinaw", "Masaya", "Masigla", "Masipag", "Matalas", "Matalino", "Matapang",
+  "Matatag", "Matibay", "Matinik", "Matulin", "Ngiti", "Panalo", "Pasado", "Petmalu",
+  "Pino", "Polido", "Presko", "Puyat", "Rakista", "Sabaw", "Sakto", "SanaAll",
+  "Seryoso", "Sigla", "Sigurado", "Siklab", "Simple", "Sipag", "Solid", "Solido",
+  "Subok", "Sulit", "Super", "Swabe", "Swerte", "Tahimik", "Tapang", "Tapat",
+  "Tunay", "Wagi", "Wais", "Werpa"
 ];
 const COMMUNITY_NICK_NOUNS = [
-  "Bantay", "Brownie", "Blackie", "Whitey", "Muning", "Mingming", "Tagpi",
-  "Bogart", "Aspin", "Puspin",
-  "Bossing", "Idol", "Master", "Marites", "JunJun", "Totoy", "Beshy",
-  "Mamshie", "Ninong", "Tito", "Tita", "Tropa",
-  "Tarsier", "Tamaraw", "Agila", "Haribon", "Kalabaw", "Pawikan",
-  "Butanding", "Maya", "Pilandok", "Lawin", "Dugong", "Alitaptap", "Tuko",
-  "Taho", "Siomai", "Pandesal", "Turon", "Lumpia", "Adobo", "Sinigang",
-  "Sisig", "KwekKwek", "Fishball", "Tapsilog", "HaloHalo", "Pancit",
-  "Bibingka", "Puto", "Kape", "Tsinelas"
+  "Aspin", "Bantay", "Blackie", "Bogart", "Brownie", "Bruno", "Choco", "Cookie",
+  "Kuting", "Max", "Mingming", "Mocha", "Muning", "Oreo", "Princess", "Puspin",
+  "Puti", "Snowy", "Tagpi", "Toby",
+  "Ate", "Bebe", "Besh", "Beshy", "Boss", "Bossing", "Bunso", "Dodong",
+  "Idol", "Inday", "JunJun", "Kabayan", "Kapatid", "Kosa", "Kuya", "Mamshie",
+  "Mare", "Marites", "Master", "Nene", "Ninang", "Ninong", "Pare", "Tita",
+  "Tito", "Toto", "Totoy", "Tropa",
+  "Agila", "Alitaptap", "Amihan", "BaboyRamo", "Bakunawa", "Bangus", "Butanding", "Diwata",
+  "Dugong", "Habagat", "Haribon", "Kagwang", "Kalabaw", "Kalapati", "Kambing", "Lawin",
+  "Maya", "Musang", "Palaka", "Paruparo", "Pawikan", "Pilandok", "Sampaguita", "Tamaraw",
+  "Tarsier", "Tuko",
+  "Adobo", "ArrozCaldo", "Balut", "Bananacue", "Bibingka", "Biko", "Buko", "Bulalo",
+  "Camote", "Champorado", "Chicharon", "Empanada", "Ensaymada", "Fishball", "HaloHalo", "Isaw",
+  "Kaldereta", "Kape", "KareKare", "Kikiam", "KwekKwek", "Laing", "Lechon", "Lomi",
+  "Longganisa", "Lumpia", "Maja", "Mami", "Palabok", "Pancit", "Pandesal", "Pares",
+  "Puto", "Sago", "Sardinas", "Sinigang", "Siomai", "Siopao", "Sisig", "Suman",
+  "Taho", "Tapsilog", "Tinola", "Tocino", "Turon", "Ube",
+  "BahayKubo", "Balisong", "Bangka", "Barong", "Jeepney", "Kalesa", "Kariton", "Kuliglig",
+  "Parol", "Pedicab", "SariSari", "Tambay", "Traysikel", "Tsinelas", "Vinta"
 ];
-// Keep legacy English handles valid for existing sessions and previously locked posts
+// Keep legacy English & earlier handles valid for existing sessions and previously locked posts
 const LEGACY_COMMUNITY_NICK_ADJECTIVES = [
   "Bright", "Calm", "Clever", "Crisp", "Keen", "Kind", "Lucid", "Nimble",
   "Quick", "Quiet", "Sharp", "Steady", "Swift", "Vivid", "Warm", "Wise"
 ];
 const LEGACY_COMMUNITY_NICK_NOUNS = [
   "Badger", "Bear", "Crane", "Falcon", "Finch", "Fox", "Hawk", "Heron",
-  "Koala", "Lynx", "Otter", "Owl", "Panda", "Robin", "Tiger", "Wolf"
+  "Koala", "Lynx", "Otter", "Owl", "Panda", "Robin", "Tiger", "Wolf", "Whitey"
 ];
 const COMMUNITY_NICK_RE = new RegExp(
   `^(?:(?:${COMMUNITY_NICK_ADJECTIVES.join("|")})(?:${COMMUNITY_NICK_NOUNS.join("|")})|(?:${LEGACY_COMMUNITY_NICK_ADJECTIVES.join("|")})(?:${LEGACY_COMMUNITY_NICK_NOUNS.join("|")}))-\\d{4}$`
