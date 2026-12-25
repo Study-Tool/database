@@ -1766,6 +1766,7 @@ async function handlePortalView(request, env) {
       ).bind(month, subjectCode, nowIso).run();
     }
 
+    invalidateIsolateReadCache(env, "portal_stats");
     return jsonResponse({
       success: true,
       counted: true,
@@ -1792,6 +1793,19 @@ async function handlePortalStats(request, env, corsHeaders) {
       return jsonResponse({ error: "Invalid month parameter (expected YYYY-MM)" }, 400, corsHeaders);
     }
     filterMonth = trimmed;
+  }
+
+  const statsCacheKey = `portal_stats|${filterMonth}`;
+  const cachedStats = getIsolateReadCache(env, statsCacheKey, 60_000);
+  if (cachedStats) {
+    return new Response(cachedStats, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60, s-maxage=120"
+      }
+    });
   }
 
   try {
@@ -1822,11 +1836,13 @@ async function handlePortalStats(request, env, corsHeaders) {
       }
     }
 
-    return new Response(JSON.stringify({
+    const statsBody = JSON.stringify({
       schemaVersion: 1,
       generatedAt: new Date().toISOString(),
       months
-    }), {
+    });
+    setIsolateReadCache(env, statsCacheKey, statsBody);
+    return new Response(statsBody, {
       status: 200,
       headers: {
         ...corsHeaders,
@@ -1930,6 +1946,7 @@ async function handlePortalSiteRating(request, env) {
          ${starCol} = portal_site_ratings.${starCol} + 1,
          updated_at = excluded.updated_at`
     ).bind(score, nowIso).run();
+    invalidateIsolateReadCache(env, "ratings_summary");
 
     let feedbackSaved = false;
     if (cleanFeedback) {
@@ -2043,6 +2060,7 @@ async function handlePortalCourseUsefulness(request, env) {
          useful_no = portal_course_usefulness.useful_no + excluded.useful_no,
          updated_at = excluded.updated_at`
     ).bind(rawCode, yesInc, noInc, nowIso).run();
+    invalidateIsolateReadCache(env, "ratings_summary");
 
     const row = await env.DB.prepare(
       "SELECT useful_yes, useful_no FROM portal_course_usefulness WHERE subject_code = ?"
@@ -2062,6 +2080,17 @@ async function handlePortalCourseUsefulness(request, env) {
 async function handlePortalRatingsSummary(env, corsHeaders) {
   if (!env.DB) {
     return jsonResponse({ error: "Portal ratings summary is not configured" }, 503, corsHeaders);
+  }
+  const cachedSummary = getIsolateReadCache(env, "ratings_summary", 60_000);
+  if (cachedSummary) {
+    return new Response(cachedSummary, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60, s-maxage=120"
+      }
+    });
   }
   try {
     const siteRow = await env.DB.prepare(
@@ -2083,7 +2112,7 @@ async function handlePortalRatingsSummary(env, corsHeaders) {
       };
     }
 
-    return new Response(JSON.stringify({
+    const summaryBody = JSON.stringify({
       schemaVersion: 1,
       generatedAt: new Date().toISOString(),
       siteRating: {
@@ -2098,7 +2127,9 @@ async function handlePortalRatingsSummary(env, corsHeaders) {
         }
       },
       courses
-    }), {
+    });
+    setIsolateReadCache(env, "ratings_summary", summaryBody);
+    return new Response(summaryBody, {
       status: 200,
       headers: {
         ...corsHeaders,
@@ -2255,6 +2286,44 @@ function getAdminCommunityCorsHeaders(request, env) {
 }
 
 const safetyStateByDb = new WeakMap();
+const isolateReadCacheByDb = new WeakMap();
+
+function isolateCacheScope(env) {
+  const db = env && env.DB;
+  return db && (typeof db === "object" || typeof db === "function") ? db : null;
+}
+
+function getIsolateReadCache(env, key, ttlMs) {
+  const db = isolateCacheScope(env);
+  if (!db) return null;
+  const bucket = isolateReadCacheByDb.get(db);
+  const hit = bucket && bucket.get(key);
+  if (hit && Date.now() - hit.ts < ttlMs) return hit.body;
+  return null;
+}
+
+function setIsolateReadCache(env, key, body) {
+  const db = isolateCacheScope(env);
+  if (!db) return;
+  let bucket = isolateReadCacheByDb.get(db);
+  if (!bucket) {
+    bucket = new Map();
+    isolateReadCacheByDb.set(db, bucket);
+  }
+  if (bucket.size > 50) bucket.clear();
+  bucket.set(key, { ts: Date.now(), body });
+}
+
+function invalidateIsolateReadCache(env, prefix) {
+  const db = isolateCacheScope(env);
+  if (!db) return;
+  const bucket = isolateReadCacheByDb.get(db);
+  if (!bucket) return;
+  if (!prefix) { bucket.clear(); return; }
+  for (const k of Array.from(bucket.keys())) {
+    if (k.startsWith(prefix)) bucket.delete(k);
+  }
+}
 
 function getUtcDayKey(nowMs = Date.now()) {
   return new Date(nowMs).toISOString().slice(0, 10);
@@ -2267,6 +2336,7 @@ function getDailyWriteSoftCap(env) {
 }
 
 function invalidateCommunitySafetyCache(env) {
+  invalidateIsolateReadCache(env, "community_summary");
   if (env && env.DB && (typeof env.DB === "object" || typeof env.DB === "function")) {
     safetyStateByDb.delete(env.DB);
   }
@@ -2363,6 +2433,7 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
 }
 
 async function trackDailyWrite(env, delta = 1) {
+  invalidateIsolateReadCache(env, "community_summary");
   if (!env || !env.DB || !Number.isFinite(delta) || delta <= 0) return;
   const day = getUtcDayKey();
   const dailyWriteCap = getDailyWriteSoftCap(env);
@@ -3978,6 +4049,17 @@ async function handleCommunityFlag(request, env) {
 async function handleCommunitySummary(request, env) {
   const corsHeaders = getCommunityCorsHeaders(env);
   if (!env.DB) return jsonResponse({ error: "Community database is not configured" }, 503, corsHeaders);
+  const cachedCommunity = getIsolateReadCache(env, "community_summary", 45_000);
+  if (cachedCommunity) {
+    return new Response(cachedCommunity, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60, s-maxage=120"
+      }
+    });
+  }
   try {
     const safety = await getCommunitySafetyState(env);
     const activeSubjRes = await env.DB.prepare(
@@ -4010,7 +4092,7 @@ async function handleCommunitySummary(request, env) {
         (SELECT COUNT(*) FROM course_requests WHERE status = 'open') AS open_requests`
     ).first();
 
-    return new Response(JSON.stringify({
+    const communityBody = JSON.stringify({
       generatedAt: new Date().toISOString(),
       communityReadOnly: safety.communityReadOnly,
       ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
@@ -4051,7 +4133,9 @@ async function handleCommunitySummary(request, env) {
         status: r.status,
         createdAt: r.created_at
       }))
-    }), {
+    });
+    setIsolateReadCache(env, "community_summary", communityBody);
+    return new Response(communityBody, {
       status: 200,
       headers: {
         ...corsHeaders,
@@ -4171,6 +4255,7 @@ async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
+  invalidateIsolateReadCache(env, "community_summary");
   const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
   if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
@@ -4306,6 +4391,7 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
+  invalidateIsolateReadCache(env, "community_summary");
   const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
   if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
@@ -6611,6 +6697,19 @@ const DEFAULT_USERSCRIPT_NOTICE = {
 };
 
 async function handlePublicConfig(env, corsHeaders) {
+  const cfgSig = JSON.stringify(Object.keys(env).filter((k) => typeof env[k] === "string").sort().map((k) => [k, env[k]]));
+  const cfgKey = `public_config|${cfgSig}`;
+  const cachedCfg = getIsolateReadCache(env, cfgKey, 120_000);
+  if (cachedCfg) {
+    return new Response(cachedCfg, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=120, s-maxage=300"
+      }
+    });
+  }
   const links = getPublicLinks(env);
   const [flags, selectors, rules, themeVars, cssRules, userscriptNotice, announcement] = await Promise.all([
     resolveFeatureFlags(env),
@@ -6625,7 +6724,7 @@ async function handlePublicConfig(env, corsHeaders) {
     resolveRemoteAnnouncement(env)
   ]);
 
-  return new Response(JSON.stringify({
+  const cfgBody = JSON.stringify({
     minVersion: env.MIN_CLIENT_VERSION || "0.1.0",
     latestVersion: getLatestVersion(env),
     links,
@@ -6637,7 +6736,9 @@ async function handlePublicConfig(env, corsHeaders) {
     userscriptNotice,
     announcement,
     updatedAt: new Date().toISOString()
-  }), {
+  });
+  setIsolateReadCache(env, cfgKey, cfgBody);
+  return new Response(cfgBody, {
     status: 200,
     headers: {
       ...corsHeaders,
@@ -7748,6 +7849,7 @@ export default {
             `).bind("announcement", JSON.stringify(body.announcement ?? null), Date.now()).run();
           }
         }
+        invalidateIsolateReadCache(env, "public_config");
         if (path === "/admin/config") {
           return handlePublicConfig(env, adminCorsHeaders);
         }
