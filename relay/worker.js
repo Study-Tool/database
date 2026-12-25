@@ -4092,9 +4092,26 @@ async function handleCommunitySummary(request, env) {
         (SELECT COUNT(*) FROM course_requests WHERE status = 'open') AS open_requests`
     ).first();
 
+    let subjectCommentCounts = null;
+    try {
+      const countsRes = await env.DB.prepare(
+        `SELECT subject_code, COUNT(*) AS n FROM community_comments WHERE status = 'active' GROUP BY subject_code`
+      ).all();
+      if (Array.isArray(countsRes?.results)) {
+        subjectCommentCounts = {};
+        for (const r of countsRes.results) {
+          if (r && r.subject_code) subjectCommentCounts[String(r.subject_code)] = Number(r.n || 0);
+        }
+      }
+    } catch (_) {}
+
     const communityBody = JSON.stringify({
       generatedAt: new Date().toISOString(),
       communityReadOnly: safety.communityReadOnly,
+      requireImagePreApproval: safety.requireImagePreApproval,
+      gifPickerEnabled: Boolean(String(env.KLIPY_API_KEY || env.GIPHY_API_KEY || "").trim()),
+      turnstileSiteKey: getTurnstileSiteKey(env),
+      ...(subjectCommentCounts ? { subjectCommentCounts } : {}),
       ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
       counts: {
         totalComments: Number(countsRow?.total_comments || 0),
