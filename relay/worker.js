@@ -2121,15 +2121,33 @@ const SUBMISSION_ALLOWED_MIMES = new Set(["image/webp", "image/jpeg", "image/png
 const SUBMISSION_ALLOWED_LEVELS = new Set(["college", "shs11", "shs12"]);
 const SUBMISSION_ALLOWED_FORMATS = new Set(["moodle_html_parsed", "text_paste", "docx_text", "file_upload", "mixed"]);
 const COMMUNITY_NICK_ADJECTIVES = [
+  "Astig", "Bibo", "Bongga", "Charot", "Chill", "Dasurv", "Gising", "Kalma",
+  "Lodi", "Lutang", "Mabait", "Mabilis", "Mainit", "Maliksi", "Masipag",
+  "Matalino", "Petmalu", "Presko", "Puyat", "Sabaw", "Sakto", "SanaAll",
+  "Sigla", "Sipag", "Solid", "Sulit", "Swabe", "Swerte", "Werpa"
+];
+const COMMUNITY_NICK_NOUNS = [
+  "Bantay", "Brownie", "Blackie", "Whitey", "Muning", "Mingming", "Tagpi",
+  "Bogart", "Aspin", "Puspin",
+  "Bossing", "Idol", "Master", "Marites", "JunJun", "Totoy", "Beshy",
+  "Mamshie", "Ninong", "Tito", "Tita", "Tropa",
+  "Tarsier", "Tamaraw", "Agila", "Haribon", "Kalabaw", "Pawikan",
+  "Butanding", "Maya", "Pilandok", "Lawin", "Dugong", "Alitaptap", "Tuko",
+  "Taho", "Siomai", "Pandesal", "Turon", "Lumpia", "Adobo", "Sinigang",
+  "Sisig", "KwekKwek", "Fishball", "Tapsilog", "HaloHalo", "Pancit",
+  "Bibingka", "Puto", "Kape", "Tsinelas"
+];
+// Keep legacy English handles valid for existing sessions and previously locked posts
+const LEGACY_COMMUNITY_NICK_ADJECTIVES = [
   "Bright", "Calm", "Clever", "Crisp", "Keen", "Kind", "Lucid", "Nimble",
   "Quick", "Quiet", "Sharp", "Steady", "Swift", "Vivid", "Warm", "Wise"
 ];
-const COMMUNITY_NICK_NOUNS = [
+const LEGACY_COMMUNITY_NICK_NOUNS = [
   "Badger", "Bear", "Crane", "Falcon", "Finch", "Fox", "Hawk", "Heron",
   "Koala", "Lynx", "Otter", "Owl", "Panda", "Robin", "Tiger", "Wolf"
 ];
 const COMMUNITY_NICK_RE = new RegExp(
-  `^(?:${COMMUNITY_NICK_ADJECTIVES.join("|")})(?:${COMMUNITY_NICK_NOUNS.join("|")})-\\d{4}$`
+  `^(?:(?:${COMMUNITY_NICK_ADJECTIVES.join("|")})(?:${COMMUNITY_NICK_NOUNS.join("|")})|(?:${LEGACY_COMMUNITY_NICK_ADJECTIVES.join("|")})(?:${LEGACY_COMMUNITY_NICK_NOUNS.join("|")}))-\\d{4}$`
 );
 const COMMUNITY_EXTERNAL_URL_RE = /(?:https?:\/\/|www\.|t\.me\/|bit\.ly\/|tinyurl\.com\/|discord\.gg\/|discord\.com\/invite\/)/i;
 const COMMUNITY_HTML_TAG_RE = /<\/?[a-z][^>]*>/i;

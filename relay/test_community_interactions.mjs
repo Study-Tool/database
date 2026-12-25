@@ -878,7 +878,19 @@ async function runTests() {
     );
     const g2 = await verify2.json();
     assert.notEqual(g2.nickname, "AdminOfficial");
-    assert.match(g2.nickname, /^[A-Z][a-z]+[A-Z][a-z]+-\d{4}$/);
+    assert.match(g2.nickname, /^(?:[A-Z][a-z]+){2,4}-\d{4}$/);
+
+    // Filipino pet/meme/wildlife/food preferredNickname is accepted cleanly
+    const phRes = await worker.fetch(
+      makeReq("/v1/guest/verify", {
+        method: "POST",
+        ip: "203.0.113.19",
+        body: { turnstileToken: "valid-token-ph-123456", guestToken: "guest-uuid-ph-777777", preferredNickname: "PuyatBantay-4821" }
+      }),
+      env
+    );
+    assert.equal(phRes.status, 200);
+    assert.equal((await phRes.json()).nickname, "PuyatBantay-4821");
 
     const verify3 = await worker.fetch(
       makeReq("/v1/guest/verify", {
