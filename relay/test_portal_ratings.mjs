@@ -45,6 +45,7 @@ function createRatingsMockDb() {
   const state = {
     site: null,
     courses: new Map(),
+    messages: [],
     throwOnWrite: false,
   };
 
@@ -79,6 +80,11 @@ function createRatingsMockDb() {
               state.site.rating_sum += Number(score);
               state.site[starCol] += 1;
               state.site.updated_at = updatedAt;
+              return { meta: { changes: 1 } };
+            }
+            if (norm.startsWith("INSERT INTO maintainer_messages")) {
+              const [id, senderLabel, pagePath, message] = params;
+              state.messages.push({ id, category: "site_rating", senderLabel, pagePath, message });
               return { meta: { changes: 1 } };
             }
             if (norm.startsWith("INSERT INTO portal_course_usefulness")) {
@@ -304,6 +310,22 @@ async function runTests() {
   );
   assert.equal(okTs.status, 201);
   assert.equal(tsVerifyCalls, 1);
+
+  // 9. Low-star (1-3) optional feedback is routed to maintainer_messages (/mod); 4-5 star ignores feedback
+  const lowFbRes = await tsWorker.fetch(
+    new Request("https://relay.example/v1/portal/site-rating", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "198.51.100.14", "Content-Type": "application/json" },
+      body: JSON.stringify({ score: 2, feedback: "Missing some BSBA subjects", pagePath: "/", turnstileToken: "valid-turnstile-token-223456" }),
+    }),
+    tsEnv
+  );
+  assert.equal(lowFbRes.status, 201);
+  const lowFbJson = await lowFbRes.json();
+  assert.equal(lowFbJson.feedbackSaved, true);
+  assert.equal(db.state.messages.length, 1);
+  assert.equal(db.state.messages[0].senderLabel, "Site Rating (2/5)");
+  assert.equal(db.state.messages[0].message, "Missing some BSBA subjects");
 
   assert.ok(workerSource.includes('"REVIEWS"'), "worker.js must support REVIEWS forum channel");
 

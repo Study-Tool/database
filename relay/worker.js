@@ -1888,6 +1888,21 @@ async function handlePortalSiteRating(request, env) {
     return jsonResponse({ ok: false, error: "Score must be an integer between 1 and 5" }, 400, originHeaders);
   }
 
+  let cleanFeedback = "";
+  if (score <= 3 && typeof parsed.payload.feedback === "string" && parsed.payload.feedback.trim()) {
+    const fbCheck = sanitizeCommunityText(parsed.payload.feedback, {
+      minLen: 0,
+      maxLen: 300,
+      fieldName: "Feedback",
+      allowEmpty: true
+    });
+    if (fbCheck.ok && fbCheck.value) {
+      cleanFeedback = fbCheck.value;
+    }
+  }
+  const rawPagePath = typeof parsed.payload.pagePath === "string" ? parsed.payload.pagePath.trim().slice(0, 120) : "/";
+  const safePagePath = rawPagePath.startsWith("/") ? rawPagePath : "/";
+
   if (String(env.TURNSTILE_SECRET_KEY || "").trim()) {
     const tsToken = typeof parsed.payload.turnstileToken === "string" ? parsed.payload.turnstileToken.trim() : "";
     if (!tsToken) {
@@ -1916,6 +1931,27 @@ async function handlePortalSiteRating(request, env) {
          updated_at = excluded.updated_at`
     ).bind(score, nowIso).run();
 
+    let feedbackSaved = false;
+    if (cleanFeedback) {
+      try {
+        const msgId = `rate_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
+        await env.DB.prepare(
+          `INSERT INTO maintainer_messages
+           (id, token_hash, category, sender_label, contact_hint, page_path, message, guest_hash, status, reply_count, last_sender, last_message_at, reviewed_at, created_at, updated_at)
+           VALUES (?, '', 'site_rating', ?, '', ?, ?, '', 'unread', 0, 'user', ?, NULL, ?, ?)`
+        ).bind(
+          msgId,
+          `Site Rating (${score}/5)`,
+          safePagePath,
+          cleanFeedback,
+          nowIso,
+          nowIso,
+          nowIso
+        ).run();
+        feedbackSaved = true;
+      } catch (_) {}
+    }
+
     const agg = await env.DB.prepare(
       "SELECT rating_count, rating_sum FROM portal_site_ratings WHERE bucket = 'global'"
     ).first();
@@ -1926,7 +1962,8 @@ async function handlePortalSiteRating(request, env) {
     return jsonResponse({
       ok: true,
       count,
-      average
+      average,
+      ...(feedbackSaved ? { feedbackSaved: true } : {})
     }, 201, originHeaders);
   } catch (_) {
     return jsonResponse({ ok: false, error: "Site ratings are temporarily unavailable" }, 503, originHeaders);
@@ -4019,7 +4056,7 @@ async function handleCommunitySummary(request, env) {
       headers: {
         ...corsHeaders,
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=60"
+        "Cache-Control": "public, max-age=60, s-maxage=120"
       }
     });
   } catch (_) {
@@ -6605,7 +6642,7 @@ async function handlePublicConfig(env, corsHeaders) {
     headers: {
       ...corsHeaders,
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-cache, must-revalidate"
+      "Cache-Control": "public, max-age=120, s-maxage=300"
     }
   });
 }
@@ -7157,7 +7194,7 @@ async function handleRecentSubmissions(request, env, corsHeaders) {
       headers: {
         ...corsHeaders,
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=60",
+        "Cache-Control": "public, max-age=60, s-maxage=120",
       },
     },
   );
