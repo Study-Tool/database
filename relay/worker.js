@@ -1839,6 +1839,230 @@ async function handlePortalStats(request, env, corsHeaders) {
   }
 }
 
+async function handlePortalSiteRating(request, env) {
+  const allowedOrigin = getAllowedPortalOrigin(env);
+  const originHeaders = {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Vary": "Origin"
+  };
+
+  if (request.headers.get("Origin") !== allowedOrigin) {
+    return jsonResponse({ ok: false, error: "Forbidden origin" }, 403, originHeaders);
+  }
+
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
+    return jsonResponse({ ok: false, error: "Automated traffic is excluded" }, 403, originHeaders);
+  }
+
+  const ip = (request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "anon")
+    .split(",")[0]
+    .trim();
+  const nowIso = new Date().toISOString();
+  const utcDate = nowIso.slice(0, 10);
+  const salt = String(env.PORTAL_VIEW_SALT || env.EXPORT_SECRET || env.ADMIN_KEY || "amaes-portal-rating-salt");
+  const ipHash = (await hashOwnerToken(`${ip}|${utcDate}|${salt}`)).slice(0, 24);
+
+  const rl = checkRateLimit("portal_site_rating", ipHash, 5, 3_600_000);
+  if (!rl.allowed) {
+    return new Response(JSON.stringify({ ok: false, error: "Too many rating attempts. Please try again later." }), {
+      status: 429,
+      headers: {
+        ...originHeaders,
+        "Content-Type": "application/json",
+        "Retry-After": String(rl.retryAfterSeconds || 60)
+      }
+    });
+  }
+
+  const parsed = await readBoundedJson(request, 512);
+  if (parsed.tooLarge) {
+    return jsonResponse({ ok: false, error: "Rating payload is too large" }, 413, originHeaders);
+  }
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ ok: false, error: "Invalid JSON request" }, 400, originHeaders);
+  }
+
+  const score = parsed.payload.score;
+  if (typeof score !== "number" || !Number.isInteger(score) || score < 1 || score > 5) {
+    return jsonResponse({ ok: false, error: "Score must be an integer between 1 and 5" }, 400, originHeaders);
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ ok: false, error: "Site ratings are not configured" }, 503, originHeaders);
+  }
+
+  const starCol = `star_${score}`;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO portal_site_ratings (bucket, rating_count, rating_sum, ${starCol}, updated_at)
+       VALUES ('global', 1, ?, 1, ?)
+       ON CONFLICT(bucket)
+       DO UPDATE SET
+         rating_count = portal_site_ratings.rating_count + 1,
+         rating_sum = portal_site_ratings.rating_sum + excluded.rating_sum,
+         ${starCol} = portal_site_ratings.${starCol} + 1,
+         updated_at = excluded.updated_at`
+    ).bind(score, nowIso).run();
+
+    const agg = await env.DB.prepare(
+      "SELECT rating_count, rating_sum FROM portal_site_ratings WHERE bucket = 'global'"
+    ).first();
+    const count = Number(agg?.rating_count || 1);
+    const sum = Number(agg?.rating_sum || score);
+    const average = count > 0 ? Math.round((sum / count) * 100) / 100 : score;
+
+    return jsonResponse({
+      ok: true,
+      count,
+      average
+    }, 201, originHeaders);
+  } catch (_) {
+    return jsonResponse({ ok: false, error: "Site ratings are temporarily unavailable" }, 503, originHeaders);
+  }
+}
+
+async function handlePortalCourseUsefulness(request, env) {
+  const allowedOrigin = getAllowedPortalOrigin(env);
+  const originHeaders = {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Vary": "Origin"
+  };
+
+  if (request.headers.get("Origin") !== allowedOrigin) {
+    return jsonResponse({ ok: false, error: "Forbidden origin" }, 403, originHeaders);
+  }
+
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua || PORTAL_BOT_UA_RE.test(ua)) {
+    return jsonResponse({ ok: false, error: "Automated traffic is excluded" }, 403, originHeaders);
+  }
+
+  const ip = (request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "anon")
+    .split(",")[0]
+    .trim();
+  const nowIso = new Date().toISOString();
+  const utcDate = nowIso.slice(0, 10);
+  const salt = String(env.PORTAL_VIEW_SALT || env.EXPORT_SECRET || env.ADMIN_KEY || "amaes-portal-rating-salt");
+  const ipHash = (await hashOwnerToken(`${ip}|${utcDate}|${salt}`)).slice(0, 24);
+
+  const rl = checkRateLimit("portal_course_usefulness", ipHash, 20, 3_600_000);
+  if (!rl.allowed) {
+    return new Response(JSON.stringify({ ok: false, error: "Too many feedback submissions. Please try again later." }), {
+      status: 429,
+      headers: {
+        ...originHeaders,
+        "Content-Type": "application/json",
+        "Retry-After": String(rl.retryAfterSeconds || 60)
+      }
+    });
+  }
+
+  const parsed = await readBoundedJson(request, 512);
+  if (parsed.tooLarge) {
+    return jsonResponse({ ok: false, error: "Feedback payload is too large" }, 413, originHeaders);
+  }
+  if (parsed.invalidJson || !parsed.payload || typeof parsed.payload !== "object" || Array.isArray(parsed.payload)) {
+    return jsonResponse({ ok: false, error: "Invalid JSON request" }, 400, originHeaders);
+  }
+
+  const rawCode = typeof parsed.payload.subjectCode === "string"
+    ? parsed.payload.subjectCode.trim().toUpperCase()
+    : "";
+  const isValidCode = rawCode === "UNCATEGORIZED" || PORTAL_SUBJECT_CODE_RE.test(rawCode);
+  if (!rawCode || !isValidCode) {
+    return jsonResponse({ ok: false, error: "Valid subjectCode is required" }, 400, originHeaders);
+  }
+
+  if (typeof parsed.payload.useful !== "boolean") {
+    return jsonResponse({ ok: false, error: "useful must be a boolean" }, 400, originHeaders);
+  }
+  const useful = parsed.payload.useful;
+
+  if (!env.DB) {
+    return jsonResponse({ ok: false, error: "Course usefulness feedback is not configured" }, 503, originHeaders);
+  }
+
+  const yesInc = useful ? 1 : 0;
+  const noInc = useful ? 0 : 1;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO portal_course_usefulness (subject_code, useful_yes, useful_no, updated_at)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(subject_code)
+       DO UPDATE SET
+         useful_yes = portal_course_usefulness.useful_yes + excluded.useful_yes,
+         useful_no = portal_course_usefulness.useful_no + excluded.useful_no,
+         updated_at = excluded.updated_at`
+    ).bind(rawCode, yesInc, noInc, nowIso).run();
+
+    const row = await env.DB.prepare(
+      "SELECT useful_yes, useful_no FROM portal_course_usefulness WHERE subject_code = ?"
+    ).bind(rawCode).first();
+
+    return jsonResponse({
+      ok: true,
+      subjectCode: rawCode,
+      yes: Number(row?.useful_yes || yesInc),
+      no: Number(row?.useful_no || noInc)
+    }, 201, originHeaders);
+  } catch (_) {
+    return jsonResponse({ ok: false, error: "Course usefulness feedback is temporarily unavailable" }, 503, originHeaders);
+  }
+}
+
+async function handlePortalRatingsSummary(env, corsHeaders) {
+  if (!env.DB) {
+    return jsonResponse({ error: "Portal ratings summary is not configured" }, 503, corsHeaders);
+  }
+  try {
+    const siteRow = await env.DB.prepare(
+      "SELECT rating_count, rating_sum, star_1, star_2, star_3, star_4, star_5, updated_at FROM portal_site_ratings WHERE bucket = 'global'"
+    ).first();
+    const courseRes = await env.DB.prepare(
+      "SELECT subject_code, useful_yes, useful_no, updated_at FROM portal_course_usefulness ORDER BY subject_code ASC"
+    ).all();
+
+    const count = Number(siteRow?.rating_count || 0);
+    const sum = Number(siteRow?.rating_sum || 0);
+    const courses = {};
+    for (const row of (Array.isArray(courseRes?.results) ? courseRes.results : [])) {
+      const code = String(row.subject_code || "").trim().toUpperCase();
+      if (!code) continue;
+      courses[code] = {
+        yes: Number(row.useful_yes || 0),
+        no: Number(row.useful_no || 0)
+      };
+    }
+
+    return new Response(JSON.stringify({
+      schemaVersion: 1,
+      generatedAt: new Date().toISOString(),
+      siteRating: {
+        count,
+        average: count > 0 ? Math.round((sum / count) * 100) / 100 : null,
+        breakdown: {
+          1: Number(siteRow?.star_1 || 0),
+          2: Number(siteRow?.star_2 || 0),
+          3: Number(siteRow?.star_3 || 0),
+          4: Number(siteRow?.star_4 || 0),
+          5: Number(siteRow?.star_5 || 0)
+        }
+      },
+      courses
+    }), {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60, s-maxage=120"
+      }
+    });
+  } catch (_) {
+    return jsonResponse({ error: "Portal ratings summary is temporarily unavailable" }, 503, corsHeaders);
+  }
+}
+
 const COMMUNITY_GUEST_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 const COMMUNITY_MAX_COMMENT_DEPTH = 6;
 const COMMUNITY_FLAG_HIDE_THRESHOLD = 3;
@@ -7052,7 +7276,10 @@ export default {
       path.startsWith("/v1/triage/") ||
       path.startsWith("/admin/");
 
-    if (request.method === "OPTIONS" && path === "/v1/portal-views") {
+    if (
+      request.method === "OPTIONS" &&
+      (path === "/v1/portal-views" || path === "/v1/portal/site-rating" || path === "/v1/portal/course-usefulness")
+    ) {
       const allowedOrigin = getAllowedPortalOrigin(env);
       return new Response(null, {
         status: 204,
@@ -7271,6 +7498,18 @@ export default {
 
     if (request.method === "GET" && path === "/v1/portal-stats") {
       return handlePortalStats(request, env, corsHeaders);
+    }
+
+    if (request.method === "POST" && path === "/v1/portal/site-rating") {
+      return handlePortalSiteRating(request, env);
+    }
+
+    if (request.method === "POST" && path === "/v1/portal/course-usefulness") {
+      return handlePortalCourseUsefulness(request, env);
+    }
+
+    if (request.method === "GET" && path === "/v1/portal/ratings-summary") {
+      return handlePortalRatingsSummary(env, corsHeaders);
     }
 
     if (request.method === "POST" && (path === "/telemetry" || path === "/telemetry/usage")) {
