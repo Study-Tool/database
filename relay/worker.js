@@ -1990,17 +1990,6 @@ async function handlePortalCourseUsefulness(request, env) {
   }
   const useful = parsed.payload.useful;
 
-  if (String(env.TURNSTILE_SECRET_KEY || "").trim()) {
-    const tsToken = typeof parsed.payload.turnstileToken === "string" ? parsed.payload.turnstileToken.trim() : "";
-    if (!tsToken) {
-      return jsonResponse({ ok: false, requiresVerification: true, error: "Please complete the quick human check before submitting feedback." }, 401, originHeaders);
-    }
-    const verifyRes = await verifyTurnstileToken(tsToken, ip, env);
-    if (!verifyRes.ok) {
-      return jsonResponse({ ok: false, requiresVerification: true, error: verifyRes.error }, verifyRes.status, originHeaders);
-    }
-  }
-
   if (!env.DB) {
     return jsonResponse({ ok: false, error: "Course usefulness feedback is not configured" }, 503, originHeaders);
   }

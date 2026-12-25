@@ -727,10 +727,10 @@ function createCommunityMockDb() {
           }
           if (normalized.includes("GROUP BY subject_code")) {
             const counts = new Map();
-            const excludeForum = normalized.includes("NOT IN ('GENERAL', 'TOOLKIT', 'SHS')");
+            const excludeForum = normalized.includes("NOT IN ('GENERAL', 'TOOLKIT', 'SHS', 'REVIEWS')") || normalized.includes("NOT IN ('GENERAL', 'TOOLKIT', 'SHS')");
             for (const c of comments.values()) {
               if (c.status !== "active") continue;
-              if (excludeForum && (c.subject_code === "GENERAL" || c.subject_code === "TOOLKIT" || c.subject_code === "SHS")) continue;
+              if (excludeForum && (c.subject_code === "GENERAL" || c.subject_code === "TOOLKIT" || c.subject_code === "SHS" || c.subject_code === "REVIEWS")) continue;
               const prev = counts.get(c.subject_code) || { subject_code: c.subject_code, comment_count: 0, last_activity_at: "" };
               prev.comment_count += 1;
               if (c.created_at > prev.last_activity_at) prev.last_activity_at = c.created_at;
@@ -1195,12 +1195,12 @@ async function runTests() {
     assert.equal(mergeRes.purgedFileChunks, 2);
     assert.equal(db.submissionFiles.length, 0); // Inbox Zero!
 
-    // 12. Site Forum general channels (GENERAL, TOOLKIT, SHS)
-    for (const ch of ["GENERAL", "TOOLKIT", "SHS"]) {
+    // 12. Site Forum general channels (GENERAL, TOOLKIT, SHS, REVIEWS)
+    for (const ch of ["GENERAL", "TOOLKIT", "SHS", "REVIEWS"]) {
       const fPost = await worker.fetch(
         makeReq("/v1/comments", {
           method: "POST",
-          sessionToken: g3.sessionToken,
+          sessionToken: ch === "REVIEWS" ? g2.sessionToken : g3.sessionToken,
           body: { subjectCode: ch, body: `Hello from ${ch} site forum channel!` }
         }),
         env
@@ -1212,7 +1212,7 @@ async function runTests() {
     }
     // Forum channels do not pollute course-only mostActiveSubjects
     const summaryAfterForum = await (await worker.fetch(makeReq("/v1/community/summary"), env)).json();
-    assert.ok(summaryAfterForum.mostActiveSubjects.every((s) => !["GENERAL", "TOOLKIT", "SHS"].includes(s.subjectCode)));
+    assert.ok(summaryAfterForum.mostActiveSubjects.every((s) => !["GENERAL", "TOOLKIT", "SHS", "REVIEWS"].includes(s.subjectCode)));
 
     // 13. Official Maintainer posting via /admin/community/post + authorRole badges
     const mPostRes = await worker.fetch(

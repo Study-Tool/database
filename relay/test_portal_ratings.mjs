@@ -284,7 +284,7 @@ async function runTests() {
   assert.equal(missingTs.status, 401);
   assert.equal((await missingTs.json()).requiresVerification, true);
 
-  const missingCourseTs = await tsWorker.fetch(
+  const courseWithoutTs = await tsWorker.fetch(
     new Request("https://relay.example/v1/portal/course-usefulness", {
       method: "POST",
       headers: { Origin: ORIGIN, "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "198.51.100.12", "Content-Type": "application/json" },
@@ -292,7 +292,7 @@ async function runTests() {
     }),
     tsEnv
   );
-  assert.equal(missingCourseTs.status, 401);
+  assert.equal(courseWithoutTs.status, 201);
 
   const okTs = await tsWorker.fetch(
     new Request("https://relay.example/v1/portal/site-rating", {
