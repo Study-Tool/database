@@ -122,6 +122,11 @@ function createCommunityMockDb() {
               if (normalized.startsWith("SELECT id, status FROM maintainer_messages WHERE id = ?")) {
                 return messages.get(args[0]) || null;
               }
+              if (normalized.startsWith("SELECT COUNT(*) AS open_requests FROM course_requests")) {
+                let open_requests = 0;
+                for (const r of requests.values()) { if (r.status === "open") open_requests += 1; }
+                return { open_requests };
+              }
               if (normalized.startsWith("SELECT (SELECT COUNT(*) FROM community_comments WHERE status = 'active')")) {
                 let total_comments = 0;
                 const activeSubjs = new Set();
@@ -709,6 +714,11 @@ function createCommunityMockDb() {
               if (r.status === "open") open_requests += 1;
             }
             return { total_comments, active_subjects: activeSubjs.size, open_requests };
+          }
+          if (normalized.startsWith("SELECT COUNT(*) AS open_requests FROM course_requests")) {
+            let open_requests = 0;
+            for (const r of requests.values()) { if (r.status === "open") open_requests += 1; }
+            return { open_requests };
           }
           throw new Error(`Unexpected unbound first() SQL: ${normalized}`);
         },

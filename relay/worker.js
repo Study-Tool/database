@@ -286,9 +286,17 @@ async function resolveFeatureFlags(env) {
 
   if (env.DB) {
     try {
-      const rows = await env.DB.prepare("SELECT key, value FROM feature_flags").all();
-      if (rows && rows.results) {
-        for (const r of rows.results) {
+      let flagRows = null;
+      const cachedFlagRows = getIsolateReadCache(env, "public_flag_rows", 60_000);
+      if (cachedFlagRows) {
+        flagRows = JSON.parse(cachedFlagRows);
+      } else {
+        const rows = await env.DB.prepare("SELECT key, value FROM feature_flags").all();
+        flagRows = rows && rows.results ? rows.results : [];
+        setIsolateReadCache(env, "public_flag_rows", JSON.stringify(flagRows));
+      }
+      if (flagRows) {
+        for (const r of flagRows) {
           const val = r.value === '1' || r.value === 'true';
           if (r.key === 'killSwitch') flags.killSwitch = val;
           else if (r.key) flags[r.key] = val;
@@ -2310,7 +2318,7 @@ function setIsolateReadCache(env, key, body) {
     bucket = new Map();
     isolateReadCacheByDb.set(db, bucket);
   }
-  if (bucket.size > 50) bucket.clear();
+  if (bucket.size > 300) bucket.clear();
   bucket.set(key, { ts: Date.now(), body });
 }
 
@@ -2336,7 +2344,8 @@ function getDailyWriteSoftCap(env) {
 }
 
 function invalidateCommunitySafetyCache(env) {
-  invalidateIsolateReadCache(env, "community_summary");
+  invalidateIsolateReadCache(env, "public_");
+  invalidateIsolateReadCache(env, "community_");
   if (env && env.DB && (typeof env.DB === "object" || typeof env.DB === "function")) {
     safetyStateByDb.delete(env.DB);
   }
@@ -2433,7 +2442,7 @@ async function getCommunitySafetyState(env, { bypassCache = false } = {}) {
 }
 
 async function trackDailyWrite(env, delta = 1) {
-  invalidateIsolateReadCache(env, "community_summary");
+  invalidateIsolateReadCache(env, "community_");
   if (!env || !env.DB || !Number.isFinite(delta) || delta <= 0) return;
   const day = getUtcDayKey();
   const dailyWriteCap = getDailyWriteSoftCap(env);
@@ -3363,14 +3372,21 @@ async function handleGetComments(request, env) {
 
   try {
     const safety = await getCommunitySafetyState(env);
-    const rowsRes = await env.DB.prepare(
-      `SELECT id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at,
-              is_pinned, media_type, media_url, media_id, media_status, media_alt, media_width, media_height
-       FROM community_comments
-       WHERE subject_code = ? AND status IN ('active', 'hidden', 'deleted')
-       ORDER BY created_at ASC
-       LIMIT ?`
-    ).bind(subjectCode, limit).all();
+    const rowsRes = await (async () => {
+      const cKey = `community_comments|${subjectCode}|${limit}`;
+      const hit = getIsolateReadCache(env, cKey, 30_000);
+      if (hit) return { results: JSON.parse(hit) };
+      const fresh = await env.DB.prepare(
+        `SELECT id, subject_code, parent_id, root_id, depth, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, status, created_at,
+                is_pinned, media_type, media_url, media_id, media_status, media_alt, media_width, media_height
+         FROM community_comments
+         WHERE subject_code = ? AND status IN ('active', 'hidden', 'deleted')
+         ORDER BY created_at ASC
+         LIMIT ?`
+      ).bind(subjectCode, limit).all();
+      setIsolateReadCache(env, cKey, JSON.stringify(Array.isArray(fresh?.results) ? fresh.results : []));
+      return fresh;
+    })();
     const rawRows = Array.isArray(rowsRes?.results) ? rowsRes.results : [];
 
     // Keep deleted/hidden comments ONLY if they have at least one active descendant (tombstone preservation)
@@ -3751,13 +3767,20 @@ async function handleGetRequests(request, env) {
     const orderSql = sort === "new"
       ? "ORDER BY created_at DESC"
       : "ORDER BY upvotes DESC, created_at DESC";
-    const rowsRes = await env.DB.prepare(
-      `SELECT id, subject_code, subject_title, note, guest_hash, guest_nickname, upvotes, status, created_at
-       FROM course_requests
-       WHERE status IN ('open', 'fulfilled')
-       ${orderSql}
-       LIMIT ?`
-    ).bind(limit).all();
+    const rowsRes = await (async () => {
+      const reqKey = `community_requests|${sort}|${limit}`;
+      const hit = getIsolateReadCache(env, reqKey, 30_000);
+      if (hit) return { results: JSON.parse(hit) };
+      const fresh = await env.DB.prepare(
+        `SELECT id, subject_code, subject_title, note, guest_hash, guest_nickname, upvotes, status, created_at
+         FROM course_requests
+         WHERE status IN ('open', 'fulfilled')
+         ${orderSql}
+         LIMIT ?`
+      ).bind(limit).all();
+      setIsolateReadCache(env, reqKey, JSON.stringify(Array.isArray(fresh?.results) ? fresh.results : []));
+      return fresh;
+    })();
     const rows = Array.isArray(rowsRes?.results) ? rowsRes.results : [];
 
     let votedSet = new Set();
@@ -4062,14 +4085,29 @@ async function handleCommunitySummary(request, env) {
   }
   try {
     const safety = await getCommunitySafetyState(env);
-    const activeSubjRes = await env.DB.prepare(
+    const subjAggRes = await env.DB.prepare(
       `SELECT subject_code, COUNT(*) AS comment_count, MAX(created_at) AS last_activity_at
        FROM community_comments
-       WHERE status = 'active' AND subject_code NOT IN ('GENERAL', 'TOOLKIT', 'SHS', 'REVIEWS')
-       GROUP BY subject_code
-       ORDER BY comment_count DESC, last_activity_at DESC
-       LIMIT 8`
+       WHERE status = 'active'
+       GROUP BY subject_code`
     ).all();
+    const subjAggRows = Array.isArray(subjAggRes?.results) ? subjAggRes.results : [];
+    const subjectCommentCounts = {};
+    let totalCommentsAll = 0;
+    for (const r of subjAggRows) {
+      if (!r || !r.subject_code) continue;
+      const n = Number(r.comment_count || 0);
+      subjectCommentCounts[String(r.subject_code)] = n;
+      totalCommentsAll += n;
+    }
+    const FORUM_PSEUDO_SUBJECTS = new Set(["GENERAL", "TOOLKIT", "SHS", "REVIEWS"]);
+    const activeSubjRes = {
+      results: subjAggRows
+        .filter((r) => r && r.subject_code && !FORUM_PSEUDO_SUBJECTS.has(String(r.subject_code)))
+        .sort((a, b) => Number(b.comment_count || 0) - Number(a.comment_count || 0) ||
+          String(b.last_activity_at || "").localeCompare(String(a.last_activity_at || "")))
+        .slice(0, 8)
+    };
     const recentCommentsRes = await env.DB.prepare(
       `SELECT id, subject_code, parent_id, title, flair, body, guest_hash, guest_nickname, user_id, upvotes, created_at,
               is_pinned, media_type, media_url, media_status, media_alt, media_width, media_height
@@ -4086,24 +4124,8 @@ async function handleCommunitySummary(request, env) {
        LIMIT 8`
     ).all();
     const countsRow = await env.DB.prepare(
-      `SELECT
-        (SELECT COUNT(*) FROM community_comments WHERE status = 'active') AS total_comments,
-        (SELECT COUNT(DISTINCT subject_code) FROM community_comments WHERE status = 'active') AS active_subjects,
-        (SELECT COUNT(*) FROM course_requests WHERE status = 'open') AS open_requests`
+      "SELECT COUNT(*) AS open_requests FROM course_requests WHERE status = 'open'"
     ).first();
-
-    let subjectCommentCounts = null;
-    try {
-      const countsRes = await env.DB.prepare(
-        `SELECT subject_code, COUNT(*) AS n FROM community_comments WHERE status = 'active' GROUP BY subject_code`
-      ).all();
-      if (Array.isArray(countsRes?.results)) {
-        subjectCommentCounts = {};
-        for (const r of countsRes.results) {
-          if (r && r.subject_code) subjectCommentCounts[String(r.subject_code)] = Number(r.n || 0);
-        }
-      }
-    } catch (_) {}
 
     const communityBody = JSON.stringify({
       generatedAt: new Date().toISOString(),
@@ -4111,11 +4133,11 @@ async function handleCommunitySummary(request, env) {
       requireImagePreApproval: safety.requireImagePreApproval,
       gifPickerEnabled: Boolean(String(env.KLIPY_API_KEY || env.GIPHY_API_KEY || "").trim()),
       turnstileSiteKey: getTurnstileSiteKey(env),
-      ...(subjectCommentCounts ? { subjectCommentCounts } : {}),
+      subjectCommentCounts,
       ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
       counts: {
-        totalComments: Number(countsRow?.total_comments || 0),
-        activeSubjects: Number(countsRow?.active_subjects || 0),
+        totalComments: totalCommentsAll,
+        activeSubjects: subjAggRows.length,
         openRequests: Number(countsRow?.open_requests || 0)
       },
       mostActiveSubjects: (activeSubjRes?.results || []).map((r) => ({
@@ -4272,7 +4294,7 @@ async function handleAdminCommunityFlagged(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
-  invalidateIsolateReadCache(env, "community_summary");
+  invalidateIsolateReadCache(env, "community_");
   const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
   if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
@@ -4408,7 +4430,7 @@ async function handleAdminCommunityModerate(request, env, adminCorsHeaders) {
 }
 
 async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
-  invalidateIsolateReadCache(env, "community_summary");
+  invalidateIsolateReadCache(env, "community_");
   const auth = authorizeCommunityModRequest(request, env, adminCorsHeaders);
   if (!auth.ok) return auth.response;
   if (!env.DB) return jsonResponse({ error: "Database is not configured" }, 503, adminCorsHeaders);
@@ -7866,7 +7888,7 @@ export default {
             `).bind("announcement", JSON.stringify(body.announcement ?? null), Date.now()).run();
           }
         }
-        invalidateIsolateReadCache(env, "public_config");
+        invalidateIsolateReadCache(env, "public_");
         if (path === "/admin/config") {
           return handlePublicConfig(env, adminCorsHeaders);
         }
