@@ -1645,7 +1645,7 @@ const PORTAL_PAGE_TYPES = new Set([
   "program"
 ]);
 const PORTAL_SUBJECT_CODE_RE = /^(?:[A-Z]{2,8}\d{3,5}[A-Z]?|UNCATEGORIZED)$/;
-const COMMUNITY_FORUM_CHANNELS = new Set(["GENERAL", "TOOLKIT", "SHS"]);
+const COMMUNITY_FORUM_CHANNELS = new Set(["GENERAL", "TOOLKIT", "SHS", "REVIEWS"]);
 
 function isValidCommunitySubject(code) {
   return COMMUNITY_FORUM_CHANNELS.has(code) || PORTAL_SUBJECT_CODE_RE.test(code);
@@ -1875,7 +1875,7 @@ async function handlePortalSiteRating(request, env) {
     });
   }
 
-  const parsed = await readBoundedJson(request, 512);
+  const parsed = await readBoundedJson(request, 4096);
   if (parsed.tooLarge) {
     return jsonResponse({ ok: false, error: "Rating payload is too large" }, 413, originHeaders);
   }
@@ -1886,6 +1886,17 @@ async function handlePortalSiteRating(request, env) {
   const score = parsed.payload.score;
   if (typeof score !== "number" || !Number.isInteger(score) || score < 1 || score > 5) {
     return jsonResponse({ ok: false, error: "Score must be an integer between 1 and 5" }, 400, originHeaders);
+  }
+
+  if (String(env.TURNSTILE_SECRET_KEY || "").trim()) {
+    const tsToken = typeof parsed.payload.turnstileToken === "string" ? parsed.payload.turnstileToken.trim() : "";
+    if (!tsToken) {
+      return jsonResponse({ ok: false, requiresVerification: true, error: "Please complete the quick human check before rating." }, 401, originHeaders);
+    }
+    const verifyRes = await verifyTurnstileToken(tsToken, ip, env);
+    if (!verifyRes.ok) {
+      return jsonResponse({ ok: false, requiresVerification: true, error: verifyRes.error }, verifyRes.status, originHeaders);
+    }
   }
 
   if (!env.DB) {
@@ -1958,7 +1969,7 @@ async function handlePortalCourseUsefulness(request, env) {
     });
   }
 
-  const parsed = await readBoundedJson(request, 512);
+  const parsed = await readBoundedJson(request, 4096);
   if (parsed.tooLarge) {
     return jsonResponse({ ok: false, error: "Feedback payload is too large" }, 413, originHeaders);
   }
@@ -1978,6 +1989,17 @@ async function handlePortalCourseUsefulness(request, env) {
     return jsonResponse({ ok: false, error: "useful must be a boolean" }, 400, originHeaders);
   }
   const useful = parsed.payload.useful;
+
+  if (String(env.TURNSTILE_SECRET_KEY || "").trim()) {
+    const tsToken = typeof parsed.payload.turnstileToken === "string" ? parsed.payload.turnstileToken.trim() : "";
+    if (!tsToken) {
+      return jsonResponse({ ok: false, requiresVerification: true, error: "Please complete the quick human check before submitting feedback." }, 401, originHeaders);
+    }
+    const verifyRes = await verifyTurnstileToken(tsToken, ip, env);
+    if (!verifyRes.ok) {
+      return jsonResponse({ ok: false, requiresVerification: true, error: verifyRes.error }, verifyRes.status, originHeaders);
+    }
+  }
 
   if (!env.DB) {
     return jsonResponse({ ok: false, error: "Course usefulness feedback is not configured" }, 503, originHeaders);
@@ -2080,6 +2102,8 @@ const COMMUNITY_ALLOWED_FLAIRS = new Set([
   "Bug Report",
   "Feature Idea",
   "Answer Key",
+  "Review",
+  "Course Review",
   "Grade 11",
   "Grade 12",
   "STEM",
@@ -3896,7 +3920,7 @@ async function handleCommunitySummary(request, env) {
     const activeSubjRes = await env.DB.prepare(
       `SELECT subject_code, COUNT(*) AS comment_count, MAX(created_at) AS last_activity_at
        FROM community_comments
-       WHERE status = 'active' AND subject_code NOT IN ('GENERAL', 'TOOLKIT', 'SHS')
+       WHERE status = 'active' AND subject_code NOT IN ('GENERAL', 'TOOLKIT', 'SHS', 'REVIEWS')
        GROUP BY subject_code
        ORDER BY comment_count DESC, last_activity_at DESC
        LIMIT 8`
@@ -4230,7 +4254,7 @@ async function handleAdminCommunityPost(request, env, adminCorsHeaders) {
 
   const subjectCode = String(parsed.payload.subjectCode || "").trim().toUpperCase();
   if (!isValidCommunitySubject(subjectCode)) {
-    return jsonResponse({ error: "Valid subjectCode (course code or GENERAL/TOOLKIT/SHS) is required" }, 400, adminCorsHeaders);
+    return jsonResponse({ error: "Valid subjectCode (course code or GENERAL/TOOLKIT/SHS/REVIEWS) is required" }, 400, adminCorsHeaders);
   }
   const isReply = typeof parsed.payload.parentId === "string" && parsed.payload.parentId.trim().length > 0;
   const metaCheck = sanitizeThreadTitleAndFlair(parsed.payload.title, parsed.payload.flair, { isReply, isMaintainer: true });

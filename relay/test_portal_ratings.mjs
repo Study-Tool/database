@@ -16,11 +16,12 @@ assert.ok(migrationSql.includes("CREATE TABLE IF NOT EXISTS portal_site_ratings"
 assert.ok(migrationSql.includes("CREATE TABLE IF NOT EXISTS portal_course_usefulness"), "0014 migration must define portal_course_usefulness");
 assert.ok(!/email|user_id|ip_address|comment|message/i.test(migrationSql), "0014 migration must store aggregate counts only without personal identifiers");
 
-function createWorkerInstance() {
+function createWorkerInstance(fetchImpl) {
   const context = vm.createContext({
     Response,
     Request,
     URL,
+    URLSearchParams,
     Blob,
     TextEncoder,
     TextDecoder,
@@ -28,9 +29,9 @@ function createWorkerInstance() {
     crypto: webcrypto,
     btoa,
     atob,
-    fetch: async () => {
+    fetch: fetchImpl || (async () => {
       throw new Error("Unexpected network call");
-    },
+    }),
   });
   vm.runInContext(
     workerSource.replace("export default {", "globalThis.worker = {"),
@@ -261,6 +262,50 @@ async function runTests() {
   assert.equal(failRes.status, 503);
   const failJson = await failRes.json();
   assert.equal(failJson.ok, false);
+
+  // 8. Turnstile spam protection enforced when TURNSTILE_SECRET_KEY is configured
+  db.state.throwOnWrite = false;
+  let tsVerifyCalls = 0;
+  const tsWorker = createWorkerInstance(async (url) => {
+    assert.ok(String(url).includes("challenges.cloudflare.com/turnstile/v0/siteverify"));
+    tsVerifyCalls += 1;
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
+  });
+  const tsEnv = { DB: db, PORTAL_ORIGIN: ORIGIN, TURNSTILE_SECRET_KEY: "test-secret" };
+
+  const missingTs = await tsWorker.fetch(
+    new Request("https://relay.example/v1/portal/site-rating", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "198.51.100.11", "Content-Type": "application/json" },
+      body: JSON.stringify({ score: 5 }),
+    }),
+    tsEnv
+  );
+  assert.equal(missingTs.status, 401);
+  assert.equal((await missingTs.json()).requiresVerification, true);
+
+  const missingCourseTs = await tsWorker.fetch(
+    new Request("https://relay.example/v1/portal/course-usefulness", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "198.51.100.12", "Content-Type": "application/json" },
+      body: JSON.stringify({ subjectCode: "ITE6202", useful: true }),
+    }),
+    tsEnv
+  );
+  assert.equal(missingCourseTs.status, 401);
+
+  const okTs = await tsWorker.fetch(
+    new Request("https://relay.example/v1/portal/site-rating", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "198.51.100.13", "Content-Type": "application/json" },
+      body: JSON.stringify({ score: 5, turnstileToken: "valid-turnstile-token-123456" }),
+    }),
+    tsEnv
+  );
+  assert.equal(okTs.status, 201);
+  assert.equal(tsVerifyCalls, 1);
+
+  assert.ok(workerSource.includes('"REVIEWS"'), "worker.js must support REVIEWS forum channel");
 
   console.log("Portal ratings Relay tests PASSED.");
 }
