@@ -311,7 +311,7 @@ async function runTests() {
   assert.equal(okTs.status, 201);
   assert.equal(tsVerifyCalls, 1);
 
-  // 9. Low-star (1-3) optional feedback is routed to maintainer_messages (/mod); 4-5 star ignores feedback
+  // 9. Optional feedback for any rating (1-5 stars) is routed to maintainer_messages (/mod)
   const lowFbRes = await tsWorker.fetch(
     new Request("https://relay.example/v1/portal/site-rating", {
       method: "POST",
@@ -326,6 +326,20 @@ async function runTests() {
   assert.equal(db.state.messages.length, 1);
   assert.equal(db.state.messages[0].senderLabel, "Site Rating (2/5)");
   assert.equal(db.state.messages[0].message, "Missing some BSBA subjects");
+
+  const highFbRes = await tsWorker.fetch(
+    new Request("https://relay.example/v1/portal/site-rating", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "User-Agent": "Mozilla/5.0", "CF-Connecting-IP": "198.51.100.15", "Content-Type": "application/json" },
+      body: JSON.stringify({ score: 5, feedback: "Super helpful for midterms!", pagePath: "/", turnstileToken: "valid-turnstile-token-323456" }),
+    }),
+    tsEnv
+  );
+  assert.equal(highFbRes.status, 201);
+  assert.equal((await highFbRes.json()).feedbackSaved, true);
+  assert.equal(db.state.messages.length, 2);
+  assert.equal(db.state.messages[1].senderLabel, "Site Rating (5/5)");
+  assert.equal(db.state.messages[1].message, "Super helpful for midterms!");
 
   assert.ok(workerSource.includes('"REVIEWS"'), "worker.js must support REVIEWS forum channel");
 

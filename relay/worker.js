@@ -1889,7 +1889,7 @@ async function handlePortalSiteRating(request, env) {
   }
 
   let cleanFeedback = "";
-  if (score <= 3 && typeof parsed.payload.feedback === "string" && parsed.payload.feedback.trim()) {
+  if (typeof parsed.payload.feedback === "string" && parsed.payload.feedback.trim()) {
     const fbCheck = sanitizeCommunityText(parsed.payload.feedback, {
       minLen: 0,
       maxLen: 300,
