@@ -1274,6 +1274,24 @@ async function runTests() {
     const gifUnconf = await (await worker.fetch(makeReq("/v1/gifs/trending"), env)).json();
     assert.equal(gifUnconf.configured, false);
 
+    // 15a. Direct browser KLIPY key exposure in /v1/comments and /v1/community/summary
+    const unconfSummary = await (await worker.fetch(makeReq("/v1/community/summary"), { ...env, DB: createCommunityMockDb() })).json();
+    assert.equal(unconfSummary.gifPickerEnabled, false);
+    assert.equal(unconfSummary.klipyAppKey, undefined);
+
+    const klipyEnv = { ...env, DB: createCommunityMockDb(), KLIPY_API_KEY: "test-klipy-web-prod-key" };
+    const klipyComments = await (await worker.fetch(makeReq("/v1/comments?subject=GENERAL"), klipyEnv)).json();
+    assert.equal(klipyComments.gifPickerEnabled, true);
+    assert.equal(klipyComments.klipyAppKey, "test-klipy-web-prod-key");
+
+    const klipySummary = await (await worker.fetch(makeReq("/v1/community/summary"), klipyEnv)).json();
+    assert.equal(klipySummary.gifPickerEnabled, true);
+    assert.equal(klipySummary.klipyAppKey, "test-klipy-web-prod-key");
+
+    const klipyWebOverrideEnv = { ...klipyEnv, DB: createCommunityMockDb(), KLIPY_WEB_API_KEY: "test-klipy-web-override-key" };
+    const klipyOverrideSummary = await (await worker.fetch(makeReq("/v1/community/summary"), klipyWebOverrideEnv)).json();
+    assert.equal(klipyOverrideSummary.klipyAppKey, "test-klipy-web-override-key");
+
     const g4 = await (await worker.fetch(
       makeReq("/v1/guest/verify", {
         method: "POST",

@@ -2952,7 +2952,7 @@ async function handleGifProxy(request, env, mode) {
     return jsonResponse({ error: "Too many GIF searches. Please wait a moment." }, 429, corsHeaders);
   }
 
-  const klipyKey = String(env.KLIPY_API_KEY || "").trim();
+  const klipyKey = getKlipyPublicAppKey(env);
   const giphyKey = String(env.GIPHY_API_KEY || "").trim();
   if (!klipyKey && !giphyKey) {
     return new Response(JSON.stringify({
@@ -3041,6 +3041,10 @@ async function handleGifProxy(request, env, mode) {
 
 function getTurnstileSiteKey(env) {
   return String(env.TURNSTILE_SITE_KEY || "").trim();
+}
+
+function getKlipyPublicAppKey(env) {
+  return String(env.KLIPY_WEB_API_KEY || env.KLIPY_API_KEY || "").trim();
 }
 
 function getGuestSessionSecret(env) {
@@ -3456,6 +3460,7 @@ async function handleGetComments(request, env) {
       };
     });
 
+    const klipyAppKey = getKlipyPublicAppKey(env);
     return new Response(JSON.stringify({
       subjectCode,
       sort,
@@ -3464,7 +3469,8 @@ async function handleGetComments(request, env) {
       communityReadOnly: safety.communityReadOnly,
       ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
       requireImagePreApproval: safety.requireImagePreApproval,
-      gifPickerEnabled: Boolean(String(env.KLIPY_API_KEY || env.GIPHY_API_KEY || "").trim()),
+      gifPickerEnabled: Boolean(klipyAppKey || String(env.GIPHY_API_KEY || "").trim()),
+      ...(klipyAppKey ? { klipyAppKey } : {}),
       turnstileSiteKey: getTurnstileSiteKey(env)
     }), {
       status: 200,
@@ -4127,11 +4133,13 @@ async function handleCommunitySummary(request, env) {
       "SELECT COUNT(*) AS open_requests FROM course_requests WHERE status = 'open'"
     ).first();
 
+    const klipyAppKey = getKlipyPublicAppKey(env);
     const communityBody = JSON.stringify({
       generatedAt: new Date().toISOString(),
       communityReadOnly: safety.communityReadOnly,
       requireImagePreApproval: safety.requireImagePreApproval,
-      gifPickerEnabled: Boolean(String(env.KLIPY_API_KEY || env.GIPHY_API_KEY || "").trim()),
+      gifPickerEnabled: Boolean(klipyAppKey || String(env.GIPHY_API_KEY || "").trim()),
+      ...(klipyAppKey ? { klipyAppKey } : {}),
       turnstileSiteKey: getTurnstileSiteKey(env),
       subjectCommentCounts,
       ...(safety.communityReadOnly ? { pauseReason: safety.pauseReason } : {}),
